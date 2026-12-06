@@ -1,0 +1,209 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тест Python — LessonsCode</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1>Тест з Python</h1>
+
+    <h2 id="question-number"></h2>
+
+    <div id="progress-container">
+        <div id="progress-bar"></div>
+    </div>
+
+    <h2 id="question"></h2>
+
+    <div id="answers"></div>
+
+    <br>
+
+    <button id="check-button" onclick="checkAnswer()">
+        Перевірити відповідь
+    </button>
+
+    <button id="restart-button" onclick="restartTest()" style="display: none;">
+        Пройти ще раз
+    </button>
+
+    <h2 id="result"></h2>
+
+    <br>
+    <a href="tasks.html">Повернутися до завдань</a>
+
+    <script>
+        const questions = [
+            {
+                question: "Для чого використовується print()?",
+                answers: ["Для виведення тексту", "Для введення даних", "Для видалення коду"],
+                correct: 0
+            },
+            {
+                question: "Яка команда використовується для введення даних?",
+                answers: ["print()", "input()", "if"],
+                correct: 1
+            },
+            {
+                question: "Як створити змінну в Python?",
+                answers: ["name = 13", "print = name", "variable == 13"],
+                correct: 0
+            },
+            {
+                question: "Який символ використовується для коментарів?",
+                answers: ["//", "#", "!"],
+                correct: 1
+            },
+            {
+                question: "Який результат виразу 5 + 3?",
+                answers: ["7", "8", "9"],
+                correct: 1
+            },
+            {
+                question: "Який оператор перевіряє рівність?",
+                answers: ["=", "==", "+"],
+                correct: 1
+            },
+            {
+                question: "Для чого потрібен if?",
+                answers: ["Для перевірки умови", "Для виведення тексту", "Для створення списку"],
+                correct: 0
+            },
+            {
+                question: "Що робить else?",
+                answers: ["Виконується, якщо умова if не виконалась", "Створює змінну", "Завершує програму"],
+                correct: 0
+            },
+            {
+                question: "Який цикл використовується для повторення?",
+                answers: ["print", "for", "input"],
+                correct: 1
+            },
+            {
+                question: "Для чого потрібен int()?",
+                answers: ["Для перетворення в ціле число", "Для виведення тексту", "Для створення циклу"],
+                correct: 0
+            },
+            {
+                question: "Що означає оператор %?",
+                answers: ["Множення", "Остача від ділення", "Додавання"],
+                correct: 1
+            },
+            {
+                question: "Як оголосити функцію в Python?",
+                answers: ["function hello()", "def hello():", "create hello()"],
+                correct: 1
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+        let answered = false;
+
+        function showQuestion() {
+            answered = false;
+
+            document.getElementById("result").textContent = "";
+
+            document.getElementById("question-number").textContent =
+                "Питання " + (currentQuestion + 1) + " з " + questions.length;
+
+            document.getElementById("progress-bar").style.width =
+                ((currentQuestion + 1) / questions.length * 100) + "%";
+
+            document.getElementById("question").textContent =
+                questions[currentQuestion].question;
+
+            let answersHTML = "";
+
+            questions[currentQuestion].answers.forEach((answer, index) => {
+                answersHTML += `
+                    <p>
+                        <label>
+                            <input type="radio" name="answer" value="${index}">
+                            ${String.fromCharCode(65 + index)}) ${answer}
+                        </label>
+                    </p>
+                `;
+            });
+
+            document.getElementById("answers").innerHTML = answersHTML;
+            document.getElementById("check-button").style.display = "inline-block";
+        }
+
+        function checkAnswer() {
+            if (answered) return;
+
+            let selected = document.querySelector('input[name="answer"]:checked');
+
+            if (!selected) {
+                document.getElementById("result").textContent = "Оберіть відповідь!";
+                return;
+            }
+
+            answered = true;
+
+            if (Number(selected.value) === questions[currentQuestion].correct) {
+                score++;
+                document.getElementById("result").textContent = "Правильно!";
+            } else {
+                document.getElementById("result").textContent = "Неправильно!";
+            }
+
+            document.getElementById("check-button").style.display = "none";
+
+            setTimeout(() => {
+                currentQuestion++;
+
+                if (currentQuestion < questions.length) {
+                    showQuestion();
+                } else {
+                    showFinalResult();
+                }
+            }, 1200);
+        }
+
+        function showFinalResult() {
+            document.getElementById("question-number").textContent = "Тест завершено!";
+
+            document.getElementById("question").textContent =
+                "Твій результат: " + score + "/" + questions.length;
+
+            document.getElementById("answers").innerHTML = "";
+            let message = "";
+
+if (score <= 3) {
+    message = "Треба більше практики!";
+} else if (score <= 7) {
+    message = "Непоганий результат!";
+} else if (score <= 10) {
+    message = "Дуже добре!";
+} else {
+    message = "Відмінно!";
+}
+
+document.getElementById("result").textContent = message;
+
+            document.getElementById("progress-bar").style.width = "100%";
+
+            document.getElementById("check-button").style.display = "none";
+            document.getElementById("restart-button").style.display = "inline-block";
+        }
+
+        function restartTest() {
+            currentQuestion = 0;
+            score = 0;
+            showQuestion();
+
+            document.getElementById("restart-button").style.display = "none";
+        }
+
+        showQuestion();
+    </script>
+
+</body>
+</html>
