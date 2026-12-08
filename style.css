@@ -1,196 +1,503 @@
-body {
-    background-color: #f0f4ff;
-    font-family: Arial, sans-serif;
-    text-align: center;
-    margin: 0;
+
+/* ==============================
+   ОСНОВНЫЕ НАСТРОЙКИ
+============================== */
+
+* {
+    box-sizing: border-box;
 }
 
-h1 {
-    background-color: #173b70;
-    color: white;
-    padding: 30px;
+html {
+    scroll-behavior: smooth;
+}
+
+body {
     margin: 0;
+    background: #f3f6fc;
+    font-family: Arial, sans-serif;
+    color: #24324b;
+    text-align: center;
+    line-height: 1.6;
+}
+
+h1, h2, h3 {
+    line-height: 1.25;
 }
 
 h2 {
     color: #173b70;
+    margin-top: 35px;
 }
 
 p {
-    font-size: 18px;
-    color: #333;
+    font-size: 17px;
+    color: #46546b;
 }
 
-.courses {
-    display: flex;
-    justify-content: center;
-    gap: 20px;
-    flex-wrap: wrap;
-    padding: 20px;
+/* ==============================
+   ГЛАВНЫЙ ЗАГОЛОВОК
+============================== */
+
+h1 {
+    margin: 0;
+    padding: 38px 20px;
+    color: white;
+    font-size: 36px;
+    background: linear-gradient(120deg, #102b50, #2563a8, #438ee0);
+    box-shadow: 0 5px 20px rgba(16, 43, 80, 0.18);
 }
 
-.course {
-    background-color: white;
-    width: 200px;
-    padding: 20px;
-    border-radius: 12px;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-}
-
-.course h3 {
-    color: #173b70;
-    font-size: 24px;
-}
+/* ==============================
+   МЕНЮ
+============================== */
 
 nav {
-    background-color: #102b50;
-    padding: 18px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+    padding: 19px;
+    background: #102b50;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
 }
 
 nav a {
     color: white;
     text-decoration: none;
-    margin: 15px;
-    font-size: 17px;
+    font-size: 16px;
+    font-weight: bold;
+    transition: 0.25s;
 }
 
 nav a:hover {
-    color: #66b3ff;
+    color: #78baff;
+    transform: translateY(-2px);
 }
 
-#about {
-    background-color: white;
-    margin: 30px auto;
-    padding: 25px;
-    max-width: 700px;
+/* ==============================
+   ПРИВЕТСТВЕННЫЙ БЛОК
+============================== */
+
+.hero {
+    max-width: 1050px;
+    margin: 40px auto;
+    padding: 65px 30px;
+    border-radius: 24px;
+    color: white;
+    background: linear-gradient(135deg, #173b70, #2563a8, #438ee0);
+    box-shadow: 0 12px 30px rgba(23, 59, 112, 0.2);
+}
+
+.hero h2 {
+    margin-top: 0;
+    color: white;
+    font-size: 36px;
+}
+
+.hero p {
+    max-width: 680px;
+    margin: 20px auto;
+    color: #edf5ff;
+    font-size: 19px;
+}
+
+.hero a {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 14px 27px;
     border-radius: 12px;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    background: white;
+    color: #173b70;
+    font-weight: bold;
+    text-decoration: none;
+    transition: 0.25s;
 }
 
-#about p {
-    line-height: 1.6;
+.hero a:hover {
+    background: #e2efff;
+    transform: translateY(-3px);
+}
+
+/* ==============================
+   КАРТОЧКИ КУРСОВ
+============================== */
+
+.courses {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    padding: 35px 20px;
+}
+
+.course {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 230px;
+    padding: 28px 22px;
+    border: 1px solid #e5ebf5;
+    border-radius: 20px;
+    background: white;
+    box-shadow: 0 6px 20px rgba(30, 60, 100, 0.07);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.course:hover {
+    transform: translateY(-9px);
+    box-shadow: 0 15px 30px rgba(30, 60, 100, 0.14);
+}
+
+.course h3 {
+    color: #173b70;
+    font-size: 25px;
+}
+
+.course p {
+    flex-grow: 1;
+    font-size: 16px;
 }
 
 .course a {
     display: inline-block;
-    background-color: #173b70;
+    margin-top: 18px;
+    padding: 12px 20px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #173b70, #3180cf);
     color: white;
     text-decoration: none;
-    padding: 10px 15px;
-    border-radius: 7px;
-    margin-top: 10px;
+    font-weight: bold;
+    transition: 0.25s;
 }
 
 .course a:hover {
-    background-color: #2563a8;
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(37, 99, 168, 0.25);
+}
+
+/* ==============================
+   ПОИСК КУРСОВ
+============================== */
+
+#course-search {
+    width: 80%;
+    max-width: 450px;
+    margin: 15px auto 25px;
+    padding: 15px 18px;
+    border: 2px solid #d8e2f0;
+    border-radius: 12px;
+    background: white;
+    font-size: 16px;
+    outline: none;
+    transition: 0.25s;
+}
+
+#course-search:focus {
+    border-color: #3180cf;
+    box-shadow: 0 0 0 4px rgba(49, 128, 207, 0.12);
+}
+
+#clear-search {
+    padding: 13px 21px;
+    border: none;
+    border-radius: 10px;
+    background: #173b70;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+#clear-search:hover {
+    background: #2563a8;
+    transform: translateY(-2px);
+}
+
+#search-message {
+    color: #2563a8;
+    font-weight: bold;
+}
+
+#no-results {
+    max-width: 450px;
+    margin: 20px auto;
+    padding: 15px;
+    border-radius: 12px;
+    background: #fee2e2;
+    color: #dc2626;
+    font-weight: bold;
+}
+
+/* ==============================
+   БЛОК ПРО НАС
+============================== */
+
+#about {
+    width: calc(100% - 30px);
+    max-width: 800px;
+    margin: 45px auto;
+    padding: 35px;
+    border: 1px solid #e5ebf5;
+    border-radius: 20px;
+    background: white;
+    box-shadow: 0 7px 22px rgba(30, 60, 100, 0.07);
+}
+
+#about p {
+    line-height: 1.8;
+}
+
+/* ==============================
+   УРОКИ
+============================== */
+
+.lesson-menu {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    max-width: 1050px;
+    margin: 28px auto;
+    padding: 22px;
+    border: 1px solid #e5ebf5;
+    border-radius: 18px;
+    background: white;
+    box-shadow: 0 6px 20px rgba(30, 60, 100, 0.06);
+}
+
+.lesson-menu a {
+    display: inline-block;
+    padding: 10px 16px;
+    border-radius: 9px;
+    background: #eaf2ff;
+    color: #173b70;
+    font-weight: bold;
+    text-decoration: none;
+    transition: 0.25s;
+}
+
+.lesson-menu a:hover {
+    background: #2563a8;
+    color: white;
+    transform: translateY(-3px);
+}
+
+.lesson {
+    max-width: 950px;
+    margin: 28px auto;
+    padding: 30px;
+    border: 1px solid #e5ebf5;
+    border-radius: 18px;
+    background: white;
+    box-shadow: 0 6px 20px rgba(30, 60, 100, 0.06);
+    scroll-margin-top: 20px;
+    text-align: left;
+}
+
+.lesson h2 {
+    color: #173b70;
+}
+
+.lesson h3 {
+    color: #2563a8;
 }
 
 pre {
-    background-color: #172554;
-    color: #ffffff;
-    padding: 18px;
-    border-radius: 10px;
-    text-align: left;
-    max-width: 600px;
-    margin: 15px auto;
-    font-size: 16px;
+    max-width: 650px;
+    margin: 18px auto;
+    padding: 20px;
     overflow-x: auto;
+    border-radius: 12px;
+    background: #172554;
+    color: #eaf2ff;
+    text-align: left;
+    font-size: 15px;
 }
 
-body > h2,
-body > h3 {
-    margin-top: 30px;
-}
+/* ==============================
+   ТЕСТЫ
+============================== */
 
 #progress-container {
     width: 80%;
     max-width: 500px;
-    height: 12px;
-    background-color: #d1d5db;
-    border-radius: 20px;
+    height: 13px;
     margin: 20px auto;
     overflow: hidden;
+    border-radius: 20px;
+    background: #dce4ef;
 }
 
 #progress-bar {
     width: 0%;
     height: 100%;
-    background-color: #2563a8;
     border-radius: 20px;
+    background: linear-gradient(90deg, #2563a8, #60a5fa);
     transition: width 0.4s;
 }
-#question {
-    background-color: white;
-    max-width: 650px;
-    margin: 25px auto;
-    padding: 25px;
-    border-radius: 12px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-}
 
+#question,
 #answers {
-    background-color: white;
     max-width: 650px;
-    margin: 20px auto;
-    padding: 20px;
-    border-radius: 12px;
+    margin: 22px auto;
+    padding: 26px;
+    border: 1px solid #e5ebf5;
+    border-radius: 16px;
+    background: white;
+    box-shadow: 0 6px 20px rgba(30, 60, 100, 0.06);
 }
 
 #answers label {
     cursor: pointer;
-    font-size: 18px;
-}
-
-#check-button {
-    background-color: #173b70;
-    color: white;
-    border: none;
-    padding: 14px 28px;
-    border-radius: 8px;
     font-size: 17px;
-    cursor: pointer;
-    transition: 0.3s;
 }
 
-#check-button:hover {
-    background-color: #2563a8;
-    transform: scale(1.04);
+#answers input {
+    cursor: pointer;
 }
+
+#check-button,
+#restart-button {
+    padding: 14px 28px;
+    border: none;
+    border-radius: 11px;
+    background: linear-gradient(135deg, #173b70, #3180cf);
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+#check-button:hover,
+#restart-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(37, 99, 168, 0.25);
+}
+
+#result {
+    margin: 22px;
+    color: #173b70;
+    font-weight: bold;
+}
+
+/* ==============================
+   ПОДВАЛ
+============================== */
 
 footer {
-    background-color: #102b50;
+    margin-top: 50px;
+    padding: 35px 20px;
+    background: #102b50;
     color: white;
-    padding: 25px;
-    margin-top: 40px;
+}
+
+footer h3 {
+    font-size: 24px;
 }
 
 footer p {
-    color: white;
+    color: #dce9ff;
     font-size: 15px;
 }
 
+/* ==============================
+   КНОПКА НАВЕРХ
+============================== */
+
+#top-button {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    width: 50px;
+    height: 50px;
+    border: none;
+    border-radius: 50%;
+    background: #173b70;
+    color: white;
+    font-size: 25px;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    transition: 0.25s;
+}
+
+#top-button:hover {
+    background: #3180cf;
+    transform: translateY(-5px);
+}
+
+/* ==============================
+   АДАПТАЦИЯ ДЛЯ ТЕЛЕФОНОВ
+============================== */
+
 @media (max-width: 600px) {
+    h1 {
+        padding: 28px 15px;
+        font-size: 27px;
+    }
+
     nav {
-        display: flex;
         flex-direction: column;
         gap: 15px;
     }
 
-    nav a {
-        margin: 5px;
+    .hero {
+        margin: 20px 12px;
+        padding: 38px 20px;
+        border-radius: 17px;
+    }
+
+    .hero h2 {
+        font-size: 26px;
+    }
+
+    .hero p {
+        font-size: 16px;
+    }
+
+    .courses {
+        gap: 18px;
+        padding: 18px 12px;
     }
 
     .course {
-        width: 80%;
+        width: 90%;
+        max-width: 350px;
     }
 
     #about {
-        margin: 15px;
+        margin: 25px auto;
+        padding: 22px;
     }
 
-    h1 {
-        font-size: 25px;
+    .lesson {
+        margin: 16px 12px;
         padding: 20px;
+    }
+
+    .lesson-menu {
+        margin: 15px 12px;
+        padding: 14px;
+    }
+
+    .lesson-menu a {
+        padding: 9px 12px;
+        font-size: 14px;
+    }
+
+    #question,
+    #answers {
+        width: 92%;
+        padding: 18px;
+    }
+
+    #answers label {
+        font-size: 15px;
+    }
+
+    pre {
+        max-width: 95%;
+        font-size: 14px;
     }
 
     p {
@@ -198,29 +505,77 @@ footer p {
     }
 }
 
-#top-button {
-    position: fixed;
-    bottom: 20px;
-    right: 20px;
-    background-color: #173b70;
+/* ==============================
+   УЧЁТ НАСТРОЕК АНИМАЦИИ
+============================== */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+    }
+}
+
+
+/* ==============================
+   LESSONS+
+============================== */
+
+.plus-promo {
+    max-width: 950px;
+    margin: 50px auto;
+    padding: 45px 25px;
+    border: 2px solid #d9ccff;
+    border-radius: 24px;
+    background: linear-gradient(135deg, #f0eaff, #e0eaff);
+    box-shadow: 0 10px 30px rgba(86, 53, 213, 0.12);
+}
+
+.plus-promo h2 {
+    margin-top: 0;
+    color: #5635d5;
+    font-size: 36px;
+}
+
+.plus-promo h3 {
+    color: #3820a5;
+    font-size: 22px;
+}
+
+.plus-promo p {
+    color: #46546b;
+}
+
+.plus-promo a {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 14px 26px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #5635d5, #8138d8);
     color: white;
-    border: none;
-    border-radius: 50%;
-    width: 45px;
-    height: 45px;
-    font-size: 24px;
-    cursor: pointer;
+    font-weight: bold;
+    text-decoration: none;
+    transition: 0.25s;
 }
 
-#top-button:hover {
-    background-color: #2563a8;
+.plus-promo a:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 7px 18px rgba(86, 53, 213, 0.25);
 }
 
-.course {
-    transition: transform 0.3s, box-shadow 0.3s;
-}
+@media (max-width: 600px) {
+    .plus-promo {
+        margin: 30px 12px;
+        padding: 30px 18px;
+    }
 
-.course:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    .plus-promo h2 {
+        font-size: 29px;
+    }
+
+    .plus-promo h3 {
+        font-size: 19px;
+    }
 }

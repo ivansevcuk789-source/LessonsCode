@@ -1,0 +1,155 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вхід та реєстрація — LessonsCode</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .auth-container {
+            max-width: 430px;
+            margin: 45px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 8px 28px rgba(30, 60, 100, 0.12);
+        }
+
+        .auth-container h2 {
+            margin-top: 0;
+            color: #173b70;
+        }
+
+        .auth-container input {
+            width: 100%;
+            margin: 10px 0;
+            padding: 14px;
+            border: 2px solid #d8e2f0;
+            border-radius: 10px;
+            font-size: 16px;
+        }
+
+        .auth-button {
+            width: 100%;
+            margin-top: 12px;
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #173b70, #3180cf);
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .auth-button:hover {
+            opacity: 0.9;
+        }
+
+        .auth-message {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        .auth-note {
+            font-size: 13px;
+            color: #777;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>LessonsCode</h1>
+
+    <div class="auth-container">
+
+        <h2>Створити акаунт</h2>
+
+        <form id="register-form">
+            <input
+                type="text"
+                id="register-name"
+                placeholder="Твоє ім'я"
+                required
+            >
+
+            <input
+                type="email"
+                id="register-email"
+                placeholder="Електронна пошта"
+                required
+            >
+
+            <input
+                type="password"
+                id="register-password"
+                placeholder="Пароль"
+                minlength="8"
+                required
+            >
+
+            <button class="auth-button" type="submit">
+                Зареєструватися
+            </button>
+        </form>
+
+        <p class="auth-note">
+            Це поки що демонстраційна форма.
+            Реєстрація ще не підключена до сервера.
+        </p>
+
+        <hr>
+
+        <h2>Увійти в акаунт</h2>
+
+        <form id="login-form">
+            <input
+                type="email"
+                id="login-email"
+                placeholder="Електронна пошта"
+                required
+            >
+
+            <input
+                type="password"
+                id="login-password"
+                placeholder="Пароль"
+                required
+            >
+
+            <button class="auth-button" type="submit">
+                Увійти
+            </button>
+        </form>
+
+        <p id="auth-message" class="auth-message"></p>
+
+        <a href="index.html">← Повернутися на головну</a>
+
+    </div>
+
+    <script>
+        document.getElementById("register-form").addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            document.getElementById("auth-message").textContent =
+                "Реєстрація ще не підключена. Незабаром вона запрацює!";
+
+            document.getElementById("auth-message").style.color = "#d97706";
+        });
+
+        document.getElementById("login-form").addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            document.getElementById("auth-message").textContent =
+                "Вхід ще не підключений. Незабаром він запрацює!";
+
+            document.getElementById("auth-message").style.color = "#d97706";
+        });
+    </script>
+
+</body>
+</html>

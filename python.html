@@ -1,41 +1,511 @@
+
 <!DOCTYPE html>
 <html lang="uk">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Уроки Python — LessonsCode</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Уроки Python — LessonsCode</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+#python-quiz {
+    max-width: 850px;
+    margin: 30px auto;
+    padding: 25px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+}
+
+.quiz-progress-container {
+    width: 100%;
+    height: 14px;
+    background: #e2e8f0;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 15px 0 25px;
+}
+
+#quiz-progress-bar {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #2563a8, #60a5fa);
+    border-radius: 20px;
+    transition: width 0.3s;
+}
+
+#python-quiz button {
+    display: block;
+    width: 100%;
+    margin: 12px 0;
+    padding: 13px;
+    border: none;
+    border-radius: 8px;
+    background: #e8f0ff;
+    color: #173b70;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+#python-quiz button:hover:not(:disabled) {
+    background: #cbdcff;
+}
+
+#python-quiz button:disabled {
+    cursor: default;
+    opacity: 0.8;
+}
+
+#python-quiz #quiz-next {
+    background: #173b70;
+    color: white;
+}
+
+#quiz-result {
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+#quiz-question {
+    font-size: 19px;
+    font-weight: bold;
+}
+</style>
 </head>
+
 <body>
 
-    <h1>Уроки Python</h1>
+<h1>Курс Python</h1>
+<p>Повний курс Python від початківця до впевненого програміста.</p>
 
-    <h2>Урок 1. Що таке Python?</h2>
+<nav class="lesson-menu">
+<a href="#lesson1">Урок 1</a>
+<a href="#lesson2">Урок 2</a>
+<a href="#lesson3">Урок 3</a>
+<a href="#lesson4">Урок 4</a>
+<a href="#lesson5">Урок 5</a>
+<a href="#lesson6">Урок 6</a>
+<a href="#lesson7">Урок 7</a>
+<a href="#lesson8">Урок 8</a>
+<a href="#lesson9">Урок 9</a>
+<a href="#lesson10">Урок 10</a>
+<a href="#lesson11">Урок 11</a>
+<a href="#lesson12">Урок 12</a>
+<a href="#lesson13">Урок 13</a>
+<a href="#lesson14">Урок 14</a>
+<a href="#lesson15">Урок 15</a>
+<a href="#lesson16">Урок 16</a>
+<a href="#lesson17">Урок 17</a>
+<a href="#lesson18">Урок 18</a>
+<a href="#lesson19">Урок 19</a>
+<a href="#lesson20">Урок 20</a>
+</nav>
 
-    <p>Python — це мова програмування,
-    за допомогою якої можна створювати програми, ігри та сайти.</p>
+<h2>Рівень 1. Основи Python</h2>
 
-    <h2>Урок 2. Перша програма</h2>
+<section class="lesson" id="lesson1">
+<h2>Урок 1. Що таке Python?</h2>
+<p>Python — це мова програмування, за допомогою якої створюють програми, ігри, сайти та інші проєкти.</p>
+<p>Python відома простим і зрозумілим синтаксисом.</p>
+<h3>Де використовують Python?</h3>
+<ul>
+<li>Створення програм.</li>
+<li>Розробка ігор.</li>
+<li>Робота з даними.</li>
+<li>Штучний інтелект.</li>
+<li>Автоматизація завдань.</li>
+</ul>
+</section>
 
-<p>У Python команда print() виводить текст на екран.</p>
-
-<h3>Приклад коду:</h3>
-
-<pre>
-print("Привіт, світе!")
-</pre>
-
+<section class="lesson" id="lesson2">
+<h2>Урок 2. Перша програма</h2>
+<p>Команда print() виводить інформацію на екран.</p>
+<pre><code>print("Привіт, світе!")</code></pre>
 <p>Результат:</p>
+<pre>Привіт, світе!</pre>
+<h3>Завдання</h3>
+<p>Напиши програму, яка виводить твоє ім'я.</p>
+</section>
 
-<pre>
-Привіт, світе!
-</pre>
+<section class="lesson" id="lesson3">
+<h2>Урок 3. Коментарі</h2>
+<p>Коментарі — це пояснення в коді. Python їх не виконує.</p>
+<pre><code># Це мій перший коментар
+print("Привіт!")</code></pre>
+<h3>Завдання</h3>
+<p>Додай коментар до програми, яка виводить твоє ім'я.</p>
+</section>
 
-<h3>Практичне завдання</h3>
+<section class="lesson" id="lesson4">
+<h2>Урок 4. Змінні</h2>
+<p>Змінна зберігає певне значення, яке можна використовувати в програмі.</p>
+<pre><code>name = "Іван"
+age = 13
 
-<p>Створи програму, яка виводить твоє ім'я на екран.</p>
+print(name)
+print(age)</code></pre>
+<p>Тут name зберігає текст, а age — число.</p>
+<h3>Завдання</h3>
+<p>Створи змінні name та city і виведи їх на екран.</p>
+</section>
 
-    <a href="index.html">Повернутися на головну</a>
+<h2>Рівень 2. Типи даних</h2>
+
+<section class="lesson" id="lesson5">
+<h2>Урок 5. Числа</h2>
+<p>У Python є цілі числа int та десяткові числа float.</p>
+<pre><code>a = 10
+b = 3.5
+
+print(a)
+print(b)</code></pre>
+<h3>Завдання</h3>
+<p>Створи дві числові змінні та виведи їх.</p>
+</section>
+
+<section class="lesson" id="lesson6">
+<h2>Урок 6. Рядки</h2>
+<p>Рядок — це текст, який записують у лапках.</p>
+<pre><code>name = "Олександр"
+message = "Привіт!"
+
+print(name)
+print(message)</code></pre>
+<h3>Завдання</h3>
+<p>Створи змінну з назвою улюбленої гри та виведи її.</p>
+</section>
+
+<section class="lesson" id="lesson7">
+<h2>Урок 7. Введення даних</h2>
+<p>Команда input() дозволяє користувачу вводити інформацію.</p>
+<pre><code>name = input("Як тебе звати? ")
+
+print("Привіт,", name)</code></pre>
+<p>За замовчуванням input() повертає текст.</p>
+<h3>Завдання</h3>
+<p>Створи програму, яка запитує ім'я користувача.</p>
+</section>
+
+<section class="lesson" id="lesson8">
+<h2>Урок 8. Перетворення типів</h2>
+<p>Функція int() перетворює значення на ціле число, а float() — на десяткове.</p>
+<pre><code>age = int(input("Скільки тобі років? "))
+
+print(age + 1)</code></pre>
+<h3>Завдання</h3>
+<p>Запитай у користувача число та виведи його, помножене на 2.</p>
+</section>
+
+<h2>Рівень 3. Умови та цикли</h2>
+
+<section class="lesson" id="lesson9">
+<h2>Урок 9. Умова if</h2>
+<p>Команда if перевіряє умову. Якщо вона правильна, виконується код усередині блоку.</p>
+<pre><code>age = 18
+
+if age >= 18:
+    print("Дорослий")</code></pre>
+<h3>Завдання</h3>
+<p>Створи перевірку, чи число більше за 10.</p>
+</section>
+
+<section class="lesson" id="lesson10">
+<h2>Урок 10. Команди else та elif</h2>
+<p>else виконується, якщо попередня умова не спрацювала. elif перевіряє додаткову умову.</p>
+<pre><code>number = 0
+
+if number > 0:
+    print("Додатне")
+elif number < 0:
+    print("Від'ємне")
+else:
+    print("Нуль")</code></pre>
+<h3>Завдання</h3>
+<p>Напиши програму, яка перевіряє, чи число додатне, від'ємне або дорівнює нулю.</p>
+</section>
+
+<section class="lesson" id="lesson11">
+<h2>Урок 11. Цикл for</h2>
+<p>Цикл for повторює команди для кожного елемента послідовності.</p>
+<pre><code>for i in range(5):
+    print(i)</code></pre>
+<p>Цей код виведе числа від 0 до 4.</p>
+<h3>Завдання</h3>
+<p>Виведи числа від 1 до 10.</p>
+</section>
+
+<section class="lesson" id="lesson12">
+<h2>Урок 12. Цикл while</h2>
+<p>Цикл while повторює код, поки умова залишається правильною.</p>
+<pre><code>number = 1
+
+while number <= 5:
+    print(number)
+    number += 1</code></pre>
+<h3>Завдання</h3>
+<p>Виведи числа від 1 до 5 за допомогою while.</p>
+</section>
+
+<h2>Рівень 4. Колекції та функції</h2>
+
+<section class="lesson" id="lesson13">
+<h2>Урок 13. Списки</h2>
+<p>Список зберігає декілька значень в одній змінній.</p>
+<pre><code>fruits = ["яблуко", "банан", "груша"]
+
+print(fruits)
+print(fruits[0])</code></pre>
+<p>Індекси списку починаються з нуля.</p>
+<h3>Завдання</h3>
+<p>Створи список із трьох улюблених ігор.</p>
+</section>
+
+<section class="lesson" id="lesson14">
+<h2>Урок 14. Додавання та видалення елементів</h2>
+<p>Метод append() додає елемент у кінець списку, а remove() видаляє вказаний елемент.</p>
+<pre><code>games = ["Minecraft", "Roblox"]
+
+games.append("Geometry Dash")
+games.remove("Roblox")
+
+print(games)</code></pre>
+<h3>Завдання</h3>
+<p>Створи список і додай до нього ще один елемент.</p>
+</section>
+
+<section class="lesson" id="lesson15">
+<h2>Урок 15. Функції</h2>
+<p>Функції дозволяють об'єднувати команди в окремі блоки коду.</p>
+<pre><code>def greeting():
+    print("Привіт!")
+
+greeting()</code></pre>
+<h3>Завдання</h3>
+<p>Створи функцію, яка виводить твоє ім'я.</p>
+</section>
+
+<section class="lesson" id="lesson16">
+<h2>Урок 16. Параметри функцій</h2>
+<p>Параметри дозволяють передавати дані у функцію.</p>
+<pre><code>def greeting(name):
+    print("Привіт,", name)
+
+greeting("Іван")</code></pre>
+<h3>Завдання</h3>
+<p>Створи функцію, яка приймає число та виводить його квадрат.</p>
+</section>
+
+<section class="lesson" id="lesson17">
+<h2>Урок 17. Словники</h2>
+<p>Словник зберігає дані у вигляді пар ключ — значення.</p>
+<pre><code>person = {
+    "name": "Іван",
+    "age": 13
+}
+
+print(person["name"])
+print(person["age"])</code></pre>
+<h3>Завдання</h3>
+<p>Створи словник про улюблену гру з двома властивостями.</p>
+</section>
+
+<h2>Рівень 5. Додаткові можливості</h2>
+
+<section class="lesson" id="lesson18">
+<h2>Урок 18. Модулі</h2>
+<p>Модулі містять готові інструменти, які можна використовувати у своїй програмі.</p>
+<pre><code>import random
+
+number = random.randint(1, 10)
+
+print(number)</code></pre>
+<p>Цей код випадково обирає ціле число від 1 до 10.</p>
+<h3>Завдання</h3>
+<p>Створи програму, яка випадково обирає число від 1 до 100.</p>
+</section>
+
+<section class="lesson" id="lesson19">
+<h2>Урок 19. Обробка помилок</h2>
+<p>Конструкція try та except дозволяє обробляти помилки, щоб програма не завершувалася аварійно.</p>
+<pre><code>try:
+    number = int(input("Введи число: "))
+    print(number * 2)
+except ValueError:
+    print("Потрібно ввести число!")</code></pre>
+<h3>Завдання</h3>
+<p>Створи програму, яка перевіряє введення числа.</p>
+</section>
+
+<section class="lesson" id="lesson20">
+<h2>Урок 20. Мініпроєкт — калькулятор</h2>
+<p>Об'єднаємо змінні, введення даних та умови в одній програмі.</p>
+<pre><code>first = float(input("Перше число: "))
+second = float(input("Друге число: "))
+
+operation = input("Дія (+ або -): ")
+
+if operation == "+":
+    print(first + second)
+elif operation == "-":
+    print(first - second)
+else:
+    print("Невідома дія")</code></pre>
+<h3>Завдання</h3>
+<p>Додай до калькулятора множення та ділення.</p>
+</section>
+
+<hr>
+
+<h2>Вітаємо!</h2>
+<p>Ти пройшов усі 20 уроків базового курсу Python. Тепер спробуй створити власний проєкт!</p>
+<a href="index.html">Повернутися на головну</a>
+
+<hr>
+
+<section id="python-quiz">
+    <h2>Практичний тест з Python</h2>
+    <p>Перевір свої знання після проходження курсу!</p>
+
+    <p id="quiz-progress"></p>
+
+    <div class="quiz-progress-container">
+        <div id="quiz-progress-bar"></div>
+    </div>
+
+    <p id="quiz-question"></p>
+    <div id="quiz-answers"></div>
+    <p id="quiz-result"></p>
+
+    <button id="quiz-next" style="display:none;">
+        Наступне запитання
+    </button>
+</section>
+
+<script>
+const questions = [
+    {q:"Яка команда виводить текст на екран?",a:["input()","print()","write()"],c:1},
+    {q:"Яка команда отримує дані від користувача?",a:["input()","print()","int()"],c:0},
+    {q:"Який тип даних зберігає ціле число?",a:["str","int","list"],c:1},
+    {q:"Як створити змінну age зі значенням 13?",a:["age == 13","int age = 13","age = 13"],c:2},
+    {q:"Що повертає функція len()?",a:["Кількість елементів","Текст","Випадкове число"],c:0},
+    {q:"Який знак означає множення?",a:["/","*","+"],c:1},
+    {q:"Який знак означає ділення?",a:["*","/","-"],c:1},
+    {q:"Як перевірити рівність двох значень?",a:["=","==","!="],c:1},
+    {q:"Для чого використовується if?",a:["Для перевірки умови","Для виведення тексту","Для створення списку"],c:0},
+    {q:"Яке слово використовується для альтернативної гілки?",a:["for","else","print"],c:1},
+    {q:"Для чого потрібен цикл for?",a:["Для повторення дій","Для створення числа","Для видалення змінної"],c:0},
+    {q:"Для чого використовується while?",a:["Для створення функції","Для циклу з умовою","Для введення тексту"],c:1},
+    {q:"Як створити список?",a:["x = (1, 2)","x = {1, 2}","x = [1, 2]"],c:2},
+    {q:"Який індекс має перший елемент списку?",a:["0","1","-1"],c:0},
+    {q:"Який метод додає елемент у кінець списку?",a:["add()","append()","insert_end()"],c:1},
+    {q:"Яке слово використовується для створення функції?",a:["function","create","def"],c:2},
+    {q:"Для чого потрібен return?",a:["Повертає результат функції","Видаляє список","Створює цикл"],c:0},
+    {q:"Який тип даних зберігає текст?",a:["int","str","bool"],c:1},
+    {q:"Які значення може мати тип bool?",a:["Так або Ні","True або False","Тільки числа"],c:1},
+    {q:"Для чого використовується import?",a:["Для підключення модуля","Для виведення числа","Для створення списку"],c:0}
+];
+
+let current = 0;
+let score = 0;
+let answered = false;
+
+const progress = document.getElementById("quiz-progress");
+const progressBar = document.getElementById("quiz-progress-bar");
+const question = document.getElementById("quiz-question");
+const answers = document.getElementById("quiz-answers");
+const result = document.getElementById("quiz-result");
+const next = document.getElementById("quiz-next");
+
+function showQuestion() {
+    answered = false;
+    result.textContent = "";
+    next.style.display = "none";
+
+    progress.textContent =
+        "Запитання " + (current + 1) + " із " + questions.length;
+
+    progressBar.style.width =
+        (current / questions.length * 100) + "%";
+
+    question.textContent = questions[current].q;
+    answers.innerHTML = "";
+
+    questions[current].a.forEach(function(answer, index) {
+        const button = document.createElement("button");
+        button.textContent = answer;
+
+        button.addEventListener("click", function() {
+            checkAnswer(index);
+        });
+
+        answers.appendChild(button);
+    });
+}
+
+function checkAnswer(index) {
+    if (answered) return;
+
+    answered = true;
+
+    const buttons = answers.querySelectorAll("button");
+
+    buttons.forEach(function(button) {
+        button.disabled = true;
+    });
+
+    if (index === questions[current].c) {
+        score++;
+        result.textContent = "✓ Правильно!";
+        result.style.color = "green";
+    } else {
+        result.textContent =
+            "✗ Неправильно. Правильна відповідь: " +
+            questions[current].a[questions[current].c];
+
+        result.style.color = "red";
+    }
+
+    next.style.display = "block";
+}
+
+function showFinalResult() {
+    progress.textContent = "Тест завершено!";
+    progressBar.style.width = "100%";
+
+    question.textContent =
+        "Твій результат: " + score + " із " + questions.length;
+
+    answers.innerHTML = "";
+
+    if (score >= 16) {
+        result.textContent = "Чудовий результат! Ти добре знаєш Python.";
+    } else if (score >= 10) {
+        result.textContent = "Непогано! Є теми, які варто повторити.";
+    } else {
+        result.textContent = "Потрібно ще потренуватися. Повтори уроки та спробуй знову.";
+    }
+
+    next.textContent = "Пройти тест ще раз";
+    next.style.display = "block";
+}
+
+next.addEventListener("click", function() {
+    if (current < questions.length - 1) {
+        current++;
+        showQuestion();
+    } else if (current === questions.length - 1) {
+        current++;
+        showFinalResult();
+    } else {
+        current = 0;
+        score = 0;
+        next.textContent = "Наступне запитання";
+        showQuestion();
+    }
+});
+
+showQuestion();
+</script>
 
 </body>
 </html>
