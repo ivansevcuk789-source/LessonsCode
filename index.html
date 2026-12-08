@@ -4,282 +4,73 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Вхід та реєстрація — LessonsCode</title>
+    <title>LessonsCode — Навчання програмуванню</title>
     <link rel="stylesheet" href="style.css">
-
-    <style>
-        .auth-container {
-            max-width: 430px;
-            margin: 45px auto;
-            padding: 30px;
-            background: white;
-            border-radius: 20px;
-            box-shadow: 0 8px 28px rgba(30, 60, 100, 0.12);
-        }
-
-        .auth-container h2 {
-            margin-top: 0;
-            color: #173b70;
-        }
-
-        .auth-container input {
-            width: 100%;
-            margin: 10px 0;
-            padding: 14px;
-            border: 2px solid #d8e2f0;
-            border-radius: 10px;
-            font-size: 16px;
-            box-sizing: border-box;
-        }
-
-        .auth-button {
-            width: 100%;
-            margin-top: 12px;
-            padding: 14px;
-            border: none;
-            border-radius: 10px;
-            background: linear-gradient(135deg, #173b70, #3180cf);
-            color: white;
-            font-size: 16px;
-            font-weight: bold;
-            cursor: pointer;
-        }
-
-        .auth-button:hover {
-            opacity: 0.9;
-        }
-
-        .auth-message {
-            margin-top: 15px;
-            font-weight: bold;
-            overflow-wrap: anywhere;
-        }
-
-        .auth-note {
-            font-size: 13px;
-            color: #777;
-        }
-
-        #account-section {
-            display: none;
-        }
-    </style>
 </head>
-
 <body>
 
-    <h1>LessonsCode</h1>
+    <h1 id="home">Вітаємо на LessonsCode!</h1>
 
-    <div class="auth-container">
+    <nav>
+        <a href="#home">Головна</a>
+        <a href="#courses">Курси</a>
+        <a href="#about">Про нас</a>
+        <a href="tasks.html">Практичні завдання</a>
+        <a href="lessons-plus.html">Lessons+</a>
+        <a href="login.html">👤 Мій акаунт</a>
+    </nav>
 
-        <section id="forms-section">
+    <h2 id="courses">Наші курси</h2>
 
-            <h2>Створити акаунт</h2>
+    <div class="courses">
 
-            <form id="register-form">
-                <input
-                    type="text"
-                    id="register-name"
-                    placeholder="Твоє ім'я"
-                    required
-                    maxlength="50"
-                >
+        <div class="course">
+            <h3>Python</h3>
+            <p>Вивчай основи програмування.</p>
+            <a href="python.html">Почати навчання</a>
+        </div>
 
-                <input
-                    type="email"
-                    id="register-email"
-                    placeholder="Електронна пошта"
-                    required
-                >
+        <div class="course">
+            <h3>HTML</h3>
+            <p>Навчися створювати вебсторінки.</p>
+            <a href="html.html">Почати навчання</a>
+        </div>
 
-                <input
-                    type="password"
-                    id="register-password"
-                    placeholder="Пароль (мінімум 8 символів)"
-                    minlength="8"
-                    required
-                >
+        <div class="course">
+            <h3>CSS</h3>
+            <p>Навчися оформлювати вебсайти.</p>
+            <a href="css.html">Почати навчання</a>
+        </div>
 
-                <button class="auth-button" type="submit">
-                    Зареєструватися
-                </button>
-            </form>
-
-            <hr>
-
-            <h2>Увійти в акаунт</h2>
-
-            <form id="login-form">
-                <input
-                    type="email"
-                    id="login-email"
-                    placeholder="Електронна пошта"
-                    required
-                >
-
-                <input
-                    type="password"
-                    id="login-password"
-                    placeholder="Пароль"
-                    required
-                >
-
-                <button class="auth-button" type="submit">
-                    Увійти
-                </button>
-            </form>
-
-        </section>
-
-        <section id="account-section">
-            <h2>Мій акаунт</h2>
-            <p id="user-name"></p>
-            <p id="user-email"></p>
-
-            <button id="logout-button" class="auth-button" type="button">
-                Вийти з акаунта
-            </button>
-        </section>
-
-        <p id="auth-message" class="auth-message"></p>
-
-        <p class="auth-note">
-            Реєстрація та вхід працюють через Firebase.
-        </p>
-
-        <a href="index.html">← Повернутися на головну</a>
+        <div class="course">
+            <h3>JavaScript</h3>
+            <p>Додавай інтерактивність на сайти.</p>
+            <a href="javascript.html">Почати навчання</a>
+        </div>
 
     </div>
 
-    <script type="module">
-        import { initializeApp } from
-            "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+    <section id="about">
+        <h2>Про LessonsCode</h2>
+        <p>
+            LessonsCode — це навчальний сайт для тих,
+            хто хоче навчитися програмувати.
+        </p>
+        <p>
+            Наш сайт допомагає вивчати Python, HTML, CSS та JavaScript
+            за допомогою простих уроків і тестів.
+        </p>
+    </section>
 
-        import {
-            getAuth,
-            createUserWithEmailAndPassword,
-            signInWithEmailAndPassword,
-            updateProfile,
-            onAuthStateChanged,
-            signOut
-        } from
-            "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+    <footer>
+        <h3>LessonsCode</h3>
+        <p>Навчайся програмувати разом з нами!</p>
+        <p>© 2026 LessonsCode. Усі права захищені.</p>
+    </footer>
 
-        const firebaseConfig = {
-            apiKey: "AIzaSyCxN39uiSTnYNyGnY7AdjhxYTpVN92fMA4",
-            authDomain: "lessonscode-79e10.firebaseapp.com",
-            projectId: "lessonscode-79e10",
-            storageBucket: "lessonscode-79e10.firebasestorage.app",
-            messagingSenderId: "1065135280023",
-            appId: "1:1065135280023:web:4e59be5a0666e93ed7fed2",
-            measurementId: "G-GGVMXL5YNC"
-        };
-
-        const app = initializeApp(firebaseConfig);
-        const auth = getAuth(app);
-
-        const registerForm = document.getElementById("register-form");
-        const loginForm = document.getElementById("login-form");
-        const formsSection = document.getElementById("forms-section");
-        const accountSection = document.getElementById("account-section");
-        const message = document.getElementById("auth-message");
-
-        function showMessage(text, color = "#d97706") {
-            message.textContent = text;
-            message.style.color = color;
-        }
-
-        function translateError(error) {
-            const errors = {
-                "auth/email-already-in-use": "Ця електронна пошта вже зареєстрована.",
-                "auth/invalid-email": "Неправильна електронна пошта.",
-                "auth/weak-password": "Пароль занадто простий.",
-                "auth/invalid-credential": "Неправильна пошта або пароль.",
-                "auth/too-many-requests": "Забагато спроб. Спробуй пізніше.",
-                "auth/network-request-failed": "Помилка мережі. Перевір інтернет.",
-                "auth/operation-not-allowed": "Цей спосіб входу не увімкнений у Firebase."
-            };
-
-            return errors[error.code] || "Помилка: " + error.message;
-        }
-
-        registerForm.addEventListener("submit", async function(event) {
-            event.preventDefault();
-
-            const name = document.getElementById("register-name").value.trim();
-            const email = document.getElementById("register-email").value.trim();
-            const password = document.getElementById("register-password").value;
-
-            if (!name) {
-                showMessage("Введи своє ім'я.");
-                return;
-            }
-
-            try {
-                showMessage("Створюємо акаунт...", "#173b70");
-
-                const result = await createUserWithEmailAndPassword(
-                    auth,
-                    email,
-                    password
-                );
-
-                await updateProfile(result.user, {
-                    displayName: name
-                });
-
-                showMessage("Акаунт успішно створено!", "green");
-                registerForm.reset();
-
-            } catch (error) {
-                showMessage(translateError(error), "red");
-            }
-        });
-
-        loginForm.addEventListener("submit", async function(event) {
-            event.preventDefault();
-
-            const email = document.getElementById("login-email").value.trim();
-            const password = document.getElementById("login-password").value;
-
-            try {
-                showMessage("Виконуємо вхід...", "#173b70");
-
-                await signInWithEmailAndPassword(auth, email, password);
-
-                showMessage("Вхід успішний!", "green");
-                loginForm.reset();
-
-            } catch (error) {
-                showMessage(translateError(error), "red");
-            }
-        });
-
-        document.getElementById("logout-button").addEventListener("click", async function() {
-            try {
-                await signOut(auth);
-                showMessage("Ти вийшов з акаунта.", "#173b70");
-            } catch (error) {
-                showMessage(translateError(error), "red");
-            }
-        });
-
-        onAuthStateChanged(auth, function(user) {
-            if (user) {
-                formsSection.style.display = "none";
-                accountSection.style.display = "block";
-
-                document.getElementById("user-name").textContent =
-                    "Ім'я: " + (user.displayName || "Користувач");
-
-                document.getElementById("user-email").textContent =
-                    "Пошта: " + user.email;
-            } else {
-                formsSection.style.display = "block";
-                accountSection.style.display = "none";
-            }
-        });
-    </script>
+    <button id="top-button" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+        ↑
+    </button>
 
 </body>
 </html>
