@@ -4,73 +4,200 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LessonsCode — Навчання програмуванню</title>
+    <meta name="description" content="LessonsCode — безкоштовна платформа для вивчення Python, HTML, CSS та JavaScript з нуля. Уроки, тести та практичні завдання.">
+    <meta name="keywords" content="навчання програмуванню, Python, HTML, CSS, JavaScript, уроки програмування">
+    <title>LessonsCode — Навчайся програмувати з нуля</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <h1 id="home">Вітаємо на LessonsCode!</h1>
+<header class="site-header">
+    <div class="container nav-container">
+        <a href="index.html" class="logo">Lessons<span>Code</span></a>
 
-    <nav>
-        <a href="#home">Головна</a>
-        <a href="#courses">Курси</a>
-        <a href="#about">Про нас</a>
-        <a href="tasks.html">Практичні завдання</a>
-        <a href="lessons-plus.html">Lessons+</a>
-        <a href="login.html">👤 Мій акаунт</a>
-    </nav>
-
-    <h2 id="courses">Наші курси</h2>
-
-    <div class="courses">
-
-        <div class="course">
-            <h3>Python</h3>
-            <p>Вивчай основи програмування.</p>
-            <a href="python.html">Почати навчання</a>
-        </div>
-
-        <div class="course">
-            <h3>HTML</h3>
-            <p>Навчися створювати вебсторінки.</p>
-            <a href="html.html">Почати навчання</a>
-        </div>
-
-        <div class="course">
-            <h3>CSS</h3>
-            <p>Навчися оформлювати вебсайти.</p>
-            <a href="css.html">Почати навчання</a>
-        </div>
-
-        <div class="course">
-            <h3>JavaScript</h3>
-            <p>Додавай інтерактивність на сайти.</p>
-            <a href="javascript.html">Почати навчання</a>
-        </div>
-
+        <nav class="main-nav">
+            <a href="#home">Головна</a>
+            <a href="#courses">Курси</a>
+            <a href="#about">Про нас</a>
+            <a href="tasks.html">Завдання</a>
+            <a href="lessons-plus.html" class="plus-link">⭐ Lessons+</a>
+            <a href="login.html" class="account-link">👤 Мій акаунт</a>
+        </nav>
     </div>
+</header>
 
-    <section id="about">
-        <h2>Про LessonsCode</h2>
-        <p>
-            LessonsCode — це навчальний сайт для тих,
-            хто хоче навчитися програмувати.
-        </p>
-        <p>
-            Наш сайт допомагає вивчати Python, HTML, CSS та JavaScript
-            за допомогою простих уроків і тестів.
-        </p>
+<main>
+    <section class="hero" id="home">
+        <div class="container hero-content">
+            <div class="hero-text">
+                <span class="eyebrow">ПЛАТФОРМА ДЛЯ ПОЧАТКІВЦІВ</span>
+                <h1>Вітаємо на <span>LessonsCode!</span></h1>
+
+                <p class="hero-description">
+                    Навчайся програмувати з нуля разом із нами.
+                    Створюй сайти, вивчай мови програмування,
+                    розв'язуй завдання та розвивай власні навички.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="#courses" class="btn btn-primary">Почати навчання</a>
+                    <a href="lessons-plus.html" class="btn btn-secondary">Дізнатися про Lessons+</a>
+                </div>
+
+                <div class="hero-features">
+                    <span>✓ Навчання з нуля</span>
+                    <span>✓ Практичні завдання</span>
+                    <span>✓ Тести після уроків</span>
+                </div>
+            </div>
+
+            <div class="hero-card">
+                <div class="code-window">
+                    <div class="window-dots">
+                        <span></span><span></span><span></span>
+                    </div>
+                    <p class="code-comment">// Твій шлях у програмуванні</p>
+                    <p><span class="code-purple">print</span>(<span class="code-green">"Hello, World!"</span>)</p>
+                    <p class="code-output">Hello, World!</p>
+                    <div class="code-success">✓ Ти зробив перший крок!</div>
+                </div>
+            </div>
+        </div>
     </section>
 
-    <footer>
-        <h3>LessonsCode</h3>
-        <p>Навчайся програмувати разом з нами!</p>
-        <p>© 2026 LessonsCode. Усі права захищені.</p>
-    </footer>
+    <section class="stats-section">
+        <div class="container stats-grid">
+            <div class="stat-item">
+                <strong>4</strong>
+                <span>Напрями навчання</span>
+            </div>
+            <div class="stat-item">
+                <strong>З нуля</strong>
+                <span>Для початківців</span>
+            </div>
+            <div class="stat-item">
+                <strong>Практика</strong>
+                <span>Завдання та тести</span>
+            </div>
+        </div>
+    </section>
 
-    <button id="top-button" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
-        ↑
-    </button>
+    <section class="section courses-section" id="courses">
+        <div class="container">
+            <div class="section-heading">
+                <span class="eyebrow">ОБИРАЙ СВІЙ НАПРЯМ</span>
+                <h2>Наші курси</h2>
+                <p>Вивчай програмування поступово — від перших кроків до власних проєктів.</p>
+            </div>
+
+            <div class="courses-grid">
+                <article class="course-card python-card">
+                    <div class="course-icon">🐍</div>
+                    <span class="course-level">Для початківців</span>
+                    <h3>Python</h3>
+                    <p>Вивчай основи програмування, змінні, цикли, функції та створюй власні програми.</p>
+                    <a href="python.html" class="btn btn-primary">Почати навчання →</a>
+                </article>
+
+                <article class="course-card html-card">
+                    <div class="course-icon">🌐</div>
+                    <span class="course-level">Для початківців</span>
+                    <h3>HTML</h3>
+                    <p>Навчися створювати структуру вебсторінок, додавати текст, зображення та посилання.</p>
+                    <a href="html.html" class="btn btn-primary">Почати навчання →</a>
+                </article>
+
+                <article class="course-card css-card">
+                    <div class="course-icon">🎨</div>
+                    <span class="course-level">Для початківців</span>
+                    <h3>CSS</h3>
+                    <p>Навчися оформлювати вебсайти, працювати з кольорами, шрифтами, блоками та анімаціями.</p>
+                    <a href="css.html" class="btn btn-primary">Почати навчання →</a>
+                </article>
+
+                <article class="course-card javascript-card">
+                    <div class="course-icon">⚡</div>
+                    <span class="course-level">Для початківців</span>
+                    <h3>JavaScript</h3>
+                    <p>Додавай інтерактивність на сайти, вивчай змінні, функції, події та логіку програм.</p>
+                    <a href="javascript.html" class="btn btn-primary">Почати навчання →</a>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="section learning-section" id="about">
+        <div class="container">
+            <div class="section-heading">
+                <span class="eyebrow">ЯК ЦЕ ПРАЦЮЄ</span>
+                <h2>Твій шлях до програмування</h2>
+                <p>Навчання побудоване так, щоб ти міг поступово засвоювати нові знання.</p>
+            </div>
+
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">01</div>
+                    <h3>Обери курс</h3>
+                    <p>Вибери мову програмування, яка тебе цікавить.</p>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">02</div>
+                    <h3>Вивчай уроки</h3>
+                    <p>Розбирайся в темах за допомогою простих пояснень і прикладів.</p>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">03</div>
+                    <h3>Виконуй завдання</h3>
+                    <p>Закріплюй знання за допомогою практики та тестів.</p>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">04</div>
+                    <h3>Створюй проєкти</h3>
+                    <p>Використовуй отримані знання для власних ідей.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section practice-section">
+        <div class="container practice-content">
+            <div>
+                <span class="eyebrow">БІЛЬШЕ ПРАКТИКИ</span>
+                <h2>Перевір свої знання!</h2>
+                <p>Виконуй практичні завдання та проходь тести, щоб краще засвоїти матеріал.</p>
+            </div>
+            <div class="practice-buttons">
+                <a href="tasks.html" class="btn btn-primary">Практичні завдання</a>
+                <a href="test-python.html" class="btn btn-secondary">Тест з Python</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section plus-section">
+        <div class="container plus-content">
+            <div>
+                <span class="eyebrow">БІЛЬШЕ МОЖЛИВОСТЕЙ</span>
+                <h2>Відкрий Lessons+</h2>
+                <p>Додаткові уроки, розширені завдання та нові можливості для тих, хто хоче навчатися більше.</p>
+                <a href="lessons-plus.html" class="btn btn-light">Дізнатися більше →</a>
+            </div>
+            <div class="plus-symbol">⭐</div>
+        </div>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <div class="container footer-content">
+        <a href="index.html" class="logo">Lessons<span>Code</span></a>
+        <p>Навчайся програмувати разом із LessonsCode!</p>
+        <p class="copyright">© 2026 LessonsCode. Усі права захищені.</p>
+    </div>
+</footer>
+
+<a href="#home" class="back-to-top" aria-label="На початок сторінки">↑</a>
 
 </body>
 </html>
