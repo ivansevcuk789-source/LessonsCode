@@ -1,30 +1,315 @@
+
 <!DOCTYPE html>
 <html lang="uk">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Уроки CSS — LessonsCode</title>
+    <title>Курс CSS — LessonsCode</title>
     <link rel="stylesheet" href="style.css">
+
+    <style>
+        .lessons-container {
+            max-width: 950px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .lesson {
+            background: white;
+            padding: 25px;
+            margin-bottom: 22px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,.06);
+        }
+
+        .lesson h2 {
+            color: #2563eb;
+            margin-bottom: 12px;
+        }
+
+        .lesson p {
+            margin: 10px 0;
+            line-height: 1.7;
+        }
+
+        .lesson pre {
+            background: #172033;
+            color: #e5e7eb;
+            padding: 18px;
+            border-radius: 8px;
+            overflow-x: auto;
+            white-space: pre-wrap;
+        }
+
+        .lesson code {
+            font-family: Consolas, monospace;
+        }
+    </style>
 </head>
 <body>
 
-    <h1>Уроки CSS</h1>
+<header class="header">
+    <div class="navbar">
+        <a href="index.html" class="logo">LessonsCode</a>
+        <nav>
+            <a href="index.html">Головна</a>
+            <a href="index.html#courses">Курси</a>
+            <a href="index.html#about">Про нас</a>
+            <a href="tasks.html">Завдання</a>
+            <a href="login.html">Акаунт</a>
+            <a href="lessons-plus.html">⭐ Lessons+</a>
+        </nav>
+    </div>
+</header>
 
-    <h2>Урок 1. Що таке CSS?</h2>
+<section class="hero">
+    <div class="hero-content">
+        <h1>Курс CSS</h1>
+        <p>Навчися створювати красивий дизайн для власних сайтів!</p>
+        <a href="#lessons" class="btn btn-light">Почати навчання</a>
+    </div>
+</section>
 
-    <p>CSS — це мова стилів, яка допомагає змінювати зовнішній вигляд сайтів.</p>
+<main class="lessons-container" id="lessons">
 
-    <h2>Урок 2. Колір тексту</h2>
+    <h2 class="section-title">20 уроків CSS</h2>
+    <p class="section-description">Від перших стилів до сучасного дизайну сайтів.</p>
 
-    <p>Властивість color змінює колір тексту.</p>
-
-    <pre>
-h1 {
+    <article class="lesson">
+        <h2>Урок 1. Що таке CSS?</h2>
+        <p>CSS — це мова стилів, яка відповідає за зовнішній вигляд вебсторінки.</p>
+        <p>За допомогою CSS можна змінювати кольори, шрифти, розміри та розташування елементів.</p>
+        <pre><code>h1 {
     color: blue;
-}
-    </pre>
+}</code></pre>
+    </article>
 
-    <a href="index.html">Повернутися на головну</a>
+    <article class="lesson">
+        <h2>Урок 2. Підключення CSS</h2>
+        <p>CSS можна додати до HTML трьома способами. Найзручніший для великих сайтів — окремий файл.</p>
+        <pre><code>&lt;link rel="stylesheet" href="style.css"&gt;</code></pre>
+    </article>
+
+    <article class="lesson">
+        <h2>Урок 3. Селектори</h2>
+        <p>Селектори визначають, до яких HTML-елементів застосовуються стилі.</p>
+        <pre><code>p {
+    color: green;
+}
+
+.title {
+    font-size: 30px;
+}
+
+#main {
+    background: lightblue;
+}</code></pre>
+    </article>
+
+    <article class="lesson">
+        <h2>Урок 4. Кольори</h2>
+        <p>CSS підтримує назви кольорів, HEX та RGB.</p>
+        <pre><code>h1 {
+    color: red;
+}
+
+body {
+    background-color: #eeeeff;
+}
+
+p {
+    color: rgb(30, 80, 150);
+}</code></pre>
+    </article>
+
+    <article class="lesson">
+        <h2>Урок 5. Розміри</h2>
+        <p>Для зміни розмірів використовують width, height та інші властивості.</p>
+        <pre><code>.box {
+    width: 300px;
+    height: 150px;
+}</code></pre>
+    </article>
+
+    <article class="lesson">
+        <h2>Урок 6. Шрифти</h2>
+        <p>CSS дозволяє змінювати вигляд тексту.</p>
+        <pre><code>p {
+    font-family: Arial, sans-serif;
+    font-size: 18px;
+    font-weight: bold;
+}</code></pre>
+    </article>
+
+    <article class="lesson">
+        <h2>Урок 7. Відступи</h2>
+        <p>margin створює зовнішній відступ, а padding — внутрішній.</p>
+        <pre><code>.box {
+    margin: 20px;
+    padding: 15px;
+}</code></pre>
+    </article>
+
+    <article class="lesson">
+        <h2>Урок 8. Межі</h2>
+        <p>Властивість border додає рамку навколо елемента.</p>
+        <pre><code>.box {
+    border: 2px solid blue;
+}</code></pre>
+    </article>
+
+    <article class="lesson">
+        <h2>Урок 9. Заокруглення</h2>
+        <p>border-radius дозволяє заокруглювати кути блоків.</p>
+        <pre><code>.card {
+    border-radius: 15px;
+}</code></pre>
+    </article>
+
+    <article class="lesson">
+        <h2>Урок 10. Тіні</h2>
+        <p>box-shadow додає тінь до елемента.</p>
+        <pre><code>.card {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}</code></pre>
+    </article>
+
+    <article class="lesson">
+        <h2>Урок 11. Вирівнювання тексту</h2>
+        <p>text-align задає горизонтальне вирівнювання тексту.</p>
+        <pre><code>h1 {
+    text-align: center;
+}
+
+p {
+    text-align: left;
+}</code></pre>
+    </article>
+
+    <article class="lesson">
+        <h2>Урок 12. Фон</h2>
+        <p>background дозволяє змінювати фон елементів.</p>
+        <pre><code>body {
+    background: lightblue;
+}
+
+.card {
+    background: white;
+}</code></pre>
+    </article>
+
+    <article class="lesson">
+        <h2>Урок 13. Flexbox</h2>
+        <p>Flexbox допомагає розміщувати елементи в рядок або стовпець.</p>
+        <pre><code>.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}</code></pre>
+    </article>
+
+    <article class="lesson">
+        <h2>Урок 14. CSS Grid</h2>
+        <p>Grid дозволяє створювати сітки з рядків і стовпців.</p>
+        <pre><code>.container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}</code></pre>
+    </article>
+
+    <article class="lesson">
+        <h2>Урок 15. Псевдоклас hover</h2>
+        <p>:hover застосовує стилі, коли користувач наводить курсор на елемент.</p>
+        <pre><code>button {
+    background: blue;
+    color: white;
+}
+
+button:hover {
+    background: darkblue;
+}</code></pre>
+    </article>
+
+    <article class="lesson">
+        <h2>Урок 16. Переходи</h2>
+        <p>transition створює плавну зміну стилів.</p>
+        <pre><code>.box {
+    transition: 0.3s;
+}
+
+.box:hover {
+    transform: scale(1.1);
+}</code></pre>
+    </article>
+
+    <article class="lesson">
+        <h2>Урок 17. Адаптивний дизайн</h2>
+        <p>Медіазапити дозволяють змінювати дизайн для різних розмірів екрана.</p>
+        <pre><code>@media (max-width: 600px) {
+    .container {
+        flex-direction: column;
+    }
+}</code></pre>
+    </article>
+
+    <article class="lesson">
+        <h2>Урок 18. Позиціонування</h2>
+        <p>position визначає спосіб розташування елемента.</p>
+        <pre><code>.box {
+    position: relative;
+    top: 10px;
+    left: 20px;
+}</code></pre>
+    </article>
+
+    <article class="lesson">
+        <h2>Урок 19. Градієнти</h2>
+        <p>Градієнти дозволяють створювати плавний перехід між кольорами.</p>
+        <pre><code>body {
+    background: linear-gradient(
+        135deg,
+        blue,
+        purple
+    );
+}</code></pre>
+    </article>
+
+    <article class="lesson">
+        <h2>Урок 20. Мініпроєкт — картка сайту</h2>
+        <p>Об'єднай отримані знання та створи власну картку.</p>
+        <pre><code>.card {
+    background: white;
+    width: 280px;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    text-align: center;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}</code></pre>
+    </article>
+
+    <section class="html-info">
+        <h2>Вітаємо із завершенням курсу CSS!</h2>
+        <p>Тепер ти знаєш основи оформлення сайтів. Наступний крок — JavaScript.</p>
+        <a href="tasks.html" class="btn">Практичні завдання</a>
+        <a href="javascript.html" class="btn">Перейти до JavaScript</a>
+    </section>
+
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <h2>LessonsCode</h2>
+        <p>Навчайся. Практикуйся. Створюй!</p>
+        <p>© 2026 LessonsCode. Усі права захищені.</p>
+    </div>
+</footer>
 
 </body>
 </html>
