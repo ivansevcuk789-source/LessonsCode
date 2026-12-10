@@ -1,28 +1,277 @@
+
 <!DOCTYPE html>
 <html lang="uk">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Уроки JavaScript — LessonsCode</title>
+    <title>Курс JavaScript — LessonsCode</title>
     <link rel="stylesheet" href="style.css">
+    <style>
+        .lessons-container {
+            max-width: 950px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+        .lesson {
+            background: white;
+            padding: 25px;
+            margin-bottom: 22px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,.06);
+        }
+        .lesson h2 { color: #2563eb; margin-bottom: 12px; }
+        .lesson p { margin: 10px 0; line-height: 1.7; }
+        .lesson pre {
+            background: #172033;
+            color: #e5e7eb;
+            padding: 18px;
+            border-radius: 8px;
+            overflow-x: auto;
+            white-space: pre-wrap;
+        }
+        .lesson code { font-family: Consolas, monospace; }
+    </style>
 </head>
 <body>
 
-    <h1>Уроки JavaScript</h1>
+<header class="header">
+    <div class="navbar">
+        <a href="index.html" class="logo">LessonsCode</a>
+        <nav>
+            <a href="index.html">Головна</a>
+            <a href="index.html#courses">Курси</a>
+            <a href="index.html#about">Про нас</a>
+            <a href="tasks.html">Завдання</a>
+            <a href="login.html">Акаунт</a>
+            <a href="lessons-plus.html">⭐ Lessons+</a>
+        </nav>
+    </div>
+</header>
 
-    <h2>Урок 1. Що таке JavaScript?</h2>
+<section class="hero">
+    <div class="hero-content">
+        <h1>Курс JavaScript</h1>
+        <p>Навчися додавати інтерактивність і логіку до своїх сайтів!</p>
+        <a href="#lessons" class="btn btn-light">Почати навчання</a>
+    </div>
+</section>
 
-    <p>JavaScript — це мова програмування, яка додає інтерактивність вебсайтам.</p>
+<main class="lessons-container" id="lessons">
+    <h2 class="section-title">20 уроків JavaScript</h2>
+    <p class="section-description">Вивчай JavaScript крок за кроком — від основ до власних проєктів.</p>
 
-    <h2>Урок 2. Перше повідомлення</h2>
+    <article class="lesson">
+        <h2>Урок 1. Що таке JavaScript?</h2>
+        <p>JavaScript — мова програмування, яка робить сайти інтерактивними.</p>
+        <pre><code>console.log("Привіт, світе!");</code></pre>
+    </article>
 
-    <p>Команда alert() показує повідомлення на екрані.</p>
+    <article class="lesson">
+        <h2>Урок 2. Змінні</h2>
+        <p>Змінні зберігають дані. Для їх створення використовують let і const.</p>
+        <pre><code>let name = "Іван";
+const age = 13;
 
-    <pre>
-alert("Привіт!");
-    </pre>
+console.log(name);
+console.log(age);</code></pre>
+    </article>
 
-    <a href="index.html">Повернутися на головну</a>
+    <article class="lesson">
+        <h2>Урок 3. Типи даних</h2>
+        <p>JavaScript працює з текстом, числами, логічними значеннями та іншими типами даних.</p>
+        <pre><code>let name = "Оля";
+let age = 14;
+let isStudent = true;</code></pre>
+    </article>
+
+    <article class="lesson">
+        <h2>Урок 4. Математичні операції</h2>
+        <p>Можна додавати, віднімати, множити та ділити числа.</p>
+        <pre><code>let a = 10;
+let b = 5;
+
+console.log(a + b);
+console.log(a - b);
+console.log(a * b);
+console.log(a / b);</code></pre>
+    </article>
+
+    <article class="lesson">
+        <h2>Урок 5. Умови if та else</h2>
+        <p>Умови дозволяють виконувати різний код залежно від ситуації.</p>
+        <pre><code>let age = 18;
+
+if (age >= 18) {
+    console.log("Доступ дозволено");
+} else {
+    console.log("Доступ заборонено");
+}</code></pre>
+    </article>
+
+    <article class="lesson">
+        <h2>Урок 6. Оператори порівняння</h2>
+        <p>Оператори порівнюють значення та повертають true або false.</p>
+        <pre><code>console.log(5 > 3);
+console.log(5 < 3);
+console.log(5 === 5);
+console.log(5 !== 3);</code></pre>
+    </article>
+
+    <article class="lesson">
+        <h2>Урок 7. Логічні оператори</h2>
+        <p>Оператори &&, || та ! допомагають поєднувати умови.</p>
+        <pre><code>let age = 15;
+let hasTicket = true;
+
+if (age >= 12 && hasTicket) {
+    console.log("Можна увійти");
+}</code></pre>
+    </article>
+
+    <article class="lesson">
+        <h2>Урок 8. Цикл for</h2>
+        <p>Цикл for повторює команди задану кількість разів.</p>
+        <pre><code>for (let i = 1; i <= 5; i++) {
+    console.log(i);
+}</code></pre>
+    </article>
+
+    <article class="lesson">
+        <h2>Урок 9. Цикл while</h2>
+        <p>Цикл while працює, поки умова залишається істинною.</p>
+        <pre><code>let number = 1;
+
+while (number <= 5) {
+    console.log(number);
+    number++;
+}</code></pre>
+    </article>
+
+    <article class="lesson">
+        <h2>Урок 10. Функції</h2>
+        <p>Функції дозволяють створювати блоки коду, які можна викликати багато разів.</p>
+        <pre><code>function greet() {
+    console.log("Привіт!");
+}
+
+greet();</code></pre>
+    </article>
+
+    <article class="lesson">
+        <h2>Урок 11. Параметри функцій</h2>
+        <p>Параметри дозволяють передавати функціям дані.</p>
+        <pre><code>function greet(name) {
+    console.log("Привіт, " + name);
+}
+
+greet("Оля");</code></pre>
+    </article>
+
+    <article class="lesson">
+        <h2>Урок 12. Повернення результату</h2>
+        <p>Команда return повертає результат роботи функції.</p>
+        <pre><code>function add(a, b) {
+    return a + b;
+}
+
+let result = add(4, 6);
+console.log(result);</code></pre>
+    </article>
+
+    <article class="lesson">
+        <h2>Урок 13. Масиви</h2>
+        <p>Масиви зберігають кілька значень в одній змінній.</p>
+        <pre><code>let fruits = ["Яблуко", "Банан", "Груша"];
+
+console.log(fruits[0]);
+console.log(fruits.length);</code></pre>
+    </article>
+
+    <article class="lesson">
+        <h2>Урок 14. Об'єкти</h2>
+        <p>Об'єкти зберігають пов'язані дані у вигляді властивостей.</p>
+        <pre><code>let user = {
+    name: "Оля",
+    age: 14
+};
+
+console.log(user.name);
+console.log(user.age);</code></pre>
+    </article>
+
+    <article class="lesson">
+        <h2>Урок 15. Події</h2>
+        <p>Події дозволяють реагувати на дії користувача, наприклад натискання кнопки.</p>
+        <pre><code>button.addEventListener("click", function() {
+    console.log("Кнопку натиснуто!");
+});</code></pre>
+    </article>
+
+    <article class="lesson">
+        <h2>Урок 16. Робота з HTML</h2>
+        <p>JavaScript може знаходити HTML-елементи та змінювати їхній вміст.</p>
+        <pre><code>let title = document.querySelector("h1");
+
+title.textContent = "Новий заголовок";</code></pre>
+    </article>
+
+    <article class="lesson">
+        <h2>Урок 17. Створення елементів</h2>
+        <p>JavaScript може створювати нові елементи сторінки.</p>
+        <pre><code>let paragraph = document.createElement("p");
+
+paragraph.textContent = "Новий текст";
+
+document.body.appendChild(paragraph);</code></pre>
+    </article>
+
+    <article class="lesson">
+        <h2>Урок 18. Класи CSS через JavaScript</h2>
+        <p>За допомогою classList можна додавати та видаляти CSS-класи.</p>
+        <pre><code>let box = document.querySelector(".box");
+
+box.classList.add("active");
+box.classList.remove("active");
+box.classList.toggle("active");</code></pre>
+    </article>
+
+    <article class="lesson">
+        <h2>Урок 19. Стрілкові функції</h2>
+        <p>Стрілкові функції — короткий спосіб запису функцій.</p>
+        <pre><code>const add = (a, b) => {
+    return a + b;
+};
+
+console.log(add(3, 7));</code></pre>
+    </article>
+
+    <article class="lesson">
+        <h2>Урок 20. Мініпроєкт — лічильник</h2>
+        <p>Створи простий лічильник, який збільшує число після натискання кнопки.</p>
+        <pre><code>let count = 0;
+
+function increase() {
+    count++;
+    document.querySelector("#number").textContent = count;
+}</code></pre>
+        <p>У HTML для цього прикладу потрібні елемент із id="number" та кнопка з викликом increase().</p>
+    </article>
+
+    <section class="lesson">
+        <h2>Вітаємо із завершенням курсу JavaScript!</h2>
+        <p>Тепер ти знаєш основи JavaScript. Час перевірити знання на практиці.</p>
+        <a href="tasks.html" class="btn">Практичні завдання</a>
+        <a href="index.html" class="btn">На головну</a>
+    </section>
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <h2>LessonsCode</h2>
+        <p>Навчайся. Практикуйся. Створюй!</p>
+        <p>© 2026 LessonsCode. Усі права захищені.</p>
+    </div>
+</footer>
 
 </body>
 </html>
