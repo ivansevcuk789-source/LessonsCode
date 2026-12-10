@@ -1,108 +1,428 @@
 
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
 body {
-    background-color: #f0f4ff;
     font-family: Arial, sans-serif;
-    text-align: center;
-    margin: 0;
+    background: #f4f7fc;
+    color: #202b3c;
+    line-height: 1.6;
 }
 
-h1 {
-    background-color: #173b70;
-    color: white;
-    padding: 30px;
-    margin: 0;
+.container {
+    width: 90%;
+    max-width: 1150px;
+    margin: 0 auto;
 }
 
-h2 {
-    color: #173b70;
+/* НАВІГАЦІЯ */
+
+.header {
+    background: #ffffff;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    position: sticky;
+    top: 0;
+    z-index: 100;
 }
 
-h3 {
-    color: #173b70;
+.navbar {
+    max-width: 1200px;
+    min-height: 75px;
+    margin: auto;
+    padding: 15px 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
 }
 
-p {
-    font-size: 18px;
-    color: #333;
-    line-height: 1.5;
+.logo {
+    color: #2563eb;
+    font-size: 26px;
+    font-weight: bold;
+    text-decoration: none;
 }
 
 nav {
-    background-color: #24518a;
-    padding: 18px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
 }
 
 nav a {
-    color: white;
+    color: #263449;
     text-decoration: none;
-    margin: 0 15px;
-    font-size: 17px;
+    font-weight: bold;
+    transition: 0.2s;
 }
 
 nav a:hover {
-    text-decoration: underline;
+    color: #2563eb;
 }
 
-.courses {
+nav .plus-link {
+    color: #e69a00;
+}
+
+/* ГОЛОВНИЙ ЕКРАН */
+
+.hero {
+    min-height: 480px;
+    background: linear-gradient(135deg, #173b70, #2563eb);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 70px 20px;
+    color: white;
+}
+
+.hero-content {
+    max-width: 850px;
+}
+
+.hero-label {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.15);
+    padding: 8px 16px;
+    border-radius: 30px;
+    font-size: 13px;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: 46px;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 19px;
+    margin-bottom: 30px;
+    color: #e7efff;
+}
+
+.hero-buttons {
     display: flex;
     justify-content: center;
-    gap: 20px;
     flex-wrap: wrap;
-    padding: 20px;
+    gap: 15px;
 }
 
-.course {
-    background-color: white;
-    width: 220px;
-    padding: 20px;
-    border-radius: 10px;
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
-}
+/* КНОПКИ */
 
-.course a {
+.btn {
     display: inline-block;
-    background-color: #173b70;
+    background: #2563eb;
     color: white;
+    padding: 12px 24px;
+    border-radius: 8px;
     text-decoration: none;
-    padding: 10px 18px;
-    border-radius: 5px;
-    margin-top: 10px;
+    font-weight: bold;
+    border: none;
+    transition: 0.2s;
 }
 
-.course a:hover {
-    background-color: #24518a;
+.btn:hover {
+    background: #1748b5;
+    transform: translateY(-2px);
 }
 
-section {
-    padding: 35px 20px;
+.btn-light {
+    background: white;
+    color: #2563eb;
 }
 
-footer {
-    background-color: #173b70;
-    color: white;
-    padding: 20px;
+.btn-light:hover {
+    background: #eaf0ff;
+}
+
+/* КУРСИ */
+
+.courses-section {
+    padding: 75px 0;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 34px;
+    color: #173b70;
+    margin-bottom: 12px;
+}
+
+.section-description {
+    text-align: center;
+    color: #64748b;
+    font-size: 17px;
+    margin-bottom: 40px;
+}
+
+.courses-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+}
+
+.course-card {
+    background: white;
+    padding: 30px 22px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+    transition: 0.25s;
+}
+
+.course-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.course-icon {
+    font-size: 45px;
+    margin-bottom: 15px;
+}
+
+.course-card h3 {
+    font-size: 23px;
+    color: #173b70;
+    margin-bottom: 12px;
+}
+
+.course-card p {
+    color: #64748b;
+    margin-bottom: 22px;
+    min-height: 95px;
+}
+
+/* ЯК ПОЧАТИ */
+
+.how-section {
+    padding: 75px 0;
+    background: #eaf1ff;
+}
+
+.steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
     margin-top: 40px;
 }
 
-footer h3,
-footer p {
-    color: white;
+.step-card {
+    background: white;
+    padding: 30px;
+    border-radius: 14px;
+    text-align: center;
 }
+
+.step-card span {
+    display: inline-block;
+    font-size: 28px;
+    font-weight: bold;
+    color: #2563eb;
+    margin-bottom: 15px;
+}
+
+.step-card h3 {
+    color: #173b70;
+    margin-bottom: 12px;
+}
+
+.step-card p {
+    color: #64748b;
+}
+
+/* ПРАКТИКА */
+
+.practice-section {
+    padding: 75px 0;
+}
+
+.practice-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+.practice-content h2 {
+    color: #173b70;
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.practice-content p {
+    color: #64748b;
+    margin-bottom: 25px;
+}
+
+.practice-icon {
+    font-size: 110px;
+}
+
+/* LESSONS PLUS */
+
+.plus-section {
+    padding: 65px 20px;
+    background: linear-gradient(135deg, #172554, #4338ca);
+    color: white;
+    text-align: center;
+}
+
+.plus-content {
+    max-width: 750px;
+}
+
+.plus-content h2 {
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.plus-content p {
+    font-size: 18px;
+    color: #e0e7ff;
+    margin-bottom: 25px;
+}
+
+.plus-content .btn {
+    background: #f5b82e;
+    color: #172554;
+}
+
+.plus-content .btn:hover {
+    background: #ffd36b;
+}
+
+/* ПРО НАС */
+
+.about-section {
+    padding: 75px 0;
+    text-align: center;
+}
+
+.about-section p {
+    max-width: 750px;
+    margin: 15px auto;
+    color: #64748b;
+    font-size: 17px;
+}
+
+/* FOOTER */
+
+.footer {
+    background: #142b4d;
+    color: white;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.footer h2 {
+    font-size: 27px;
+    margin-bottom: 10px;
+}
+
+.footer p {
+    color: #cbd5e1;
+    margin: 8px 0;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 22px;
+    margin: 20px 0;
+}
+
+.footer-links a {
+    color: white;
+    text-decoration: none;
+}
+
+.footer-links a:hover {
+    text-decoration: underline;
+}
+
+.copyright {
+    font-size: 14px;
+    margin-top: 25px;
+}
+
+/* КНОПКА ВГОРУ */
 
 #top-button {
     position: fixed;
-    bottom: 20px;
-    right: 20px;
-    background-color: #173b70;
-    color: white;
+    right: 22px;
+    bottom: 22px;
+    width: 48px;
+    height: 48px;
     border: none;
     border-radius: 50%;
-    width: 45px;
-    height: 45px;
-    font-size: 24px;
+    background: #2563eb;
+    color: white;
+    font-size: 25px;
     cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
 }
 
 #top-button:hover {
-    background-color: #24518a;
+    background: #173b70;
+}
+
+/* МОБІЛЬНА ВЕРСІЯ */
+
+@media (max-width: 900px) {
+    .courses-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .navbar {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 600px) {
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .hero p {
+        font-size: 16px;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 12px;
+    }
+
+    nav a {
+        font-size: 14px;
+    }
+
+    .courses-grid,
+    .steps-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .practice-content {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .practice-icon {
+        font-size: 75px;
+    }
+
+    .section-title {
+        font-size: 28px;
+    }
 }
