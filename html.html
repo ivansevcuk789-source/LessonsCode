@@ -3,26 +3,217 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Уроки HTML — LessonsCode</title>
+    <title>Курс HTML — LessonsCode</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <h1>Уроки HTML</h1>
+<header>
+    <div class="navbar">
+        <a href="index.html" class="logo">LessonsCode</a>
+        <nav>
+            <a href="index.html">Головна</a>
+            <a href="index.html#courses">Курси</a>
+            <a href="tasks.html">Завдання</a>
+            <a href="login.html">Акаунт</a>
+        </nav>
+    </div>
+</header>
 
-    <h2>Урок 1. Що таке HTML?</h2>
+<section class="hero">
+    <div class="hero-content">
+        <h1>Курс HTML</h1>
+        <p>Навчися створювати структуру вебсайтів з нуля.</p>
+        <a href="#lessons" class="btn btn-light">Почати навчання</a>
+    </div>
+</section>
 
-    <p>HTML — це мова розмітки, яка використовується для створення структури вебсайтів.</p>
+<main class="container" id="lessons">
+    <section>
+        <h2 class="section-title">Уроки HTML</h2>
+        <p class="section-description">Вивчай HTML послідовно та створюй власні вебсторінки.</p>
 
-    <h2>Урок 2. Перший заголовок</h2>
+        <article class="lesson">
+            <h2>Урок 1. Що таке HTML?</h2>
+            <p>HTML — це мова розмітки, яка визначає структуру вебсторінки. За допомогою HTML додають заголовки, текст, зображення, посилання та інші елементи.</p>
+        </article>
 
-    <p>Тег h1 створює головний заголовок сторінки.</p>
+        <article class="lesson">
+            <h2>Урок 2. Структура HTML-документа</h2>
+            <p>Кожна HTML-сторінка має основну структуру:</p>
+            <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="uk"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Мій сайт&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    Вміст сторінки
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        </article>
 
-    <pre>
-<h1>Мій перший сайт</h1>
-    </pre>
+        <article class="lesson">
+            <h2>Урок 3. Заголовки</h2>
+            <p>HTML має шість рівнів заголовків: від <code>h1</code> до <code>h6</code>.</p>
+            <pre><code>&lt;h1&gt;Головний заголовок&lt;/h1&gt;
+&lt;h2&gt;Підзаголовок&lt;/h2&gt;
+&lt;h3&gt;Менший заголовок&lt;/h3&gt;</code></pre>
+        </article>
 
-    <a href="index.html">Повернутися на головну</a>
+        <article class="lesson">
+            <h2>Урок 4. Абзаци та текст</h2>
+            <p>Для абзаців використовують тег <code>p</code>, а для виділення важливого тексту — <code>strong</code>.</p>
+            <pre><code>&lt;p&gt;Це звичайний абзац.&lt;/p&gt;
+&lt;strong&gt;Важливий текст&lt;/strong&gt;
+&lt;em&gt;Виділений текст&lt;/em&gt;</code></pre>
+        </article>
+
+        <article class="lesson">
+            <h2>Урок 5. Посилання</h2>
+            <p>Тег <code>a</code> створює посилання на іншу сторінку або сайт.</p>
+            <pre><code>&lt;a href="https://example.com"&gt;
+    Відкрити сайт
+&lt;/a&gt;</code></pre>
+        </article>
+
+        <article class="lesson">
+            <h2>Урок 6. Зображення</h2>
+            <p>Тег <code>img</code> додає зображення. Атрибут <code>alt</code> описує його.</p>
+            <pre><code>&lt;img src="photo.jpg" alt="Опис зображення"&gt;</code></pre>
+        </article>
+
+        <article class="lesson">
+            <h2>Урок 7. Списки</h2>
+            <p>Для нумерованих списків використовують <code>ol</code>, для ненумерованих — <code>ul</code>.</p>
+            <pre><code>&lt;ul&gt;
+    &lt;li&gt;HTML&lt;/li&gt;
+    &lt;li&gt;CSS&lt;/li&gt;
+    &lt;li&gt;JavaScript&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+        </article>
+
+        <article class="lesson">
+            <h2>Урок 8. Таблиці</h2>
+            <p>Таблиці створюють за допомогою тегів <code>table</code>, <code>tr</code>, <code>th</code> і <code>td</code>.</p>
+            <pre><code>&lt;table&gt;
+    &lt;tr&gt;
+        &lt;th&gt;Ім'я&lt;/th&gt;
+        &lt;th&gt;Вік&lt;/th&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+        &lt;td&gt;Олег&lt;/td&gt;
+        &lt;td&gt;13&lt;/td&gt;
+    &lt;/tr&gt;
+&lt;/table&gt;</code></pre>
+        </article>
+
+        <article class="lesson">
+            <h2>Урок 9. Форми</h2>
+            <p>Форми дозволяють отримувати інформацію від відвідувачів сайту.</p>
+            <pre><code>&lt;form&gt;
+    &lt;input type="text" placeholder="Твоє ім'я"&gt;
+    &lt;button type="submit"&gt;Надіслати&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+        </article>
+
+        <article class="lesson">
+            <h2>Урок 10. Поля введення</h2>
+            <p>Тег <code>input</code> має різні типи полів.</p>
+            <pre><code>&lt;input type="text"&gt;
+&lt;input type="email"&gt;
+&lt;input type="password"&gt;
+&lt;input type="number"&gt;</code></pre>
+        </article>
+
+        <article class="lesson">
+            <h2>Урок 11. Кнопки</h2>
+            <p>Тег <code>button</code> створює кнопку.</p>
+            <pre><code>&lt;button type="button"&gt;Натисни мене&lt;/button&gt;</code></pre>
+        </article>
+
+        <article class="lesson">
+            <h2>Урок 12. Контейнери div</h2>
+            <p><code>div</code> — універсальний блок для групування елементів.</p>
+            <pre><code>&lt;div&gt;
+    &lt;h2&gt;Мій блок&lt;/h2&gt;
+    &lt;p&gt;Текст усередині блоку.&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+        </article>
+
+        <article class="lesson">
+            <h2>Урок 13. Семантичні теги</h2>
+            <p>Семантичні теги пояснюють призначення частин сторінки.</p>
+            <pre><code>&lt;header&gt;Шапка сайту&lt;/header&gt;
+&lt;main&gt;Основний вміст&lt;/main&gt;
+&lt;section&gt;Розділ&lt;/section&gt;
+&lt;footer&gt;Підвал&lt;/footer&gt;</code></pre>
+        </article>
+
+        <article class="lesson">
+            <h2>Урок 14. Атрибути</h2>
+            <p>Атрибути додають елементам додаткові властивості.</p>
+            <pre><code>&lt;p id="intro" class="text"&gt;
+    Мій текст
+&lt;/p&gt;</code></pre>
+        </article>
+
+        <article class="lesson">
+            <h2>Урок 15. Відео</h2>
+            <p>Тег <code>video</code> дозволяє додати відео на сторінку.</p>
+            <pre><code>&lt;video controls width="400"&gt;
+    &lt;source src="video.mp4" type="video/mp4"&gt;
+    Ваш браузер не підтримує відео.
+&lt;/video&gt;</code></pre>
+        </article>
+
+        <article class="lesson">
+            <h2>Урок 16. Аудіо</h2>
+            <p>Тег <code>audio</code> додає аудіофайл із панеллю керування.</p>
+            <pre><code>&lt;audio controls&gt;
+    &lt;source src="music.mp3" type="audio/mpeg"&gt;
+&lt;/audio&gt;</code></pre>
+        </article>
+
+        <article class="lesson">
+            <h2>Урок 17. Коментарі</h2>
+            <p>Коментарі допомагають залишати нотатки в коді. Браузер їх не показує на сторінці.</p>
+            <pre><code>&lt;!-- Це коментар --&gt;</code></pre>
+        </article>
+
+        <article class="lesson">
+            <h2>Урок 18. Підключення CSS</h2>
+            <p>CSS відповідає за зовнішній вигляд сайту. Його можна підключити через тег <code>link</code>.</p>
+            <pre><code>&lt;link rel="stylesheet" href="style.css"&gt;</code></pre>
+        </article>
+
+        <article class="lesson">
+            <h2>Урок 19. Підключення JavaScript</h2>
+            <p>JavaScript додає сторінці інтерактивність.</p>
+            <pre><code>&lt;script src="script.js"&gt;&lt;/script&gt;</code></pre>
+        </article>
+
+        <article class="lesson">
+            <h2>Урок 20. Мініпроєкт — моя перша сторінка</h2>
+            <p>Створи сторінку з назвою, абзацом, зображенням і посиланням.</p>
+            <pre><code>&lt;h1&gt;Мій перший сайт&lt;/h1&gt;
+&lt;p&gt;Я вивчаю HTML!&lt;/p&gt;
+&lt;a href="https://example.com"&gt;Посилання&lt;/a&gt;</code></pre>
+        </article>
+    </section>
+
+    <section>
+        <div class="info-box">
+            <h2>Наступний крок</h2>
+            <p>Тепер можеш перейти до CSS і навчитися оформлювати свої сторінки.</p>
+            <a href="css.html" class="btn">Перейти до курсу CSS</a>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <p>© 2026 LessonsCode. Навчайся програмувати!</p>
+</footer>
 
 </body>
 </html>
