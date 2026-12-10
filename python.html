@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="uk">
 <head>
@@ -5,18 +6,62 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Курс Python — LessonsCode</title>
     <link rel="stylesheet" href="style.css">
+    <style>
+        .lessons-container {
+            max-width: 950px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .lesson {
+            background: white;
+            padding: 25px;
+            margin-bottom: 22px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,.06);
+        }
+
+        .lesson h2 {
+            color: #2563eb;
+            margin-bottom: 12px;
+        }
+
+        .lesson p {
+            margin: 10px 0;
+            line-height: 1.7;
+        }
+
+        .lesson pre {
+            background: #172033;
+            color: #e5e7eb;
+            padding: 18px;
+            border-radius: 8px;
+            overflow-x: auto;
+            white-space: pre-wrap;
+        }
+
+        .lesson code {
+            font-family: Consolas, monospace;
+        }
+
+        .lesson-number {
+            color: #64748b;
+            font-size: 14px;
+        }
+    </style>
 </head>
 <body>
 
-<header>
+<header class="header">
     <div class="navbar">
         <a href="index.html" class="logo">LessonsCode</a>
         <nav>
             <a href="index.html">Головна</a>
             <a href="index.html#courses">Курси</a>
+            <a href="index.html#about">Про нас</a>
             <a href="tasks.html">Завдання</a>
-            <a href="test-python.html">Тест</a>
             <a href="login.html">Акаунт</a>
+            <a href="lessons-plus.html">⭐ Lessons+</a>
         </nav>
     </div>
 </header>
@@ -24,220 +69,252 @@
 <section class="hero">
     <div class="hero-content">
         <h1>Курс Python</h1>
-        <p>Вивчай одну з найпопулярніших мов програмування з нуля — крок за кроком.</p>
+        <p>Вивчай програмування з нуля та створюй власні програми!</p>
         <a href="#lessons" class="btn btn-light">Почати навчання</a>
     </div>
 </section>
 
-<main class="container" id="lessons">
+<main class="lessons-container" id="lessons">
 
-    <section>
-        <h2 class="section-title">Уроки Python</h2>
-        <p class="section-description">Пройди уроки послідовно та закріплюй знання практикою.</p>
+    <h2 class="section-title">20 уроків Python</h2>
+    <p class="section-description">Від перших команд до власних програм.</p>
 
-        <article class="lesson">
-            <h2>Урок 1. Що таке Python?</h2>
-            <p>Python — це мова програмування, за допомогою якої створюють сайти, ігри, програми та інструменти для роботи з даними.</p>
-            <p>Вона має зрозумілий синтаксис і добре підходить для початківців.</p>
-        </article>
+    <article class="lesson">
+        <span class="lesson-number">УРОК 1</span>
+        <h2>Що таке Python?</h2>
+        <p>Python — це популярна мова програмування. Її використовують для створення програм, сайтів, ігор та роботи з даними.</p>
+        <pre><code>print("Привіт, світе!")</code></pre>
+        <p>Команда print() виводить текст на екран.</p>
+    </article>
 
-        <article class="lesson">
-            <h2>Урок 2. Перша програма</h2>
-            <p>Команда <code>print()</code> виводить текст або значення на екран.</p>
-            <pre><code>print("Привіт, світе!")
-print("Я вивчаю Python")</code></pre>
-        </article>
-
-        <article class="lesson">
-            <h2>Урок 3. Змінні</h2>
-            <p>Змінна зберігає значення, яке можна використовувати в програмі.</p>
-            <pre><code>name = "Олег"
+    <article class="lesson">
+        <span class="lesson-number">УРОК 2</span>
+        <h2>Змінні</h2>
+        <p>Змінні зберігають інформацію, яку можна використовувати в програмі.</p>
+        <pre><code>name = "Іван"
 age = 13
 
 print(name)
 print(age)</code></pre>
-        </article>
+    </article>
 
-        <article class="lesson">
-            <h2>Урок 4. Типи даних</h2>
-            <p>Основні типи даних: рядки <code>str</code>, цілі числа <code>int</code>, дробові числа <code>float</code> та логічні значення <code>bool</code>.</p>
-            <pre><code>name = "Анна"
+    <article class="lesson">
+        <span class="lesson-number">УРОК 3</span>
+        <h2>Типи даних</h2>
+        <p>Python має різні типи даних: текст, цілі числа, дробові числа та логічні значення.</p>
+        <pre><code>name = "Олег"
 age = 15
-height = 1.65
-is_student = True</code></pre>
-        </article>
+height = 1.75
+is_student = True
 
-        <article class="lesson">
-            <h2>Урок 5. Математичні операції</h2>
-            <p>Python може виконувати математичні обчислення.</p>
-            <pre><code>print(5 + 3)
-print(10 - 4)
-print(6 * 2)
-print(12 / 3)</code></pre>
-        </article>
+print(type(name))
+print(type(age))</code></pre>
+    </article>
 
-        <article class="lesson">
-            <h2>Урок 6. Введення даних</h2>
-            <p>Функція <code>input()</code> дозволяє отримати інформацію від користувача.</p>
-            <pre><code>name = input("Як тебе звати? ")
+    <article class="lesson">
+        <span class="lesson-number">УРОК 4</span>
+        <h2>Математичні операції</h2>
+        <p>У Python можна виконувати математичні обчислення.</p>
+        <pre><code>a = 10
+b = 5
+
+print(a + b)
+print(a - b)
+print(a * b)
+print(a / b)</code></pre>
+    </article>
+
+    <article class="lesson">
+        <span class="lesson-number">УРОК 5</span>
+        <h2>Введення даних</h2>
+        <p>Команда input() дозволяє користувачу вводити інформацію.</p>
+        <pre><code>name = input("Як тебе звати?")
+
 print("Привіт,", name)</code></pre>
-        </article>
+    </article>
 
-        <article class="lesson">
-            <h2>Урок 7. Перетворення типів</h2>
-            <p>Щоб використовувати введене число в обчисленнях, перетвори його за допомогою <code>int()</code>.</p>
-            <pre><code>age = int(input("Скільки тобі років? "))
-print(age + 1)</code></pre>
-        </article>
-
-        <article class="lesson">
-            <h2>Урок 8. Умови if</h2>
-            <p>Умова дозволяє виконувати код лише тоді, коли певна перевірка істинна.</p>
-            <pre><code>age = 18
+    <article class="lesson">
+        <span class="lesson-number">УРОК 6</span>
+        <h2>Умови if</h2>
+        <p>Умови дозволяють програмі приймати рішення.</p>
+        <pre><code>age = 18
 
 if age >= 18:
-    print("Повнолітній")
+    print("Дорослий")
 else:
     print("Неповнолітній")</code></pre>
-        </article>
+    </article>
 
-        <article class="lesson">
-            <h2>Урок 9. elif</h2>
-            <p><code>elif</code> дозволяє перевірити додаткову умову.</p>
-            <pre><code>score = 75
+    <article class="lesson">
+        <span class="lesson-number">УРОК 7</span>
+        <h2>Умови elif</h2>
+        <p>elif дозволяє перевіряти декілька умов.</p>
+        <pre><code>score = 85
 
 if score >= 90:
     print("Відмінно")
-elif score >= 60:
+elif score >= 70:
     print("Добре")
 else:
-    print("Потрібно більше практики")</code></pre>
-        </article>
+    print("Потрібно попрацювати")</code></pre>
+    </article>
 
-        <article class="lesson">
-            <h2>Урок 10. Цикл for</h2>
-            <p>Цикл <code>for</code> повторює команди для кожного елемента послідовності.</p>
-            <pre><code>for number in range(5):
-    print(number)</code></pre>
-        </article>
-
-        <article class="lesson">
-            <h2>Урок 11. Цикл while</h2>
-            <p>Цикл <code>while</code> працює, поки умова залишається істинною.</p>
-            <pre><code>number = 1
+    <article class="lesson">
+        <span class="lesson-number">УРОК 8</span>
+        <h2>Цикл while</h2>
+        <p>Цикл while повторює команди, поки умова істинна.</p>
+        <pre><code>number = 1
 
 while number <= 5:
     print(number)
     number += 1</code></pre>
-        </article>
+    </article>
 
-        <article class="lesson">
-            <h2>Урок 12. Списки</h2>
-            <p>Список зберігає кілька значень в одній змінній.</p>
-            <pre><code>fruits = ["яблуко", "банан", "груша"]
+    <article class="lesson">
+        <span class="lesson-number">УРОК 9</span>
+        <h2>Цикл for</h2>
+        <p>Цикл for зручно використовувати для повторення команд.</p>
+        <pre><code>for i in range(5):
+    print("Привіт!")</code></pre>
+    </article>
+
+    <article class="lesson">
+        <span class="lesson-number">УРОК 10</span>
+        <h2>Списки</h2>
+        <p>Список зберігає декілька значень в одній змінній.</p>
+        <pre><code>fruits = ["яблуко", "банан", "апельсин"]
 
 print(fruits[0])
-fruits.append("апельсин")</code></pre>
-        </article>
+print(fruits[1])</code></pre>
+    </article>
 
-        <article class="lesson">
-            <h2>Урок 13. Робота зі списками</h2>
-            <p>Можна додавати, видаляти та перебирати елементи списку.</p>
-            <pre><code>numbers = [3, 7, 2]
+    <article class="lesson">
+        <span class="lesson-number">УРОК 11</span>
+        <h2>Додавання та видалення елементів</h2>
+        <p>Методи append() та remove() змінюють список.</p>
+        <pre><code>names = ["Олег", "Іван"]
 
-numbers.append(9)
-numbers.remove(7)
+names.append("Анна")
+names.remove("Олег")
 
-for number in numbers:
-    print(number)</code></pre>
-        </article>
+print(names)</code></pre>
+    </article>
 
-        <article class="lesson">
-            <h2>Урок 14. Функції</h2>
-            <p>Функція — це блок коду, який можна викликати багато разів.</p>
-            <pre><code>def greet():
+    <article class="lesson">
+        <span class="lesson-number">УРОК 12</span>
+        <h2>Рядки</h2>
+        <p>Рядки використовуються для роботи з текстом.</p>
+        <pre><code>text = "Python"
+
+print(text.upper())
+print(text.lower())
+print(len(text))</code></pre>
+    </article>
+
+    <article class="lesson">
+        <span class="lesson-number">УРОК 13</span>
+        <h2>Функції</h2>
+        <p>Функції дозволяють об'єднувати команди та використовувати їх повторно.</p>
+        <pre><code>def hello():
     print("Привіт!")
 
-greet()</code></pre>
-        </article>
+hello()</code></pre>
+    </article>
 
-        <article class="lesson">
-            <h2>Урок 15. Параметри функцій</h2>
-            <p>Параметри дозволяють передавати функції різні значення.</p>
-            <pre><code>def greet(name):
+    <article class="lesson">
+        <span class="lesson-number">УРОК 14</span>
+        <h2>Параметри функцій</h2>
+        <p>Функції можуть приймати дані через параметри.</p>
+        <pre><code>def greet(name):
     print("Привіт,", name)
 
-greet("Олег")
-greet("Анна")</code></pre>
-        </article>
+greet("Іван")</code></pre>
+    </article>
 
-        <article class="lesson">
-            <h2>Урок 16. Повернення результату</h2>
-            <p>Команда <code>return</code> повертає результат роботи функції.</p>
-            <pre><code>def add(a, b):
+    <article class="lesson">
+        <span class="lesson-number">УРОК 15</span>
+        <h2>Повернення результату</h2>
+        <p>Команда return повертає результат роботи функції.</p>
+        <pre><code>def add(a, b):
     return a + b
 
 result = add(5, 3)
 print(result)</code></pre>
-        </article>
+    </article>
 
-        <article class="lesson">
-            <h2>Урок 17. Словники</h2>
-            <p>Словник зберігає дані у форматі ключ — значення.</p>
-            <pre><code>user = {
-    "name": "Олег",
+    <article class="lesson">
+        <span class="lesson-number">УРОК 16</span>
+        <h2>Словники</h2>
+        <p>Словники зберігають дані у вигляді пар ключ-значення.</p>
+        <pre><code>person = {
+    "name": "Іван",
     "age": 13
 }
 
-print(user["name"])</code></pre>
-        </article>
+print(person["name"])</code></pre>
+    </article>
 
-        <article class="lesson">
-            <h2>Урок 18. Робота з рядками</h2>
-            <p>Рядки можна об'єднувати та змінювати за допомогою методів.</p>
-            <pre><code>text = "  Python  "
-
-print(text.strip())
-print(text.upper())
-print(text.lower())</code></pre>
-        </article>
-
-        <article class="lesson">
-            <h2>Урок 19. Імпорт модулів</h2>
-            <p>Модулі додають до програми готові можливості Python.</p>
-            <pre><code>import random
+    <article class="lesson">
+        <span class="lesson-number">УРОК 17</span>
+        <h2>Модулі</h2>
+        <p>Модулі дозволяють використовувати готові інструменти Python.</p>
+        <pre><code>import random
 
 number = random.randint(1, 10)
 print(number)</code></pre>
-        </article>
+    </article>
 
-        <article class="lesson">
-            <h2>Урок 20. Мініпроєкт</h2>
-            <p>Створи просту програму, яка запитує ім'я користувача та показує випадкове число.</p>
-            <pre><code>import random
+    <article class="lesson">
+        <span class="lesson-number">УРОК 18</span>
+        <h2>Обробка помилок</h2>
+        <p>try та except допомагають обробляти помилки під час виконання програми.</p>
+        <pre><code>try:
+    number = int(input("Введи число:"))
+    print(number)
+except ValueError:
+    print("Це не число!")</code></pre>
+    </article>
 
-name = input("Як тебе звати? ")
-number = random.randint(1, 10)
+    <article class="lesson">
+        <span class="lesson-number">УРОК 19</span>
+        <h2>Робота з файлами</h2>
+        <p>Python дозволяє записувати інформацію у файли та читати її.</p>
+        <pre><code>with open("notes.txt", "w", encoding="utf-8") as file:
+    file.write("Привіт, Python!")</code></pre>
+    </article>
 
-print("Привіт,", name)
-print("Твоє число:", number)</code></pre>
-        </article>
+    <article class="lesson">
+        <span class="lesson-number">УРОК 20</span>
+        <h2>Мініпроєкт — калькулятор</h2>
+        <p>Створи простий калькулятор, використовуючи змінні, умови та введення даних.</p>
+        <pre><code>a = float(input("Перше число: "))
+b = float(input("Друге число: "))
 
-    </section>
+operation = input("Операція (+ або -): ")
 
-    <section>
-        <div class="info-box">
-            <h2>Що далі?</h2>
-            <p>Після проходження уроків перевір свої знання за допомогою тесту.</p>
-            <a href="test-python.html" class="btn">Перейти до тесту</a>
-            <a href="tasks.html" class="btn">Практичні завдання</a>
-        </div>
-    </section>
+if operation == "+":
+    print(a + b)
+elif operation == "-":
+    print(a - b)
+else:
+    print("Невідома операція")</code></pre>
+    </article>
+
+    <div class="html-info">
+        <h2>Курс завершено!</h2>
+        <p>Ти пройшов основи Python. Тепер час практикуватися та створювати власні проєкти.</p>
+        <a href="tasks.html" class="btn">Практичні завдання</a>
+        <a href="index.html" class="btn">На головну</a>
+    </div>
 
 </main>
 
-<footer>
-    <p>© 2026 LessonsCode. Навчайся програмувати!</p>
+<footer class="footer">
+    <div class="container">
+        <h2>LessonsCode</h2>
+        <p>Навчайся. Практикуйся. Створюй!</p>
+        <p>© 2026 LessonsCode. Усі права захищені.</p>
+    </div>
 </footer>
 
 </body>
