@@ -6,204 +6,317 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Тест Python — LessonsCode</title>
     <link rel="stylesheet" href="style.css">
+
+    <style>
+        .test-container {
+            max-width: 850px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .question {
+            background: white;
+            padding: 22px;
+            margin-bottom: 18px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,.06);
+        }
+
+        .question h3 {
+            margin-bottom: 15px;
+            color: #2563eb;
+        }
+
+        .option {
+            display: block;
+            padding: 12px;
+            margin: 8px 0;
+            border: 1px solid #dbeafe;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .option:hover {
+            background: #eff6ff;
+        }
+
+        .option input {
+            margin-right: 8px;
+        }
+
+        .submit-test {
+            padding: 13px 25px;
+            border: none;
+            border-radius: 8px;
+            background: #2563eb;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .submit-test:hover {
+            background: #1d4ed8;
+        }
+
+        #result {
+            display: none;
+            margin-top: 25px;
+            padding: 22px;
+            border-radius: 12px;
+            background: #eff6ff;
+            line-height: 1.8;
+        }
+
+        .progress {
+            height: 10px;
+            background: #e5e7eb;
+            border-radius: 20px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0;
+            background: #2563eb;
+            transition: width .3s;
+        }
+    </style>
 </head>
 <body>
 
-    <h1>Тест з Python</h1>
+<header class="header">
+    <div class="navbar">
+        <a href="index.html" class="logo">LessonsCode</a>
+        <nav>
+            <a href="index.html">Головна</a>
+            <a href="index.html#courses">Курси</a>
+            <a href="index.html#about">Про нас</a>
+            <a href="tasks.html">Завдання</a>
+            <a href="login.html">Акаунт</a>
+            <a href="lessons-plus.html">⭐ Lessons+</a>
+        </nav>
+    </div>
+</header>
 
-    <h2 id="question-number"></h2>
+<section class="hero">
+    <div class="hero-content">
+        <h1>Тест з Python</h1>
+        <p>Перевір, наскільки добре ти засвоїв основи Python!</p>
+    </div>
+</section>
 
-    <div id="progress-container">
-        <div id="progress-bar"></div>
+<main class="test-container">
+
+    <h2 class="section-title">Тест: 15 запитань</h2>
+    <p class="section-description">Обери одну правильну відповідь у кожному запитанні.</p>
+
+    <div class="progress">
+        <div class="progress-bar" id="progressBar"></div>
     </div>
 
-    <h2 id="question"></h2>
+    <form id="pythonTest">
 
-    <div id="answers"></div>
+        <div class="question">
+            <h3>1. Для чого використовують Python?</h3>
+            <label class="option"><input type="radio" name="q1" value="a"> Для програмування</label>
+            <label class="option"><input type="radio" name="q1" value="b"> Тільки для малювання</label>
+            <label class="option"><input type="radio" name="q1" value="c"> Тільки для музики</label>
+        </div>
 
-    <br>
+        <div class="question">
+            <h3>2. Яка команда виводить текст?</h3>
+            <label class="option"><input type="radio" name="q2" value="a"> input()</label>
+            <label class="option"><input type="radio" name="q2" value="b"> print()</label>
+            <label class="option"><input type="radio" name="q2" value="c"> writeText()</label>
+        </div>
 
-    <button id="check-button" onclick="checkAnswer()">
-        Перевірити відповідь
-    </button>
+        <div class="question">
+            <h3>3. Як створити змінну?</h3>
+            <label class="option"><input type="radio" name="q3" value="a"> name = "Іван"</label>
+            <label class="option"><input type="radio" name="q3" value="b"> variable name</label>
+            <label class="option"><input type="radio" name="q3" value="c"> create name</label>
+        </div>
 
-    <button id="restart-button" onclick="restartTest()" style="display: none;">
-        Пройти ще раз
-    </button>
+        <div class="question">
+            <h3>4. Який тип даних зберігає ціле число?</h3>
+            <label class="option"><input type="radio" name="q4" value="a"> str</label>
+            <label class="option"><input type="radio" name="q4" value="b"> int</label>
+            <label class="option"><input type="radio" name="q4" value="c"> bool</label>
+        </div>
 
-    <h2 id="result"></h2>
+        <div class="question">
+            <h3>5. Який оператор означає додавання?</h3>
+            <label class="option"><input type="radio" name="q5" value="a"> *</label>
+            <label class="option"><input type="radio" name="q5" value="b"> -</label>
+            <label class="option"><input type="radio" name="q5" value="c"> +</label>
+        </div>
 
-    <br>
-    <a href="tasks.html">Повернутися до завдань</a>
+        <div class="question">
+            <h3>6. Для чого потрібен input()?</h3>
+            <label class="option"><input type="radio" name="q6" value="a"> Для отримання введення користувача</label>
+            <label class="option"><input type="radio" name="q6" value="b"> Для створення циклу</label>
+            <label class="option"><input type="radio" name="q6" value="c"> Для завершення програми</label>
+        </div>
 
-    <script>
-        const questions = [
-            {
-                question: "Для чого використовується print()?",
-                answers: ["Для виведення тексту", "Для введення даних", "Для видалення коду"],
-                correct: 0
-            },
-            {
-                question: "Яка команда використовується для введення даних?",
-                answers: ["print()", "input()", "if"],
-                correct: 1
-            },
-            {
-                question: "Як створити змінну в Python?",
-                answers: ["name = 13", "print = name", "variable == 13"],
-                correct: 0
-            },
-            {
-                question: "Який символ використовується для коментарів?",
-                answers: ["//", "#", "!"],
-                correct: 1
-            },
-            {
-                question: "Який результат виразу 5 + 3?",
-                answers: ["7", "8", "9"],
-                correct: 1
-            },
-            {
-                question: "Який оператор перевіряє рівність?",
-                answers: ["=", "==", "+"],
-                correct: 1
-            },
-            {
-                question: "Для чого потрібен if?",
-                answers: ["Для перевірки умови", "Для виведення тексту", "Для створення списку"],
-                correct: 0
-            },
-            {
-                question: "Що робить else?",
-                answers: ["Виконується, якщо умова if не виконалась", "Створює змінну", "Завершує програму"],
-                correct: 0
-            },
-            {
-                question: "Який цикл використовується для повторення?",
-                answers: ["print", "for", "input"],
-                correct: 1
-            },
-            {
-                question: "Для чого потрібен int()?",
-                answers: ["Для перетворення в ціле число", "Для виведення тексту", "Для створення циклу"],
-                correct: 0
-            },
-            {
-                question: "Що означає оператор %?",
-                answers: ["Множення", "Остача від ділення", "Додавання"],
-                correct: 1
-            },
-            {
-                question: "Як оголосити функцію в Python?",
-                answers: ["function hello()", "def hello():", "create hello()"],
-                correct: 1
-            }
-        ];
+        <div class="question">
+            <h3>7. Яке слово використовується для умови?</h3>
+            <label class="option"><input type="radio" name="q7" value="a"> loop</label>
+            <label class="option"><input type="radio" name="q7" value="b"> if</label>
+            <label class="option"><input type="radio" name="q7" value="c"> print</label>
+        </div>
 
-        let currentQuestion = 0;
-        let score = 0;
-        let answered = false;
+        <div class="question">
+            <h3>8. Який цикл можна використати для повторення?</h3>
+            <label class="option"><input type="radio" name="q8" value="a"> for</label>
+            <label class="option"><input type="radio" name="q8" value="b"> text</label>
+            <label class="option"><input type="radio" name="q8" value="c"> color</label>
+        </div>
 
-        function showQuestion() {
-            answered = false;
+        <div class="question">
+            <h3>9. Як створити список?</h3>
+            <label class="option"><input type="radio" name="q9" value="a"> (1, 2, 3)</label>
+            <label class="option"><input type="radio" name="q9" value="b"> [1, 2, 3]</label>
+            <label class="option"><input type="radio" name="q9" value="c"> {1; 2; 3}</label>
+        </div>
 
-            document.getElementById("result").textContent = "";
+        <div class="question">
+            <h3>10. Який результат має 5 * 3?</h3>
+            <label class="option"><input type="radio" name="q10" value="a"> 8</label>
+            <label class="option"><input type="radio" name="q10" value="b"> 15</label>
+            <label class="option"><input type="radio" name="q10" value="c"> 2</label>
+        </div>
 
-            document.getElementById("question-number").textContent =
-                "Питання " + (currentQuestion + 1) + " з " + questions.length;
+        <div class="question">
+            <h3>11. Як створити функцію?</h3>
+            <label class="option"><input type="radio" name="q11" value="a"> function</label>
+            <label class="option"><input type="radio" name="q11" value="b"> def</label>
+            <label class="option"><input type="radio" name="q11" value="c"> create</label>
+        </div>
 
-            document.getElementById("progress-bar").style.width =
-                ((currentQuestion + 1) / questions.length * 100) + "%";
+        <div class="question">
+            <h3>12. Яке значення має True?</h3>
+            <label class="option"><input type="radio" name="q12" value="a"> Істина</label>
+            <label class="option"><input type="radio" name="q12" value="b"> Хибність</label>
+            <label class="option"><input type="radio" name="q12" value="c"> Текст</label>
+        </div>
 
-            document.getElementById("question").textContent =
-                questions[currentQuestion].question;
+        <div class="question">
+            <h3>13. Для чого потрібен len()?</h3>
+            <label class="option"><input type="radio" name="q13" value="a"> Для видалення даних</label>
+            <label class="option"><input type="radio" name="q13" value="b"> Для визначення довжини</label>
+            <label class="option"><input type="radio" name="q13" value="c"> Для створення змінної</label>
+        </div>
 
-            let answersHTML = "";
+        <div class="question">
+            <h3>14. Як записати коментар?</h3>
+            <label class="option"><input type="radio" name="q14" value="a"> // Коментар</label>
+            <label class="option"><input type="radio" name="q14" value="b"> # Коментар</label>
+            <label class="option"><input type="radio" name="q14" value="c"> &lt;!-- Коментар --&gt;</label>
+        </div>
 
-            questions[currentQuestion].answers.forEach((answer, index) => {
-                answersHTML += `
-                    <p>
-                        <label>
-                            <input type="radio" name="answer" value="${index}">
-                            ${String.fromCharCode(65 + index)}) ${answer}
-                        </label>
-                    </p>
-                `;
-            });
+        <div class="question">
+            <h3>15. Що робить команда break?</h3>
+            <label class="option"><input type="radio" name="q15" value="a"> Зупиняє цикл</label>
+            <label class="option"><input type="radio" name="q15" value="b"> Створює список</label>
+            <label class="option"><input type="radio" name="q15" value="c"> Виводить текст</label>
+        </div>
 
-            document.getElementById("answers").innerHTML = answersHTML;
-            document.getElementById("check-button").style.display = "inline-block";
+        <button type="submit" class="submit-test">Завершити тест</button>
+    </form>
+
+    <div id="result"></div>
+
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <h2>LessonsCode</h2>
+        <p>Навчайся. Практикуйся. Створюй!</p>
+        <p>© 2026 LessonsCode. Усі права захищені.</p>
+    </div>
+</footer>
+
+<script>
+const answers = {
+    q1: "a",
+    q2: "b",
+    q3: "a",
+    q4: "b",
+    q5: "c",
+    q6: "a",
+    q7: "b",
+    q8: "a",
+    q9: "b",
+    q10: "b",
+    q11: "b",
+    q12: "a",
+    q13: "b",
+    q14: "b",
+    q15: "a"
+};
+
+const form = document.getElementById("pythonTest");
+const result = document.getElementById("result");
+const progressBar = document.getElementById("progressBar");
+
+form.addEventListener("change", function () {
+    let completed = 0;
+
+    for (let i = 1; i <= 15; i++) {
+        if (form.querySelector(`input[name="q${i}"]:checked`)) {
+            completed++;
         }
+    }
 
-        function checkAnswer() {
-            if (answered) return;
+    progressBar.style.width = (completed / 15 * 100) + "%";
+});
 
-            let selected = document.querySelector('input[name="answer"]:checked');
+form.addEventListener("submit", function (event) {
+    event.preventDefault();
 
-            if (!selected) {
-                document.getElementById("result").textContent = "Оберіть відповідь!";
-                return;
-            }
+    let score = 0;
+    let unanswered = 0;
 
-            answered = true;
+    for (let i = 1; i <= 15; i++) {
+        const selected = form.querySelector(`input[name="q${i}"]:checked`);
 
-            if (Number(selected.value) === questions[currentQuestion].correct) {
-                score++;
-                document.getElementById("result").textContent = "Правильно!";
-            } else {
-                document.getElementById("result").textContent = "Неправильно!";
-            }
-
-            document.getElementById("check-button").style.display = "none";
-
-            setTimeout(() => {
-                currentQuestion++;
-
-                if (currentQuestion < questions.length) {
-                    showQuestion();
-                } else {
-                    showFinalResult();
-                }
-            }, 1200);
+        if (!selected) {
+            unanswered++;
+        } else if (selected.value === answers["q" + i]) {
+            score++;
         }
+    }
 
-        function showFinalResult() {
-            document.getElementById("question-number").textContent = "Тест завершено!";
+    if (unanswered > 0) {
+        result.style.display = "block";
+        result.textContent = "Ти відповів не на всі запитання. Залишилося: " + unanswered;
+        result.scrollIntoView({ behavior: "smooth" });
+        return;
+    }
 
-            document.getElementById("question").textContent =
-                "Твій результат: " + score + "/" + questions.length;
+    let message = "";
 
-            document.getElementById("answers").innerHTML = "";
-            let message = "";
+    if (score >= 13) {
+        message = "Чудовий результат! Ти добре знаєш Python.";
+    } else if (score >= 10) {
+        message = "Гарна робота! Ще трохи практики — і буде ще краще.";
+    } else if (score >= 7) {
+        message = "Непогано! Повтори уроки та спробуй ще раз.";
+    } else {
+        message = "Рекомендуємо повторити курс Python і пройти тест знову.";
+    }
 
-if (score <= 3) {
-    message = "Треба більше практики!";
-} else if (score <= 7) {
-    message = "Непоганий результат!";
-} else if (score <= 10) {
-    message = "Дуже добре!";
-} else {
-    message = "Відмінно!";
-}
+    result.style.display = "block";
+    result.innerHTML =
+        "<h2>Результат тесту</h2>" +
+        "<p>Правильних відповідей: <strong>" + score + " із 15</strong></p>" +
+        "<p>" + message + "</p>" +
+        "<button class='submit-test' onclick='location.reload()'>Пройти ще раз</button>";
 
-document.getElementById("result").textContent = message;
-
-            document.getElementById("progress-bar").style.width = "100%";
-
-            document.getElementById("check-button").style.display = "none";
-            document.getElementById("restart-button").style.display = "inline-block";
-        }
-
-        function restartTest() {
-            currentQuestion = 0;
-            score = 0;
-            showQuestion();
-
-            document.getElementById("restart-button").style.display = "none";
-        }
-
-        showQuestion();
-    </script>
+    result.scrollIntoView({ behavior: "smooth" });
+});
+</script>
 
 </body>
 </html>
