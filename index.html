@@ -4,73 +4,197 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="LessonsCode — платформа для вивчення програмування з нуля.">
     <title>LessonsCode — Навчання програмуванню</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <h1 id="home">Вітаємо на LessonsCode!</h1>
+<header class="header">
+    <div class="navbar">
+        <a href="index.html" class="logo">LessonsCode</a>
 
-    <nav>
-        <a href="#home">Головна</a>
-        <a href="#courses">Курси</a>
-        <a href="#about">Про нас</a>
-        <a href="tasks.html">Практичні завдання</a>
-    </nav>
-
-    <h2 id="courses">Наші курси</h2>
-
-    <div class="courses">
-
-        <div class="course">
-            <h3>Python</h3>
-            <p>Вивчай основи програмування.</p>
-            <a href="python.html">Почати навчання</a>
-        </div>
-
-        <div class="course">
-            <h3>HTML</h3>
-            <p>Навчися створювати вебсторінки.</p>
-            <a href="html.html">Почати навчання</a>
-        </div>
-
-        <div class="course">
-            <h3>CSS</h3>
-            <p>Навчися оформлювати вебсайти.</p>
-            <a href="css.html">Почати навчання</a>
-        </div>
-
-        <div class="course">
-            <h3>JavaScript</h3>
-            <p>Додавай інтерактивність на сайти.</p>
-            <a href="javascript.html">Почати навчання</a>
-        </div>
-
+        <nav>
+            <a href="#home">Головна</a>
+            <a href="#courses">Курси</a>
+            <a href="#about">Про нас</a>
+            <a href="tasks.html">Завдання</a>
+            <a href="login.html">Акаунт</a>
+            <a href="lessons-plus.html" class="plus-link">⭐ Lessons+</a>
+        </nav>
     </div>
+</header>
 
-    <section id="about">
-        <h2>Про LessonsCode</h2>
+<main>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <span class="hero-label">ПЛАТФОРМА ДЛЯ ПОЧАТКІВЦІВ</span>
+
+        <h1>Навчайся програмувати разом з LessonsCode!</h1>
 
         <p>
-            LessonsCode — це навчальний сайт для тих,
-            хто хоче навчитися програмувати.
+            Почни свій шлях у програмуванні вже сьогодні.
+            Вивчай Python, HTML, CSS та JavaScript
+            за допомогою простих уроків і практичних завдань.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="#courses" class="btn">Обрати курс</a>
+            <a href="tasks.html" class="btn btn-light">Практичні завдання</a>
+        </div>
+    </div>
+</section>
+
+<section class="courses-section" id="courses">
+    <div class="container">
+
+        <h2 class="section-title">Наші курси</h2>
+
+        <p class="section-description">
+            Обери напрямок і почни навчатися з нуля.
+        </p>
+
+        <div class="courses-grid">
+
+            <article class="course-card">
+                <div class="course-icon">🐍</div>
+                <h3>Python</h3>
+                <p>
+                    Вивчай одну з найпопулярніших мов програмування.
+                    Створюй програми, ігри та корисні проєкти.
+                </p>
+                <a href="python.html" class="btn">Відкрити курс</a>
+            </article>
+
+            <article class="course-card">
+                <div class="course-icon">🌐</div>
+                <h3>HTML</h3>
+                <p>
+                    Навчися створювати структуру вебсторінок
+                    та власні сайти.
+                </p>
+                <a href="html.html" class="btn">Відкрити курс</a>
+            </article>
+
+            <article class="course-card">
+                <div class="course-icon">🎨</div>
+                <h3>CSS</h3>
+                <p>
+                    Оформлюй сайти, змінюй кольори,
+                    розміри та створюй красивий дизайн.
+                </p>
+                <a href="css.html" class="btn">Відкрити курс</a>
+            </article>
+
+            <article class="course-card">
+                <div class="course-icon">⚡</div>
+                <h3>JavaScript</h3>
+                <p>
+                    Додавай інтерактивність на сайти
+                    та створюй цікаві вебпроєкти.
+                </p>
+                <a href="javascript.html" class="btn">Відкрити курс</a>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+<section class="how-section">
+    <div class="container">
+
+        <h2 class="section-title">Як почати навчання?</h2>
+
+        <div class="steps-grid">
+
+            <div class="step-card">
+                <span>01</span>
+                <h3>Обери курс</h3>
+                <p>Вибери мову програмування, яку хочеш вивчати.</p>
+            </div>
+
+            <div class="step-card">
+                <span>02</span>
+                <h3>Вивчай уроки</h3>
+                <p>Читайте пояснення та знайомся з прикладами коду.</p>
+            </div>
+
+            <div class="step-card">
+                <span>03</span>
+                <h3>Практикуйся</h3>
+                <p>Виконуй завдання та перевіряй свої знання.</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="practice-section">
+    <div class="container practice-content">
+        <div>
+            <h2>Практика — шлях до успіху!</h2>
+            <p>
+                Перевір свої знання за допомогою практичних завдань.
+                Навчайся на прикладах і розвивай навички програмування.
+            </p>
+            <a href="tasks.html" class="btn">Перейти до завдань</a>
+        </div>
+        <div class="practice-icon">💻</div>
+    </div>
+</section>
+
+<section class="plus-section">
+    <div class="container plus-content">
+        <h2>⭐ Lessons+</h2>
+        <p>
+            Відкрий більше можливостей для навчання!
+            Додаткові уроки, завдання та матеріали
+            для тих, хто хоче розвиватися далі.
+        </p>
+        <a href="lessons-plus.html" class="btn">Дізнатися більше</a>
+    </div>
+</section>
+
+<section class="about-section" id="about">
+    <div class="container">
+        <h2 class="section-title">Про LessonsCode</h2>
+
+        <p>
+            LessonsCode — це навчальна платформа,
+            створена для людей, які хочуть навчитися програмувати
+            з самого початку.
         </p>
 
         <p>
-            Наш сайт допомагає вивчати Python, HTML, CSS та JavaScript
-            за допомогою простих уроків і тестів.
+            Ми прагнемо зробити навчання зрозумілим,
+            доступним та цікавим.
         </p>
-    </section>
+    </div>
+</section>
 
-    <footer>
-        <h3>LessonsCode</h3>
-        <p>Навчайся програмувати разом з нами!</p>
-        <p>© 2026 LessonsCode. Усі права захищені.</p>
-    </footer>
+</main>
 
-    <button id="top-button" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
-        ↑
-    </button>
+<footer class="footer">
+    <div class="container">
+        <h2>LessonsCode</h2>
+        <p>Навчайся. Практикуйся. Створюй!</p>
+
+        <div class="footer-links">
+            <a href="index.html">Головна</a>
+            <a href="tasks.html">Завдання</a>
+            <a href="login.html">Акаунт</a>
+        </div>
+
+        <p class="copyright">
+            © 2026 LessonsCode. Усі права захищені.
+        </p>
+    </div>
+</footer>
+
+<button id="top-button" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+    ↑
+</button>
 
 </body>
 </html>
