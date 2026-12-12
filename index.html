@@ -6,14 +6,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="LessonsCode — навчальна платформа для вивчення Python, HTML, CSS та JavaScript з нуля.">
     <meta name="theme-color" content="#080d1c">
+
     <title>LessonsCode — Навчайся програмувати</title>
+
     <link rel="stylesheet" href="style.css">
 
     <style>
         :root {
             --bg: #080d1c;
             --panel: #111a30;
-            --panel-light: #172440;
             --text: #f4f7ff;
             --muted: #a5b1ca;
             --blue: #6485ff;
@@ -281,6 +282,12 @@
             background: var(--panel);
             border: 1px solid var(--border);
             border-radius: 18px;
+            transition: .25s;
+        }
+
+        .step-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(125,145,255,.4);
         }
 
         .step-card span {
@@ -358,9 +365,19 @@
         }
 
         .about-section p {
-            max-width: 720px;
-            margin: 15px auto;
+            max-width: 800px;
+            margin: 18px auto;
             color: var(--muted);
+            font-size: 16px;
+            line-height: 1.9;
+        }
+
+        .about-heading {
+            margin-top: 75px;
+        }
+
+        .about-ending {
+            margin-top: 65px;
         }
 
         .footer {
@@ -491,6 +508,7 @@
 
 <main>
 
+    <!-- ГОЛОВНИЙ ЕКРАН -->
     <section class="hero" id="home">
         <div class="hero-content">
             <span class="hero-label">ТВОЯ ПЛАТФОРМА ДЛЯ НАВЧАННЯ</span>
@@ -512,6 +530,7 @@
         </div>
     </section>
 
+    <!-- КУРСИ -->
     <section class="courses-section" id="courses">
         <div class="container">
             <h2 class="section-title">Обери свій напрямок</h2>
@@ -567,6 +586,7 @@
         </div>
     </section>
 
+    <!-- ЯК ПОЧАТИ -->
     <section class="how-section">
         <div class="container">
             <h2 class="section-title">Як проходить навчання?</h2>
@@ -599,17 +619,22 @@
         </div>
     </section>
 
+    <!-- ПРАКТИКА -->
     <section class="practice-section">
         <div class="container">
             <div class="practice-content">
                 <div>
                     <h2>Теорія — це лише початок.</h2>
+
                     <p>
                         Справжні навички з'являються під час практики.
                         Перевір свої знання та виконуй завдання
                         з програмування.
                     </p>
-                    <a href="tasks.html" class="btn">Перейти до завдань →</a>
+
+                    <a href="tasks.html" class="btn">
+                        Перейти до завдань →
+                    </a>
                 </div>
 
                 <div class="practice-icon">💻</div>
@@ -617,6 +642,7 @@
         </div>
     </section>
 
+    <!-- LESSONS PLUS -->
     <section class="plus-section">
         <div class="plus-content">
             <h2>⭐ Lessons+</h2>
@@ -632,28 +658,152 @@
         </div>
     </section>
 
+    <!-- ПРО НАС -->
     <section class="about-section" id="about">
         <div class="container">
-            <h2 class="section-title">Про LessonsCode</h2>
+
+            <span class="hero-label">ПРО НАШУ ПЛАТФОРМУ</span>
+
+            <h2 class="section-title" style="margin-top: 25px;">
+                Більше, ніж просто уроки програмування
+            </h2>
 
             <p>
-                LessonsCode — навчальна платформа для тих,
-                хто хоче познайомитися з програмуванням
-                та навчитися створювати власні цифрові проєкти.
+                LessonsCode — це сучасна освітня платформа,
+                створена для людей, які хочуть відкрити для себе
+                світ програмування та навчитися створювати
+                власні цифрові продукти.
             </p>
 
             <p>
-                Наша мета — зробити навчання зрозумілим,
-                доступним і послідовним.
+                Ми прагнемо зробити навчання доступним кожному.
+                Саме тому наші матеріали побудовані послідовно:
+                від найпростіших понять до складніших практичних завдань.
             </p>
+
+            <p>
+                На платформі можна знайомитися з різними мовами
+                програмування, вивчати принципи роботи сайтів,
+                розбирати приклади коду та перевіряти власні знання.
+            </p>
+
+            <div class="steps-grid">
+
+                <div class="step-card">
+                    <span>01</span>
+                    <h3>Навчання з нуля</h3>
+                    <p>
+                        Не потрібно мати попередній досвід.
+                        Починай із базових понять і поступово
+                        переходь до складніших тем.
+                    </p>
+                </div>
+
+                <div class="step-card">
+                    <span>02</span>
+                    <h3>Практичний підхід</h3>
+                    <p>
+                        Закріплюй теорію за допомогою завдань,
+                        тестів та власних проєктів.
+                        Навчайся не лише читати код, а й писати його.
+                    </p>
+                </div>
+
+                <div class="step-card">
+                    <span>03</span>
+                    <h3>Різні напрямки</h3>
+                    <p>
+                        Вивчай Python, HTML, CSS та JavaScript.
+                        Обирай напрямок відповідно до своїх
+                        інтересів і цілей.
+                    </p>
+                </div>
+
+            </div>
+
+            <h2 class="section-title about-heading">
+                Наша місія
+            </h2>
+
+            <p>
+                Ми хочемо, щоб програмування перестало здаватися
+                складним і недоступним. Кожна людина повинна мати
+                можливість навчатися у власному темпі,
+                експериментувати та розвивати свої здібності.
+            </p>
+
+            <p>
+                Наша мета — створити простір, у якому початківець
+                може зробити перші кроки, а той, хто вже має досвід,
+                зможе продовжувати розвиватися.
+            </p>
+
+            <p>
+                LessonsCode постійно розвивається.
+                Ми плануємо додавати нові уроки, практичні завдання,
+                навчальні проєкти та додаткові можливості.
+            </p>
+
+            <h2 class="section-title about-heading">
+                Наші цінності
+            </h2>
+
+            <div class="steps-grid">
+
+                <div class="step-card">
+                    <span>✦</span>
+                    <h3>Доступність</h3>
+                    <p>
+                        Зрозумілі пояснення та навчальні матеріали
+                        для початківців.
+                    </p>
+                </div>
+
+                <div class="step-card">
+                    <span>✦</span>
+                    <h3>Розвиток</h3>
+                    <p>
+                        Постійне вдосконалення знань,
+                        навичок та власних ідей.
+                    </p>
+                </div>
+
+                <div class="step-card">
+                    <span>✦</span>
+                    <h3>Творчість</h3>
+                    <p>
+                        Можливість перетворювати власні ідеї
+                        на реальні цифрові проєкти.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="about-ending">
+                <h2 class="section-title">
+                    Твоє навчання починається тут
+                </h2>
+
+                <p>
+                    Обирай курс, відкривай нові можливості
+                    та створюй своє майбутнє разом із LessonsCode!
+                </p>
+
+                <a href="#courses" class="btn">
+                    Переглянути курси →
+                </a>
+            </div>
+
         </div>
     </section>
 
 </main>
 
+<!-- FOOTER -->
 <footer class="footer">
     <div class="container">
         <h2>LessonsCode</h2>
+
         <p>Навчайся. Практикуйся. Створюй.</p>
 
         <div class="footer-links">
@@ -669,7 +819,8 @@
     </div>
 </footer>
 
-<button id="top-button"
+<button
+    id="top-button"
     onclick="window.scrollTo({top: 0, behavior: 'smooth'})"
     aria-label="Повернутися нагору">
     ↑
