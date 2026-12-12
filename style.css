@@ -762,3 +762,7 @@ select {
         animation: none !important;
     }
 }
+
+body {
+    background: red !important;
+}
