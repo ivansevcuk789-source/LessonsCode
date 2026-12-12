@@ -4,332 +4,302 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Практичні завдання з Python, HTML, CSS та JavaScript на LessonsCode.">
+    <meta name="theme-color" content="#10152b">
+
     <title>Практичні завдання — LessonsCode</title>
+
     <link rel="stylesheet" href="style.css">
 
     <style>
-        .tasks-container {
-            max-width: 1000px;
-            margin: 40px auto;
-            padding: 20px;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #f4f6fc;
+            color: #202944;
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+        }
+
+        header {
+            background: #10152b;
+            color: white;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            color: white;
+            font-size: 25px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        nav {
+            display: flex;
+            gap: 22px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: #dce2ff;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        nav a:hover {
+            color: #9c8cff;
+        }
+
+        .hero {
+            padding: 75px 20px;
+            text-align: center;
+            color: white;
+            background: linear-gradient(120deg, #18264d, #5742a8);
+        }
+
+        .hero h1 {
+            font-size: clamp(32px, 5vw, 48px);
+            margin: 0 0 15px;
+        }
+
+        .hero p {
+            max-width: 650px;
+            margin: auto;
+            color: #e1e5ff;
+            font-size: 17px;
+        }
+
+        .container {
+            width: min(1100px, 90%);
+            margin: 55px auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+
+        .section-description {
+            text-align: center;
+            color: #68738d;
+            margin-bottom: 35px;
+        }
+
+        .tasks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 22px;
         }
 
         .task-card {
             background: white;
-            padding: 24px;
-            margin-bottom: 20px;
-            border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0,0,0,.06);
+            padding: 25px;
+            border-radius: 18px;
+            box-shadow: 0 8px 28px rgba(30, 40, 80, 0.07);
+            border: 1px solid #e9ecf5;
+            transition: 0.25s;
         }
 
-        .task-card h2 {
-            color: #2563eb;
-            margin-bottom: 12px;
+        .task-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 14px 35px rgba(55, 60, 120, 0.13);
+        }
+
+        .task-icon {
+            font-size: 35px;
+            margin-bottom: 10px;
+        }
+
+        .task-card h3 {
+            margin: 5px 0 12px;
+            font-size: 22px;
         }
 
         .task-card p {
-            line-height: 1.7;
-            margin: 8px 0;
+            color: #68738d;
+            min-height: 75px;
         }
 
-        .task-card pre {
-            background: #172033;
-            color: #e5e7eb;
-            padding: 15px;
-            border-radius: 8px;
-            overflow-x: auto;
-        }
-
-        .answer {
-            width: 100%;
-            min-height: 110px;
-            margin-top: 12px;
-            padding: 12px;
-            border: 1px solid #cbd5e1;
-            border-radius: 8px;
-            font: inherit;
-            resize: vertical;
-        }
-
-        .check-button {
-            margin-top: 12px;
-            padding: 10px 20px;
-            border: none;
-            border-radius: 8px;
-            background: #2563eb;
-            color: white;
-            cursor: pointer;
-            font-size: 15px;
-        }
-
-        .check-button:hover {
-            background: #1d4ed8;
-        }
-
-        .feedback {
-            margin-top: 10px;
+        .level {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            background: #eeeaff;
+            color: #6548c5;
+            font-size: 13px;
             font-weight: bold;
+            margin-bottom: 12px;
         }
 
-        .task-note {
-            background: #eff6ff;
-            padding: 18px;
+        .task-button {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 11px 18px;
             border-radius: 10px;
-            margin-bottom: 25px;
+            background: linear-gradient(120deg, #5267e8, #8254d6);
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .task-button:hover {
+            transform: translateY(-2px);
+            opacity: 0.9;
+        }
+
+        .test-section {
+            margin-top: 55px;
+            padding: 40px 25px;
+            border-radius: 20px;
+            text-align: center;
+            background: linear-gradient(120deg, #17234b, #493b91);
+            color: white;
+        }
+
+        .test-section p {
+            color: #e0e4ff;
+        }
+
+        .test-section .task-button {
+            background: white;
+            color: #5145b5;
+        }
+
+        footer {
+            margin-top: 60px;
+            padding: 25px;
+            background: #10152b;
+            color: #bfc7e8;
+            text-align: center;
+        }
+
+        @media (max-width: 650px) {
+            header {
+                justify-content: center;
+            }
+
+            nav {
+                justify-content: center;
+                gap: 14px;
+            }
+
+            .hero {
+                padding: 55px 18px;
+            }
+
+            .container {
+                margin: 35px auto;
+            }
         }
     </style>
 </head>
+
 <body>
 
-<header class="header">
-    <div class="navbar">
+    <header>
         <a href="index.html" class="logo">LessonsCode</a>
+
         <nav>
             <a href="index.html">Головна</a>
             <a href="index.html#courses">Курси</a>
             <a href="index.html#about">Про нас</a>
             <a href="tasks.html">Завдання</a>
             <a href="login.html">Акаунт</a>
-            <a href="lessons-plus.html">⭐ Lessons+</a>
+            <a href="lessons-plus.html">Lessons+</a>
         </nav>
-    </div>
-</header>
+    </header>
 
-<section class="hero">
-    <div class="hero-content">
+    <section class="hero">
         <h1>Практичні завдання</h1>
-        <p>Перевір свої знання та навчися програмувати на практиці!</p>
-    </div>
-</section>
-
-<main class="tasks-container">
-
-    <h2 class="section-title">Завдання з програмування</h2>
-    <p class="section-description">Виконуй завдання та записуй свої відповіді.</p>
-
-    <div class="task-note">
-        <h3>Як працювати із завданнями?</h3>
-        <p>Прочитай умову, напиши свій код у полі відповіді та натисни «Перевірити».</p>
-        <p>Перевірка поки що допомагає оцінити, чи заповнив ти відповідь. Вона не запускає твій код.</p>
-    </div>
-
-    <h2>🐍 Python</h2>
-
-    <div class="task-card">
-        <h2>Завдання 1. Привітання</h2>
-        <p>Напиши програму, яка виводить текст «Привіт, світе!».</p>
-        <pre><code>print("Привіт, світе!")</code></pre>
-        <textarea class="answer" placeholder="Напиши свій код тут..."></textarea>
-        <button class="check-button" onclick="checkTask(this, 'print')">Перевірити</button>
-        <p class="feedback"></p>
-    </div>
-
-    <div class="task-card">
-        <h2>Завдання 2. Змінні</h2>
-        <p>Створи змінну name та запиши в неї своє ім'я.</p>
-        <textarea class="answer" placeholder="Напиши свій код тут..."></textarea>
-        <button class="check-button" onclick="checkTask(this, 'name')">Перевірити</button>
-        <p class="feedback"></p>
-    </div>
-
-    <div class="task-card">
-        <h2>Завдання 3. Математика</h2>
-        <p>Створи дві змінні a і b. Виведи їхню суму.</p>
-        <textarea class="answer" placeholder="Напиши свій код тут..."></textarea>
-        <button class="check-button" onclick="checkTask(this, 'sum')">Перевірити</button>
-        <p class="feedback"></p>
-    </div>
-
-    <div class="task-card">
-        <h2>Завдання 4. Умова</h2>
-        <p>Напиши умову if, яка перевіряє, чи число більше за 10.</p>
-        <textarea class="answer" placeholder="Напиши свій код тут..."></textarea>
-        <button class="check-button" onclick="checkTask(this, 'if')">Перевірити</button>
-        <p class="feedback"></p>
-    </div>
-
-    <div class="task-card">
-        <h2>Завдання 5. Цикл</h2>
-        <p>Використай цикл for, щоб вивести числа від 1 до 5.</p>
-        <textarea class="answer" placeholder="Напиши свій код тут..."></textarea>
-        <button class="check-button" onclick="checkTask(this, 'for')">Перевірити</button>
-        <p class="feedback"></p>
-    </div>
-
-    <h2>🌐 HTML</h2>
-
-    <div class="task-card">
-        <h2>Завдання 6. Заголовок</h2>
-        <p>Створи заголовок першого рівня з текстом «Мій сайт».</p>
-        <textarea class="answer" placeholder="Напиши HTML-код тут..."></textarea>
-        <button class="check-button" onclick="checkTask(this, 'h1')">Перевірити</button>
-        <p class="feedback"></p>
-    </div>
-
-    <div class="task-card">
-        <h2>Завдання 7. Абзац</h2>
-        <p>Створи абзац із текстом «Я вивчаю HTML».</p>
-        <textarea class="answer" placeholder="Напиши HTML-код тут..."></textarea>
-        <button class="check-button" onclick="checkTask(this, 'p')">Перевірити</button>
-        <p class="feedback"></p>
-    </div>
-
-    <div class="task-card">
-        <h2>Завдання 8. Посилання</h2>
-        <p>Створи посилання на сайт Google.</p>
-        <textarea class="answer" placeholder="Напиши HTML-код тут..."></textarea>
-        <button class="check-button" onclick="checkTask(this, 'a')">Перевірити</button>
-        <p class="feedback"></p>
-    </div>
-
-    <h2>🎨 CSS</h2>
-
-    <div class="task-card">
-        <h2>Завдання 9. Колір тексту</h2>
-        <p>Напиши CSS-правило, яке робить текст заголовка синім.</p>
-        <textarea class="answer" placeholder="Напиши CSS-код тут..."></textarea>
-        <button class="check-button" onclick="checkTask(this, 'color')">Перевірити</button>
-        <p class="feedback"></p>
-    </div>
-
-    <div class="task-card">
-        <h2>Завдання 10. Фон</h2>
-        <p>Зроби фон сторінки світло-блакитним за допомогою CSS.</p>
-        <textarea class="answer" placeholder="Напиши CSS-код тут..."></textarea>
-        <button class="check-button" onclick="checkTask(this, 'background')">Перевірити</button>
-        <p class="feedback"></p>
-    </div>
-
-    <h2>⚡ JavaScript</h2>
-
-    <div class="task-card">
-        <h2>Завдання 11. Повідомлення</h2>
-        <p>Виведи в консоль повідомлення «Привіт!».</p>
-        <textarea class="answer" placeholder="Напиши JavaScript-код тут..."></textarea>
-        <button class="check-button" onclick="checkTask(this, 'console')">Перевірити</button>
-        <p class="feedback"></p>
-    </div>
-
-    <div class="task-card">
-        <h2>Завдання 12. Змінні</h2>
-        <p>Створи змінну age та запиши в неї число 13.</p>
-        <textarea class="answer" placeholder="Напиши JavaScript-код тут..."></textarea>
-        <button class="check-button" onclick="checkTask(this, 'let')">Перевірити</button>
-        <p class="feedback"></p>
-    </div>
-
-    <div class="task-card">
-        <h2>Завдання 13. Функція</h2>
-        <p>Створи функцію з назвою greet, яка виводить привітання.</p>
-        <textarea class="answer" placeholder="Напиши JavaScript-код тут..."></textarea>
-        <button class="check-button" onclick="checkTask(this, 'function')">Перевірити</button>
-        <p class="feedback"></p>
-    </div>
-
-    <div class="task-card">
-        <h2>Завдання 14. Масив</h2>
-        <p>Створи масив із трьох улюблених кольорів.</p>
-        <textarea class="answer" placeholder="Напиши JavaScript-код тут..."></textarea>
-        <button class="check-button" onclick="checkTask(this, 'array')">Перевірити</button>
-        <p class="feedback"></p>
-    </div>
-
-    <div class="task-card">
-        <h2>Завдання 15. Умова</h2>
-        <p>Створи умову, яка перевіряє, чи число дорівнює 10.</p>
-        <textarea class="answer" placeholder="Напиши JavaScript-код тут..."></textarea>
-        <button class="check-button" onclick="checkTask(this, 'condition')">Перевірити</button>
-        <p class="feedback"></p>
-    </div>
-
-    <section class="task-card">
-        <h2>⭐ Хочеш більше завдань?</h2>
-        <p>У Lessons+ планується розширена бібліотека уроків і практичних завдань.</p>
-        <a href="lessons-plus.html" class="btn">Дізнатися про Lessons+</a>
+        <p>
+            Перевір свої знання на практиці!
+            Виконуй завдання, розвивай навички та навчайся програмувати крок за кроком.
+        </p>
     </section>
 
-</main>
+    <main class="container">
 
-<footer class="footer">
-    <div class="container">
-        <h2>LessonsCode</h2>
-        <p>Навчайся. Практикуйся. Створюй!</p>
-        <p>© 2026 LessonsCode. Усі права захищені.</p>
-    </div>
-</footer>
+        <h2 class="section-title">Обери напрям навчання</h2>
 
-<script>
-function checkTask(button, type) {
-    const card = button.closest(".task-card");
-    const answer = card.querySelector(".answer").value.trim();
-    const feedback = card.querySelector(".feedback");
+        <p class="section-description">
+            Почни з простих завдань і поступово переходь до складніших.
+        </p>
 
-    if (answer.length === 0) {
-        feedback.textContent = "Спочатку напиши свою відповідь.";
-        feedback.style.color = "#dc2626";
-        return;
-    }
+        <div class="tasks-grid">
 
-    const code = answer.toLowerCase();
-    let correct = false;
+            <article class="task-card">
+                <div class="task-icon">🐍</div>
+                <span class="level">Початковий рівень</span>
+                <h3>Python</h3>
+                <p>
+                    Створи програму, яка запитує ім'я користувача
+                    та вітає його за допомогою print().
+                </p>
+                <a href="python.html" class="task-button">Вивчати Python</a>
+            </article>
 
-    switch (type) {
-        case "print":
-            correct = code.includes("print") && code.includes("привіт");
-            break;
-        case "name":
-            correct = code.includes("name") && code.includes("=");
-            break;
-        case "sum":
-            correct = code.includes("a") && code.includes("b") && code.includes("+");
-            break;
-        case "if":
-            correct = code.includes("if") && code.includes(">");
-            break;
-        case "for":
-            correct = code.includes("for") && code.includes("range");
-            break;
-        case "h1":
-            correct = code.includes("<h1") && code.includes("мiй сайт");
-            break;
-        case "p":
-            correct = code.includes("<p") && code.includes("я вивчаю html");
-            break;
-        case "a":
-            correct = code.includes("<a") && code.includes("google");
-            break;
-        case "color":
-            correct = code.includes("color") && code.includes("blue");
-            break;
-        case "background":
-            correct = code.includes("background") && (code.includes("lightblue") || code.includes("#add8e6"));
-            break;
-        case "console":
-            correct = code.includes("console.log") && code.includes("привіт");
-            break;
-        case "let":
-            correct = (code.includes("let") || code.includes("const")) && code.includes("age") && code.includes("13");
-            break;
-        case "function":
-            correct = code.includes("function") && code.includes("greet");
-            break;
-        case "array":
-            correct = code.includes("[") && code.includes("]");
-            break;
-        case "condition":
-            correct = code.includes("if") && code.includes("=== 10");
-            break;
-    }
+            <article class="task-card">
+                <div class="task-icon">🌐</div>
+                <span class="level">Початковий рівень</span>
+                <h3>HTML</h3>
+                <p>
+                    Створи просту вебсторінку із заголовком
+                    «Мій сайт» та абзацом тексту.
+                </p>
+                <a href="html.html" class="task-button">Вивчати HTML</a>
+            </article>
 
-    if (correct) {
-        feedback.textContent = "Відповідь схожа на правильну! Молодець!";
-        feedback.style.color = "#16a34a";
-    } else {
-        feedback.textContent = "Спробуй ще раз. Перевір, чи всі потрібні команди є у відповіді.";
-        feedback.style.color = "#dc2626";
-    }
-}
-</script>
+            <article class="task-card">
+                <div class="task-icon">🎨</div>
+                <span class="level">Початковий рівень</span>
+                <h3>CSS</h3>
+                <p>
+                    Зміни колір заголовка на синій,
+                    додай фон та налаштуй розмір тексту.
+                </p>
+                <a href="css.html" class="task-button">Вивчати CSS</a>
+            </article>
+
+            <article class="task-card">
+                <div class="task-icon">⚡</div>
+                <span class="level">Початковий рівень</span>
+                <h3>JavaScript</h3>
+                <p>
+                    Створи повідомлення за допомогою alert()
+                    та спробуй додати кнопку на сторінку.
+                </p>
+                <a href="javascript.html" class="task-button">Вивчати JavaScript</a>
+            </article>
+
+        </div>
+
+        <section class="test-section">
+            <h2>Готовий перевірити свої знання?</h2>
+            <p>
+                Пройди тест з Python та перевір,
+                наскільки добре ти засвоїв матеріал.
+            </p>
+            <a href="test-python.html" class="task-button">
+                Почати тест
+            </a>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 LessonsCode. Навчайся програмувати!</p>
+    </footer>
 
 </body>
 </html>
