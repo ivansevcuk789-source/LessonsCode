@@ -4,274 +4,462 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Курс JavaScript — LessonsCode</title>
+    <meta name="description" content="20 уроків JavaScript для початківців на LessonsCode.">
+    <meta name="theme-color" content="#10152b">
+    <title>Уроки JavaScript — LessonsCode</title>
     <link rel="stylesheet" href="style.css">
+
     <style>
-        .lessons-container {
-            max-width: 950px;
-            margin: 40px auto;
-            padding: 20px;
+        * { box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            margin: 0;
+            background: #f4f6fc;
+            color: #202944;
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
         }
-        .lesson {
-            background: white;
-            padding: 25px;
-            margin-bottom: 22px;
-            border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0,0,0,.06);
+
+        header {
+            background: #10152b;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
         }
-        .lesson h2 { color: #2563eb; margin-bottom: 12px; }
-        .lesson p { margin: 10px 0; line-height: 1.7; }
-        .lesson pre {
-            background: #172033;
-            color: #e5e7eb;
-            padding: 18px;
-            border-radius: 8px;
+
+        .logo {
+            color: white;
+            font-size: 25px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        header nav {
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        header nav a {
+            color: #dce2ff;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        header nav a:hover { color: #a99aff; }
+
+        .hero {
+            padding: 45px 20px;
+            text-align: center;
+            color: white;
+            background: linear-gradient(120deg, #18264d, #5742a8);
+        }
+
+        .hero h1 {
+            margin: 0 0 10px;
+            font-size: 38px;
+        }
+
+        .hero p { color: #e1e5ff; }
+
+        .lesson-navigation {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(255,255,255,0.97);
+            padding: 15px 20px;
+            box-shadow: 0 5px 18px rgba(30,40,80,0.09);
+            border-bottom: 1px solid #e5e9f3;
+        }
+
+        .navigation-title {
+            text-align: center;
+            font-weight: bold;
+            margin-bottom: 12px;
+            color: #303b5c;
+        }
+
+        .lesson-menu {
+            display: flex;
+            gap: 9px;
             overflow-x: auto;
-            white-space: pre-wrap;
+            max-width: 1100px;
+            margin: auto;
+            padding: 4px 2px 10px;
+            scrollbar-width: thin;
         }
-        .lesson code { font-family: Consolas, monospace; }
+
+        .lesson-menu a {
+            flex: 0 0 auto;
+            padding: 9px 15px;
+            border-radius: 10px;
+            background: #eef0fa;
+            color: #46516b;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .lesson-menu a:hover {
+            background: #dedaff;
+            color: #5543b5;
+        }
+
+        .lesson-menu a.active {
+            background: linear-gradient(120deg, #5267e8, #8254d6);
+            color: white;
+        }
+
+        .lessons-container {
+            width: min(900px, 90%);
+            margin: 40px auto;
+        }
+
+        .lesson {
+            scroll-margin-top: 150px;
+            background: white;
+            padding: 28px;
+            margin-bottom: 25px;
+            border-radius: 17px;
+            border: 1px solid #e7eaf3;
+            box-shadow: 0 7px 25px rgba(30,40,80,0.06);
+        }
+
+        .lesson h2 {
+            color: #5145b5;
+            margin-top: 0;
+            font-size: 24px;
+        }
+
+        .lesson p { color: #65708a; }
+
+        pre {
+            background: #151b31;
+            color: #dce5ff;
+            padding: 20px;
+            border-radius: 12px;
+            overflow-x: auto;
+            text-align: left;
+            font-size: 15px;
+        }
+
+        .back-link {
+            display: block;
+            width: fit-content;
+            margin: 35px auto 50px;
+            padding: 12px 22px;
+            background: linear-gradient(120deg, #5267e8, #8254d6);
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: bold;
+        }
+
+        footer {
+            background: #10152b;
+            color: #bfc7e8;
+            text-align: center;
+            padding: 22px;
+        }
+
+        @media (max-width: 600px) {
+            header { justify-content: center; }
+            header nav { justify-content: center; gap: 12px; }
+            .hero h1 { font-size: 30px; }
+            .lesson { padding: 20px; }
+            .lesson h2 { font-size: 21px; }
+        }
     </style>
 </head>
+
 <body>
 
-<header class="header">
-    <div class="navbar">
-        <a href="index.html" class="logo">LessonsCode</a>
-        <nav>
-            <a href="index.html">Головна</a>
-            <a href="index.html#courses">Курси</a>
-            <a href="index.html#about">Про нас</a>
-            <a href="tasks.html">Завдання</a>
-            <a href="login.html">Акаунт</a>
-            <a href="lessons-plus.html">⭐ Lessons+</a>
-        </nav>
-    </div>
+<header>
+    <a href="index.html" class="logo">LessonsCode</a>
+    <nav>
+        <a href="index.html">Головна</a>
+        <a href="index.html#courses">Курси</a>
+        <a href="tasks.html">Завдання</a>
+        <a href="login.html">Акаунт</a>
+        <a href="lessons-plus.html">Lessons+</a>
+    </nav>
 </header>
 
 <section class="hero">
-    <div class="hero-content">
-        <h1>Курс JavaScript</h1>
-        <p>Навчися додавати інтерактивність і логіку до своїх сайтів!</p>
-        <a href="#lessons" class="btn btn-light">Почати навчання</a>
-    </div>
+    <h1>Курс JavaScript</h1>
+    <p>20 уроків для вивчення JavaScript з нуля.</p>
 </section>
 
-<main class="lessons-container" id="lessons">
-    <h2 class="section-title">20 уроків JavaScript</h2>
-    <p class="section-description">Вивчай JavaScript крок за кроком — від основ до власних проєктів.</p>
+<div class="lesson-navigation">
+    <div class="navigation-title">Обери потрібний урок</div>
+    <nav class="lesson-menu" id="lesson-menu">
+        <a href="#lesson1">Урок 1</a>
+        <a href="#lesson2">Урок 2</a>
+        <a href="#lesson3">Урок 3</a>
+        <a href="#lesson4">Урок 4</a>
+        <a href="#lesson5">Урок 5</a>
+        <a href="#lesson6">Урок 6</a>
+        <a href="#lesson7">Урок 7</a>
+        <a href="#lesson8">Урок 8</a>
+        <a href="#lesson9">Урок 9</a>
+        <a href="#lesson10">Урок 10</a>
+        <a href="#lesson11">Урок 11</a>
+        <a href="#lesson12">Урок 12</a>
+        <a href="#lesson13">Урок 13</a>
+        <a href="#lesson14">Урок 14</a>
+        <a href="#lesson15">Урок 15</a>
+        <a href="#lesson16">Урок 16</a>
+        <a href="#lesson17">Урок 17</a>
+        <a href="#lesson18">Урок 18</a>
+        <a href="#lesson19">Урок 19</a>
+        <a href="#lesson20">Урок 20</a>
+    </nav>
+</div>
 
-    <article class="lesson">
+<main class="lessons-container">
+
+    <section class="lesson" id="lesson1">
         <h2>Урок 1. Що таке JavaScript?</h2>
-        <p>JavaScript — мова програмування, яка робить сайти інтерактивними.</p>
-        <pre><code>console.log("Привіт, світе!");</code></pre>
-    </article>
+        <p>JavaScript — це мова програмування, яка додає інтерактивність вебсайтам.</p>
+        <pre>console.log("Привіт, JavaScript!");</pre>
+    </section>
 
-    <article class="lesson">
-        <h2>Урок 2. Змінні</h2>
-        <p>Змінні зберігають дані. Для їх створення використовують let і const.</p>
-        <pre><code>let name = "Іван";
+    <section class="lesson" id="lesson2">
+        <h2>Урок 2. Перше повідомлення</h2>
+        <p>Команда alert() показує повідомлення на екрані.</p>
+        <pre>alert("Привіт!");</pre>
+    </section>
+
+    <section class="lesson" id="lesson3">
+        <h2>Урок 3. Змінні</h2>
+        <p>Змінні зберігають інформацію. Для створення змінних використовують let та const.</p>
+        <pre>let name = "Іван";
 const age = 13;
 
 console.log(name);
-console.log(age);</code></pre>
-    </article>
+console.log(age);</pre>
+    </section>
 
-    <article class="lesson">
-        <h2>Урок 3. Типи даних</h2>
-        <p>JavaScript працює з текстом, числами, логічними значеннями та іншими типами даних.</p>
-        <pre><code>let name = "Оля";
-let age = 14;
-let isStudent = true;</code></pre>
-    </article>
+    <section class="lesson" id="lesson4">
+        <h2>Урок 4. Типи даних</h2>
+        <p>Основні типи даних: рядки, числа та логічні значення.</p>
+        <pre>let name = "Оля";
+let age = 15;
+let isStudent = true;</pre>
+    </section>
 
-    <article class="lesson">
-        <h2>Урок 4. Математичні операції</h2>
-        <p>Можна додавати, віднімати, множити та ділити числа.</p>
-        <pre><code>let a = 10;
+    <section class="lesson" id="lesson5">
+        <h2>Урок 5. Математичні операції</h2>
+        <p>JavaScript підтримує додавання, віднімання, множення та ділення.</p>
+        <pre>let a = 10;
 let b = 5;
 
 console.log(a + b);
 console.log(a - b);
 console.log(a * b);
-console.log(a / b);</code></pre>
-    </article>
+console.log(a / b);</pre>
+    </section>
 
-    <article class="lesson">
-        <h2>Урок 5. Умови if та else</h2>
+    <section class="lesson" id="lesson6">
+        <h2>Урок 6. Умови if та else</h2>
         <p>Умови дозволяють виконувати різний код залежно від ситуації.</p>
-        <pre><code>let age = 18;
+        <pre>let age = 18;
 
 if (age >= 18) {
-    console.log("Доступ дозволено");
+    console.log("Повнолітній");
 } else {
-    console.log("Доступ заборонено");
-}</code></pre>
-    </article>
+    console.log("Неповнолітній");
+}</pre>
+    </section>
 
-    <article class="lesson">
-        <h2>Урок 6. Оператори порівняння</h2>
-        <p>Оператори порівнюють значення та повертають true або false.</p>
-        <pre><code>console.log(5 > 3);
+    <section class="lesson" id="lesson7">
+        <h2>Урок 7. Оператори порівняння</h2>
+        <p>Оператори порівняння перевіряють відношення між значеннями.</p>
+        <pre>console.log(5 > 3);
 console.log(5 < 3);
 console.log(5 === 5);
-console.log(5 !== 3);</code></pre>
-    </article>
+console.log(5 !== 3);</pre>
+    </section>
 
-    <article class="lesson">
-        <h2>Урок 7. Логічні оператори</h2>
-        <p>Оператори &&, || та ! допомагають поєднувати умови.</p>
-        <pre><code>let age = 15;
+    <section class="lesson" id="lesson8">
+        <h2>Урок 8. Логічні оператори</h2>
+        <p>Оператори &&, || та ! використовуються для роботи з логічними умовами.</p>
+        <pre>let age = 16;
 let hasTicket = true;
 
-if (age >= 12 && hasTicket) {
-    console.log("Можна увійти");
-}</code></pre>
-    </article>
+if (age >= 16 && hasTicket) {
+    console.log("Умови виконані");
+}</pre>
+    </section>
 
-    <article class="lesson">
-        <h2>Урок 8. Цикл for</h2>
-        <p>Цикл for повторює команди задану кількість разів.</p>
-        <pre><code>for (let i = 1; i <= 5; i++) {
+    <section class="lesson" id="lesson9">
+        <h2>Урок 9. Цикл for</h2>
+        <p>Цикл for повторює блок коду задану кількість разів.</p>
+        <pre>for (let i = 1; i <= 5; i++) {
     console.log(i);
-}</code></pre>
-    </article>
+}</pre>
+    </section>
 
-    <article class="lesson">
-        <h2>Урок 9. Цикл while</h2>
+    <section class="lesson" id="lesson10">
+        <h2>Урок 10. Цикл while</h2>
         <p>Цикл while працює, поки умова залишається істинною.</p>
-        <pre><code>let number = 1;
+        <pre>let i = 1;
 
-while (number <= 5) {
-    console.log(number);
-    number++;
-}</code></pre>
-    </article>
+while (i <= 5) {
+    console.log(i);
+    i++;
+}</pre>
+    </section>
 
-    <article class="lesson">
-        <h2>Урок 10. Функції</h2>
-        <p>Функції дозволяють створювати блоки коду, які можна викликати багато разів.</p>
-        <pre><code>function greet() {
+    <section class="lesson" id="lesson11">
+        <h2>Урок 11. Функції</h2>
+        <p>Функції дозволяють об'єднувати команди та використовувати їх повторно.</p>
+        <pre>function sayHello() {
     console.log("Привіт!");
 }
 
-greet();</code></pre>
-    </article>
+sayHello();</pre>
+    </section>
 
-    <article class="lesson">
-        <h2>Урок 11. Параметри функцій</h2>
-        <p>Параметри дозволяють передавати функціям дані.</p>
-        <pre><code>function greet(name) {
+    <section class="lesson" id="lesson12">
+        <h2>Урок 12. Параметри функцій</h2>
+        <p>Параметри дозволяють передавати функціям різні значення.</p>
+        <pre>function greet(name) {
     console.log("Привіт, " + name);
 }
 
-greet("Оля");</code></pre>
-    </article>
+greet("Іван");</pre>
+    </section>
 
-    <article class="lesson">
-        <h2>Урок 12. Повернення результату</h2>
-        <p>Команда return повертає результат роботи функції.</p>
-        <pre><code>function add(a, b) {
-    return a + b;
-}
-
-let result = add(4, 6);
-console.log(result);</code></pre>
-    </article>
-
-    <article class="lesson">
+    <section class="lesson" id="lesson13">
         <h2>Урок 13. Масиви</h2>
-        <p>Масиви зберігають кілька значень в одній змінній.</p>
-        <pre><code>let fruits = ["Яблуко", "Банан", "Груша"];
+        <p>Масиви зберігають декілька значень в одній змінній.</p>
+        <pre>let fruits = ["Яблуко", "Банан", "Груша"];
 
 console.log(fruits[0]);
-console.log(fruits.length);</code></pre>
-    </article>
+console.log(fruits[1]);</pre>
+    </section>
 
-    <article class="lesson">
+    <section class="lesson" id="lesson14">
         <h2>Урок 14. Об'єкти</h2>
-        <p>Об'єкти зберігають пов'язані дані у вигляді властивостей.</p>
-        <pre><code>let user = {
-    name: "Оля",
-    age: 14
+        <p>Об'єкти зберігають дані у вигляді пар ключ-значення.</p>
+        <pre>let user = {
+    name: "Іван",
+    age: 13
 };
 
-console.log(user.name);
-console.log(user.age);</code></pre>
-    </article>
+console.log(user.name);</pre>
+    </section>
 
-    <article class="lesson">
+    <section class="lesson" id="lesson15">
         <h2>Урок 15. Події</h2>
         <p>Події дозволяють реагувати на дії користувача, наприклад натискання кнопки.</p>
-        <pre><code>button.addEventListener("click", function() {
-    console.log("Кнопку натиснуто!");
-});</code></pre>
-    </article>
+        <pre>button.addEventListener("click", function() {
+    alert("Кнопку натиснуто!");
+});</pre>
+    </section>
 
-    <article class="lesson">
+    <section class="lesson" id="lesson16">
         <h2>Урок 16. Робота з HTML</h2>
         <p>JavaScript може знаходити HTML-елементи та змінювати їхній вміст.</p>
-        <pre><code>let title = document.querySelector("h1");
+        <pre>document.getElementById("title").textContent =
+    "Новий заголовок";</pre>
+    </section>
 
-title.textContent = "Новий заголовок";</code></pre>
-    </article>
+    <section class="lesson" id="lesson17">
+        <h2>Урок 17. Зміна стилів</h2>
+        <p>За допомогою JavaScript можна змінювати CSS-властивості елементів.</p>
+        <pre>const title = document.getElementById("title");
 
-    <article class="lesson">
-        <h2>Урок 17. Створення елементів</h2>
-        <p>JavaScript може створювати нові елементи сторінки.</p>
-        <pre><code>let paragraph = document.createElement("p");
+title.style.color = "blue";
+title.style.fontSize = "30px";</pre>
+    </section>
 
-paragraph.textContent = "Новий текст";
-
-document.body.appendChild(paragraph);</code></pre>
-    </article>
-
-    <article class="lesson">
-        <h2>Урок 18. Класи CSS через JavaScript</h2>
-        <p>За допомогою classList можна додавати та видаляти CSS-класи.</p>
-        <pre><code>let box = document.querySelector(".box");
-
-box.classList.add("active");
-box.classList.remove("active");
-box.classList.toggle("active");</code></pre>
-    </article>
-
-    <article class="lesson">
-        <h2>Урок 19. Стрілкові функції</h2>
-        <p>Стрілкові функції — короткий спосіб запису функцій.</p>
-        <pre><code>const add = (a, b) => {
-    return a + b;
+    <section class="lesson" id="lesson18">
+        <h2>Урок 18. Стрілкові функції</h2>
+        <p>Стрілкові функції — коротший спосіб запису функцій.</p>
+        <pre>const greet = () => {
+    console.log("Привіт!");
 };
 
-console.log(add(3, 7));</code></pre>
-    </article>
-
-    <article class="lesson">
-        <h2>Урок 20. Мініпроєкт — лічильник</h2>
-        <p>Створи простий лічильник, який збільшує число після натискання кнопки.</p>
-        <pre><code>let count = 0;
-
-function increase() {
-    count++;
-    document.querySelector("#number").textContent = count;
-}</code></pre>
-        <p>У HTML для цього прикладу потрібні елемент із id="number" та кнопка з викликом increase().</p>
-    </article>
-
-    <section class="lesson">
-        <h2>Вітаємо із завершенням курсу JavaScript!</h2>
-        <p>Тепер ти знаєш основи JavaScript. Час перевірити знання на практиці.</p>
-        <a href="tasks.html" class="btn">Практичні завдання</a>
-        <a href="index.html" class="btn">На головну</a>
+greet();</pre>
     </section>
+
+    <section class="lesson" id="lesson19">
+        <h2>Урок 19. Таймери</h2>
+        <p>setTimeout() виконує код із затримкою, а setInterval() повторює його через інтервали.</p>
+        <pre>setTimeout(() => {
+    console.log("Минуло 2 секунди");
+}, 2000);</pre>
+    </section>
+
+    <section class="lesson" id="lesson20">
+        <h2>Урок 20. Підсумковий проєкт</h2>
+        <p>Створи просту кнопку, яка змінює текст на сторінці після натискання.</p>
+        <pre>&lt;h1 id="title"&gt;Привіт!&lt;/h1&gt;
+&lt;button id="button"&gt;Натисни мене&lt;/button&gt;
+
+&lt;script&gt;
+document.getElementById("button").addEventListener("click", function() {
+    document.getElementById("title").textContent = "Вітаю!";
+});
+&lt;/script&gt;</pre>
+    </section>
+
 </main>
 
-<footer class="footer">
-    <div class="container">
-        <h2>LessonsCode</h2>
-        <p>Навчайся. Практикуйся. Створюй!</p>
-        <p>© 2026 LessonsCode. Усі права захищені.</p>
-    </div>
+<a href="index.html" class="back-link">← Повернутися на головну</a>
+
+<footer>
+    <p>© 2026 LessonsCode. Навчайся програмувати!</p>
 </footer>
+
+<script>
+    const lessonLinks = document.querySelectorAll(".lesson-menu a");
+    const lessons = document.querySelectorAll(".lesson");
+
+    function setActiveLesson(id) {
+        lessonLinks.forEach(link => {
+            link.classList.toggle(
+                "active",
+                link.getAttribute("href") === "#" + id
+            );
+        });
+    }
+
+    lessonLinks.forEach(link => {
+        link.addEventListener("click", function() {
+            setActiveLesson(this.getAttribute("href").substring(1));
+        });
+    });
+
+    const observer = new IntersectionObserver(entries => {
+        const visibleLessons = entries
+            .filter(entry => entry.isIntersecting)
+            .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+
+        if (visibleLessons.length > 0) {
+            setActiveLesson(visibleLessons[0].target.id);
+        }
+    }, {
+        rootMargin: "-150px 0px -55% 0px",
+        threshold: [0, 0.2, 0.5, 0.8]
+    });
+
+    lessons.forEach(lesson => observer.observe(lesson));
+
+    if (window.location.hash) {
+        setActiveLesson(window.location.hash.substring(1));
+    } else {
+        setActiveLesson("lesson1");
+    }
+</script>
 
 </body>
 </html>
