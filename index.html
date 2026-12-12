@@ -4,15 +4,479 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="LessonsCode — платформа для вивчення програмування з нуля.">
-    <title>LessonsCode — Навчання програмуванню</title>
+    <meta name="description" content="LessonsCode — навчальна платформа для вивчення Python, HTML, CSS та JavaScript з нуля.">
+    <meta name="theme-color" content="#080d1c">
+    <title>LessonsCode — Навчайся програмувати</title>
     <link rel="stylesheet" href="style.css">
+
+    <style>
+        :root {
+            --bg: #080d1c;
+            --panel: #111a30;
+            --panel-light: #172440;
+            --text: #f4f7ff;
+            --muted: #a5b1ca;
+            --blue: #6485ff;
+            --purple: #9b6cff;
+            --border: rgba(255,255,255,.09);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font-family: Inter, Arial, sans-serif;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(8,13,28,.88);
+            backdrop-filter: blur(18px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .navbar {
+            max-width: 1250px;
+            min-height: 76px;
+            margin: auto;
+            padding: 12px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo {
+            color: white;
+            font-size: 25px;
+            font-weight: 900;
+            letter-spacing: -1px;
+        }
+
+        .logo span {
+            color: var(--blue);
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: #c1cbe0;
+            font-size: 14px;
+            font-weight: 600;
+            transition: .2s;
+        }
+
+        nav a:hover {
+            color: white;
+        }
+
+        nav .plus-link {
+            color: #ffd36b;
+        }
+
+        .hero {
+            position: relative;
+            overflow: hidden;
+            min-height: 620px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 100px 25px;
+            text-align: center;
+            background:
+                radial-gradient(ellipse at 20% 20%, rgba(80,100,255,.23), transparent 45%),
+                radial-gradient(ellipse at 80% 70%, rgba(153,85,255,.20), transparent 45%),
+                #080d1c;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+        }
+
+        .hero-label {
+            display: inline-block;
+            padding: 9px 17px;
+            border: 1px solid rgba(133,155,255,.3);
+            border-radius: 30px;
+            background: rgba(100,133,255,.10);
+            color: #b9c7ff;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        .hero h1 {
+            margin: 25px 0;
+            font-size: clamp(42px, 7vw, 76px);
+            line-height: 1.08;
+            letter-spacing: -3px;
+            font-weight: 900;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(90deg, #6f95ff, #b58aff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero p {
+            max-width: 690px;
+            margin: 0 auto 35px;
+            color: var(--muted);
+            font-size: 18px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .btn {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            padding: 14px 25px;
+            border-radius: 12px;
+            background: linear-gradient(110deg, #547aff, #8b63f5);
+            color: white;
+            font-weight: 800;
+            transition: .25s;
+            border: 1px solid transparent;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(91,111,255,.25);
+        }
+
+        .btn-light {
+            background: rgba(255,255,255,.05);
+            border-color: var(--border);
+            color: white;
+        }
+
+        .btn-light:hover {
+            background: rgba(255,255,255,.11);
+        }
+
+        .container {
+            width: min(1150px, 90%);
+            margin: auto;
+        }
+
+        .courses-section,
+        .how-section,
+        .practice-section,
+        .about-section {
+            padding: 100px 0;
+        }
+
+        .section-title {
+            margin: 0 0 12px;
+            text-align: center;
+            font-size: clamp(30px, 5vw, 43px);
+            letter-spacing: -1.5px;
+        }
+
+        .section-description {
+            margin: 0 auto 48px;
+            max-width: 650px;
+            text-align: center;
+            color: var(--muted);
+        }
+
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .course-card {
+            position: relative;
+            overflow: hidden;
+            padding: 30px 23px;
+            min-height: 320px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            background: linear-gradient(145deg, #172440, #10192d);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            transition: .3s;
+        }
+
+        .course-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(125,145,255,.5);
+            box-shadow: 0 18px 45px rgba(0,0,0,.22);
+        }
+
+        .course-icon {
+            width: 62px;
+            height: 62px;
+            display: grid;
+            place-items: center;
+            border-radius: 17px;
+            background: rgba(112,135,255,.14);
+            font-size: 32px;
+        }
+
+        .course-card h3 {
+            margin: 22px 0 8px;
+            font-size: 23px;
+        }
+
+        .course-card p {
+            flex: 1;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .course-card .btn {
+            margin-top: 15px;
+            padding: 11px 17px;
+            font-size: 13px;
+        }
+
+        .how-section {
+            background: #0d1426;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+            margin-top: 45px;
+        }
+
+        .step-card {
+            padding: 30px;
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+        }
+
+        .step-card span {
+            color: #849cff;
+            font-size: 34px;
+            font-weight: 900;
+        }
+
+        .step-card h3 {
+            margin: 12px 0 8px;
+        }
+
+        .step-card p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .practice-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
+            padding: 55px;
+            background: linear-gradient(120deg, #18294b, #29204e);
+            border: 1px solid var(--border);
+            border-radius: 25px;
+        }
+
+        .practice-content h2 {
+            font-size: 34px;
+            line-height: 1.2;
+        }
+
+        .practice-content p {
+            max-width: 550px;
+            color: #c0cbe0;
+        }
+
+        .practice-icon {
+            font-size: 100px;
+        }
+
+        .plus-section {
+            padding: 90px 20px;
+            text-align: center;
+            background:
+                radial-gradient(ellipse at 50% 100%, rgba(148,89,255,.35), transparent 60%),
+                linear-gradient(135deg, #151b3b, #24164a);
+            border-top: 1px solid rgba(167,132,255,.2);
+            border-bottom: 1px solid rgba(167,132,255,.2);
+        }
+
+        .plus-content {
+            max-width: 750px;
+            margin: auto;
+        }
+
+        .plus-content h2 {
+            font-size: 42px;
+        }
+
+        .plus-content p {
+            color: #d0c9ec;
+            font-size: 17px;
+            margin-bottom: 30px;
+        }
+
+        .plus-content .btn {
+            background: linear-gradient(100deg, #ffd36b, #ffad50);
+            color: #21152f;
+        }
+
+        .about-section {
+            text-align: center;
+        }
+
+        .about-section p {
+            max-width: 720px;
+            margin: 15px auto;
+            color: var(--muted);
+        }
+
+        .footer {
+            padding: 45px 20px;
+            text-align: center;
+            background: #060a15;
+            border-top: 1px solid var(--border);
+        }
+
+        .footer h2 {
+            font-size: 27px;
+        }
+
+        .footer p {
+            color: var(--muted);
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            margin: 25px 0;
+        }
+
+        .footer-links a {
+            color: #c1cbe0;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .copyright {
+            font-size: 13px;
+        }
+
+        #top-button {
+            position: fixed;
+            right: 22px;
+            bottom: 22px;
+            width: 48px;
+            height: 48px;
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            background: #536ff0;
+            color: white;
+            font-size: 23px;
+            cursor: pointer;
+            z-index: 50;
+        }
+
+        @media (max-width: 900px) {
+            .courses-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .navbar {
+                flex-direction: column;
+                padding: 18px;
+            }
+
+            nav {
+                justify-content: center;
+                gap: 15px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .hero {
+                min-height: 550px;
+                padding: 75px 20px;
+            }
+
+            .hero h1 {
+                letter-spacing: -1.5px;
+            }
+
+            .courses-grid,
+            .steps-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .practice-content {
+                flex-direction: column;
+                text-align: center;
+                padding: 30px 22px;
+            }
+
+            .practice-content h2 {
+                font-size: 27px;
+            }
+
+            .practice-icon {
+                font-size: 75px;
+            }
+
+            .courses-section,
+            .how-section,
+            .practice-section,
+            .about-section {
+                padding: 70px 0;
+            }
+
+            .plus-content h2 {
+                font-size: 34px;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
 <header class="header">
     <div class="navbar">
-        <a href="index.html" class="logo">LessonsCode</a>
+        <a href="index.html" class="logo">Lessons<span>Code</span></a>
 
         <nav>
             <a href="#home">Головна</a>
@@ -27,163 +491,176 @@
 
 <main>
 
-<section class="hero" id="home">
-    <div class="hero-content">
-        <span class="hero-label">ПЛАТФОРМА ДЛЯ ПОЧАТКІВЦІВ</span>
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <span class="hero-label">ТВОЯ ПЛАТФОРМА ДЛЯ НАВЧАННЯ</span>
 
-        <h1>Навчайся програмувати разом з LessonsCode!</h1>
+            <h1>
+                Створи своє майбутнє
+                <span>разом із кодом.</span>
+            </h1>
 
-        <p>
-            Почни свій шлях у програмуванні вже сьогодні.
-            Вивчай Python, HTML, CSS та JavaScript
-            за допомогою простих уроків і практичних завдань.
-        </p>
-
-        <div class="hero-buttons">
-            <a href="#courses" class="btn">Обрати курс</a>
-            <a href="tasks.html" class="btn btn-light">Практичні завдання</a>
-        </div>
-    </div>
-</section>
-
-<section class="courses-section" id="courses">
-    <div class="container">
-
-        <h2 class="section-title">Наші курси</h2>
-
-        <p class="section-description">
-            Обери напрямок і почни навчатися з нуля.
-        </p>
-
-        <div class="courses-grid">
-
-            <article class="course-card">
-                <div class="course-icon">🐍</div>
-                <h3>Python</h3>
-                <p>
-                    Вивчай одну з найпопулярніших мов програмування.
-                    Створюй програми, ігри та корисні проєкти.
-                </p>
-                <a href="python.html" class="btn">Відкрити курс</a>
-            </article>
-
-            <article class="course-card">
-                <div class="course-icon">🌐</div>
-                <h3>HTML</h3>
-                <p>
-                    Навчися створювати структуру вебсторінок
-                    та власні сайти.
-                </p>
-                <a href="html.html" class="btn">Відкрити курс</a>
-            </article>
-
-            <article class="course-card">
-                <div class="course-icon">🎨</div>
-                <h3>CSS</h3>
-                <p>
-                    Оформлюй сайти, змінюй кольори,
-                    розміри та створюй красивий дизайн.
-                </p>
-                <a href="css.html" class="btn">Відкрити курс</a>
-            </article>
-
-            <article class="course-card">
-                <div class="course-icon">⚡</div>
-                <h3>JavaScript</h3>
-                <p>
-                    Додавай інтерактивність на сайти
-                    та створюй цікаві вебпроєкти.
-                </p>
-                <a href="javascript.html" class="btn">Відкрити курс</a>
-            </article>
-
-        </div>
-    </div>
-</section>
-
-<section class="how-section">
-    <div class="container">
-
-        <h2 class="section-title">Як почати навчання?</h2>
-
-        <div class="steps-grid">
-
-            <div class="step-card">
-                <span>01</span>
-                <h3>Обери курс</h3>
-                <p>Вибери мову програмування, яку хочеш вивчати.</p>
-            </div>
-
-            <div class="step-card">
-                <span>02</span>
-                <h3>Вивчай уроки</h3>
-                <p>Читайте пояснення та знайомся з прикладами коду.</p>
-            </div>
-
-            <div class="step-card">
-                <span>03</span>
-                <h3>Практикуйся</h3>
-                <p>Виконуй завдання та перевіряй свої знання.</p>
-            </div>
-
-        </div>
-    </div>
-</section>
-
-<section class="practice-section">
-    <div class="container practice-content">
-        <div>
-            <h2>Практика — шлях до успіху!</h2>
             <p>
-                Перевір свої знання за допомогою практичних завдань.
-                Навчайся на прикладах і розвивай навички програмування.
+                Вивчай програмування з нуля, створюй власні проєкти
+                та перетворюй свої ідеї на справжні цифрові продукти.
             </p>
-            <a href="tasks.html" class="btn">Перейти до завдань</a>
+
+            <div class="hero-buttons">
+                <a href="#courses" class="btn">Почати навчання →</a>
+                <a href="tasks.html" class="btn btn-light">Практичні завдання</a>
+            </div>
         </div>
-        <div class="practice-icon">💻</div>
-    </div>
-</section>
+    </section>
 
-<section class="plus-section">
-    <div class="container plus-content">
-        <h2>⭐ Lessons+</h2>
-        <p>
-            Відкрий більше можливостей для навчання!
-            Додаткові уроки, завдання та матеріали
-            для тих, хто хоче розвиватися далі.
-        </p>
-        <a href="lessons-plus.html" class="btn">Дізнатися більше</a>
-    </div>
-</section>
+    <section class="courses-section" id="courses">
+        <div class="container">
+            <h2 class="section-title">Обери свій напрямок</h2>
 
-<section class="about-section" id="about">
-    <div class="container">
-        <h2 class="section-title">Про LessonsCode</h2>
+            <p class="section-description">
+                Чотири напрямки, які допоможуть зробити перші кроки
+                у світі програмування.
+            </p>
 
-        <p>
-            LessonsCode — це навчальна платформа,
-            створена для людей, які хочуть навчитися програмувати
-            з самого початку.
-        </p>
+            <div class="courses-grid">
 
-        <p>
-            Ми прагнемо зробити навчання зрозумілим,
-            доступним та цікавим.
-        </p>
-    </div>
-</section>
+                <article class="course-card">
+                    <div class="course-icon">🐍</div>
+                    <h3>Python</h3>
+                    <p>
+                        Вивчай основи програмування, створюй програми,
+                        автоматизацію та власні ігри.
+                    </p>
+                    <a href="python.html" class="btn">Відкрити курс →</a>
+                </article>
+
+                <article class="course-card">
+                    <div class="course-icon">🌐</div>
+                    <h3>HTML</h3>
+                    <p>
+                        Навчися створювати структуру вебсторінок
+                        та будувати власні сайти.
+                    </p>
+                    <a href="html.html" class="btn">Відкрити курс →</a>
+                </article>
+
+                <article class="course-card">
+                    <div class="course-icon">🎨</div>
+                    <h3>CSS</h3>
+                    <p>
+                        Опануй дизайн сайтів, кольори, анімації
+                        та сучасне оформлення.
+                    </p>
+                    <a href="css.html" class="btn">Відкрити курс →</a>
+                </article>
+
+                <article class="course-card">
+                    <div class="course-icon">⚡</div>
+                    <h3>JavaScript</h3>
+                    <p>
+                        Додавай інтерактивність, створюй функції
+                        та розробляй вебзастосунки.
+                    </p>
+                    <a href="javascript.html" class="btn">Відкрити курс →</a>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="how-section">
+        <div class="container">
+            <h2 class="section-title">Як проходить навчання?</h2>
+
+            <p class="section-description">
+                Навчайся поступово та закріплюй знання на практиці.
+            </p>
+
+            <div class="steps-grid">
+
+                <div class="step-card">
+                    <span>01</span>
+                    <h3>Обери курс</h3>
+                    <p>Визнач напрямок, який хочеш вивчати.</p>
+                </div>
+
+                <div class="step-card">
+                    <span>02</span>
+                    <h3>Вивчай матеріали</h3>
+                    <p>Читайте пояснення та розбирай приклади коду.</p>
+                </div>
+
+                <div class="step-card">
+                    <span>03</span>
+                    <h3>Створюй проєкти</h3>
+                    <p>Виконуй завдання та застосовуй знання.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="practice-section">
+        <div class="container">
+            <div class="practice-content">
+                <div>
+                    <h2>Теорія — це лише початок.</h2>
+                    <p>
+                        Справжні навички з'являються під час практики.
+                        Перевір свої знання та виконуй завдання
+                        з програмування.
+                    </p>
+                    <a href="tasks.html" class="btn">Перейти до завдань →</a>
+                </div>
+
+                <div class="practice-icon">💻</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="plus-section">
+        <div class="plus-content">
+            <h2>⭐ Lessons+</h2>
+
+            <p>
+                Більше уроків, більше практики та нові можливості
+                для тих, хто хоче розвиватися далі.
+            </p>
+
+            <a href="lessons-plus.html" class="btn">
+                Дізнатися про Lessons+ →
+            </a>
+        </div>
+    </section>
+
+    <section class="about-section" id="about">
+        <div class="container">
+            <h2 class="section-title">Про LessonsCode</h2>
+
+            <p>
+                LessonsCode — навчальна платформа для тих,
+                хто хоче познайомитися з програмуванням
+                та навчитися створювати власні цифрові проєкти.
+            </p>
+
+            <p>
+                Наша мета — зробити навчання зрозумілим,
+                доступним і послідовним.
+            </p>
+        </div>
+    </section>
 
 </main>
 
 <footer class="footer">
     <div class="container">
         <h2>LessonsCode</h2>
-        <p>Навчайся. Практикуйся. Створюй!</p>
+        <p>Навчайся. Практикуйся. Створюй.</p>
 
         <div class="footer-links">
             <a href="index.html">Головна</a>
             <a href="tasks.html">Завдання</a>
             <a href="login.html">Акаунт</a>
+            <a href="lessons-plus.html">Lessons+</a>
         </div>
 
         <p class="copyright">
@@ -192,7 +669,9 @@
     </div>
 </footer>
 
-<button id="top-button" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+<button id="top-button"
+    onclick="window.scrollTo({top: 0, behavior: 'smooth'})"
+    aria-label="Повернутися нагору">
     ↑
 </button>
 
