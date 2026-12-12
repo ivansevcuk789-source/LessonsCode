@@ -360,24 +360,130 @@
             color: #21152f;
         }
 
+        /* ПРО НАС */
+
         .about-section {
+            position: relative;
+            overflow: hidden;
             text-align: center;
+            background:
+                radial-gradient(ellipse at 10% 15%, rgba(80,100,255,.10), transparent 40%),
+                radial-gradient(ellipse at 90% 80%, rgba(153,85,255,.10), transparent 40%);
         }
 
-        .about-section p {
-            max-width: 800px;
-            margin: 18px auto;
-            color: var(--muted);
-            font-size: 16px;
+        .about-header {
+            max-width: 850px;
+            margin: 0 auto 55px;
+        }
+
+        .about-header .section-title {
+            margin-top: 25px;
+            margin-bottom: 20px;
+        }
+
+        .about-intro {
+            max-width: 850px;
+            margin: 0 auto 55px;
+            padding: 35px;
+            background: linear-gradient(135deg, rgba(100,133,255,.13), rgba(155,108,255,.10));
+            border: 1px solid rgba(133,155,255,.20);
+            border-radius: 22px;
+            color: #cbd5ee;
+            font-size: 17px;
+            line-height: 1.9;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+            margin-top: 35px;
+        }
+
+        .about-card {
+            padding: 30px 25px;
+            text-align: left;
+            background: linear-gradient(145deg, #172440, #10192d);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            transition: .3s;
+        }
+
+        .about-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(125,145,255,.45);
+            box-shadow: 0 15px 35px rgba(0,0,0,.18);
+        }
+
+        .about-card-icon {
+            width: 55px;
+            height: 55px;
+            display: grid;
+            place-items: center;
+            margin-bottom: 20px;
+            border-radius: 15px;
+            background: rgba(112,135,255,.15);
+            font-size: 27px;
+        }
+
+        .about-card h3 {
+            margin: 0 0 12px;
+            color: #f4f7ff;
+            font-size: 21px;
+        }
+
+        .about-card p {
+            margin: 0;
+            color: #aebbd5;
+            font-size: 14px;
             line-height: 1.9;
         }
 
         .about-heading {
-            margin-top: 75px;
+            margin: 85px 0 15px;
+        }
+
+        .about-description {
+            max-width: 780px;
+            margin: 0 auto 35px;
+            color: #aebbd5;
+            font-size: 16px;
+            line-height: 1.9;
+        }
+
+        .about-mission {
+            margin-top: 40px;
+            padding: 45px;
+            text-align: left;
+            background: linear-gradient(120deg, #18294b, #29204e);
+            border: 1px solid rgba(133,155,255,.20);
+            border-radius: 24px;
+        }
+
+        .about-mission h3 {
+            margin-top: 0;
+            color: #b9c7ff;
+            font-size: 25px;
+        }
+
+        .about-mission p {
+            margin-bottom: 0;
+            color: #c0cbe0;
+            line-height: 1.9;
         }
 
         .about-ending {
-            margin-top: 65px;
+            margin-top: 75px;
+            padding: 50px 25px;
+            background: linear-gradient(135deg, rgba(84,122,255,.16), rgba(139,99,245,.16));
+            border: 1px solid rgba(133,155,255,.22);
+            border-radius: 24px;
+        }
+
+        .about-ending p {
+            max-width: 650px;
+            margin: 15px auto 28px;
+            color: #c0cbe0;
         }
 
         .footer {
@@ -444,6 +550,10 @@
                 justify-content: center;
                 gap: 15px;
             }
+
+            .about-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
         }
 
         @media (max-width: 600px) {
@@ -457,7 +567,8 @@
             }
 
             .courses-grid,
-            .steps-grid {
+            .steps-grid,
+            .about-grid {
                 grid-template-columns: 1fr;
             }
 
@@ -484,6 +595,19 @@
 
             .plus-content h2 {
                 font-size: 34px;
+            }
+
+            .about-intro {
+                padding: 25px 20px;
+                font-size: 15px;
+            }
+
+            .about-mission {
+                padding: 30px 22px;
+            }
+
+            .about-ending {
+                padding: 35px 20px;
             }
         }
     </style>
@@ -662,62 +786,97 @@
     <section class="about-section" id="about">
         <div class="container">
 
-            <span class="hero-label">ПРО НАШУ ПЛАТФОРМУ</span>
+            <div class="about-header">
+                <span class="hero-label">ПРО НАШУ ПЛАТФОРМУ</span>
 
-            <h2 class="section-title" style="margin-top: 25px;">
-                Більше, ніж просто уроки програмування
-            </h2>
+                <h2 class="section-title">
+                    Більше, ніж просто уроки програмування
+                </h2>
 
-            <p>
-                LessonsCode — це сучасна освітня платформа,
-                створена для людей, які хочуть відкрити для себе
-                світ програмування та навчитися створювати
-                власні цифрові продукти.
-            </p>
+                <p class="about-description">
+                    LessonsCode — це навчальна платформа для тих,
+                    хто хоче познайомитися з програмуванням,
+                    розвивати свої навички та навчитися створювати
+                    власні цифрові проєкти.
+                </p>
+            </div>
 
-            <p>
-                Ми прагнемо зробити навчання доступним кожному.
-                Саме тому наші матеріали побудовані послідовно:
-                від найпростіших понять до складніших практичних завдань.
-            </p>
+            <div class="about-intro">
+                Ми прагнемо зробити навчання зрозумілим,
+                послідовним і доступним для початківців.
+                Саме тому матеріали на платформі побудовані
+                від простих основ до складніших тем.
 
-            <p>
-                На платформі можна знайомитися з різними мовами
-                програмування, вивчати принципи роботи сайтів,
-                розбирати приклади коду та перевіряти власні знання.
-            </p>
+                <br><br>
 
-            <div class="steps-grid">
+                Тут можна вивчати різні мови програмування,
+                знайомитися з прикладами коду, виконувати завдання
+                та поступово переходити від теорії до практики.
+            </div>
 
-                <div class="step-card">
-                    <span>01</span>
+            <h2 class="section-title">Що пропонує LessonsCode?</h2>
+
+            <div class="about-grid">
+
+                <article class="about-card">
+                    <div class="about-card-icon">📚</div>
                     <h3>Навчання з нуля</h3>
                     <p>
-                        Не потрібно мати попередній досвід.
-                        Починай із базових понять і поступово
-                        переходь до складніших тем.
+                        Починай без попереднього досвіду.
+                        Розбирай базові поняття, вивчай нові команди
+                        та поступово переходь до складніших тем.
                     </p>
-                </div>
+                </article>
 
-                <div class="step-card">
-                    <span>02</span>
-                    <h3>Практичний підхід</h3>
+                <article class="about-card">
+                    <div class="about-card-icon">💻</div>
+                    <h3>Практичні завдання</h3>
                     <p>
-                        Закріплюй теорію за допомогою завдань,
-                        тестів та власних проєктів.
+                        Перевіряй свої знання, розв'язуй задачі
+                        та закріплюй матеріал на практиці.
                         Навчайся не лише читати код, а й писати його.
                     </p>
-                </div>
+                </article>
 
-                <div class="step-card">
-                    <span>03</span>
+                <article class="about-card">
+                    <div class="about-card-icon">🚀</div>
                     <h3>Різні напрямки</h3>
                     <p>
                         Вивчай Python, HTML, CSS та JavaScript.
                         Обирай напрямок відповідно до своїх
                         інтересів і цілей.
                     </p>
-                </div>
+                </article>
+
+                <article class="about-card">
+                    <div class="about-card-icon">🧠</div>
+                    <h3>Розвиток мислення</h3>
+                    <p>
+                        Вчися аналізувати проблеми, знаходити
+                        помилки, будувати логічні рішення
+                        та самостійно працювати над завданнями.
+                    </p>
+                </article>
+
+                <article class="about-card">
+                    <div class="about-card-icon">🎯</div>
+                    <h3>Навчання у своєму темпі</h3>
+                    <p>
+                        Повертайся до матеріалів, повторюй
+                        незрозумілі теми та рухайся вперед
+                        у комфортному для себе темпі.
+                    </p>
+                </article>
+
+                <article class="about-card">
+                    <div class="about-card-icon">⭐</div>
+                    <h3>Можливості Lessons+</h3>
+                    <p>
+                        Відкривай додаткові навчальні матеріали,
+                        розширені уроки та нові практичні
+                        можливості платформи.
+                    </p>
+                </article>
 
             </div>
 
@@ -725,57 +884,65 @@
                 Наша місія
             </h2>
 
-            <p>
-                Ми хочемо, щоб програмування перестало здаватися
-                складним і недоступним. Кожна людина повинна мати
-                можливість навчатися у власному темпі,
-                експериментувати та розвивати свої здібності.
-            </p>
+            <div class="about-mission">
+                <h3>Зробити програмування зрозумілішим</h3>
 
-            <p>
-                Наша мета — створити простір, у якому початківець
-                може зробити перші кроки, а той, хто вже має досвід,
-                зможе продовжувати розвиватися.
-            </p>
+                <p>
+                    Ми хочемо, щоб знайомство з програмуванням
+                    було простішим і цікавішим. Наша мета —
+                    допомогти початківцям зробити перші кроки,
+                    розібратися з основами та отримати можливість
+                    застосовувати знання на практиці.
 
-            <p>
-                LessonsCode постійно розвивається.
-                Ми плануємо додавати нові уроки, практичні завдання,
-                навчальні проєкти та додаткові можливості.
-            </p>
+                    <br><br>
+
+                    Ми вважаємо, що навчання не повинно обмежуватися
+                    читанням теорії. Важливо пробувати, помилятися,
+                    виправляти помилки та створювати власні проєкти.
+
+                    <br><br>
+
+                    LessonsCode буде розвиватися: ми плануємо
+                    додавати нові уроки, завдання, навчальні проєкти
+                    та корисні функції.
+                </p>
+            </div>
 
             <h2 class="section-title about-heading">
                 Наші цінності
             </h2>
 
-            <div class="steps-grid">
+            <div class="about-grid">
 
-                <div class="step-card">
-                    <span>✦</span>
+                <article class="about-card">
+                    <div class="about-card-icon">🌍</div>
                     <h3>Доступність</h3>
                     <p>
-                        Зрозумілі пояснення та навчальні матеріали
-                        для початківців.
+                        Зрозумілі пояснення та матеріали,
+                        які допомагають початківцям
+                        поступово освоювати програмування.
                     </p>
-                </div>
+                </article>
 
-                <div class="step-card">
-                    <span>✦</span>
-                    <h3>Розвиток</h3>
+                <article class="about-card">
+                    <div class="about-card-icon">📈</div>
+                    <h3>Постійний розвиток</h3>
                     <p>
-                        Постійне вдосконалення знань,
-                        навичок та власних ідей.
+                        Нові знання, практичні навички,
+                        власні проєкти та вдосконалення
+                        з кожним пройденим уроком.
                     </p>
-                </div>
+                </article>
 
-                <div class="step-card">
-                    <span>✦</span>
+                <article class="about-card">
+                    <div class="about-card-icon">✨</div>
                     <h3>Творчість</h3>
                     <p>
                         Можливість перетворювати власні ідеї
-                        на реальні цифрові проєкти.
+                        на сайти, програми, ігри
+                        та інші цифрові проєкти.
                     </p>
-                </div>
+                </article>
 
             </div>
 
@@ -785,8 +952,9 @@
                 </h2>
 
                 <p>
-                    Обирай курс, відкривай нові можливості
-                    та створюй своє майбутнє разом із LessonsCode!
+                    Обирай курс, відкривай нові можливості,
+                    практикуйся та створюй своє майбутнє
+                    разом із LessonsCode!
                 </p>
 
                 <a href="#courses" class="btn">
