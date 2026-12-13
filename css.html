@@ -1,423 +1,440 @@
-```html
+
 <!DOCTYPE html>
 <html lang="uk">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="20 уроків CSS для початківців на LessonsCode.">
-    <meta name="theme-color" content="#10152b">
-    <title>Уроки CSS — LessonsCode</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="20 уроків CSS для початківців на LessonsCode.">
+<meta name="theme-color" content="#10152b">
+<title>Уроки CSS — LessonsCode</title>
+<link rel="stylesheet" href="style.css">
 
-    <style>
-        * { box-sizing: border-box; }
+<style>
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
 
-        html { scroll-behavior: smooth; }
+body {
+    margin: 0;
+    background: #f4f6fc;
+    color: #202944;
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+}
 
-        body {
-            margin: 0;
-            background: #f4f6fc;
-            color: #202944;
-            font-family: Arial, sans-serif;
-            line-height: 1.6;
-        }
+header {
+    background: #10152b;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
 
-        header {
-            background: #10152b;
-            padding: 18px 7%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 15px;
-        }
+.logo {
+    color: white;
+    font-size: 25px;
+    font-weight: bold;
+    text-decoration: none;
+}
 
-        .logo {
-            color: white;
-            font-size: 25px;
-            font-weight: bold;
-            text-decoration: none;
-        }
+header nav {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+    align-items: center;
+}
 
-        header nav {
-            display: flex;
-            gap: 18px;
-            flex-wrap: wrap;
-        }
+header nav a {
+    color: #dce2ff;
+    text-decoration: none;
+    font-weight: bold;
+}
 
-        header nav a {
-            color: #dce2ff;
-            text-decoration: none;
-            font-weight: bold;
-        }
+header nav a:hover { color: #a99aff; }
 
-        header nav a:hover { color: #a99aff; }
+.language-select {
+    background: #28345b;
+    color: white;
+    border: 1px solid #6474b4;
+    border-radius: 8px;
+    padding: 9px 12px;
+    font-size: 14px;
+    cursor: pointer;
+}
 
-        .hero {
-            padding: 45px 20px;
-            text-align: center;
-            color: white;
-            background: linear-gradient(120deg, #18264d, #5742a8);
-        }
+.hero {
+    padding: 45px 20px;
+    text-align: center;
+    color: white;
+    background: linear-gradient(120deg, #18264d, #5742a8);
+}
 
-        .hero h1 {
-            margin: 0 0 10px;
-            font-size: 38px;
-        }
+.hero h1 {
+    margin: 0 0 10px;
+    font-size: 38px;
+}
 
-        .hero p { color: #e1e5ff; }
+.hero p { color: #e1e5ff; }
 
-        .lesson-navigation {
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            background: rgba(255,255,255,0.97);
-            padding: 15px 20px;
-            box-shadow: 0 5px 18px rgba(30,40,80,0.09);
-            border-bottom: 1px solid #e5e9f3;
-        }
+.lesson-navigation {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255,255,255,0.97);
+    padding: 15px 20px;
+    box-shadow: 0 5px 18px rgba(30,40,80,0.09);
+    border-bottom: 1px solid #e5e9f3;
+}
 
-        .navigation-title {
-            text-align: center;
-            font-weight: bold;
-            margin-bottom: 12px;
-            color: #303b5c;
-        }
+.navigation-title {
+    text-align: center;
+    font-weight: bold;
+    margin-bottom: 12px;
+    color: #303b5c;
+}
 
-        /* 20 кнопок: 10 у першому ряду та 10 у другому */
-        .lesson-menu {
-            display: grid;
-            grid-template-columns: repeat(10, minmax(0, 1fr));
-            gap: 9px;
-            max-width: 1100px;
-            margin: auto;
-            padding: 4px 2px;
-        }
+.lesson-menu {
+    display: grid;
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+    gap: 9px;
+    max-width: 1100px;
+    margin: auto;
+    padding: 4px 2px;
+}
 
-        .lesson-menu a {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-width: 0;
-            padding: 9px 5px;
-            border-radius: 10px;
-            background: #eef0fa;
-            color: #46516b;
-            text-decoration: none;
-            font-size: 14px;
-            font-weight: bold;
-            transition: 0.2s;
-        }
+.lesson-menu a {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 0;
+    padding: 9px 5px;
+    border-radius: 10px;
+    background: #eef0fa;
+    color: #46516b;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    transition: 0.2s;
+}
 
-        .lesson-menu a:hover {
-            background: #dedaff;
-            color: #5543b5;
-        }
+.lesson-menu a:hover {
+    background: #dedaff;
+    color: #5543b5;
+}
 
-        .lesson-menu a.active {
-            background: linear-gradient(120deg, #5267e8, #8254d6);
-            color: white;
-        }
+.lesson-menu a.active {
+    background: linear-gradient(120deg, #5267e8, #8254d6);
+    color: white;
+}
 
-        .lessons-container {
-            width: min(900px, 90%);
-            margin: 40px auto;
-        }
+.lessons-container {
+    width: min(900px, 90%);
+    margin: 40px auto;
+}
 
-        .lesson {
-            scroll-margin-top: 150px;
-            background: white;
-            padding: 28px;
-            margin-bottom: 25px;
-            border-radius: 17px;
-            border: 1px solid #e7eaf3;
-            box-shadow: 0 7px 25px rgba(30,40,80,0.06);
-        }
+.lesson {
+    scroll-margin-top: 150px;
+    background: white;
+    padding: 28px;
+    margin-bottom: 25px;
+    border-radius: 17px;
+    border: 1px solid #e7eaf3;
+    box-shadow: 0 7px 25px rgba(30,40,80,0.06);
+}
 
-        .lesson h2 {
-            color: #5145b5;
-            margin-top: 0;
-            font-size: 24px;
-        }
+.lesson h2 {
+    color: #5145b5;
+    margin-top: 0;
+    font-size: 24px;
+}
 
-        .lesson p { color: #65708a; }
+.lesson p { color: #65708a; }
 
-        pre {
-            background: #151b31;
-            color: #dce5ff;
-            padding: 20px;
-            border-radius: 12px;
-            overflow-x: auto;
-            text-align: left;
-            font-size: 15px;
-        }
+pre {
+    background: #151b31;
+    color: #dce5ff;
+    padding: 20px;
+    border-radius: 12px;
+    overflow-x: auto;
+    text-align: left;
+    font-size: 15px;
+}
 
-        .back-link {
-            display: block;
-            width: fit-content;
-            margin: 35px auto 50px;
-            padding: 12px 22px;
-            background: linear-gradient(120deg, #5267e8, #8254d6);
-            color: white;
-            text-decoration: none;
-            border-radius: 10px;
-            font-weight: bold;
-        }
+.back-link {
+    display: block;
+    width: fit-content;
+    margin: 35px auto 50px;
+    padding: 12px 22px;
+    background: linear-gradient(120deg, #5267e8, #8254d6);
+    color: white;
+    text-decoration: none;
+    border-radius: 10px;
+    font-weight: bold;
+}
 
-        footer {
-            background: #10152b;
-            color: #bfc7e8;
-            text-align: center;
-            padding: 22px;
-        }
+footer {
+    background: #10152b;
+    color: #bfc7e8;
+    text-align: center;
+    padding: 22px;
+}
 
-        @media (max-width: 600px) {
-            header { justify-content: center; }
-            header nav { justify-content: center; gap: 12px; }
-            .hero h1 { font-size: 30px; }
-            .lesson { padding: 20px; }
-            .lesson h2 { font-size: 21px; }
+@media (max-width: 600px) {
+    header { justify-content: center; }
+    header nav { justify-content: center; gap: 12px; }
+    .hero h1 { font-size: 30px; }
+    .lesson { padding: 20px; }
+    .lesson h2 { font-size: 21px; }
 
-            .lesson-menu {
-                grid-template-columns: repeat(5, minmax(0, 1fr));
-            }
-        }
-    </style>
+    .lesson-menu {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+}
+</style>
 </head>
 
 <body>
 
 <header>
     <a href="index.html" class="logo">LessonsCode</a>
+
     <nav>
-        <a href="index.html">Головна</a>
-        <a href="index.html#courses">Курси</a>
-        <a href="tasks.html">Завдання</a>
-        <a href="login.html">Акаунт</a>
+        <a href="index.html" data-i18n="home">Головна</a>
+        <a href="index.html#courses" data-i18n="courses">Курси</a>
+        <a href="tasks.html" data-i18n="tasks">Завдання</a>
+        <a href="login.html" data-i18n="account">Акаунт</a>
         <a href="lessons-plus.html">Lessons+</a>
+
+        <select class="language-select" id="language-select"
+                aria-label="Language">
+            <option value="uk">🇺🇦 Українська</option>
+            <option value="ru">🇷🇺 Русский</option>
+            <option value="en">🇬🇧 English</option>
+        </select>
     </nav>
 </header>
 
 <section class="hero">
-    <h1>Курс CSS</h1>
-    <p>20 уроків для вивчення дизайну вебсайтів з нуля.</p>
+    <h1 id="course-title">Курс CSS</h1>
+    <p id="course-description">20 уроків для вивчення дизайну вебсайтів з нуля.</p>
 </section>
 
 <div class="lesson-navigation">
-    <div class="navigation-title">Обери потрібний урок</div>
-    <nav class="lesson-menu" id="lesson-menu">
-        <a href="#lesson1">Урок 1</a>
-        <a href="#lesson2">Урок 2</a>
-        <a href="#lesson3">Урок 3</a>
-        <a href="#lesson4">Урок 4</a>
-        <a href="#lesson5">Урок 5</a>
-        <a href="#lesson6">Урок 6</a>
-        <a href="#lesson7">Урок 7</a>
-        <a href="#lesson8">Урок 8</a>
-        <a href="#lesson9">Урок 9</a>
-        <a href="#lesson10">Урок 10</a>
-        <a href="#lesson11">Урок 11</a>
-        <a href="#lesson12">Урок 12</a>
-        <a href="#lesson13">Урок 13</a>
-        <a href="#lesson14">Урок 14</a>
-        <a href="#lesson15">Урок 15</a>
-        <a href="#lesson16">Урок 16</a>
-        <a href="#lesson17">Урок 17</a>
-        <a href="#lesson18">Урок 18</a>
-        <a href="#lesson19">Урок 19</a>
-        <a href="#lesson20">Урок 20</a>
-    </nav>
+    <div class="navigation-title" id="navigation-title">
+        Обери потрібний урок
+    </div>
+    <nav class="lesson-menu" id="lesson-menu"></nav>
 </div>
 
-<main class="lessons-container">
+<main class="lessons-container" id="lessons-container"></main>
 
-    <section class="lesson" id="lesson1">
-        <h2>Урок 1. Що таке CSS?</h2>
-        <p>CSS — це мова стилів, яка допомагає змінювати зовнішній вигляд сайтів.</p>
-        <pre>h1 {
+<a href="index.html" class="back-link" id="back-link">
+    ← Повернутися на головну
+</a>
+
+<footer>
+    <p id="footer-text">© 2026 LessonsCode. Навчайся програмувати!</p>
+</footer>
+
+<script>
+const translations = {
+    uk: {
+        home: "Головна",
+        courses: "Курси",
+        tasks: "Завдання",
+        account: "Акаунт",
+        course: "Курс CSS",
+        description: "20 уроків для вивчення дизайну вебсайтів з нуля.",
+        navigation: "Обери потрібний урок",
+        lesson: "Урок",
+        back: "← Повернутися на головну",
+        footer: "© 2026 LessonsCode. Навчайся програмувати!",
+        lessons: [
+            ["Що таке CSS?", "CSS — це мова стилів, яка допомагає змінювати зовнішній вигляд сайтів."],
+            ["Колір тексту", "Властивість color змінює колір тексту."],
+            ["Колір фону", "Властивість background-color змінює колір фону елемента."],
+            ["Розмір тексту", "Властивість font-size встановлює розмір тексту."],
+            ["Шрифт тексту", "Властивість font-family дозволяє вибрати шрифт."],
+            ["Вирівнювання тексту", "Властивість text-align вирівнює текст ліворуч, праворуч або по центру."],
+            ["Відступи", "Margin створює зовнішній відступ, а padding — внутрішній."],
+            ["Межі елементів", "Властивість border додає рамку навколо елемента."],
+            ["Закруглені кути", "Властивість border-radius закруглює кути елементів."],
+            ["Тіні", "Властивість box-shadow створює тінь навколо елемента."],
+            ["Ширина та висота", "Властивості width та height встановлюють розміри елемента."],
+            ["Класи CSS", "Класи дозволяють застосовувати стилі до вибраних HTML-елементів."],
+            ["Ідентифікатори ID", "Селектор ID починається з символу # і вибирає елемент за його ідентифікатором."],
+            ["Псевдоклас hover", "Псевдоклас :hover змінює стиль елемента, коли курсор наведений на нього."],
+            ["Flexbox", "Flexbox допомагає розміщувати елементи в рядок або стовпець."],
+            ["CSS Grid", "Grid дозволяє створювати сітки з рядків і стовпців."],
+            ["Позиціонування", "Властивість position керує розташуванням елемента."],
+            ["Адаптивний дизайн", "Медіазапити дозволяють змінювати дизайн залежно від ширини екрана."],
+            ["Плавні переходи", "Властивість transition створює плавну зміну стилів."],
+            ["Підсумковий проєкт", "Створи власну картку профілю, використовуючи кольори, відступи, рамки та тіні."]
+        ]
+    },
+
+    ru: {
+        home: "Главная",
+        courses: "Курсы",
+        tasks: "Задания",
+        account: "Аккаунт",
+        course: "Курс CSS",
+        description: "20 уроков по изучению дизайна сайтов с нуля.",
+        navigation: "Выбери нужный урок",
+        lesson: "Урок",
+        back: "← Вернуться на главную",
+        footer: "© 2026 LessonsCode. Учись программировать!",
+        lessons: [
+            ["Что такое CSS?", "CSS — это язык стилей, который помогает изменять внешний вид сайтов."],
+            ["Цвет текста", "Свойство color изменяет цвет текста."],
+            ["Цвет фона", "Свойство background-color изменяет цвет фона элемента."],
+            ["Размер текста", "Свойство font-size устанавливает размер текста."],
+            ["Шрифт текста", "Свойство font-family позволяет выбрать шрифт."],
+            ["Выравнивание текста", "Свойство text-align выравнивает текст слева, справа или по центру."],
+            ["Отступы", "Margin создаёт внешний отступ, а padding — внутренний."],
+            ["Границы элементов", "Свойство border добавляет рамку вокруг элемента."],
+            ["Закруглённые углы", "Свойство border-radius закругляет углы элементов."],
+            ["Тени", "Свойство box-shadow создаёт тень вокруг элемента."],
+            ["Ширина и высота", "Свойства width и height устанавливают размеры элемента."],
+            ["Классы CSS", "Классы позволяют применять стили к выбранным HTML-элементам."],
+            ["Идентификаторы ID", "Селектор ID начинается с символа # и выбирает элемент по его идентификатору."],
+            ["Псевдокласс hover", "Псевдокласс :hover изменяет стиль элемента, когда курсор наведён на него."],
+            ["Flexbox", "Flexbox помогает размещать элементы в строку или столбец."],
+            ["CSS Grid", "Grid позволяет создавать сетки из строк и столбцов."],
+            ["Позиционирование", "Свойство position управляет расположением элемента."],
+            ["Адаптивный дизайн", "Медиазапросы позволяют изменять дизайн в зависимости от ширины экрана."],
+            ["Плавные переходы", "Свойство transition создаёт плавное изменение стилей."],
+            ["Итоговый проект", "Создай собственную карточку профиля, используя цвета, отступы, рамки и тени."]
+        ]
+    },
+
+    en: {
+        home: "Home",
+        courses: "Courses",
+        tasks: "Tasks",
+        account: "Account",
+        course: "CSS Course",
+        description: "20 lessons to learn website design from scratch.",
+        navigation: "Choose a lesson",
+        lesson: "Lesson",
+        back: "← Back to home",
+        footer: "© 2026 LessonsCode. Learn to code!",
+        lessons: [
+            ["What is CSS?", "CSS is a style language that helps change the appearance of websites."],
+            ["Text color", "The color property changes the color of text."],
+            ["Background color", "The background-color property changes an element's background color."],
+            ["Text size", "The font-size property sets the size of text."],
+            ["Font family", "The font-family property lets you choose a font."],
+            ["Text alignment", "The text-align property aligns text left, right, or center."],
+            ["Spacing", "Margin creates outer spacing, while padding creates inner spacing."],
+            ["Element borders", "The border property adds a border around an element."],
+            ["Rounded corners", "The border-radius property rounds the corners of elements."],
+            ["Shadows", "The box-shadow property creates a shadow around an element."],
+            ["Width and height", "The width and height properties set an element's dimensions."],
+            ["CSS classes", "Classes let you apply styles to selected HTML elements."],
+            ["ID selectors", "An ID selector starts with # and selects an element by its ID."],
+            ["The hover pseudo-class", "The :hover pseudo-class changes an element's style when the cursor is over it."],
+            ["Flexbox", "Flexbox helps arrange elements in a row or column."],
+            ["CSS Grid", "Grid lets you create layouts with rows and columns."],
+            ["Positioning", "The position property controls an element's placement."],
+            ["Responsive design", "Media queries let you change the design depending on screen width."],
+            ["Smooth transitions", "The transition property creates smooth style changes."],
+            ["Final project", "Create your own profile card using colors, spacing, borders, and shadows."]
+        ]
+    }
+};
+
+const examples = [
+`h1 {
     color: blue;
-}</pre>
-    </section>
-
-    <section class="lesson" id="lesson2">
-        <h2>Урок 2. Колір тексту</h2>
-        <p>Властивість color змінює колір тексту.</p>
-        <pre>h1 {
+}`,
+`h1 {
     color: blue;
 }
 
 p {
     color: green;
-}</pre>
-    </section>
-
-    <section class="lesson" id="lesson3">
-        <h2>Урок 3. Колір фону</h2>
-        <p>Властивість background-color змінює колір фону елемента.</p>
-        <pre>body {
+}`,
+`body {
     background-color: lightblue;
-}</pre>
-    </section>
-
-    <section class="lesson" id="lesson4">
-        <h2>Урок 4. Розмір тексту</h2>
-        <p>Властивість font-size встановлює розмір тексту.</p>
-        <pre>h1 {
+}`,
+`h1 {
     font-size: 36px;
 }
 
 p {
     font-size: 18px;
-}</pre>
-    </section>
-
-    <section class="lesson" id="lesson5">
-        <h2>Урок 5. Шрифт тексту</h2>
-        <p>Властивість font-family дозволяє вибрати шрифт.</p>
-        <pre>body {
+}`,
+`body {
     font-family: Arial, sans-serif;
-}</pre>
-    </section>
-
-    <section class="lesson" id="lesson6">
-        <h2>Урок 6. Вирівнювання тексту</h2>
-        <p>Властивість text-align вирівнює текст ліворуч, праворуч або по центру.</p>
-        <pre>h1 {
+}`,
+`h1 {
     text-align: center;
 }
 
 p {
     text-align: left;
-}</pre>
-    </section>
-
-    <section class="lesson" id="lesson7">
-        <h2>Урок 7. Відступи</h2>
-        <p>Margin створює зовнішній відступ, а padding — внутрішній.</p>
-        <pre>.card {
+}`,
+`.card {
     margin: 20px;
     padding: 15px;
-}</pre>
-    </section>
-
-    <section class="lesson" id="lesson8">
-        <h2>Урок 8. Межі елементів</h2>
-        <p>Властивість border додає рамку навколо елемента.</p>
-        <pre>.box {
+}`,
+`.box {
     border: 2px solid blue;
-}</pre>
-    </section>
-
-    <section class="lesson" id="lesson9">
-        <h2>Урок 9. Закруглені кути</h2>
-        <p>Властивість border-radius закруглює кути елементів.</p>
-        <pre>.card {
+}`,
+`.card {
     border-radius: 15px;
-}</pre>
-    </section>
-
-    <section class="lesson" id="lesson10">
-        <h2>Урок 10. Тіні</h2>
-        <p>Властивість box-shadow створює тінь навколо елемента.</p>
-        <pre>.card {
+}`,
+`.card {
     box-shadow: 0 5px 15px
         rgba(0, 0, 0, 0.2);
-}</pre>
-    </section>
-
-    <section class="lesson" id="lesson11">
-        <h2>Урок 11. Ширина та висота</h2>
-        <p>Властивості width та height встановлюють розміри елемента.</p>
-        <pre>.box {
+}`,
+`.box {
     width: 300px;
     height: 150px;
-}</pre>
-    </section>
-
-    <section class="lesson" id="lesson12">
-        <h2>Урок 12. Класи CSS</h2>
-        <p>Класи дозволяють застосовувати стилі до вибраних HTML-елементів.</p>
-        <pre>.my-title {
+}`,
+`.my-title {
     color: purple;
     font-size: 30px;
-}</pre>
-    </section>
-
-    <section class="lesson" id="lesson13">
-        <h2>Урок 13. Ідентифікатори ID</h2>
-        <p>Селектор ID починається з символу # і вибирає елемент за його ідентифікатором.</p>
-        <pre>#main-title {
+}`,
+`#main-title {
     color: navy;
-}</pre>
-    </section>
-
-    <section class="lesson" id="lesson14">
-        <h2>Урок 14. Псевдоклас hover</h2>
-        <p>Псевдоклас :hover змінює стиль елемента, коли курсор наведений на нього.</p>
-        <pre>button:hover {
+}`,
+`button:hover {
     background-color: purple;
     color: white;
-}</pre>
-    </section>
-
-    <section class="lesson" id="lesson15">
-        <h2>Урок 15. Flexbox</h2>
-        <p>Flexbox допомагає розміщувати елементи в рядок або стовпець.</p>
-        <pre>.container {
+}`,
+`.container {
     display: flex;
     justify-content: center;
     align-items: center;
     gap: 20px;
-}</pre>
-    </section>
-
-    <section class="lesson" id="lesson16">
-        <h2>Урок 16. CSS Grid</h2>
-        <p>Grid дозволяє створювати сітки з рядків і стовпців.</p>
-        <pre>.container {
+}`,
+`.container {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 20px;
-}</pre>
-    </section>
-
-    <section class="lesson" id="lesson17">
-        <h2>Урок 17. Позиціонування</h2>
-        <p>Властивість position керує розташуванням елемента.</p>
-        <pre>.box {
+}`,
+`.box {
     position: relative;
     top: 10px;
     left: 20px;
-}</pre>
-    </section>
-
-    <section class="lesson" id="lesson18">
-        <h2>Урок 18. Адаптивний дизайн</h2>
-        <p>Медіазапити дозволяють змінювати дизайн залежно від ширини екрана.</p>
-        <pre>@media (max-width: 600px) {
+}`,
+`@media (max-width: 600px) {
     h1 {
         font-size: 25px;
     }
-}</pre>
-    </section>
-
-    <section class="lesson" id="lesson19">
-        <h2>Урок 19. Плавні переходи</h2>
-        <p>Властивість transition створює плавну зміну стилів.</p>
-        <pre>button {
+}`,
+`button {
     background: blue;
     transition: 0.3s;
 }
 
 button:hover {
     background: purple;
-}</pre>
-    </section>
-
-    <section class="lesson" id="lesson20">
-        <h2>Урок 20. Підсумковий проєкт</h2>
-        <p>Створи власну картку профілю, використовуючи кольори, відступи, рамки та тіні.</p>
-        <pre>.profile {
+}`,
+`.profile {
     background: white;
     color: #202944;
     width: 300px;
@@ -426,37 +443,35 @@ button:hover {
     border-radius: 15px;
     box-shadow: 0 5px 20px
         rgba(0, 0, 0, 0.15);
-}</pre>
-    </section>
+}`
+];
 
-</main>
+const languageSelect = document.getElementById("language-select");
+const lessonMenu = document.getElementById("lesson-menu");
+const lessonsContainer = document.getElementById("lessons-container");
 
-<a href="index.html" class="back-link">← Повернутися на головну</a>
+let observer = null;
 
-<footer>
-    <p>© 2026 LessonsCode. Навчайся програмувати!</p>
-</footer>
+function getSavedLanguage() {
+    const saved = localStorage.getItem("lessonsCodeLanguage");
+    return translations[saved] ? saved : "uk";
+}
 
-<script>
-    const lessonLinks = document.querySelectorAll(".lesson-menu a");
+function setActiveLesson(id) {
+    document.querySelectorAll(".lesson-menu a").forEach(link => {
+        link.classList.toggle(
+            "active",
+            link.getAttribute("href") === "#" + id
+        );
+    });
+}
+
+function setupLessonNavigation() {
+    if (observer) observer.disconnect();
+
     const lessons = document.querySelectorAll(".lesson");
 
-    function setActiveLesson(id) {
-        lessonLinks.forEach(link => {
-            link.classList.toggle(
-                "active",
-                link.getAttribute("href") === "#" + id
-            );
-        });
-    }
-
-    lessonLinks.forEach(link => {
-        link.addEventListener("click", function() {
-            setActiveLesson(this.getAttribute("href").substring(1));
-        });
-    });
-
-    const observer = new IntersectionObserver(entries => {
+    observer = new IntersectionObserver(entries => {
         const visibleLessons = entries
             .filter(entry => entry.isIntersecting)
             .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
@@ -470,14 +485,88 @@ button:hover {
     });
 
     lessons.forEach(lesson => observer.observe(lesson));
+}
 
-    if (window.location.hash) {
+function translatePage(language) {
+    const t = translations[language];
+
+    document.documentElement.lang = language;
+    document.title = language === "uk"
+        ? "Уроки CSS — LessonsCode"
+        : language === "ru"
+        ? "Уроки CSS — LessonsCode"
+        : "CSS Lessons — LessonsCode";
+
+    document.querySelectorAll("[data-i18n]").forEach(element => {
+        const key = element.dataset.i18n;
+        element.textContent = t[key];
+    });
+
+    document.getElementById("course-title").textContent = t.course;
+    document.getElementById("course-description").textContent = t.description;
+    document.getElementById("navigation-title").textContent = t.navigation;
+    document.getElementById("back-link").textContent = t.back;
+    document.getElementById("footer-text").textContent = t.footer;
+
+    lessonMenu.innerHTML = "";
+    lessonsContainer.innerHTML = "";
+
+    t.lessons.forEach((lesson, index) => {
+        const number = index + 1;
+        const id = "lesson" + number;
+
+        const link = document.createElement("a");
+        link.href = "#" + id;
+        link.textContent = t.lesson + " " + number;
+
+        link.addEventListener("click", () => {
+            setActiveLesson(id);
+        });
+
+        lessonMenu.appendChild(link);
+
+        const section = document.createElement("section");
+        section.className = "lesson";
+        section.id = id;
+
+        const heading = document.createElement("h2");
+        heading.textContent = t.lesson + " " + number + ". " + lesson[0];
+
+        const description = document.createElement("p");
+        description.textContent = lesson[1];
+
+        const code = document.createElement("pre");
+        code.textContent = examples[index];
+
+        section.appendChild(heading);
+        section.appendChild(description);
+        section.appendChild(code);
+
+        lessonsContainer.appendChild(section);
+    });
+
+    setupLessonNavigation();
+
+    if (window.location.hash &&
+        document.querySelector(window.location.hash)) {
         setActiveLesson(window.location.hash.substring(1));
     } else {
         setActiveLesson("lesson1");
     }
+}
+
+languageSelect.addEventListener("change", function() {
+    const language = this.value;
+
+    localStorage.setItem("lessonsCodeLanguage", language);
+    translatePage(language);
+});
+
+const selectedLanguage = getSavedLanguage();
+
+languageSelect.value = selectedLanguage;
+translatePage(selectedLanguage);
 </script>
 
 </body>
 </html>
-```
