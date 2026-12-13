@@ -4,6 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Lessons+ — розширене навчання на платформі LessonsCode.">
+    <meta name="theme-color" content="#10152b">
     <title>Lessons+ — LessonsCode</title>
     <link rel="stylesheet" href="style.css">
 
@@ -79,88 +81,191 @@
             border-radius: 10px;
             color: #9a3412;
         }
+
+        .language-picker {
+            position: relative;
+            z-index: 1000;
+        }
+
+        .language-button {
+            padding: 9px 13px;
+            border: 1px solid rgba(255,255,255,.3);
+            border-radius: 9px;
+            background: rgba(255,255,255,.13);
+            color: white;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .language-dropdown {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: calc(100% + 8px);
+            width: 180px;
+            padding: 8px;
+            border-radius: 10px;
+            background: #f8faff;
+            box-shadow: 0 8px 25px rgba(0,0,0,.2);
+        }
+
+        .language-picker.open .language-dropdown {
+            display: block;
+        }
+
+        .language-option {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 7px;
+            background: transparent;
+            color: #26314d;
+            text-align: left;
+            cursor: pointer;
+        }
+
+        .language-option:hover,
+        .language-option.selected {
+            background: #e3e7ff;
+            color: #5145b5;
+        }
+
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .navbar nav {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        @media (max-width: 650px) {
+            .navbar {
+                justify-content: center;
+            }
+
+            .navbar nav {
+                justify-content: center;
+            }
+
+            .plus-intro h2 {
+                font-size: 25px;
+            }
+        }
     </style>
 </head>
+
 <body>
 
 <header class="header">
     <div class="navbar">
         <a href="index.html" class="logo">LessonsCode</a>
+
         <nav>
-            <a href="index.html">Головна</a>
-            <a href="index.html#courses">Курси</a>
-            <a href="index.html#about">Про нас</a>
-            <a href="tasks.html">Завдання</a>
-            <a href="login.html">Акаунт</a>
+            <a href="index.html" data-i18n="home">Головна</a>
+            <a href="index.html#courses" data-i18n="courses">Курси</a>
+            <a href="index.html#about" data-i18n="about">Про нас</a>
+            <a href="tasks.html" data-i18n="tasks">Завдання</a>
+            <a href="login.html" data-i18n="account">Акаунт</a>
             <a href="lessons-plus.html">⭐ Lessons+</a>
         </nav>
+
+        <div class="language-picker" id="languagePicker">
+            <button class="language-button" id="languageButton" type="button">
+                <span id="currentLanguage">Українська</span> ▼
+            </button>
+
+            <div class="language-dropdown">
+                <button class="language-option" data-language="uk">Українська</button>
+                <button class="language-option" data-language="ru">Русский</button>
+                <button class="language-option" data-language="en">English</button>
+            </div>
+        </div>
     </div>
 </header>
 
 <section class="hero">
     <div class="hero-content">
-        <h1>⭐ Lessons+</h1>
-        <p>Більше знань, більше практики, більше можливостей!</p>
+        <h1 id="heroTitle">⭐ Lessons+</h1>
+        <p id="heroDescription">Більше знань, більше практики, більше можливостей!</p>
     </div>
 </section>
 
 <main class="plus-container">
 
     <section class="plus-intro">
-        <h2>Відкрий більше можливостей!</h2>
-        <p>Lessons+ — розширена версія навчання на платформі LessonsCode.</p>
-        <p>Поглиблені уроки, додаткові завдання та нові навчальні проєкти.</p>
+        <h2 id="introTitle">Відкрий більше можливостей!</h2>
+        <p id="introText1">Lessons+ — розширена версія навчання на платформі LessonsCode.</p>
+        <p id="introText2">Поглиблені уроки, додаткові завдання та нові навчальні проєкти.</p>
     </section>
 
-    <h2 class="section-title">Що планується у Lessons+?</h2>
-    <p class="section-description">Розширюй свої знання та створюй власні проєкти.</p>
+    <h2 class="section-title" id="sectionTitle">Що планується у Lessons+?</h2>
+    <p class="section-description" id="sectionDescription">
+        Розширюй свої знання та створюй власні проєкти.
+    </p>
 
     <div class="plus-grid">
+
         <div class="plus-card">
-            <h3>📚 100 уроків</h3>
-            <p>Розширені навчальні матеріали з Python, HTML, CSS та JavaScript.</p>
+            <h3 id="cardTitle1">📚 100 уроків</h3>
+            <p id="cardText1">Розширені навчальні матеріали з Python, HTML, CSS та JavaScript.</p>
         </div>
 
         <div class="plus-card">
-            <h3>💻 Більше практики</h3>
-            <p>Додаткові завдання для закріплення знань і розвитку навичок.</p>
+            <h3 id="cardTitle2">💻 Більше практики</h3>
+            <p id="cardText2">Додаткові завдання для закріплення знань і розвитку навичок.</p>
         </div>
 
         <div class="plus-card">
-            <h3>🚀 Проєкти</h3>
-            <p>Створюй власні сайти, програми та невеликі ігри.</p>
+            <h3 id="cardTitle3">🚀 Проєкти</h3>
+            <p id="cardText3">Створюй власні сайти, програми та невеликі ігри.</p>
         </div>
 
         <div class="plus-card">
-            <h3>🏆 Перевірка знань</h3>
-            <p>Додаткові тести та навчальні випробування.</p>
+            <h3 id="cardTitle4">🏆 Перевірка знань</h3>
+            <p id="cardText4">Додаткові тести та навчальні випробування.</p>
         </div>
 
         <div class="plus-card">
-            <h3>🌍 Нові мови</h3>
-            <p>Планується підтримка різних мов для учнів з інших країн.</p>
+            <h3 id="cardTitle5">🌍 Нові мови</h3>
+            <p id="cardText5">Планується підтримка різних мов для учнів з інших країн.</p>
         </div>
 
         <div class="plus-card">
-            <h3>⭐ Нові матеріали</h3>
-            <p>Поступове додавання нових уроків і корисних матеріалів.</p>
+            <h3 id="cardTitle6">⭐ Нові матеріали</h3>
+            <p id="cardText6">Поступове додавання нових уроків і корисних матеріалів.</p>
         </div>
+
     </div>
 
     <section class="plus-price">
-        <h2>Підписка Lessons+</h2>
-        <p>Вартість та умови підписки будуть оголошені після запуску платіжної системи.</p>
-        <p>Зараз Lessons+ перебуває в розробці.</p>
+        <h2 id="subscriptionTitle">Підписка Lessons+</h2>
+        <p id="subscriptionText1">
+            Вартість та умови підписки будуть оголошені після запуску платіжної системи.
+        </p>
+        <p id="subscriptionText2">Зараз Lessons+ перебуває в розробці.</p>
     </section>
 
     <div class="plus-warning">
-        <strong>Важливо:</strong> ця сторінка поки що інформаційна. Оплата та автоматичне відкриття доступу ще не підключені.
+        <strong id="warningTitle">Важливо:</strong>
+        <span id="warningText">
+            ця сторінка поки що інформаційна. Оплата та автоматичне відкриття доступу ще не підключені.
+        </span>
     </div>
 
     <section class="plus-price">
-        <h2>Почни навчатися вже зараз!</h2>
-        <p>Основні курси LessonsCode доступні без Lessons+.</p>
-        <a href="index.html#courses" class="btn">Переглянути курси</a>
+        <h2 id="startTitle">Почни навчатися вже зараз!</h2>
+        <p id="startText">Основні курси LessonsCode доступні без Lessons+.</p>
+        <a href="index.html#courses" class="btn" id="coursesButton">
+            Переглянути курси
+        </a>
     </section>
 
 </main>
@@ -168,10 +273,199 @@
 <footer class="footer">
     <div class="container">
         <h2>LessonsCode</h2>
-        <p>Навчайся. Практикуйся. Створюй!</p>
-        <p>© 2026 LessonsCode. Усі права захищені.</p>
+        <p id="footerSlogan">Навчайся. Практикуйся. Створюй!</p>
+        <p id="footerCopyright">© 2026 LessonsCode. Усі права захищені.</p>
     </div>
 </footer>
+
+<script>
+const translations = {
+    uk: {
+        language: "Українська",
+        home: "Головна",
+        courses: "Курси",
+        about: "Про нас",
+        tasks: "Завдання",
+        account: "Акаунт",
+        heroDescription: "Більше знань, більше практики, більше можливостей!",
+        introTitle: "Відкрий більше можливостей!",
+        introText1: "Lessons+ — розширена версія навчання на платформі LessonsCode.",
+        introText2: "Поглиблені уроки, додаткові завдання та нові навчальні проєкти.",
+        sectionTitle: "Що планується у Lessons+?",
+        sectionDescription: "Розширюй свої знання та створюй власні проєкти.",
+        cardTitle1: "📚 100 уроків",
+        cardText1: "Розширені навчальні матеріали з Python, HTML, CSS та JavaScript.",
+        cardTitle2: "💻 Більше практики",
+        cardText2: "Додаткові завдання для закріплення знань і розвитку навичок.",
+        cardTitle3: "🚀 Проєкти",
+        cardText3: "Створюй власні сайти, програми та невеликі ігри.",
+        cardTitle4: "🏆 Перевірка знань",
+        cardText4: "Додаткові тести та навчальні випробування.",
+        cardTitle5: "🌍 Нові мови",
+        cardText5: "Планується підтримка різних мов для учнів з інших країн.",
+        cardTitle6: "⭐ Нові матеріали",
+        cardText6: "Поступове додавання нових уроків і корисних матеріалів.",
+        subscriptionTitle: "Підписка Lessons+",
+        subscriptionText1: "Вартість та умови підписки будуть оголошені після запуску платіжної системи.",
+        subscriptionText2: "Зараз Lessons+ перебуває в розробці.",
+        warningTitle: "Важливо:",
+        warningText: "ця сторінка поки що інформаційна. Оплата та автоматичне відкриття доступу ще не підключені.",
+        startTitle: "Почни навчатися вже зараз!",
+        startText: "Основні курси LessonsCode доступні без Lessons+.",
+        coursesButton: "Переглянути курси",
+        footerSlogan: "Навчайся. Практикуйся. Створюй!",
+        footerCopyright: "© 2026 LessonsCode. Усі права захищені."
+    },
+
+    ru: {
+        language: "Русский",
+        home: "Главная",
+        courses: "Курсы",
+        about: "О нас",
+        tasks: "Задания",
+        account: "Аккаунт",
+        heroDescription: "Больше знаний, больше практики, больше возможностей!",
+        introTitle: "Открой больше возможностей!",
+        introText1: "Lessons+ — расширенная версия обучения на платформе LessonsCode.",
+        introText2: "Углублённые уроки, дополнительные задания и новые учебные проекты.",
+        sectionTitle: "Что планируется в Lessons+?",
+        sectionDescription: "Расширяй свои знания и создавай собственные проекты.",
+        cardTitle1: "📚 100 уроков",
+        cardText1: "Расширенные учебные материалы по Python, HTML, CSS и JavaScript.",
+        cardTitle2: "💻 Больше практики",
+        cardText2: "Дополнительные задания для закрепления знаний и развития навыков.",
+        cardTitle3: "🚀 Проекты",
+        cardText3: "Создавай собственные сайты, программы и небольшие игры.",
+        cardTitle4: "🏆 Проверка знаний",
+        cardText4: "Дополнительные тесты и учебные испытания.",
+        cardTitle5: "🌍 Новые языки",
+        cardText5: "Планируется поддержка разных языков для учеников из других стран.",
+        cardTitle6: "⭐ Новые материалы",
+        cardText6: "Постепенное добавление новых уроков и полезных материалов.",
+        subscriptionTitle: "Подписка Lessons+",
+        subscriptionText1: "Стоимость и условия подписки будут объявлены после запуска платёжной системы.",
+        subscriptionText2: "Сейчас Lessons+ находится в разработке.",
+        warningTitle: "Важно:",
+        warningText: "эта страница пока информационная. Оплата и автоматическое открытие доступа ещё не подключены.",
+        startTitle: "Начни учиться уже сейчас!",
+        startText: "Основные курсы LessonsCode доступны без Lessons+.",
+        coursesButton: "Посмотреть курсы",
+        footerSlogan: "Учись. Практикуйся. Создавай!",
+        footerCopyright: "© 2026 LessonsCode. Все права защищены."
+    },
+
+    en: {
+        language: "English",
+        home: "Home",
+        courses: "Courses",
+        about: "About us",
+        tasks: "Tasks",
+        account: "Account",
+        heroDescription: "More knowledge, more practice, more opportunities!",
+        introTitle: "Unlock more opportunities!",
+        introText1: "Lessons+ is an extended learning experience on the LessonsCode platform.",
+        introText2: "Advanced lessons, extra tasks, and new learning projects.",
+        sectionTitle: "What is planned for Lessons+?",
+        sectionDescription: "Expand your knowledge and create your own projects.",
+        cardTitle1: "📚 100 lessons",
+        cardText1: "Extended learning materials for Python, HTML, CSS, and JavaScript.",
+        cardTitle2: "💻 More practice",
+        cardText2: "Additional tasks to reinforce knowledge and develop skills.",
+        cardTitle3: "🚀 Projects",
+        cardText3: "Create your own websites, programs, and small games.",
+        cardTitle4: "🏆 Knowledge tests",
+        cardText4: "Additional tests and learning challenges.",
+        cardTitle5: "🌍 New languages",
+        cardText5: "Support for different languages is planned for students from other countries.",
+        cardTitle6: "⭐ New materials",
+        cardText6: "New lessons and useful materials will be added gradually.",
+        subscriptionTitle: "Lessons+ Subscription",
+        subscriptionText1: "The subscription price and terms will be announced after the payment system launches.",
+        subscriptionText2: "Lessons+ is currently under development.",
+        warningTitle: "Important:",
+        warningText: "this page is currently informational. Payments and automatic access activation are not connected yet.",
+        startTitle: "Start learning today!",
+        startText: "The main LessonsCode courses are available without Lessons+.",
+        coursesButton: "View courses",
+        footerSlogan: "Learn. Practice. Create!",
+        footerCopyright: "© 2026 LessonsCode. All rights reserved."
+    }
+};
+
+const languagePicker = document.getElementById("languagePicker");
+const languageButton = document.getElementById("languageButton");
+const currentLanguage = document.getElementById("currentLanguage");
+
+function getSavedLanguage() {
+    const saved = localStorage.getItem("lessonsCodeLanguage");
+    return ["uk", "ru", "en"].includes(saved) ? saved : "uk";
+}
+
+function changeLanguage(language) {
+    if (!translations[language]) return;
+
+    localStorage.setItem("lessonsCodeLanguage", language);
+
+    const t = translations[language];
+
+    document.documentElement.lang = language;
+    document.title = language === "en"
+        ? "Lessons+ — LessonsCode"
+        : "Lessons+ — LessonsCode";
+
+    currentLanguage.textContent = t.language;
+
+    document.querySelectorAll("[data-i18n]").forEach(element => {
+        element.textContent = t[element.dataset.i18n];
+    });
+
+    const ids = [
+        "heroDescription",
+        "introTitle", "introText1", "introText2",
+        "sectionTitle", "sectionDescription",
+        "cardTitle1", "cardText1",
+        "cardTitle2", "cardText2",
+        "cardTitle3", "cardText3",
+        "cardTitle4", "cardText4",
+        "cardTitle5", "cardText5",
+        "cardTitle6", "cardText6",
+        "subscriptionTitle", "subscriptionText1",
+        "subscriptionText2", "warningTitle", "warningText",
+        "startTitle", "startText", "coursesButton",
+        "footerSlogan", "footerCopyright"
+    ];
+
+    ids.forEach(id => {
+        document.getElementById(id).textContent = t[id];
+    });
+
+    document.querySelectorAll(".language-option").forEach(button => {
+        button.classList.toggle(
+            "selected",
+            button.dataset.language === language
+        );
+    });
+}
+
+languageButton.addEventListener("click", () => {
+    languagePicker.classList.toggle("open");
+});
+
+document.querySelectorAll(".language-option").forEach(button => {
+    button.addEventListener("click", () => {
+        changeLanguage(button.dataset.language);
+        languagePicker.classList.remove("open");
+    });
+});
+
+document.addEventListener("click", event => {
+    if (!languagePicker.contains(event.target)) {
+        languagePicker.classList.remove("open");
+    }
+});
+
+changeLanguage(getSavedLanguage());
+</script>
 
 </body>
 </html>
