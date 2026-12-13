@@ -74,7 +74,7 @@ header nav{justify-content:center;gap:12px}
 <a href="index.html#courses" data-translate="courses">Курси</a>
 <a href="tasks.html" data-translate="tasks">Завдання</a>
 <a href="login.html" data-translate="account">Акаунт</a>
-<a href="lessons-plus.html">Lessons+</a>
+<a href="lessons-plus.html" data-translate="lessonsPlus">Lessons+</a>
 </nav>
 
 <div class="language-picker">
@@ -308,12 +308,20 @@ hello("Іван")</pre>
 <script>
 const translations = {
 uk: {
-home:"Головна",courses:"Курси",tasks:"Завдання",account:"Акаунт",
+home:"Головна",
+courses:"Курси",
+tasks:"Завдання",
+account:"Акаунт",
+lessonsPlus:"Lessons+",
 courseTitle:"Курс Python",
 courseDescription:"20 уроків для вивчення програмування з нуля.",
 chooseLesson:"Обери потрібний урок",
 backHome:"← Повернутися на головну",
 footer:"© 2026 LessonsCode. Навчайся програмувати!",
+lessonLabel:"Урок",
+search:"Пошук мови...",
+comingSoon:"— скоро",
+notFound:"Мову не знайдено",
 lessons:[
 "Що таке Python?","Змінні","Типи даних","Математичні операції",
 "Введення даних","Умови if","Оператори порівняння","Цикл while",
@@ -344,13 +352,22 @@ descriptions:[
 "Тепер ти знаєш основи Python: змінні, умови, цикли, списки та функції."
 ]
 },
+
 ru: {
-home:"Главная",courses:"Курсы",tasks:"Задания",account:"Аккаунт",
+home:"Главная",
+courses:"Курсы",
+tasks:"Задания",
+account:"Аккаунт",
+lessonsPlus:"Lessons+",
 courseTitle:"Курс Python",
 courseDescription:"20 уроков для изучения программирования с нуля.",
 chooseLesson:"Выбери нужный урок",
 backHome:"← Вернуться на главную",
 footer:"© 2026 LessonsCode. Учись программировать!",
+lessonLabel:"Урок",
+search:"Поиск языка...",
+comingSoon:"— скоро",
+notFound:"Язык не найден",
 lessons:[
 "Что такое Python?","Переменные","Типы данных","Математические операции",
 "Ввод данных","Условия if","Операторы сравнения","Цикл while",
@@ -381,13 +398,22 @@ descriptions:[
 "Теперь ты знаешь основы Python: переменные, условия, циклы, списки и функции."
 ]
 },
+
 en: {
-home:"Home",courses:"Courses",tasks:"Tasks",account:"Account",
+home:"Home",
+courses:"Courses",
+tasks:"Tasks",
+account:"Account",
+lessonsPlus:"Lessons+",
 courseTitle:"Python Course",
 courseDescription:"20 lessons to learn programming from scratch.",
 chooseLesson:"Choose a lesson",
 backHome:"← Back to home",
 footer:"© 2026 LessonsCode. Learn programming!",
+lessonLabel:"Lesson",
+search:"Search languages...",
+comingSoon:"— coming soon",
+notFound:"Language not found",
 lessons:[
 "What is Python?","Variables","Data types","Mathematical operations",
 "User input","If statements","Comparison operators","While loop",
@@ -476,44 +502,6 @@ const lessonHeadings = [...document.querySelectorAll(".lesson h2")];
 const lessonDescriptions = [...document.querySelectorAll(".lesson p")];
 const lessonLinks = [...document.querySelectorAll(".lesson-menu a")];
 
-// Сохраняем оригинальный код, чтобы переводы не накладывались друг на друга.
-const originalCode = [...document.querySelectorAll("pre")].map(pre=>pre.textContent);
-
-const codeText = {
-ru:{
-"Привіт, світе!":"Привет, мир!",
-"Як тебе звати?":"Как тебя зовут?",
-"Привіт,":"Привет,",
-"Привіт!":"Привет!",
-"Дорослий":"Взрослый",
-"Неповнолітній":"Несовершеннолетний",
-"Введи число:":"Введи число:",
-"Це не число!":"Это не число!",
-"яблуко":"яблоко",
-"банан":"банан",
-"апельсин":"апельсин",
-"червоний":"красный",
-"синій":"синий",
-"зелений":"зелёный"
-},
-en:{
-"Привіт, світе!":"Hello, world!",
-"Як тебе звати?":"What is your name?",
-"Привіт,":"Hello,",
-"Привіт!":"Hello!",
-"Дорослий":"Adult",
-"Неповнолітній":"Minor",
-"Введи число:":"Enter a number:",
-"Це не число!":"This is not a number!",
-"яблуко":"apple",
-"банан":"banana",
-"апельсин":"orange",
-"червоний":"red",
-"синій":"blue",
-"зелений":"green"
-}
-};
-
 function translatePage(language){
     const dictionary = translations[language] || translations.uk;
 
@@ -522,11 +510,8 @@ function translatePage(language){
     });
 
     lessonHeadings.forEach((heading,index)=>{
-        heading.textContent = language==="uk"
-            ? `Урок ${index+1}. ${translations.uk.lessons[index]}`
-            : language==="ru"
-            ? `Урок ${index+1}. ${translations.ru.lessons[index]}`
-            : `Lesson ${index+1}. ${translations.en.lessons[index]}`;
+        heading.textContent =
+            `${dictionary.lessonLabel} ${index+1}. ${dictionary.lessons[index]}`;
     });
 
     lessonDescriptions.forEach((paragraph,index)=>{
@@ -534,24 +519,10 @@ function translatePage(language){
     });
 
     lessonLinks.forEach((link,index)=>{
-        link.textContent = language==="en"
-            ? `Lesson ${index+1}`
-            : language==="ru"
-            ? `Урок ${index+1}`
-            : `Урок ${index+1}`;
+        link.textContent = `${dictionary.lessonLabel} ${index+1}`;
     });
 
-    // Переводим только текстовые значения в примерах кода.
-    document.querySelectorAll("pre").forEach((pre,index)=>{
-        let code = originalCode[index];
-        const replacements = codeText[language] || {};
-
-        Object.entries(replacements).forEach(([from,to])=>{
-            code = code.split(from).join(to);
-        });
-
-        pre.textContent = code;
-    });
+    // ВАЖНО: Python-примеры не переводятся и всегда остаются неизменными.
 
     document.documentElement.lang = language;
 
@@ -568,11 +539,7 @@ function translatePage(language){
         ? "20 уроков Python для начинающих на LessonsCode."
         : "20 уроків Python для початківців на LessonsCode.";
 
-    languageSearch.placeholder = {
-        uk:"Пошук мови...",
-        ru:"Поиск языка...",
-        en:"Search languages..."
-    }[language];
+    languageSearch.placeholder = dictionary.search;
 }
 
 function updateCurrentLanguage(){
@@ -590,12 +557,7 @@ function renderLanguages(searchText=""){
     if(!filtered.length){
         const empty=document.createElement("div");
         empty.className="language-empty";
-        empty.textContent={
-            uk:"Мову не знайдено",
-            ru:"Язык не найден",
-            en:"Language not found"
-        }[selectedLanguage];
-
+        empty.textContent=translations[selectedLanguage].notFound;
         languageList.appendChild(empty);
         return;
     }
@@ -609,9 +571,7 @@ function renderLanguages(searchText=""){
 
         option.textContent=supported
             ? item[1]
-            : item[1]+" — "+(
-                selectedLanguage==="en" ? "coming soon" : "скоро"
-            );
+            : item[1]+" "+translations[selectedLanguage].comingSoon;
 
         if(item[0]===selectedLanguage){
             option.classList.add("selected");
@@ -623,7 +583,6 @@ function renderLanguages(searchText=""){
             option.addEventListener("click",()=>{
                 selectedLanguage=item[0];
 
-                // Общий ключ с главной страницей.
                 localStorage.setItem(
                     LANGUAGE_STORAGE_KEY,
                     selectedLanguage
@@ -666,12 +625,11 @@ document.addEventListener("click",event=>{
     }
 });
 
-// При каждом открытии страницы загружаем сохранённый язык.
 updateCurrentLanguage();
 translatePage(selectedLanguage);
 renderLanguages();
 
-// НАВИГАЦИЯ ПО УРОКАМ
+// Навигация по урокам
 
 const lessonLinksForNavigation=document.querySelectorAll(".lesson-menu a");
 const lessons=document.querySelectorAll(".lesson");
