@@ -2,13 +2,39 @@
 <!DOCTYPE html>
 <html lang="uk">
 <head>
-<meta name="google-site-verification" content="YXVkISFe_WAs8Sa4-wnWMw6gpaMNUbKi8d4kgZahdEU" />
+<meta name="google-site-verification" content="YXVkISFe_WAs8Sa4-wnWMw6gpaMNUbKi8d4kgZahdEU">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="LessonsCode — навчальна платформа для вивчення Python, HTML, CSS та JavaScript з нуля.">
+
+<title>LessonsCode — Уроки програмування з нуля: Python, HTML, CSS, JavaScript</title>
+
+<meta name="description" content="Вивчай програмування з нуля на LessonsCode! Уроки Python, HTML, CSS та JavaScript для початківців, приклади коду й практичні завдання.">
+<meta name="robots" content="index, follow">
 <meta name="theme-color" content="#10172b">
-<title>LessonsCode — Навчайся програмувати</title>
+
+<link rel="canonical" href="https://ivansevcuk789-source.github.io/LessonsCode/">
 <link rel="stylesheet" href="style.css">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="LessonsCode — Навчайся програмувати з нуля">
+<meta property="og:description" content="Вивчай Python, HTML, CSS та JavaScript. Уроки програмування для початківців і практичні завдання.">
+<meta property="og:url" content="https://ivansevcuk789-source.github.io/LessonsCode/">
+<meta property="og:site_name" content="LessonsCode">
+<meta property="og:locale" content="uk_UA">
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="LessonsCode — Навчайся програмувати">
+<meta name="twitter:description" content="Уроки Python, HTML, CSS та JavaScript з нуля.">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "LessonsCode",
+  "url": "https://ivansevcuk789-source.github.io/LessonsCode/",
+  "description": "Навчальна платформа для вивчення Python, HTML, CSS та JavaScript з нуля."
+}
+</script>
 
 <style>
 .language-picker{position:relative;margin-left:15px;flex-shrink:0;z-index:1000}
@@ -391,6 +417,7 @@ const languages = [
 ];
 
 const supported = ["uk","ru","en"];
+
 const languageButton = document.getElementById("language-button");
 const languageDropdown = document.getElementById("language-dropdown");
 const languageSearch = document.getElementById("language-search");
@@ -438,9 +465,9 @@ function applyLanguage(lang) {
     );
 
     document.title = {
-        uk:"LessonsCode — Навчайся програмувати",
-        ru:"LessonsCode — Учись программировать",
-        en:"LessonsCode — Learn programming"
+        uk:"LessonsCode — Уроки програмування з нуля: Python, HTML, CSS, JavaScript",
+        ru:"LessonsCode — Уроки программирования с нуля: Python, HTML, CSS, JavaScript",
+        en:"LessonsCode — Learn Programming: Python, HTML, CSS and JavaScript"
     }[lang];
 
     renderLanguages(languageSearch.value);
