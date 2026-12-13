@@ -1,17 +1,15 @@
 
 <!DOCTYPE html>
-<html lang="uk">
+<html lang="uk" dir="ltr">
 <head>
 <meta name="google-site-verification" content="YXVkISFe_WAs8Sa4-wnWMw6gpaMNUbKi8d4kgZahdEU">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>LessonsCode — Уроки програмування з нуля: Python, HTML, CSS, JavaScript</title>
-
 <meta name="description" content="Вивчай програмування з нуля на LessonsCode! Уроки Python, HTML, CSS та JavaScript для початківців, приклади коду й практичні завдання.">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#10172b">
-
 <link rel="canonical" href="https://ivansevcuk789-source.github.io/LessonsCode/">
 <link rel="stylesheet" href="style.css">
 
@@ -21,7 +19,6 @@
 <meta property="og:url" content="https://ivansevcuk789-source.github.io/LessonsCode/">
 <meta property="og:site_name" content="LessonsCode">
 <meta property="og:locale" content="uk_UA">
-
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="LessonsCode — Навчайся програмувати">
 <meta name="twitter:description" content="Уроки Python, HTML, CSS та JavaScript з нуля.">
@@ -41,46 +38,11 @@
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "З чого почати вивчення програмування?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Початківцям можна почати з Python або HTML. На LessonsCode є навчальні матеріали, які допомагають поступово розібратися з основами програмування."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Чи можна вивчати програмування без досвіду?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Так. Матеріали LessonsCode розраховані на початківців і допомагають вивчати основи програмування поступово."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Які мови програмування можна вивчати на LessonsCode?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "На платформі є курси Python, HTML, CSS та JavaScript."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Чи є на LessonsCode практичні завдання?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Так. На платформі є розділ із практичними завданнями для закріплення знань."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Чи можна навчатися у власному темпі?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Так. Ви можете проходити матеріали поступово, повторювати теми та повертатися до уроків у зручний час."
-      }
-    }
+    {"@type":"Question","name":"З чого почати вивчення програмування?","acceptedAnswer":{"@type":"Answer","text":"Початківцям можна почати з Python або HTML. На LessonsCode є навчальні матеріали, які допомагають поступово розібратися з основами програмування."}},
+    {"@type":"Question","name":"Чи можна вивчати програмування без досвіду?","acceptedAnswer":{"@type":"Answer","text":"Так. Матеріали LessonsCode розраховані на початківців і допомагають вивчати основи програмування поступово."}},
+    {"@type":"Question","name":"Які мови програмування можна вивчати на LessonsCode?","acceptedAnswer":{"@type":"Answer","text":"На платформі є курси Python, HTML, CSS та JavaScript."}},
+    {"@type":"Question","name":"Чи є на LessonsCode практичні завдання?","acceptedAnswer":{"@type":"Answer","text":"Так. На платформі є розділ із практичними завданнями для закріплення знань."}},
+    {"@type":"Question","name":"Чи можна навчатися у власному темпі?","acceptedAnswer":{"@type":"Answer","text":"Так. Ви можете проходити матеріали поступово, повторювати теми та повертатися до уроків у зручний час."}}
   ]
 }
 </script>
@@ -99,7 +61,6 @@
 .language-option.selected{background:#e2eaff;color:#4055d6;font-weight:600}
 .language-option:disabled{color:#9aa4b7;cursor:not-allowed}
 .language-empty{padding:12px;color:#737f96;font-size:13px;text-align:center}
-
 .faq-section{background:#f7f9ff}
 .faq-list{max-width:900px;margin:35px auto 0;display:grid;gap:15px}
 .faq-item{padding:22px 25px;border:1px solid #e1e8f5;border-radius:14px;background:#fff;box-shadow:0 5px 18px rgba(30,50,100,.05)}
@@ -108,18 +69,16 @@
 @media(max-width:600px){.faq-item{padding:18px}.faq-item h3{font-size:16px}}
 @media(max-width:850px){.language-picker{margin-left:auto;margin-right:10px}}
 @media(max-width:480px){.language-button{padding:8px;font-size:12px}.language-dropdown{width:min(260px,85vw)}}
+html[dir="rtl"] .language-option{text-align:right}
+html[dir="rtl"] .language-dropdown{right:auto;left:0}
 </style>
 </head>
 
 <body>
-
 <header class="header">
 <div class="navbar">
 <a href="index.html" class="logo">Lessons<span>Code</span></a>
-
-<button class="menu-toggle" id="menu-toggle" type="button"
-aria-label="Відкрити меню" aria-expanded="false" aria-controls="main-nav">☰</button>
-
+<button class="menu-toggle" id="menu-toggle" type="button" aria-label="Відкрити меню" aria-expanded="false" aria-controls="main-nav">☰</button>
 <nav id="main-nav">
 <a href="#home" data-i18n="home">Головна</a>
 <a href="#courses" data-i18n="courses">Курси</a>
@@ -128,17 +87,12 @@ aria-label="Відкрити меню" aria-expanded="false" aria-controls="main
 <a href="login.html" data-i18n="account">Акаунт</a>
 <a href="lessons-plus.html" class="plus-link">⭐ Lessons+</a>
 </nav>
-
 <div class="language-picker">
-<button class="language-button" id="language-button" type="button"
-aria-expanded="false" aria-controls="language-dropdown">
-<span id="current-language">Українська</span>
-<span class="language-arrow">▼</span>
+<button class="language-button" id="language-button" type="button" aria-expanded="false" aria-controls="language-dropdown">
+<span id="current-language">Українська</span><span class="language-arrow">▼</span>
 </button>
-
 <div class="language-dropdown" id="language-dropdown">
-<input type="search" class="language-search" id="language-search"
-placeholder="Пошук мови..." autocomplete="off">
+<input type="search" class="language-search" id="language-search" placeholder="Пошук мови..." autocomplete="off">
 <div class="language-list" id="language-list"></div>
 </div>
 </div>
@@ -146,12 +100,10 @@ placeholder="Пошук мови..." autocomplete="off">
 </header>
 
 <main>
-
 <section class="hero" id="home">
 <div class="hero-content">
 <span class="hero-label" data-i18n="heroLabel">ТВОЯ ПЛАТФОРМА ДЛЯ НАВЧАННЯ</span>
-<h1><span data-i18n="heroTitle">Створи своє майбутнє</span>
-<span data-i18n="heroSubtitle">разом із кодом.</span></h1>
+<h1><span data-i18n="heroTitle">Створи своє майбутнє</span> <span data-i18n="heroSubtitle">разом із кодом.</span></h1>
 <p data-i18n="heroText">Вивчай програмування з нуля, створюй власні проєкти та перетворюй свої ідеї на справжні цифрові продукти.</p>
 <div class="hero-buttons">
 <a href="#courses" class="btn" data-i18n="start">Почати навчання →</a>
@@ -165,28 +117,11 @@ placeholder="Пошук мови..." autocomplete="off">
 <span class="section-tag" data-i18n="coursesTag">НАВЧАЙСЯ ТА РОЗВИВАЙСЯ</span>
 <h2 class="section-heading" data-i18n="choosePath">Обери свій напрямок</h2>
 <p class="section-description" data-i18n="coursesDescription">Чотири напрямки, які допоможуть зробити перші кроки у світі програмування.</p>
-
 <div class="courses-grid">
-<article class="course-card">
-<div class="course-icon">🐍</div><h3>Python</h3>
-<p data-i18n="pythonDescription">Вивчай основи програмування, створюй програми, автоматизацію та власні ігри.</p>
-<a href="python.html" class="btn" data-i18n="openCourse">Відкрити курс →</a>
-</article>
-<article class="course-card">
-<div class="course-icon">🌐</div><h3>HTML</h3>
-<p data-i18n="htmlDescription">Навчися створювати структуру вебсторінок та будувати власні сайти.</p>
-<a href="html.html" class="btn" data-i18n="openCourse">Відкрити курс →</a>
-</article>
-<article class="course-card">
-<div class="course-icon">🎨</div><h3>CSS</h3>
-<p data-i18n="cssDescription">Опануй дизайн сайтів, кольори, анімації та сучасне оформлення.</p>
-<a href="css.html" class="btn" data-i18n="openCourse">Відкрити курс →</a>
-</article>
-<article class="course-card">
-<div class="course-icon">⚡</div><h3>JavaScript</h3>
-<p data-i18n="jsDescription">Додавай інтерактивність, створюй функції та розробляй вебзастосунки.</p>
-<a href="javascript.html" class="btn" data-i18n="openCourse">Відкрити курс →</a>
-</article>
+<article class="course-card"><div class="course-icon">🐍</div><h3>Python</h3><p data-i18n="pythonDescription">Вивчай основи програмування, створюй програми, автоматизацію та власні ігри.</p><a href="python.html" class="btn" data-i18n="openCourse">Відкрити курс →</a></article>
+<article class="course-card"><div class="course-icon">🌐</div><h3>HTML</h3><p data-i18n="htmlDescription">Навчися створювати структуру вебсторінок та будувати власні сайти.</p><a href="html.html" class="btn" data-i18n="openCourse">Відкрити курс →</a></article>
+<article class="course-card"><div class="course-icon">🎨</div><h3>CSS</h3><p data-i18n="cssDescription">Опануй дизайн сайтів, кольори, анімації та сучасне оформлення.</p><a href="css.html" class="btn" data-i18n="openCourse">Відкрити курс →</a></article>
+<article class="course-card"><div class="course-icon">⚡</div><h3>JavaScript</h3><p data-i18n="jsDescription">Додавай інтерактивність, створюй функції та розробляй вебзастосунки.</p><a href="javascript.html" class="btn" data-i18n="openCourse">Відкрити курс →</a></article>
 </div>
 </div>
 </section>
@@ -205,17 +140,14 @@ placeholder="Пошук мови..." autocomplete="off">
 </section>
 
 <section class="section practice-section">
-<div class="container">
-<div class="practice-content">
+<div class="container"><div class="practice-content">
 <div>
 <span class="section-tag" data-i18n="practiceTag">БІЛЬШЕ ПРАКТИКИ</span>
 <h2 data-i18n="practiceTitle">Теорія — це лише початок.</h2>
 <p data-i18n="practiceText">Справжні навички з'являються під час практики. Перевір свої знання та виконуй завдання з програмування.</p>
 <a href="tasks.html" class="btn" data-i18n="goTasks">Перейти до завдань →</a>
-</div>
-<div class="practice-icon">💻</div>
-</div>
-</div>
+</div><div class="practice-icon">💻</div>
+</div></div>
 </section>
 
 <section class="plus-section">
@@ -234,13 +166,10 @@ placeholder="Пошук мови..." autocomplete="off">
 <h2 class="section-heading" data-i18n="aboutTitle">Більше, ніж просто уроки програмування</h2>
 <p class="about-description" data-i18n="aboutDescription">LessonsCode — це навчальна платформа для тих, хто хоче познайомитися з програмуванням, розвивати свої навички та навчитися створювати власні цифрові проєкти.</p>
 </div>
-
 <div class="about-intro">
-<span data-i18n="aboutIntro1">Ми прагнемо зробити навчання зрозумілим, послідовним і доступним для початківців. Саме тому матеріали на платформі побудовані від простих основ до складніших тем.</span>
-<br><br>
+<span data-i18n="aboutIntro1">Ми прагнемо зробити навчання зрозумілим, послідовним і доступним для початківців. Саме тому матеріали на платформі побудовані від простих основ до складніших тем.</span><br><br>
 <span data-i18n="aboutIntro2">Тут можна вивчати різні мови програмування, знайомитися з прикладами коду, виконувати завдання та поступово переходити від теорії до практики.</span>
 </div>
-
 <h2 class="section-heading" data-i18n="offerTitle">Що пропонує LessonsCode?</h2>
 <div class="about-grid">
 <article class="about-card"><div class="about-card-icon">📚</div><h3 data-i18n="learnTitle">Навчання з нуля</h3><p data-i18n="learnText">Починай без попереднього досвіду. Розбирай базові поняття, вивчай нові команди та поступово переходь до складніших тем.</p></article>
@@ -250,26 +179,19 @@ placeholder="Пошук мови..." autocomplete="off">
 <article class="about-card"><div class="about-card-icon">🎯</div><h3 data-i18n="paceTitle">Навчання у своєму темпі</h3><p data-i18n="paceText">Повертайся до матеріалів, повторюй незрозумілі теми та рухайся вперед у комфортному для себе темпі.</p></article>
 <article class="about-card"><div class="about-card-icon">⭐</div><h3 data-i18n="plusTitle">Можливості Lessons+</h3><p data-i18n="plusDescription">Відкривай додаткові навчальні матеріали, розширені уроки та нові практичні можливості платформи.</p></article>
 </div>
-
 <h2 class="section-heading about-heading" data-i18n="missionTitle">Наша місія</h2>
 <div class="about-mission">
 <h3 data-i18n="missionHeading">Зробити програмування зрозумілішим</h3>
-<p>
-<span data-i18n="mission1">Ми хочемо, щоб знайомство з програмуванням було простішим і цікавішим. Наша мета — допомогти початківцям зробити перші кроки, розібратися з основами та отримати можливість застосовувати знання на практиці.</span>
-<br><br>
-<span data-i18n="mission2">Ми вважаємо, що навчання не повинно обмежуватися читанням теорії. Важливо пробувати, помилятися, виправляти помилки та створювати власні проєкти.</span>
-<br><br>
-<span data-i18n="mission3">LessonsCode буде розвиватися: ми плануємо додавати нові уроки, завдання, навчальні проєкти та корисні функції.</span>
-</p>
+<p><span data-i18n="mission1">Ми хочемо, щоб знайомство з програмуванням було простішим і цікавішим. Наша мета — допомогти початківцям зробити перші кроки, розібратися з основами та отримати можливість застосовувати знання на практиці.</span><br><br>
+<span data-i18n="mission2">Ми вважаємо, що навчання не повинно обмежуватися читанням теорії. Важливо пробувати, помилятися, виправляти помилки та створювати власні проєкти.</span><br><br>
+<span data-i18n="mission3">LessonsCode буде розвиватися: ми плануємо додавати нові уроки, завдання, навчальні проєкти та корисні функції.</span></p>
 </div>
-
 <h2 class="section-heading about-heading" data-i18n="valuesTitle">Наші цінності</h2>
 <div class="about-grid">
 <article class="about-card"><div class="about-card-icon">🌍</div><h3 data-i18n="accessTitle">Доступність</h3><p data-i18n="accessText">Зрозумілі пояснення та матеріали, які допомагають початківцям поступово освоювати програмування.</p></article>
 <article class="about-card"><div class="about-card-icon">📈</div><h3 data-i18n="growthTitle">Постійний розвиток</h3><p data-i18n="growthText">Нові знання, практичні навички, власні проєкти та вдосконалення з кожним пройденим уроком.</p></article>
 <article class="about-card"><div class="about-card-icon">✨</div><h3 data-i18n="creativityTitle">Творчість</h3><p data-i18n="creativityText">Можливість перетворювати власні ідеї на сайти, програми, ігри та інші цифрові проєкти.</p></article>
 </div>
-
 <div class="about-ending">
 <h2 class="section-heading" data-i18n="endingTitle">Твоє навчання починається тут</h2>
 <p data-i18n="endingText">Обирай курс, відкривай нові можливості, практикуйся та створюй своє майбутнє разом із LessonsCode!</p>
@@ -283,36 +205,15 @@ placeholder="Пошук мови..." autocomplete="off">
 <span class="section-tag" data-i18n="faqTag">ПОШИРЕНІ ЗАПИТАННЯ</span>
 <h2 class="section-heading" data-i18n="faqTitle">Часті запитання про програмування</h2>
 <p class="section-description" data-i18n="faqDescription">Відповіді на запитання про навчання та можливості LessonsCode.</p>
-
 <div class="faq-list">
-<article class="faq-item">
-<h3 data-i18n="faqQ1">З чого почати вивчення програмування?</h3>
-<p data-i18n="faqA1">Початківцям можна почати з Python або HTML. На LessonsCode є навчальні матеріали, які допомагають поступово розібратися з основами програмування.</p>
-</article>
-
-<article class="faq-item">
-<h3 data-i18n="faqQ2">Чи можна вивчати програмування без досвіду?</h3>
-<p data-i18n="faqA2">Так. Матеріали LessonsCode розраховані на початківців і допомагають вивчати основи програмування поступово.</p>
-</article>
-
-<article class="faq-item">
-<h3 data-i18n="faqQ3">Які мови програмування можна вивчати на LessonsCode?</h3>
-<p data-i18n="faqA3">На платформі є курси Python, HTML, CSS та JavaScript.</p>
-</article>
-
-<article class="faq-item">
-<h3 data-i18n="faqQ4">Чи є на LessonsCode практичні завдання?</h3>
-<p data-i18n="faqA4">Так. На платформі є розділ із практичними завданнями для закріплення знань.</p>
-</article>
-
-<article class="faq-item">
-<h3 data-i18n="faqQ5">Чи можна навчатися у власному темпі?</h3>
-<p data-i18n="faqA5">Так. Ви можете проходити матеріали поступово, повторювати теми та повертатися до уроків у зручний час.</p>
-</article>
+<article class="faq-item"><h3 data-i18n="faqQ1">З чого почати вивчення програмування?</h3><p data-i18n="faqA1">Початківцям можна почати з Python або HTML. На LessonsCode є навчальні матеріали, які допомагають поступово розібратися з основами програмування.</p></article>
+<article class="faq-item"><h3 data-i18n="faqQ2">Чи можна вивчати програмування без досвіду?</h3><p data-i18n="faqA2">Так. Матеріали LessonsCode розраховані на початківців і допомагають вивчати основи програмування поступово.</p></article>
+<article class="faq-item"><h3 data-i18n="faqQ3">Які мови програмування можна вивчати на LessonsCode?</h3><p data-i18n="faqA3">На платформі є курси Python, HTML, CSS та JavaScript.</p></article>
+<article class="faq-item"><h3 data-i18n="faqQ4">Чи є на LessonsCode практичні завдання?</h3><p data-i18n="faqA4">Так. На платформі є розділ із практичними завданнями для закріплення знань.</p></article>
+<article class="faq-item"><h3 data-i18n="faqQ5">Чи можна навчатися у власному темпі?</h3><p data-i18n="faqA5">Так. Ви можете проходити матеріали поступово, повторювати теми та повертатися до уроків у зручний час.</p></article>
 </div>
 </div>
 </section>
-
 </main>
 
 <footer class="footer">
@@ -329,44 +230,37 @@ placeholder="Пошук мови..." autocomplete="off">
 </div>
 </footer>
 
-<button id="top-button" type="button" aria-label="Повернутися нагору"
-onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<button id="top-button" type="button" aria-label="Повернутися нагору" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 
 <script>
 "use strict";
 
 const STORAGE_KEY = "lessonsCodeLanguage";
 
-const translations = {
-uk: {
+const base = {
 home:"Головна",courses:"Курси",about:"Про нас",tasks:"Завдання",account:"Акаунт",
-heroLabel:"ТВОЯ ПЛАТФОРМА ДЛЯ НАВЧАННЯ",
-heroTitle:"Створи своє майбутнє",heroSubtitle:"разом із кодом.",
+heroLabel:"ТВОЯ ПЛАТФОРМА ДЛЯ НАВЧАННЯ",heroTitle:"Створи своє майбутнє",heroSubtitle:"разом із кодом.",
 heroText:"Вивчай програмування з нуля, створюй власні проєкти та перетворюй свої ідеї на справжні цифрові продукти.",
-start:"Почати навчання →",practical:"Практичні завдання",
-coursesTag:"НАВЧАЙСЯ ТА РОЗВИВАЙСЯ",choosePath:"Обери свій напрямок",
-coursesDescription:"Чотири напрямки, які допоможуть зробити перші кроки у світі програмування.",
+start:"Почати навчання →",practical:"Практичні завдання",coursesTag:"НАВЧАЙСЯ ТА РОЗВИВАЙСЯ",
+choosePath:"Обери свій напрямок",coursesDescription:"Чотири напрямки, які допоможуть зробити перші кроки у світі програмування.",
 pythonDescription:"Вивчай основи програмування, створюй програми, автоматизацію та власні ігри.",
 htmlDescription:"Навчися створювати структуру вебсторінок та будувати власні сайти.",
 cssDescription:"Опануй дизайн сайтів, кольори, анімації та сучасне оформлення.",
-jsDescription:"Додавай інтерактивність, створюй функції та розробляй вебзастосунки.",
-openCourse:"Відкрити курс →",
-howTag:"ПРОСТИЙ ШЛЯХ ДО ЗНАНЬ",howTitle:"Як проходить навчання?",
-howDescription:"Навчайся поступово та закріплюй знання на практиці.",
-step1Title:"Обери курс",step1Text:"Визнач напрямок, який хочеш вивчати.",
-step2Title:"Вивчай матеріали",step2Text:"Читай пояснення та розбирай приклади коду.",
+jsDescription:"Додавай інтерактивність, створюй функції та розробляй вебзастосунки.",openCourse:"Відкрити курс →",
+howTag:"ПРОСТИЙ ШЛЯХ ДО ЗНАНЬ",howTitle:"Як проходить навчання?",howDescription:"Навчайся поступово та закріплюй знання на практиці.",
+step1Title:"Обери курс",step1Text:"Визнач напрямок, який хочеш вивчати.",step2Title:"Вивчай матеріали",step2Text:"Читай пояснення та розбирай приклади коду.",
 step3Title:"Створюй проєкти",step3Text:"Виконуй завдання та застосовуй знання.",
 practiceTag:"БІЛЬШЕ ПРАКТИКИ",practiceTitle:"Теорія — це лише початок.",
 practiceText:"Справжні навички з'являються під час практики. Перевір свої знання та виконуй завдання з програмування.",
 goTasks:"Перейти до завдань →",extraTag:"ДОДАТКОВІ МОЖЛИВОСТІ",
 plusText:"Більше уроків, більше практики та додаткові можливості для тих, хто хоче розвиватися далі.",
-plusLink:"Дізнатися про Lessons+ →",
-aboutTag:"ПРО НАШУ ПЛАТФОРМУ",aboutTitle:"Більше, ніж просто уроки програмування",
+plusLink:"Дізнатися про Lessons+ →",aboutTag:"ПРО НАШУ ПЛАТФОРМУ",
+aboutTitle:"Більше, ніж просто уроки програмування",
 aboutDescription:"LessonsCode — це навчальна платформа для тих, хто хоче познайомитися з програмуванням, розвивати свої навички та навчитися створювати власні цифрові проєкти.",
 aboutIntro1:"Ми прагнемо зробити навчання зрозумілим, послідовним і доступним для початківців. Саме тому матеріали на платформі побудовані від простих основ до складніших тем.",
 aboutIntro2:"Тут можна вивчати різні мови програмування, знайомитися з прикладами коду, виконувати завдання та поступово переходити від теорії до практики.",
-offerTitle:"Що пропонує LessonsCode?",
-learnTitle:"Навчання з нуля",learnText:"Починай без попереднього досвіду. Розбирай базові поняття, вивчай нові команди та поступово переходь до складніших тем.",
+offerTitle:"Що пропонує LessonsCode?",learnTitle:"Навчання з нуля",
+learnText:"Починай без попереднього досвіду. Розбирай базові поняття, вивчай нові команди та поступово переходь до складніших тем.",
 taskTitle:"Практичні завдання",taskText:"Перевіряй свої знання, розв'язуй задачі та закріплюй матеріал на практиці. Навчайся не лише читати код, а й писати його.",
 directionsTitle:"Різні напрямки",directionsText:"Вивчай Python, HTML, CSS та JavaScript. Обирай напрямок відповідно до своїх інтересів і цілей.",
 thinkingTitle:"Розвиток мислення",thinkingText:"Вчися аналізувати проблеми, знаходити помилки, будувати логічні рішення та самостійно працювати над завданнями.",
@@ -385,47 +279,40 @@ viewCourses:"Переглянути курси →",footerSlogan:"Навчайс
 rights:"Усі права захищені.",search:"Пошук мови...",notFound:"Мову не знайдено",coming:"скоро",
 faqTag:"ПОШИРЕНІ ЗАПИТАННЯ",faqTitle:"Часті запитання про програмування",
 faqDescription:"Відповіді на запитання про навчання та можливості LessonsCode.",
-faqQ1:"З чого почати вивчення програмування?",
-faqA1:"Початківцям можна почати з Python або HTML. На LessonsCode є навчальні матеріали, які допомагають поступово розібратися з основами програмування.",
-faqQ2:"Чи можна вивчати програмування без досвіду?",
-faqA2:"Так. Матеріали LessonsCode розраховані на початківців і допомагають вивчати основи програмування поступово.",
-faqQ3:"Які мови програмування можна вивчати на LessonsCode?",
-faqA3:"На платформі є курси Python, HTML, CSS та JavaScript.",
-faqQ4:"Чи є на LessonsCode практичні завдання?",
-faqA4:"Так. На платформі є розділ із практичними завданнями для закріплення знань.",
-faqQ5:"Чи можна навчатися у власному темпі?",
-faqA5:"Так. Ви можете проходити матеріали поступово, повторювати теми та повертатися до уроків у зручний час."
-},
+faqQ1:"З чого почати вивчення програмування?",faqA1:"Початківцям можна почати з Python або HTML. На LessonsCode є навчальні матеріали, які допомагають поступово розібратися з основами програмування.",
+faqQ2:"Чи можна вивчати програмування без досвіду?",faqA2:"Так. Матеріали LessonsCode розраховані на початківців і допомагають вивчати основи програмування поступово.",
+faqQ3:"Які мови програмування можна вивчати на LessonsCode?",faqA3:"На платформі є курси Python, HTML, CSS та JavaScript.",
+faqQ4:"Чи є на LessonsCode практичні завдання?",faqA4:"Так. На платформі є розділ із практичними завданнями для закріплення знань.",
+faqQ5:"Чи можна навчатися у власному темпі?",faqA5:"Так. Ви можете проходити матеріали поступово, повторювати теми та повертатися до уроків у зручний час."
+};
 
-ru: {
-home:"Главная",courses:"Курсы",about:"О нас",tasks:"Задания",account:"Аккаунт",
-heroLabel:"ТВОЯ ПЛАТФОРМА ДЛЯ ОБУЧЕНИЯ",
-heroTitle:"Создай своё будущее",heroSubtitle:"вместе с кодом.",
+const translations = {
+uk:base,
+
+ru:{
+...base,home:"Главная",courses:"Курсы",about:"О нас",tasks:"Задания",account:"Аккаунт",
+heroLabel:"ТВОЯ ПЛАТФОРМА ДЛЯ ОБУЧЕНИЯ",heroTitle:"Создай своё будущее",heroSubtitle:"вместе с кодом.",
 heroText:"Изучай программирование с нуля, создавай собственные проекты и превращай свои идеи в настоящие цифровые продукты.",
-start:"Начать обучение →",practical:"Практические задания",
-coursesTag:"УЧИСЬ И РАЗВИВАЙСЯ",choosePath:"Выбери своё направление",
+start:"Начать обучение →",practical:"Практические задания",coursesTag:"УЧИСЬ И РАЗВИВАЙСЯ",choosePath:"Выбери своё направление",
 coursesDescription:"Четыре направления, которые помогут сделать первые шаги в мире программирования.",
 pythonDescription:"Изучай основы программирования, создавай программы, инструменты автоматизации и собственные игры.",
 htmlDescription:"Научись создавать структуру веб-страниц и строить собственные сайты.",
 cssDescription:"Освой дизайн сайтов, цвета, анимации и современное оформление.",
 jsDescription:"Добавляй интерактивность, создавай функции и разрабатывай веб-приложения.",
-openCourse:"Открыть курс →",
-howTag:"ПРОСТОЙ ПУТЬ К ЗНАНИЯМ",howTitle:"Как проходит обучение?",
-howDescription:"Учись постепенно и закрепляй знания на практике.",
-step1Title:"Выбери курс",step1Text:"Определи направление, которое хочешь изучать.",
+openCourse:"Открыть курс →",howTag:"ПРОСТОЙ ПУТЬ К ЗНАНИЯМ",howTitle:"Как проходит обучение?",
+howDescription:"Учись постепенно и закрепляй знания на практике.",step1Title:"Выбери курс",step1Text:"Определи направление, которое хочешь изучать.",
 step2Title:"Изучай материалы",step2Text:"Читай объяснения и разбирай примеры кода.",
 step3Title:"Создавай проекты",step3Text:"Выполняй задания и применяй знания.",
 practiceTag:"БОЛЬШЕ ПРАКТИКИ",practiceTitle:"Теория — это только начало.",
 practiceText:"Настоящие навыки появляются во время практики. Проверяй свои знания и выполняй задания по программированию.",
 goTasks:"Перейти к заданиям →",extraTag:"ДОПОЛНИТЕЛЬНЫЕ ВОЗМОЖНОСТИ",
 plusText:"Больше уроков, больше практики и дополнительные возможности для тех, кто хочет развиваться дальше.",
-plusLink:"Узнать о Lessons+ →",
-aboutTag:"О НАШЕЙ ПЛАТФОРМЕ",aboutTitle:"Больше, чем просто уроки программирования",
+plusLink:"Узнать о Lessons+ →",aboutTag:"О НАШЕЙ ПЛАТФОРМЕ",aboutTitle:"Больше, чем просто уроки программирования",
 aboutDescription:"LessonsCode — это учебная платформа для тех, кто хочет познакомиться с программированием, развивать свои навыки и научиться создавать собственные цифровые проекты.",
 aboutIntro1:"Мы стремимся сделать обучение понятным, последовательным и доступным для начинающих. Поэтому материалы платформы построены от простых основ к более сложным темам.",
 aboutIntro2:"Здесь можно изучать разные языки программирования, знакомиться с примерами кода, выполнять задания и постепенно переходить от теории к практике.",
-offerTitle:"Что предлагает LessonsCode?",
-learnTitle:"Обучение с нуля",learnText:"Начинай без предварительного опыта. Разбирай основные понятия, изучай новые команды и постепенно переходи к более сложным темам.",
+offerTitle:"Что предлагает LessonsCode?",learnTitle:"Обучение с нуля",
+learnText:"Начинай без предварительного опыта. Разбирай основные понятия, изучай новые команды и постепенно переходи к более сложным темам.",
 taskTitle:"Практические задания",taskText:"Проверяй свои знания, решай задачи и закрепляй материал на практике. Учись не только читать код, но и писать его.",
 directionsTitle:"Разные направления",directionsText:"Изучай Python, HTML, CSS и JavaScript. Выбирай направление в соответствии со своими интересами и целями.",
 thinkingTitle:"Развитие мышления",thinkingText:"Учись анализировать проблемы, находить ошибки, строить логические решения и самостоятельно работать над заданиями.",
@@ -435,56 +322,42 @@ missionTitle:"Наша миссия",missionHeading:"Сделать програ
 mission1:"Мы хотим, чтобы знакомство с программированием было проще и интереснее. Наша цель — помочь начинающим сделать первые шаги, разобраться с основами и применять знания на практике.",
 mission2:"Мы считаем, что обучение не должно ограничиваться чтением теории. Важно пробовать, ошибаться, исправлять ошибки и создавать собственные проекты.",
 mission3:"LessonsCode будет развиваться: мы планируем добавлять новые уроки, задания, учебные проекты и полезные функции.",
-valuesTitle:"Наши ценности",accessTitle:"Доступность",
-accessText:"Понятные объяснения и материалы, которые помогают начинающим постепенно осваивать программирование.",
+valuesTitle:"Наши ценности",accessTitle:"Доступность",accessText:"Понятные объяснения и материалы, которые помогают начинающим постепенно осваивать программирование.",
 growthTitle:"Постоянное развитие",growthText:"Новые знания, практические навыки, собственные проекты и совершенствование с каждым пройденным уроком.",
 creativityTitle:"Творчество",creativityText:"Возможность превращать собственные идеи в сайты, программы, игры и другие цифровые проекты.",
 endingTitle:"Твоё обучение начинается здесь",endingText:"Выбирай курс, открывай новые возможности, практикуйся и создавай своё будущее вместе с LessonsCode!",
-viewCourses:"Посмотреть курсы →",footerSlogan:"Учись. Практикуйся. Создавай.",
-rights:"Все права защищены.",search:"Поиск языка...",notFound:"Язык не найден",coming:"скоро",
-faqTag:"ЧАСТЫЕ ВОПРОСЫ",faqTitle:"Частые вопросы о программировании",
-faqDescription:"Ответы на вопросы об обучении и возможностях LessonsCode.",
-faqQ1:"С чего начать изучение программирования?",
-faqA1:"Новичкам можно начать с Python или HTML. На LessonsCode есть учебные материалы, которые помогают постепенно разобраться с основами программирования.",
-faqQ2:"Можно ли изучать программирование без опыта?",
-faqA2:"Да. Материалы LessonsCode рассчитаны на начинающих и помогают постепенно изучать основы программирования.",
-faqQ3:"Какие языки программирования можно изучать на LessonsCode?",
-faqA3:"На платформе есть курсы Python, HTML, CSS и JavaScript.",
-faqQ4:"Есть ли на LessonsCode практические задания?",
-faqA4:"Да. На платформе есть раздел с практическими заданиями для закрепления знаний.",
-faqQ5:"Можно ли учиться в собственном темпе?",
-faqA5:"Да. Вы можете проходить материалы постепенно, повторять темы и возвращаться к урокам в удобное время."
+viewCourses:"Посмотреть курсы →",footerSlogan:"Учись. Практикуйся. Создавай.",rights:"Все права защищены.",
+search:"Поиск языка...",notFound:"Язык не найден",coming:"скоро",
+faqTag:"ЧАСТЫЕ ВОПРОСЫ",faqTitle:"Частые вопросы о программировании",faqDescription:"Ответы на вопросы об обучении и возможностях LessonsCode.",
+faqQ1:"С чего начать изучение программирования?",faqA1:"Новичкам можно начать с Python или HTML. На LessonsCode есть учебные материалы, которые помогают постепенно разобраться с основами программирования.",
+faqQ2:"Можно ли изучать программирование без опыта?",faqA2:"Да. Материалы LessonsCode рассчитаны на начинающих и помогают постепенно изучать основы программирования.",
+faqQ3:"Какие языки программирования можно изучать на LessonsCode?",faqA3:"На платформе есть курсы Python, HTML, CSS и JavaScript.",
+faqQ4:"Есть ли на LessonsCode практические задания?",faqA4:"Да. На платформе есть раздел с практическими заданиями для закрепления знаний.",
+faqQ5:"Можно ли учиться в собственном темпе?",faqA5:"Да. Вы можете проходить материалы постепенно, повторять темы и возвращаться к урокам в удобное время."
 },
 
-en: {
-home:"Home",courses:"Courses",about:"About us",tasks:"Tasks",account:"Account",
-heroLabel:"YOUR LEARNING PLATFORM",
-heroTitle:"Create your future",heroSubtitle:"with code.",
+en:{
+...base,home:"Home",courses:"Courses",about:"About us",tasks:"Tasks",account:"Account",
+heroLabel:"YOUR LEARNING PLATFORM",heroTitle:"Create your future",heroSubtitle:"with code.",
 heroText:"Learn programming from scratch, create your own projects and turn your ideas into real digital products.",
-start:"Start learning →",practical:"Practical tasks",
-coursesTag:"LEARN AND GROW",choosePath:"Choose your path",
+start:"Start learning →",practical:"Practical tasks",coursesTag:"LEARN AND GROW",choosePath:"Choose your path",
 coursesDescription:"Four learning paths to help you take your first steps into the world of programming.",
 pythonDescription:"Learn programming basics and create programs, automation tools and your own games.",
 htmlDescription:"Learn to structure web pages and build your own websites.",
 cssDescription:"Master website design, colors, animations and modern layouts.",
-jsDescription:"Add interactivity, create functions and develop web applications.",
-openCourse:"Open course →",
-howTag:"A SIMPLE PATH TO KNOWLEDGE",howTitle:"How does learning work?",
-howDescription:"Learn step by step and reinforce your knowledge through practice.",
-step1Title:"Choose a course",step1Text:"Choose the subject you want to learn.",
-step2Title:"Study the materials",step2Text:"Read explanations and explore code examples.",
+jsDescription:"Add interactivity, create functions and develop web applications.",openCourse:"Open course →",
+howTag:"A SIMPLE PATH TO KNOWLEDGE",howTitle:"How does learning work?",howDescription:"Learn step by step and reinforce your knowledge through practice.",
+step1Title:"Choose a course",step1Text:"Choose the subject you want to learn.",step2Title:"Study the materials",step2Text:"Read explanations and explore code examples.",
 step3Title:"Build projects",step3Text:"Complete tasks and apply your knowledge.",
 practiceTag:"MORE PRACTICE",practiceTitle:"Theory is only the beginning.",
 practiceText:"Real skills develop through practice. Test your knowledge and complete programming tasks.",
-goTasks:"Go to tasks →",extraTag:"EXTRA FEATURES",
-plusText:"More lessons, more practice and extra features for those who want to keep growing.",
-plusLink:"Discover Lessons+ →",
-aboutTag:"ABOUT OUR PLATFORM",aboutTitle:"More than just programming lessons",
+goTasks:"Go to tasks →",extraTag:"EXTRA FEATURES",plusText:"More lessons, more practice and extra features for those who want to keep growing.",
+plusLink:"Discover Lessons+ →",aboutTag:"ABOUT OUR PLATFORM",aboutTitle:"More than just programming lessons",
 aboutDescription:"LessonsCode is a learning platform for people who want to discover programming, develop their skills and learn to create their own digital projects.",
 aboutIntro1:"We aim to make learning clear, structured and accessible to beginners. That is why our materials progress from simple basics to more advanced topics.",
 aboutIntro2:"Here you can learn different programming languages, explore code examples, complete tasks and gradually move from theory to practice.",
-offerTitle:"What does LessonsCode offer?",
-learnTitle:"Learn from scratch",learnText:"Start with no previous experience. Learn basic concepts, explore new commands and gradually move on to more advanced topics.",
+offerTitle:"What does LessonsCode offer?",learnTitle:"Learn from scratch",
+learnText:"Start with no previous experience. Learn basic concepts, explore new commands and gradually move on to more advanced topics.",
 taskTitle:"Practical tasks",taskText:"Test your knowledge, solve problems and reinforce what you learn through practice. Learn not only to read code, but also to write it.",
 directionsTitle:"Different learning paths",directionsText:"Learn Python, HTML, CSS and JavaScript. Choose a path that matches your interests and goals.",
 thinkingTitle:"Critical thinking",thinkingText:"Learn to analyze problems, find errors, build logical solutions and work independently on tasks.",
@@ -494,25 +367,256 @@ missionTitle:"Our mission",missionHeading:"Make programming easier to understand
 mission1:"We want discovering programming to be easier and more interesting. Our goal is to help beginners take their first steps, understand the basics and apply their knowledge in practice.",
 mission2:"We believe learning should go beyond reading theory. It is important to experiment, make mistakes, correct them and build your own projects.",
 mission3:"LessonsCode will continue to grow. We plan to add new lessons, tasks, learning projects and useful features.",
-valuesTitle:"Our values",accessTitle:"Accessibility",
-accessText:"Clear explanations and materials that help beginners gradually learn programming.",
+valuesTitle:"Our values",accessTitle:"Accessibility",accessText:"Clear explanations and materials that help beginners gradually learn programming.",
 growthTitle:"Continuous growth",growthText:"New knowledge, practical skills, personal projects and improvement with every lesson.",
 creativityTitle:"Creativity",creativityText:"The opportunity to turn your ideas into websites, programs, games and other digital projects.",
 endingTitle:"Your learning starts here",endingText:"Choose a course, discover new opportunities, practise and build your future with LessonsCode!",
-viewCourses:"Explore courses →",footerSlogan:"Learn. Practise. Create.",
-rights:"All rights reserved.",search:"Search languages...",notFound:"Language not found",coming:"coming soon",
-faqTag:"FREQUENTLY ASKED QUESTIONS",faqTitle:"Frequently asked programming questions",
-faqDescription:"Answers to questions about learning and LessonsCode features.",
-faqQ1:"Where should I start learning programming?",
-faqA1:"Beginners can start with Python or HTML. LessonsCode offers learning materials that help you gradually understand programming basics.",
-faqQ2:"Can I learn programming without experience?",
-faqA2:"Yes. LessonsCode materials are designed for beginners and help them learn programming basics step by step.",
-faqQ3:"Which programming languages can I learn on LessonsCode?",
-faqA3:"The platform offers courses in Python, HTML, CSS and JavaScript.",
-faqQ4:"Does LessonsCode have practical tasks?",
-faqA4:"Yes. The platform has a section with practical tasks to help reinforce your knowledge.",
-faqQ5:"Can I learn at my own pace?",
-faqA5:"Yes. You can study the materials gradually, review topics and return to lessons whenever it is convenient."
+viewCourses:"Explore courses →",footerSlogan:"Learn. Practise. Create.",rights:"All rights reserved.",
+search:"Search languages...",notFound:"Language not found",coming:"coming soon",
+faqTag:"FREQUENTLY ASKED QUESTIONS",faqTitle:"Frequently asked programming questions",faqDescription:"Answers to questions about learning and LessonsCode features.",
+faqQ1:"Where should I start learning programming?",faqA1:"Beginners can start with Python or HTML. LessonsCode offers learning materials that help you gradually understand programming basics.",
+faqQ2:"Can I learn programming without experience?",faqA2:"Yes. LessonsCode materials are designed for beginners and help them learn programming basics step by step.",
+faqQ3:"Which programming languages can I learn on LessonsCode?",faqA3:"The platform offers courses in Python, HTML, CSS and JavaScript.",
+faqQ4:"Does LessonsCode have practical tasks?",faqA4:"Yes. The platform has a section with practical tasks to help reinforce your knowledge.",
+faqQ5:"Can I learn at my own pace?",faqA5:"Yes. You can study the materials gradually, review topics and return to lessons whenever it is convenient."
+},
+
+pl:{
+...base,home:"Strona główna",courses:"Kursy",about:"O nas",tasks:"Zadania",account:"Konto",
+heroLabel:"TWOJA PLATFORMA DO NAUKI",heroTitle:"Stwórz swoją przyszłość",heroSubtitle:"dzięki kodowaniu.",
+heroText:"Ucz się programowania od podstaw, twórz własne projekty i zamieniaj pomysły w prawdziwe produkty cyfrowe.",
+start:"Rozpocznij naukę →",practical:"Zadania praktyczne",coursesTag:"UCZ SIĘ I ROZWIJAJ",choosePath:"Wybierz swoją ścieżkę",
+coursesDescription:"Cztery kierunki, które pomogą Ci zrobić pierwsze kroki w świecie programowania.",
+pythonDescription:"Poznaj podstawy programowania i twórz programy, automatyzacje oraz własne gry.",
+htmlDescription:"Naucz się tworzyć strukturę stron internetowych i budować własne witryny.",
+cssDescription:"Poznaj projektowanie stron, kolory, animacje i nowoczesny wygląd.",
+jsDescription:"Dodawaj interaktywność, twórz funkcje i rozwijaj aplikacje internetowe.",
+openCourse:"Otwórz kurs →",howTag:"PROSTA DROGA DO WIEDZY",howTitle:"Jak wygląda nauka?",
+howDescription:"Ucz się krok po kroku i utrwalaj wiedzę w praktyce.",step1Title:"Wybierz kurs",step1Text:"Wybierz temat, którego chcesz się uczyć.",
+step2Title:"Poznaj materiały",step2Text:"Czytaj wyjaśnienia i analizuj przykłady kodu.",
+step3Title:"Twórz projekty",step3Text:"Wykonuj zadania i wykorzystuj swoją wiedzę.",
+practiceTag:"WIĘCEJ PRAKTYKI",practiceTitle:"Teoria to dopiero początek.",
+practiceText:"Prawdziwe umiejętności rozwijają się podczas praktyki. Sprawdź swoją wiedzę i wykonuj zadania programistyczne.",
+goTasks:"Przejdź do zadań →",extraTag:"DODATKOWE MOŻLIWOŚCI",
+plusText:"Więcej lekcji, więcej praktyki i dodatkowe możliwości dla osób, które chcą się rozwijać.",
+plusLink:"Poznaj Lessons+ →",aboutTag:"O NASZEJ PLATFORMIE",aboutTitle:"Więcej niż tylko lekcje programowania",
+aboutDescription:"LessonsCode to platforma edukacyjna dla osób, które chcą poznać programowanie, rozwijać swoje umiejętności i tworzyć własne projekty cyfrowe.",
+aboutIntro1:"Chcemy, aby nauka była zrozumiała, uporządkowana i dostępna dla początkujących. Dlatego materiały prowadzą od prostych podstaw do trudniejszych zagadnień.",
+aboutIntro2:"Możesz tutaj poznawać różne języki programowania, analizować przykłady kodu, wykonywać zadania i stopniowo przechodzić od teorii do praktyki.",
+offerTitle:"Co oferuje LessonsCode?",learnTitle:"Nauka od podstaw",
+learnText:"Zacznij bez wcześniejszego doświadczenia. Poznawaj podstawowe pojęcia, ucz się poleceń i stopniowo przechodź do trudniejszych tematów.",
+taskTitle:"Zadania praktyczne",taskText:"Sprawdzaj swoją wiedzę, rozwiązuj problemy i utrwalaj materiał w praktyce. Ucz się nie tylko czytać kod, ale także go pisać.",
+directionsTitle:"Różne kierunki",directionsText:"Ucz się Python, HTML, CSS i JavaScript. Wybierz kierunek zgodny ze swoimi zainteresowaniami i celami.",
+thinkingTitle:"Rozwój myślenia",thinkingText:"Ucz się analizować problemy, znajdować błędy, tworzyć logiczne rozwiązania i samodzielnie wykonywać zadania.",
+paceTitle:"Nauka we własnym tempie",paceText:"Wracaj do materiałów, powtarzaj trudne tematy i ucz się w wygodnym dla siebie tempie.",
+plusTitle:"Możliwości Lessons+",plusDescription:"Odkrywaj dodatkowe materiały edukacyjne, rozszerzone lekcje i nowe zadania praktyczne.",
+missionTitle:"Nasza misja",missionHeading:"Ułatwiać zrozumienie programowania",
+mission1:"Chcemy, aby poznawanie programowania było prostsze i ciekawsze. Naszym celem jest pomoc początkującym w stawianiu pierwszych kroków, poznawaniu podstaw i wykorzystywaniu wiedzy w praktyce.",
+mission2:"Uważamy, że nauka nie powinna ograniczać się do czytania teorii. Ważne jest eksperymentowanie, popełnianie błędów, poprawianie ich i tworzenie własnych projektów.",
+mission3:"LessonsCode będzie się rozwijać. Planujemy dodawać nowe lekcje, zadania, projekty edukacyjne i przydatne funkcje.",
+valuesTitle:"Nasze wartości",accessTitle:"Dostępność",accessText:"Jasne wyjaśnienia i materiały, które pomagają początkującym stopniowo poznawać programowanie.",
+growthTitle:"Ciągły rozwój",growthText:"Nowa wiedza, umiejętności praktyczne, własne projekty i postępy z każdą lekcją.",
+creativityTitle:"Kreatywność",creativityText:"Możliwość przekształcania pomysłów we własne strony, programy, gry i inne projekty cyfrowe.",
+endingTitle:"Twoja nauka zaczyna się tutaj",endingText:"Wybierz kurs, odkrywaj nowe możliwości, ćwicz i twórz swoją przyszłość razem z LessonsCode!",
+viewCourses:"Zobacz kursy →",footerSlogan:"Ucz się. Ćwicz. Twórz.",rights:"Wszelkie prawa zastrzeżone.",
+search:"Szukaj języka...",notFound:"Nie znaleziono języka",coming:"wkrótce",
+faqTag:"CZĘSTO ZADAWANE PYTANIA",faqTitle:"Częste pytania o programowanie",faqDescription:"Odpowiedzi na pytania dotyczące nauki i możliwości LessonsCode.",
+faqQ1:"Od czego zacząć naukę programowania?",faqA1:"Początkujący mogą zacząć od Python lub HTML. LessonsCode oferuje materiały, które pomagają stopniowo poznać podstawy programowania.",
+faqQ2:"Czy można uczyć się programowania bez doświadczenia?",faqA2:"Tak. Materiały LessonsCode są przeznaczone dla początkujących i pomagają poznawać podstawy krok po kroku.",
+faqQ3:"Jakich języków programowania można uczyć się na LessonsCode?",faqA3:"Platforma oferuje kursy Python, HTML, CSS i JavaScript.",
+faqQ4:"Czy LessonsCode oferuje zadania praktyczne?",faqA4:"Tak. Platforma ma sekcję z zadaniami praktycznymi, które pomagają utrwalać wiedzę.",
+faqQ5:"Czy można uczyć się we własnym tempie?",faqA5:"Tak. Możesz stopniowo przerabiać materiały, powtarzać tematy i wracać do lekcji w dogodnym czasie."
+},
+
+de:{
+...base,home:"Startseite",courses:"Kurse",about:"Über uns",tasks:"Aufgaben",account:"Konto",
+heroLabel:"DEINE LERNPLATTFORM",heroTitle:"Gestalte deine Zukunft",heroSubtitle:"mit Code.",
+heroText:"Lerne Programmieren von Grund auf, erstelle eigene Projekte und verwandle deine Ideen in echte digitale Produkte.",
+start:"Lernen beginnen →",practical:"Praktische Aufgaben",coursesTag:"LERNEN UND WACHSEN",choosePath:"Wähle deinen Weg",
+coursesDescription:"Vier Lernbereiche, die dir den Einstieg in die Welt des Programmierens erleichtern.",
+pythonDescription:"Lerne die Grundlagen des Programmierens und entwickle Programme, Automatisierungen und eigene Spiele.",
+htmlDescription:"Lerne, Webseiten zu strukturieren und eigene Websites zu erstellen.",
+cssDescription:"Entdecke Webdesign, Farben, Animationen und moderne Gestaltung.",
+jsDescription:"Füge Interaktivität hinzu, erstelle Funktionen und entwickle Webanwendungen.",
+openCourse:"Kurs öffnen →",howTag:"EINFACHER WEG ZUM WISSEN",howTitle:"Wie funktioniert das Lernen?",
+howDescription:"Lerne Schritt für Schritt und festige dein Wissen durch praktische Übungen.",
+step1Title:"Kurs auswählen",step1Text:"Wähle das Thema, das du lernen möchtest.",
+step2Title:"Materialien lernen",step2Text:"Lies Erklärungen und untersuche Codebeispiele.",
+step3Title:"Projekte erstellen",step3Text:"Bearbeite Aufgaben und wende dein Wissen an.",
+practiceTag:"MEHR PRAXIS",practiceTitle:"Theorie ist erst der Anfang.",
+practiceText:"Echte Fähigkeiten entstehen durch Übung. Überprüfe dein Wissen und löse Programmieraufgaben.",
+goTasks:"Zu den Aufgaben →",extraTag:"ZUSÄTZLICHE MÖGLICHKEITEN",
+plusText:"Mehr Lektionen, mehr Praxis und zusätzliche Möglichkeiten für alle, die sich weiterentwickeln möchten.",
+plusLink:"Lessons+ entdecken →",aboutTag:"ÜBER UNSERE PLATTFORM",aboutTitle:"Mehr als nur Programmierlektionen",
+aboutDescription:"LessonsCode ist eine Lernplattform für alle, die Programmieren kennenlernen, ihre Fähigkeiten verbessern und eigene digitale Projekte erstellen möchten.",
+aboutIntro1:"Wir möchten das Lernen verständlich, strukturiert und für Anfänger zugänglich machen. Deshalb führen unsere Materialien von einfachen Grundlagen zu anspruchsvolleren Themen.",
+aboutIntro2:"Hier kannst du verschiedene Programmiersprachen lernen, Codebeispiele ansehen, Aufgaben lösen und Schritt für Schritt von der Theorie zur Praxis gelangen.",
+offerTitle:"Was bietet LessonsCode?",learnTitle:"Lernen von Grund auf",
+learnText:"Beginne ohne Vorkenntnisse. Lerne grundlegende Begriffe und Befehle und gehe Schritt für Schritt zu schwierigeren Themen über.",
+taskTitle:"Praktische Aufgaben",taskText:"Überprüfe dein Wissen, löse Probleme und festige den Stoff durch praktische Übungen. Lerne, Code nicht nur zu lesen, sondern auch zu schreiben.",
+directionsTitle:"Verschiedene Bereiche",directionsText:"Lerne Python, HTML, CSS und JavaScript. Wähle einen Bereich, der zu deinen Interessen und Zielen passt.",
+thinkingTitle:"Logisches Denken",thinkingText:"Lerne, Probleme zu analysieren, Fehler zu finden, logische Lösungen zu entwickeln und Aufgaben selbstständig zu bearbeiten.",
+paceTitle:"Lernen im eigenen Tempo",paceText:"Kehre zu den Materialien zurück, wiederhole schwierige Themen und lerne in deinem eigenen Tempo.",
+plusTitle:"Lessons+ Möglichkeiten",plusDescription:"Entdecke zusätzliche Lernmaterialien, erweiterte Lektionen und neue praktische Aufgaben.",
+missionTitle:"Unsere Mission",missionHeading:"Programmieren verständlicher machen",
+mission1:"Wir möchten den Einstieg ins Programmieren einfacher und interessanter machen. Unser Ziel ist es, Anfängern bei den ersten Schritten zu helfen und ihnen zu zeigen, wie sie ihr Wissen praktisch anwenden können.",
+mission2:"Wir glauben, dass Lernen mehr sein sollte als das Lesen von Theorie. Es ist wichtig, Dinge auszuprobieren, Fehler zu machen, sie zu korrigieren und eigene Projekte zu erstellen.",
+mission3:"LessonsCode wird weiterentwickelt. Wir planen neue Lektionen, Aufgaben, Lernprojekte und nützliche Funktionen.",
+valuesTitle:"Unsere Werte",accessTitle:"Zugänglichkeit",accessText:"Klare Erklärungen und Materialien, die Anfängern helfen, Programmieren Schritt für Schritt zu lernen.",
+growthTitle:"Ständige Entwicklung",growthText:"Neues Wissen, praktische Fähigkeiten, eigene Projekte und Fortschritte mit jeder Lektion.",
+creativityTitle:"Kreativität",creativityText:"Die Möglichkeit, eigene Ideen in Websites, Programme, Spiele und andere digitale Projekte umzusetzen.",
+endingTitle:"Dein Lernen beginnt hier",endingText:"Wähle einen Kurs, entdecke neue Möglichkeiten, übe und gestalte deine Zukunft mit LessonsCode!",
+viewCourses:"Kurse ansehen →",footerSlogan:"Lernen. Üben. Erstellen.",rights:"Alle Rechte vorbehalten.",
+search:"Sprache suchen...",notFound:"Sprache nicht gefunden",coming:"demnächst",
+faqTag:"HÄUFIGE FRAGEN",faqTitle:"Häufige Fragen zum Programmieren",faqDescription:"Antworten auf Fragen zum Lernen und zu den Möglichkeiten von LessonsCode.",
+faqQ1:"Womit sollte ich Programmieren lernen beginnen?",faqA1:"Anfänger können mit Python oder HTML beginnen. LessonsCode bietet Lernmaterialien, die Schritt für Schritt die Grundlagen vermitteln.",
+faqQ2:"Kann man ohne Vorkenntnisse programmieren lernen?",faqA2:"Ja. Die Materialien von LessonsCode sind für Anfänger gedacht und vermitteln die Grundlagen Schritt für Schritt.",
+faqQ3:"Welche Programmiersprachen kann ich auf LessonsCode lernen?",faqA3:"Die Plattform bietet Kurse in Python, HTML, CSS und JavaScript.",
+faqQ4:"Gibt es praktische Aufgaben auf LessonsCode?",faqA4:"Ja. Die Plattform bietet einen Bereich mit praktischen Aufgaben, um das Wissen zu festigen.",
+faqQ5:"Kann ich in meinem eigenen Tempo lernen?",faqA5:"Ja. Du kannst die Materialien Schritt für Schritt durcharbeiten, Themen wiederholen und jederzeit zu Lektionen zurückkehren."
+},
+
+fr:{
+...base,home:"Accueil",courses:"Cours",about:"À propos",tasks:"Exercices",account:"Compte",
+heroLabel:"TA PLATEFORME D'APPRENTISSAGE",heroTitle:"Construis ton avenir",heroSubtitle:"avec le code.",
+heroText:"Apprends la programmation depuis zéro, crée tes propres projets et transforme tes idées en véritables produits numériques.",
+start:"Commencer →",practical:"Exercices pratiques",coursesTag:"APPRENDS ET PROGRESSE",choosePath:"Choisis ton parcours",
+coursesDescription:"Quatre domaines pour faire tes premiers pas dans le monde de la programmation.",
+pythonDescription:"Apprends les bases de la programmation et crée des programmes, des automatisations et tes propres jeux.",
+htmlDescription:"Apprends à structurer des pages web et à créer tes propres sites.",
+cssDescription:"Découvre le design web, les couleurs, les animations et les mises en page modernes.",
+jsDescription:"Ajoute de l'interactivité, crée des fonctions et développe des applications web.",
+openCourse:"Ouvrir le cours →",howTag:"UN CHEMIN SIMPLE VERS LE SAVOIR",howTitle:"Comment se déroule l'apprentissage ?",
+howDescription:"Apprends étape par étape et consolide tes connaissances avec la pratique.",
+step1Title:"Choisis un cours",step1Text:"Choisis le sujet que tu souhaites apprendre.",
+step2Title:"Étudie les ressources",step2Text:"Lis les explications et découvre les exemples de code.",
+step3Title:"Crée des projets",step3Text:"Réalise des exercices et applique tes connaissances.",
+practiceTag:"PLUS DE PRATIQUE",practiceTitle:"La théorie n'est que le début.",
+practiceText:"Les véritables compétences se développent avec la pratique. Teste tes connaissances et réalise des exercices de programmation.",
+goTasks:"Voir les exercices →",extraTag:"FONCTIONNALITÉS SUPPLÉMENTAIRES",
+plusText:"Plus de leçons, plus de pratique et des fonctionnalités supplémentaires pour continuer à progresser.",
+plusLink:"Découvrir Lessons+ →",aboutTag:"À PROPOS DE NOTRE PLATEFORME",aboutTitle:"Bien plus que des cours de programmation",
+aboutDescription:"LessonsCode est une plateforme d'apprentissage destinée aux personnes qui souhaitent découvrir la programmation, développer leurs compétences et créer leurs propres projets numériques.",
+aboutIntro1:"Nous voulons rendre l'apprentissage clair, structuré et accessible aux débutants. Nos ressources progressent donc des bases simples vers des sujets plus avancés.",
+aboutIntro2:"Tu peux découvrir différents langages de programmation, consulter des exemples de code, réaliser des exercices et passer progressivement de la théorie à la pratique.",
+offerTitle:"Que propose LessonsCode ?",learnTitle:"Apprendre depuis zéro",
+learnText:"Commence sans expérience préalable. Découvre les concepts de base et les nouvelles commandes, puis avance progressivement vers des sujets plus complexes.",
+taskTitle:"Exercices pratiques",taskText:"Teste tes connaissances, résous des problèmes et consolide tes acquis par la pratique. Apprends à lire et à écrire du code.",
+directionsTitle:"Différents domaines",directionsText:"Apprends Python, HTML, CSS et JavaScript. Choisis un domaine adapté à tes intérêts et à tes objectifs.",
+thinkingTitle:"Développer sa réflexion",thinkingText:"Apprends à analyser les problèmes, trouver les erreurs, construire des solutions logiques et travailler de manière autonome.",
+paceTitle:"Apprendre à son rythme",paceText:"Reviens aux ressources, révise les sujets difficiles et avance à ton propre rythme.",
+plusTitle:"Les possibilités de Lessons+",plusDescription:"Découvre des ressources supplémentaires, des leçons approfondies et de nouveaux exercices pratiques.",
+missionTitle:"Notre mission",missionHeading:"Rendre la programmation plus accessible",
+mission1:"Nous voulons rendre la découverte de la programmation plus simple et plus intéressante. Notre objectif est d'aider les débutants à faire leurs premiers pas, à comprendre les bases et à mettre leurs connaissances en pratique.",
+mission2:"Nous pensons que l'apprentissage ne doit pas se limiter à la théorie. Il faut essayer, faire des erreurs, les corriger et créer ses propres projets.",
+mission3:"LessonsCode continuera d'évoluer. Nous prévoyons d'ajouter de nouvelles leçons, des exercices, des projets éducatifs et des fonctionnalités utiles.",
+valuesTitle:"Nos valeurs",accessTitle:"Accessibilité",accessText:"Des explications claires et des ressources qui aident les débutants à apprendre progressivement la programmation.",
+growthTitle:"Développement continu",growthText:"De nouvelles connaissances, des compétences pratiques, des projets personnels et des progrès à chaque leçon.",
+creativityTitle:"Créativité",creativityText:"La possibilité de transformer ses idées en sites web, programmes, jeux et autres projets numériques.",
+endingTitle:"Ton apprentissage commence ici",endingText:"Choisis un cours, découvre de nouvelles possibilités, entraîne-toi et construis ton avenir avec LessonsCode !",
+viewCourses:"Voir les cours →",footerSlogan:"Apprendre. Pratiquer. Créer.",rights:"Tous droits réservés.",
+search:"Rechercher une langue...",notFound:"Langue introuvable",coming:"bientôt",
+faqTag:"QUESTIONS FRÉQUENTES",faqTitle:"Questions fréquentes sur la programmation",faqDescription:"Réponses aux questions sur l'apprentissage et les fonctionnalités de LessonsCode.",
+faqQ1:"Par où commencer pour apprendre la programmation ?",faqA1:"Les débutants peuvent commencer par Python ou HTML. LessonsCode propose des ressources pour découvrir progressivement les bases de la programmation.",
+faqQ2:"Peut-on apprendre à programmer sans expérience ?",faqA2:"Oui. Les ressources de LessonsCode sont conçues pour les débutants et permettent d'apprendre les bases étape par étape.",
+faqQ3:"Quels langages de programmation peut-on apprendre sur LessonsCode ?",faqA3:"La plateforme propose des cours de Python, HTML, CSS et JavaScript.",
+faqQ4:"Y a-t-il des exercices pratiques sur LessonsCode ?",faqA4:"Oui. La plateforme propose une section d'exercices pratiques pour consolider les connaissances.",
+faqQ5:"Peut-on apprendre à son propre rythme ?",faqA5:"Oui. Tu peux étudier progressivement, revoir les sujets et revenir aux leçons quand tu le souhaites."
+},
+
+es:{
+...base,home:"Inicio",courses:"Cursos",about:"Sobre nosotros",tasks:"Tareas",account:"Cuenta",
+heroLabel:"TU PLATAFORMA DE APRENDIZAJE",heroTitle:"Crea tu futuro",heroSubtitle:"con código.",
+heroText:"Aprende programación desde cero, crea tus propios proyectos y convierte tus ideas en productos digitales reales.",
+start:"Comenzar a aprender →",practical:"Ejercicios prácticos",coursesTag:"APRENDE Y CRECE",choosePath:"Elige tu camino",
+coursesDescription:"Cuatro áreas que te ayudarán a dar tus primeros pasos en el mundo de la programación.",
+pythonDescription:"Aprende los fundamentos de programación y crea programas, automatizaciones y tus propios juegos.",
+htmlDescription:"Aprende a estructurar páginas web y crear tus propios sitios.",
+cssDescription:"Domina el diseño web, los colores, las animaciones y los estilos modernos.",
+jsDescription:"Añade interactividad, crea funciones y desarrolla aplicaciones web.",
+openCourse:"Abrir curso →",howTag:"UN CAMINO SENCILLO HACIA EL CONOCIMIENTO",howTitle:"¿Cómo funciona el aprendizaje?",
+howDescription:"Aprende paso a paso y refuerza tus conocimientos con la práctica.",
+step1Title:"Elige un curso",step1Text:"Elige el tema que quieres aprender.",
+step2Title:"Estudia los materiales",step2Text:"Lee las explicaciones y revisa ejemplos de código.",
+step3Title:"Crea proyectos",step3Text:"Completa tareas y aplica tus conocimientos.",
+practiceTag:"MÁS PRÁCTICA",practiceTitle:"La teoría es solo el comienzo.",
+practiceText:"Las habilidades reales se desarrollan con la práctica. Comprueba tus conocimientos y completa ejercicios de programación.",
+goTasks:"Ir a las tareas →",extraTag:"FUNCIONES ADICIONALES",
+plusText:"Más lecciones, más práctica y funciones adicionales para quienes quieren seguir creciendo.",
+plusLink:"Descubrir Lessons+ →",aboutTag:"SOBRE NUESTRA PLATAFORMA",aboutTitle:"Mucho más que lecciones de programación",
+aboutDescription:"LessonsCode es una plataforma educativa para quienes quieren descubrir la programación, desarrollar sus habilidades y aprender a crear sus propios proyectos digitales.",
+aboutIntro1:"Queremos que el aprendizaje sea claro, organizado y accesible para principiantes. Por eso, nuestros materiales avanzan desde los fundamentos sencillos hasta temas más complejos.",
+aboutIntro2:"Aquí puedes aprender diferentes lenguajes de programación, explorar ejemplos de código, completar tareas y pasar poco a poco de la teoría a la práctica.",
+offerTitle:"¿Qué ofrece LessonsCode?",learnTitle:"Aprender desde cero",
+learnText:"Empieza sin experiencia previa. Aprende conceptos básicos y nuevos comandos y avanza poco a poco hacia temas más complejos.",
+taskTitle:"Tareas prácticas",taskText:"Comprueba tus conocimientos, resuelve problemas y refuerza lo aprendido con la práctica. Aprende no solo a leer código, sino también a escribirlo.",
+directionsTitle:"Diferentes áreas",directionsText:"Aprende Python, HTML, CSS y JavaScript. Elige un área que se adapte a tus intereses y objetivos.",
+thinkingTitle:"Desarrollo del pensamiento",thinkingText:"Aprende a analizar problemas, encontrar errores, crear soluciones lógicas y trabajar de forma independiente.",
+paceTitle:"Aprende a tu ritmo",paceText:"Vuelve a los materiales, repasa los temas difíciles y avanza a tu propio ritmo.",
+plusTitle:"Funciones de Lessons+",plusDescription:"Descubre materiales adicionales, lecciones ampliadas y nuevas oportunidades de práctica.",
+missionTitle:"Nuestra misión",missionHeading:"Hacer que la programación sea más fácil de entender",
+mission1:"Queremos que descubrir la programación sea más sencillo e interesante. Nuestro objetivo es ayudar a los principiantes a dar sus primeros pasos, comprender los fundamentos y aplicar sus conocimientos en la práctica.",
+mission2:"Creemos que aprender no debe limitarse a leer teoría. Es importante probar, equivocarse, corregir errores y crear proyectos propios.",
+mission3:"LessonsCode seguirá creciendo. Planeamos añadir nuevas lecciones, tareas, proyectos educativos y funciones útiles.",
+valuesTitle:"Nuestros valores",accessTitle:"Accesibilidad",accessText:"Explicaciones claras y materiales que ayudan a los principiantes a aprender programación paso a paso.",
+growthTitle:"Desarrollo continuo",growthText:"Nuevos conocimientos, habilidades prácticas, proyectos propios y mejoras con cada lección.",
+creativityTitle:"Creatividad",creativityText:"La oportunidad de convertir tus ideas en sitios web, programas, juegos y otros proyectos digitales.",
+endingTitle:"Tu aprendizaje comienza aquí",endingText:"Elige un curso, descubre nuevas oportunidades, practica y crea tu futuro con LessonsCode.",
+viewCourses:"Ver cursos →",footerSlogan:"Aprende. Practica. Crea.",rights:"Todos los derechos reservados.",
+search:"Buscar idioma...",notFound:"No se encontró el idioma",coming:"próximamente",
+faqTag:"PREGUNTAS FRECUENTES",faqTitle:"Preguntas frecuentes sobre programación",faqDescription:"Respuestas a preguntas sobre el aprendizaje y las funciones de LessonsCode.",
+faqQ1:"¿Por dónde debería empezar a aprender programación?",faqA1:"Los principiantes pueden empezar con Python o HTML. LessonsCode ofrece materiales que ayudan a comprender los fundamentos de la programación paso a paso.",
+faqQ2:"¿Se puede aprender programación sin experiencia?",faqA2:"Sí. Los materiales de LessonsCode están diseñados para principiantes y ayudan a aprender los fundamentos paso a paso.",
+faqQ3:"¿Qué lenguajes de programación puedo aprender en LessonsCode?",faqA3:"La plataforma ofrece cursos de Python, HTML, CSS y JavaScript.",
+faqQ4:"¿Hay tareas prácticas en LessonsCode?",faqA4:"Sí. La plataforma cuenta con una sección de tareas prácticas para reforzar los conocimientos.",
+faqQ5:"¿Puedo aprender a mi propio ritmo?",faqA5:"Sí. Puedes estudiar los materiales poco a poco, repasar temas y volver a las lecciones cuando quieras."
+},
+
+ar:{
+...base,home:"الرئيسية",courses:"الدورات",about:"من نحن",tasks:"المهام",account:"الحساب",
+heroLabel:"منصتك للتعلم",heroTitle:"اصنع مستقبلك",heroSubtitle:"باستخدام البرمجة.",
+heroText:"تعلم البرمجة من الصفر، وأنشئ مشاريعك الخاصة وحوّل أفكارك إلى منتجات رقمية حقيقية.",
+start:"ابدأ التعلم ←",practical:"مهام عملية",coursesTag:"تعلم وتطور",choosePath:"اختر مسارك",
+coursesDescription:"أربعة مجالات تساعدك على اتخاذ خطواتك الأولى في عالم البرمجة.",
+pythonDescription:"تعلم أساسيات البرمجة وأنشئ البرامج وأدوات الأتمتة والألعاب الخاصة بك.",
+htmlDescription:"تعلم إنشاء هيكل صفحات الويب وبناء مواقعك الخاصة.",
+cssDescription:"تعلم تصميم المواقع والألوان والحركات والتنسيقات الحديثة.",
+jsDescription:"أضف التفاعلية وأنشئ الوظائف وطوّر تطبيقات الويب.",
+openCourse:"افتح الدورة ←",howTag:"طريق بسيط نحو المعرفة",howTitle:"كيف يتم التعلم؟",
+howDescription:"تعلم خطوة بخطوة وعزز معرفتك من خلال التطبيق العملي.",
+step1Title:"اختر دورة",step1Text:"حدد المجال الذي تريد تعلمه.",step2Title:"ادرس المواد",step2Text:"اقرأ الشروحات وتعرف على أمثلة التعليمات البرمجية.",
+step3Title:"أنشئ مشاريع",step3Text:"أكمل المهام وطبّق ما تعلمته.",
+practiceTag:"مزيد من التدريب",practiceTitle:"النظرية هي البداية فقط.",
+practiceText:"تتطور المهارات الحقيقية من خلال الممارسة. اختبر معرفتك وأكمل مهام البرمجة.",
+goTasks:"انتقل إلى المهام ←",extraTag:"ميزات إضافية",
+plusText:"دروس أكثر وتدريب أكثر وميزات إضافية لمن يرغب في مواصلة التطور.",
+plusLink:"اكتشف Lessons+ ←",aboutTag:"عن منصتنا",aboutTitle:"أكثر من مجرد دروس في البرمجة",
+aboutDescription:"LessonsCode منصة تعليمية للأشخاص الذين يرغبون في اكتشاف البرمجة وتطوير مهاراتهم وتعلم إنشاء مشاريع رقمية خاصة بهم.",
+aboutIntro1:"نسعى إلى جعل التعلم واضحًا ومنظمًا ومتاحًا للمبتدئين. لذلك تنتقل موادنا من الأساسيات البسيطة إلى الموضوعات الأكثر تقدمًا.",
+aboutIntro2:"يمكنك هنا تعلم لغات برمجة مختلفة واستكشاف أمثلة التعليمات البرمجية وتنفيذ المهام والانتقال تدريجيًا من النظرية إلى التطبيق.",
+offerTitle:"ماذا تقدم LessonsCode؟",learnTitle:"التعلم من الصفر",
+learnText:"ابدأ دون خبرة سابقة. تعلم المفاهيم الأساسية والأوامر الجديدة وانتقل تدريجيًا إلى موضوعات أكثر صعوبة.",
+taskTitle:"مهام عملية",taskText:"اختبر معرفتك وحل المشكلات وعزز ما تعلمته بالتطبيق. تعلم قراءة التعليمات البرمجية وكتابتها أيضًا.",
+directionsTitle:"مجالات مختلفة",directionsText:"تعلم Python وHTML وCSS وJavaScript. اختر المجال الذي يناسب اهتماماتك وأهدافك.",
+thinkingTitle:"تطوير التفكير",thinkingText:"تعلم تحليل المشكلات واكتشاف الأخطاء وبناء الحلول المنطقية والعمل بشكل مستقل.",
+paceTitle:"تعلم بالسرعة التي تناسبك",paceText:"ارجع إلى المواد وراجع الموضوعات الصعبة وتقدم بالسرعة المناسبة لك.",
+plusTitle:"ميزات Lessons+",plusDescription:"اكتشف مواد تعليمية إضافية ودروسًا موسعة وفرصًا جديدة للتدريب.",
+missionTitle:"مهمتنا",missionHeading:"جعل البرمجة أسهل للفهم",
+mission1:"نريد أن يكون اكتشاف البرمجة أسهل وأكثر متعة. هدفنا مساعدة المبتدئين على اتخاذ خطواتهم الأولى وفهم الأساسيات وتطبيق المعرفة عمليًا.",
+mission2:"نؤمن بأن التعلم لا ينبغي أن يقتصر على قراءة النظرية. من المهم التجربة وارتكاب الأخطاء وتصحيحها وإنشاء مشاريعك الخاصة.",
+mission3:"ستواصل LessonsCode التطور. نخطط لإضافة دروس ومهام ومشاريع تعليمية وميزات مفيدة جديدة.",
+valuesTitle:"قيمنا",accessTitle:"سهولة الوصول",accessText:"شروحات واضحة ومواد تساعد المبتدئين على تعلم البرمجة تدريجيًا.",
+growthTitle:"التطور المستمر",growthText:"معرفة جديدة ومهارات عملية ومشاريع خاصة وتقدم مع كل درس.",
+creativityTitle:"الإبداع",creativityText:"إمكانية تحويل أفكارك إلى مواقع وبرامج وألعاب ومشاريع رقمية أخرى.",
+endingTitle:"يبدأ تعلمك هنا",endingText:"اختر دورة واكتشف فرصًا جديدة وتدرب واصنع مستقبلك مع LessonsCode!",
+viewCourses:"عرض الدورات ←",footerSlogan:"تعلم. تدرب. أنشئ.",rights:"جميع الحقوق محفوظة.",
+search:"ابحث عن لغة...",notFound:"لم يتم العثور على اللغة",coming:"قريبًا",
+faqTag:"الأسئلة الشائعة",faqTitle:"أسئلة شائعة حول البرمجة",faqDescription:"إجابات عن الأسئلة المتعلقة بالتعلم وميزات LessonsCode.",
+faqQ1:"من أين أبدأ تعلم البرمجة؟",faqA1:"يمكن للمبتدئين البدء باستخدام Python أو HTML. توفر LessonsCode مواد تعليمية تساعدك على فهم أساسيات البرمجة تدريجيًا.",
+faqQ2:"هل يمكن تعلم البرمجة دون خبرة؟",faqA2:"نعم. مواد LessonsCode مصممة للمبتدئين وتساعدهم على تعلم الأساسيات خطوة بخطوة.",
+faqQ3:"ما لغات البرمجة التي يمكن تعلمها على LessonsCode؟",faqA3:"تقدم المنصة دورات في Python وHTML وCSS وJavaScript.",
+faqQ4:"هل توجد مهام عملية على LessonsCode؟",faqA4:"نعم. تحتوي المنصة على قسم للمهام العملية لتعزيز المعرفة.",
+faqQ5:"هل يمكنني التعلم بالسرعة التي تناسبني؟",faqA5:"نعم. يمكنك دراسة المواد تدريجيًا ومراجعة الموضوعات والعودة إلى الدروس في الوقت المناسب لك."
 }
 };
 
@@ -544,19 +648,29 @@ const languages = [
 ["xh","isiXhosa"],["yi","ייִדיש"],["yo","Yorùbá"],["zu","isiZulu"]
 ];
 
-const supported = ["uk","ru","en"];
+const supported = ["uk","ru","en","ar","pl","de","fr","es"];
 
 const languageButton = document.getElementById("language-button");
 const languageDropdown = document.getElementById("language-dropdown");
 const languageSearch = document.getElementById("language-search");
 const languageList = document.getElementById("language-list");
 const currentLanguage = document.getElementById("current-language");
-
 const menuToggle = document.getElementById("menu-toggle");
 const mainNav = document.getElementById("main-nav");
 
 let selectedLanguage = localStorage.getItem(STORAGE_KEY) || "uk";
 if (!supported.includes(selectedLanguage)) selectedLanguage = "uk";
+
+const interfaceLabels = {
+uk:{menu:"Відкрити меню",top:"Повернутися нагору",title:"LessonsCode — Уроки програмування з нуля"},
+ru:{menu:"Открыть меню",top:"Вернуться наверх",title:"LessonsCode — Уроки программирования с нуля"},
+en:{menu:"Open menu",top:"Back to top",title:"LessonsCode — Learn Programming"},
+pl:{menu:"Otwórz menu",top:"Wróć na górę",title:"LessonsCode — Nauka programowania"},
+de:{menu:"Menü öffnen",top:"Nach oben",title:"LessonsCode — Programmieren lernen"},
+fr:{menu:"Ouvrir le menu",top:"Retour en haut",title:"LessonsCode — Apprendre la programmation"},
+es:{menu:"Abrir menú",top:"Volver arriba",title:"LessonsCode — Aprende programación"},
+ar:{menu:"افتح القائمة",top:"العودة إلى الأعلى",title:"LessonsCode — تعلم البرمجة"}
+};
 
 function applyLanguage(lang) {
     if (!translations[lang]) return;
@@ -565,14 +679,12 @@ function applyLanguage(lang) {
     localStorage.setItem(STORAGE_KEY, lang);
 
     document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
 
     document.querySelectorAll("[data-i18n]").forEach(element => {
         const key = element.dataset.i18n;
         const value = translations[lang][key];
-
-        if (value !== undefined) {
-            element.textContent = value;
-        }
+        if (value !== undefined) element.textContent = value;
     });
 
     currentLanguage.textContent =
@@ -580,23 +692,10 @@ function applyLanguage(lang) {
 
     languageSearch.placeholder = translations[lang].search;
 
-    menuToggle.setAttribute(
-        "aria-label",
-        lang === "uk" ? "Відкрити меню" :
-        lang === "ru" ? "Открыть меню" : "Open menu"
-    );
+    menuToggle.setAttribute("aria-label", interfaceLabels[lang].menu);
+    document.getElementById("top-button").setAttribute("aria-label", interfaceLabels[lang].top);
 
-    document.getElementById("top-button").setAttribute(
-        "aria-label",
-        lang === "uk" ? "Повернутися нагору" :
-        lang === "ru" ? "Вернуться наверх" : "Back to top"
-    );
-
-    document.title = {
-        uk:"LessonsCode — Уроки програмування з нуля: Python, HTML, CSS, JavaScript",
-        ru:"LessonsCode — Уроки программирования с нуля: Python, HTML, CSS, JavaScript",
-        en:"LessonsCode — Learn Programming: Python, HTML, CSS and JavaScript"
-    }[lang];
+    document.title = interfaceLabels[lang].title;
 
     renderLanguages(languageSearch.value);
 }
@@ -616,8 +715,7 @@ function renderLanguages(searchText = "") {
         return;
     }
 
-    filtered.forEach(item => {
-        const [code, name] = item;
+    filtered.forEach(([code, name]) => {
         const option = document.createElement("button");
         option.type = "button";
         option.className = "language-option";
@@ -633,7 +731,6 @@ function renderLanguages(searchText = "") {
 
         option.addEventListener("click", () => {
             if (!enabled) return;
-
             applyLanguage(code);
             languageDropdown.classList.remove("open");
             languageButton.setAttribute("aria-expanded", "false");
@@ -662,7 +759,6 @@ mainNav.querySelectorAll("a").forEach(link => {
 languageButton.addEventListener("click", () => {
     const open = languageDropdown.classList.toggle("open");
     languageButton.setAttribute("aria-expanded", String(open));
-
     if (open) {
         languageSearch.focus();
         renderLanguages(languageSearch.value);
@@ -682,6 +778,5 @@ document.addEventListener("click", event => {
 
 applyLanguage(selectedLanguage);
 </script>
-
 </body>
 </html>
