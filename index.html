@@ -13,8 +13,6 @@
     <link rel="stylesheet" href="style.css">
 
     <style>
-        /* ПЕРЕМИКАЧ МОВ */
-
         .language-picker {
             position: relative;
             margin-left: 15px;
@@ -100,7 +98,7 @@
             cursor: pointer;
         }
 
-        .language-option:hover {
+        .language-option:hover:not(:disabled) {
             background: #edf2ff;
             color: #4d5fe0;
         }
@@ -109,6 +107,11 @@
             background: #e2eaff;
             color: #4055d6;
             font-weight: 600;
+        }
+
+        .language-option:disabled {
+            color: #9aa4b7;
+            cursor: not-allowed;
         }
 
         .language-empty {
@@ -170,8 +173,6 @@
             <a href="lessons-plus.html" class="plus-link">⭐ Lessons+</a>
         </nav>
 
-        <!-- ВИБІР МОВИ -->
-
         <div class="language-picker">
             <button
                 class="language-button"
@@ -199,8 +200,6 @@
 </header>
 
 <main>
-
-    <!-- ГОЛОВНИЙ ЕКРАН -->
 
     <section class="hero" id="home">
         <div class="hero-content">
@@ -231,8 +230,6 @@
 
         </div>
     </section>
-
-    <!-- КУРСИ -->
 
     <section class="section courses-section" id="courses">
         <div class="container">
@@ -302,8 +299,6 @@
         </div>
     </section>
 
-    <!-- ЯК ПОЧАТИ -->
-
     <section class="section how-section">
         <div class="container">
 
@@ -347,8 +342,6 @@
         </div>
     </section>
 
-    <!-- ПРАКТИКА -->
-
     <section class="section practice-section">
         <div class="container">
 
@@ -378,8 +371,6 @@
         </div>
     </section>
 
-    <!-- LESSONS PLUS -->
-
     <section class="plus-section">
         <div class="plus-content">
 
@@ -400,8 +391,6 @@
 
         </div>
     </section>
-
-    <!-- ПРО НАС -->
 
     <section class="section about-section" id="about">
         <div class="container">
@@ -597,8 +586,6 @@
 
 </main>
 
-<!-- FOOTER -->
-
 <footer class="footer">
     <div class="container">
 
@@ -640,8 +627,6 @@
         menuToggle.textContent = isOpen ? "✕" : "☰";
     });
 
-    // ЗАКРИТТЯ МЕНЮ ПІСЛЯ ПЕРЕХОДУ
-
     mainNav.querySelectorAll("a").forEach(function (link) {
         link.addEventListener("click", function () {
             mainNav.classList.remove("open");
@@ -649,6 +634,164 @@
             menuToggle.textContent = "☰";
         });
     });
+
+    // ПЕРЕВОДЫ
+
+    const translations = {
+        ru: {
+            "Головна": "Главная",
+            "Курси": "Курсы",
+            "Про нас": "О нас",
+            "Завдання": "Задания",
+            "Акаунт": "Аккаунт",
+            "Відкрити меню": "Открыть меню",
+            "Повернутися нагору": "Вернуться наверх",
+            "Пошук мови...": "Поиск языка...",
+            "Мову не знайдено": "Язык не найден",
+            "ТВОЯ ПЛАТФОРМА ДЛЯ НАВЧАННЯ": "ТВОЯ ПЛАТФОРМА ДЛЯ ОБУЧЕНИЯ",
+            "Створи своє майбутнє": "Создай своё будущее",
+            "разом із кодом.": "вместе с кодом.",
+            "Вивчай програмування з нуля, створюй власні проєкти та перетворюй свої ідеї на справжні цифрові продукти.": "Изучай программирование с нуля, создавай собственные проекты и превращай свои идеи в настоящие цифровые продукты.",
+            "Почати навчання →": "Начать обучение →",
+            "Практичні завдання": "Практические задания",
+            "НАВЧАЙСЯ ТА РОЗВИВАЙСЯ": "УЧИСЬ И РАЗВИВАЙСЯ",
+            "Обери свій напрямок": "Выбери своё направление",
+            "Чотири напрямки, які допоможуть зробити перші кроки у світі програмування.": "Четыре направления, которые помогут сделать первые шаги в мире программирования.",
+            "Вивчай основи програмування, створюй програми, автоматизацію та власні ігри.": "Изучай основы программирования, создавай программы, автоматизацию и собственные игры.",
+            "Відкрити курс →": "Открыть курс →",
+            "Навчися створювати структуру вебсторінок та будувати власні сайти.": "Научись создавать структуру веб-страниц и строить собственные сайты.",
+            "Опануй дизайн сайтів, кольори, анімації та сучасне оформлення.": "Освой дизайн сайтов, цвета, анимации и современное оформление.",
+            "Додавай інтерактивність, створюй функції та розробляй вебзастосунки.": "Добавляй интерактивность, создавай функции и разрабатывай веб-приложения.",
+            "ПРОСТИЙ ШЛЯХ ДО ЗНАНЬ": "ПРОСТОЙ ПУТЬ К ЗНАНИЯМ",
+            "Як проходить навчання?": "Как проходит обучение?",
+            "Навчайся поступово та закріплюй знання на практиці.": "Учись постепенно и закрепляй знания на практике.",
+            "Обери курс": "Выбери курс",
+            "Визнач напрямок, який хочеш вивчати.": "Определи направление, которое хочешь изучать.",
+            "Вивчай матеріали": "Изучай материалы",
+            "Читай пояснення та розбирай приклади коду.": "Читай объяснения и разбирай примеры кода.",
+            "Створюй проєкти": "Создавай проекты",
+            "Виконуй завдання та застосовуй знання.": "Выполняй задания и применяй знания.",
+            "БІЛЬШЕ ПРАКТИКИ": "БОЛЬШЕ ПРАКТИКИ",
+            "Теорія — це лише початок.": "Теория — это только начало.",
+            "Справжні навички з'являються під час практики. Перевір свої знання та виконуй завдання з програмування.": "Настоящие навыки появляются во время практики. Проверяй свои знания и выполняй задания по программированию.",
+            "Перейти до завдань →": "Перейти к заданиям →",
+            "ДОДАТКОВІ МОЖЛИВОСТІ": "ДОПОЛНИТЕЛЬНЫЕ ВОЗМОЖНОСТИ",
+            "Більше уроків, більше практики та додаткові можливості для тих, хто хоче розвиватися далі.": "Больше уроков, больше практики и дополнительные возможности для тех, кто хочет развиваться дальше.",
+            "Дізнатися про Lessons+ →": "Узнать о Lessons+ →",
+            "ПРО НАШУ ПЛАТФОРМУ": "О НАШЕЙ ПЛАТФОРМЕ",
+            "Більше, ніж просто уроки програмування": "Больше, чем просто уроки программирования",
+            "LessonsCode — це навчальна платформа для тих, хто хоче познайомитися з програмуванням, розвивати свої навички та навчитися створювати власні цифрові проєкти.": "LessonsCode — это учебная платформа для тех, кто хочет познакомиться с программированием, развивать свои навыки и научиться создавать собственные цифровые проекты.",
+            "Ми прагнемо зробити навчання зрозумілим, послідовним і доступним для початківців. Саме тому матеріали на платформі побудовані від простих основ до складніших тем.": "Мы стремимся сделать обучение понятным, последовательным и доступным для начинающих. Поэтому материалы платформы построены от простых основ до более сложных тем.",
+            "Тут можна вивчати різні мови програмування, знайомитися з прикладами коду, виконувати завдання та поступово переходити від теорії до практики.": "Здесь можно изучать разные языки программирования, знакомиться с примерами кода, выполнять задания и постепенно переходить от теории к практике.",
+            "Що пропонує LessonsCode?": "Что предлагает LessonsCode?",
+            "Навчання з нуля": "Обучение с нуля",
+            "Починай без попереднього досвіду. Розбирай базові поняття, вивчай нові команди та поступово переходь до складніших тем.": "Начинай без предварительного опыта. Разбирай основные понятия, изучай новые команды и постепенно переходи к более сложным темам.",
+            "Практичні завдання": "Практические задания",
+            "Перевіряй свої знання, розв'язуй задачі та закріплюй матеріал на практиці. Навчайся не лише читати код, а й писати його.": "Проверяй свои знания, решай задачи и закрепляй материал на практике. Учись не только читать код, но и писать его.",
+            "Різні напрямки": "Разные направления",
+            "Вивчай Python, HTML, CSS та JavaScript. Обирай напрямок відповідно до своїх інтересів і цілей.": "Изучай Python, HTML, CSS и JavaScript. Выбирай направление в соответствии со своими интересами и целями.",
+            "Розвиток мислення": "Развитие мышления",
+            "Вчися аналізувати проблеми, знаходити помилки, будувати логічні рішення та самостійно працювати над завданнями.": "Учись анализировать проблемы, находить ошибки, строить логические решения и самостоятельно работать над заданиями.",
+            "Навчання у своєму темпі": "Обучение в своём темпе",
+            "Повертайся до матеріалів, повторюй незрозумілі теми та рухайся вперед у комфортному для себе темпі.": "Возвращайся к материалам, повторяй непонятные темы и двигайся вперёд в комфортном для себя темпе.",
+            "Можливості Lessons+": "Возможности Lessons+",
+            "Відкривай додаткові навчальні матеріали, розширені уроки та нові практичні можливості платформи.": "Открывай дополнительные учебные материалы, расширенные уроки и новые практические возможности платформы.",
+            "Наша місія": "Наша миссия",
+            "Зробити програмування зрозумілішим": "Сделать программирование понятнее",
+            "Ми хочемо, щоб знайомство з програмуванням було простішим і цікавішим. Наша мета — допомогти початківцям зробити перші кроки, розібратися з основами та отримати можливість застосовувати знання на практиці.": "Мы хотим, чтобы знакомство с программированием было проще и интереснее. Наша цель — помочь начинающим сделать первые шаги, разобраться с основами и получить возможность применять знания на практике.",
+            "Ми вважаємо, що навчання не повинно обмежуватися читанням теорії. Важливо пробувати, помилятися, виправляти помилки та створювати власні проєкти.": "Мы считаем, что обучение не должно ограничиваться чтением теории. Важно пробовать, ошибаться, исправлять ошибки и создавать собственные проекты.",
+            "LessonsCode буде розвиватися: ми плануємо додавати нові уроки, завдання, навчальні проєкти та корисні функції.": "LessonsCode будет развиваться: мы планируем добавлять новые уроки, задания, учебные проекты и полезные функции.",
+            "Наші цінності": "Наши ценности",
+            "Доступність": "Доступность",
+            "Зрозумілі пояснення та матеріали, які допомагають початківцям поступово освоювати програмування.": "Понятные объяснения и материалы, которые помогают начинающим постепенно осваивать программирование.",
+            "Постійний розвиток": "Постоянное развитие",
+            "Нові знання, практичні навички, власні проєкти та вдосконалення з кожним пройденим уроком.": "Новые знания, практические навыки, собственные проекты и совершенствование с каждым пройденным уроком.",
+            "Творчість": "Творчество",
+            "Можливість перетворювати власні ідеї на сайти, програми, ігри та інші цифрові проєкти.": "Возможность превращать собственные идеи в сайты, программы, игры и другие цифровые проекты.",
+            "Твоє навчання починається тут": "Твоё обучение начинается здесь",
+            "Обирай курс, відкривай нові можливості, практикуйся та створюй своє майбутнє разом із LessonsCode!": "Выбирай курс, открывай новые возможности, практикуйся и создавай своё будущее вместе с LessonsCode!",
+            "Переглянути курси →": "Посмотреть курсы →",
+            "Навчайся. Практикуйся. Створюй.": "Учись. Практикуйся. Создавай.",
+            "Усі права захищені.": "Все права защищены."
+        },
+
+        en: {
+            "Головна": "Home",
+            "Курси": "Courses",
+            "Про нас": "About",
+            "Завдання": "Tasks",
+            "Акаунт": "Account",
+            "Відкрити меню": "Open menu",
+            "Повернутися нагору": "Back to top",
+            "Пошук мови...": "Search languages...",
+            "Мову не знайдено": "Language not found",
+            "ТВОЯ ПЛАТФОРМА ДЛЯ НАВЧАННЯ": "YOUR LEARNING PLATFORM",
+            "Створи своє майбутнє": "Create your future",
+            "разом із кодом.": "with code.",
+            "Вивчай програмування з нуля, створюй власні проєкти та перетворюй свої ідеї на справжні цифрові продукти.": "Learn programming from scratch, create your own projects and turn your ideas into real digital products.",
+            "Почати навчання →": "Start learning →",
+            "Практичні завдання": "Practical tasks",
+            "НАВЧАЙСЯ ТА РОЗВИВАЙСЯ": "LEARN AND GROW",
+            "Обери свій напрямок": "Choose your path",
+            "Чотири напрямки, які допоможуть зробити перші кроки у світі програмування.": "Four paths to help you take your first steps into the world of programming.",
+            "Вивчай основи програмування, створюй програми, автоматизацію та власні ігри.": "Learn programming basics and create programs, automation tools and your own games.",
+            "Відкрити курс →": "Open course →",
+            "Навчися створювати структуру вебсторінок та будувати власні сайти.": "Learn to structure web pages and build your own websites.",
+            "Опануй дизайн сайтів, кольори, анімації та сучасне оформлення.": "Master website design, colors, animations and modern layouts.",
+            "Додавай інтерактивність, створюй функції та розробляй вебзастосунки.": "Add interactivity, create functions and develop web applications.",
+            "ПРОСТИЙ ШЛЯХ ДО ЗНАНЬ": "A SIMPLE PATH TO KNOWLEDGE",
+            "Як проходить навчання?": "How does learning work?",
+            "Навчайся поступово та закріплюй знання на практиці.": "Learn step by step and reinforce your knowledge through practice.",
+            "Обери курс": "Choose a course",
+            "Визнач напрямок, який хочеш вивчати.": "Choose the subject you want to learn.",
+            "Вивчай матеріали": "Study the materials",
+            "Читай пояснення та розбирай приклади коду.": "Read explanations and explore code examples.",
+            "Створюй проєкти": "Build projects",
+            "Виконуй завдання та застосовуй знання.": "Complete tasks and apply your knowledge.",
+            "БІЛЬШЕ ПРАКТИКИ": "MORE PRACTICE",
+            "Теорія — це лише початок.": "Theory is only the beginning.",
+            "Справжні навички з'являються під час практики. Перевір свої знання та виконуй завдання з програмування.": "Real skills develop through practice. Test your knowledge and complete programming tasks.",
+            "Перейти до завдань →": "Go to tasks →",
+            "ДОДАТКОВІ МОЖЛИВОСТІ": "EXTRA FEATURES",
+            "Більше уроків, більше практики та додаткові можливості для тих, хто хоче розвиватися далі.": "More lessons, more practice and extra features for those who want to keep growing.",
+            "Дізнатися про Lessons+ →": "Discover Lessons+ →",
+            "ПРО НАШУ ПЛАТФОРМУ": "ABOUT OUR PLATFORM",
+            "Більше, ніж просто уроки програмування": "More than just programming lessons",
+            "LessonsCode — це навчальна платформа для тих, хто хоче познайомитися з програмуванням, розвивати свої навички та навчитися створювати власні цифрові проєкти.": "LessonsCode is a learning platform for people who want to discover programming, develop their skills and learn to create their own digital projects.",
+            "Ми прагнемо зробити навчання зрозумілим, послідовним і доступним для початківців. Саме тому матеріали на платформі побудовані від простих основ до складніших тем.": "We aim to make learning clear, structured and accessible to beginners. That is why our materials progress from simple basics to more advanced topics.",
+            "Тут можна вивчати різні мови програмування, знайомитися з прикладами коду, виконувати завдання та поступово переходити від теорії до практики.": "Here you can learn different programming languages, explore code examples, complete tasks and gradually move from theory to practice.",
+            "Що пропонує LessonsCode?": "What does LessonsCode offer?",
+            "Навчання з нуля": "Learn from scratch",
+            "Починай без попереднього досвіду. Розбирай базові поняття, вивчай нові команди та поступово переходь до складніших тем.": "Start with no previous experience. Learn basic concepts, explore new commands and gradually move on to more advanced topics.",
+            "Практичні завдання": "Practical tasks",
+            "Перевіряй свої знання, розв'язуй задачі та закріплюй матеріал на практиці. Навчайся не лише читати код, а й писати його.": "Test your knowledge, solve problems and reinforce what you learn through practice. Learn not only to read code, but also to write it.",
+            "Різні напрямки": "Different learning paths",
+            "Вивчай Python, HTML, CSS та JavaScript. Обирай напрямок відповідно до своїх інтересів і цілей.": "Learn Python, HTML, CSS and JavaScript. Choose a path that matches your interests and goals.",
+            "Розвиток мислення": "Critical thinking",
+            "Вчися аналізувати проблеми, знаходити помилки, будувати логічні рішення та самостійно працювати над завданнями.": "Learn to analyze problems, find errors, build logical solutions and work independently on tasks.",
+            "Навчання у своєму темпі": "Learn at your own pace",
+            "Повертайся до матеріалів, повторюй незрозумілі теми та рухайся вперед у комфортному для себе темпі.": "Return to the materials, review difficult topics and move forward at a pace that suits you.",
+            "Можливості Lessons+": "Lessons+ features",
+            "Відкривай додаткові навчальні матеріали, розширені уроки та нові практичні можливості платформи.": "Explore extra learning materials, extended lessons and new practical features.",
+            "Наша місія": "Our mission",
+            "Зробити програмування зрозумілішим": "Make programming easier to understand",
+            "Ми хочемо, щоб знайомство з програмуванням було простішим і цікавішим. Наша мета — допомогти початківцям зробити перші кроки, розібратися з основами та отримати можливість застосовувати знання на практиці.": "We want discovering programming to be easier and more interesting. Our goal is to help beginners take their first steps, understand the basics and apply their knowledge in practice.",
+            "Ми вважаємо, що навчання не повинно обмежуватися читанням теорії. Важливо пробувати, помилятися, виправляти помилки та створювати власні проєкти.": "We believe learning should go beyond reading theory. It is important to experiment, make mistakes, correct them and build your own projects.",
+            "LessonsCode буде розвиватися: ми плануємо додавати нові уроки, завдання, навчальні проєкти та корисні функції.": "LessonsCode will continue to grow. We plan to add new lessons, tasks, learning projects and useful features.",
+            "Наші цінності": "Our values",
+            "Доступність": "Accessibility",
+            "Зрозумілі пояснення та матеріали, які допомагають початківцям поступово освоювати програмування.": "Clear explanations and materials that help beginners gradually learn programming.",
+            "Постійний розвиток": "Continuous growth",
+            "Нові знання, практичні навички, власні проєкти та вдосконалення з кожним пройденим уроком.": "New knowledge, practical skills, personal projects and improvement with every lesson.",
+            "Творчість": "Creativity",
+            "Можливість перетворювати власні ідеї на сайти, програми, ігри та інші цифрові проєкти.": "The opportunity to turn your ideas into websites, programs, games and other digital projects.",
+            "Твоє навчання починається тут": "Your learning starts here",
+            "Обирай курс, відкривай нові можливості, практикуйся та створюй своє майбутнє разом із LessonsCode!": "Choose a course, discover new opportunities, practise and build your future with LessonsCode!",
+            "Переглянути курси →": "Explore courses →",
+            "Навчайся. Практикуйся. Створюй.": "Learn. Practise. Create.",
+            "Усі права захищені.": "All rights reserved."
+        }
+    };
 
     // СПИСОК МОВ
 
@@ -755,6 +898,8 @@
         ["zu", "isiZulu"]
     ];
 
+    const supportedLanguages = ["uk", "ru", "en"];
+
     const languageButton = document.getElementById("language-button");
     const languageDropdown = document.getElementById("language-dropdown");
     const languageSearch = document.getElementById("language-search");
@@ -764,9 +909,74 @@
     let selectedLanguage =
         localStorage.getItem("lessonsCodeLanguage") || "uk";
 
+    if (!supportedLanguages.includes(selectedLanguage)) {
+        selectedLanguage = "uk";
+    }
+
     const sortedLanguages = [...languages].sort((a, b) =>
         a[1].localeCompare(b[1], "uk")
     );
+
+    // ЗБЕРІГАЄМО ОРИГІНАЛЬНІ ТЕКСТИ
+
+    const textNodes = [];
+
+    const walker = document.createTreeWalker(
+        document.body,
+        NodeFilter.SHOW_TEXT
+    );
+
+    while (walker.nextNode()) {
+        const node = walker.currentNode;
+
+        if (node.textContent.trim()) {
+            textNodes.push({
+                node: node,
+                original: node.textContent,
+                key: node.textContent.trim()
+            });
+        }
+    }
+
+    function translatePage(language) {
+        const dictionary = translations[language] || {};
+
+        textNodes.forEach(function (item) {
+            const leading = item.original.match(/^\s*/)[0];
+            const trailing = item.original.match(/\s*$/)[0];
+
+            const translated = dictionary[item.key] || item.key;
+
+            item.node.textContent = leading + translated + trailing;
+        });
+
+        document.documentElement.lang = language;
+
+        const placeholders = {
+            uk: "Пошук мови...",
+            ru: "Поиск языка...",
+            en: "Search languages..."
+        };
+
+        languageSearch.placeholder = placeholders[language];
+
+        const menuLabels = {
+            uk: "Відкрити меню",
+            ru: "Открыть меню",
+            en: "Open menu"
+        };
+
+        menuToggle.setAttribute("aria-label", menuLabels[language]);
+
+        const topLabels = {
+            uk: "Повернутися нагору",
+            ru: "Вернуться наверх",
+            en: "Back to top"
+        };
+
+        document.getElementById("top-button")
+            .setAttribute("aria-label", topLabels[language]);
+    }
 
     function renderLanguages(searchText = "") {
         languageList.innerHTML = "";
@@ -776,8 +986,17 @@
         );
 
         if (filteredLanguages.length === 0) {
-            languageList.innerHTML =
-                '<div class="language-empty">Мову не знайдено</div>';
+            const empty = document.createElement("div");
+            empty.className = "language-empty";
+
+            const emptyMessages = {
+                uk: "Мову не знайдено",
+                ru: "Язык не найден",
+                en: "Language not found"
+            };
+
+            empty.textContent = emptyMessages[selectedLanguage];
+            languageList.appendChild(empty);
             return;
         }
 
@@ -786,13 +1005,28 @@
 
             option.type = "button";
             option.className = "language-option";
-            option.textContent = language[1];
+
+            const isSupported = supportedLanguages.includes(language[0]);
+
+            option.textContent = isSupported
+                ? language[1]
+                : language[1] + " — " + (
+                    selectedLanguage === "ru" ? "скоро" :
+                    selectedLanguage === "en" ? "coming soon" : "скоро"
+                );
 
             if (language[0] === selectedLanguage) {
                 option.classList.add("selected");
             }
 
+            if (!isSupported) {
+                option.disabled = true;
+                option.title = "Переклад цією мовою ще не готовий";
+            }
+
             option.addEventListener("click", function () {
+                if (!isSupported) return;
+
                 selectedLanguage = language[0];
 
                 localStorage.setItem(
@@ -801,6 +1035,8 @@
                 );
 
                 currentLanguage.textContent = language[1];
+
+                translatePage(selectedLanguage);
 
                 languageDropdown.classList.remove("open");
                 languageButton.setAttribute("aria-expanded", "false");
@@ -813,17 +1049,18 @@
         });
     }
 
-    const initialLanguage = languages.find(
-        language => language[0] === selectedLanguage
-    );
+    function updateCurrentLanguage() {
+        const selected = languages.find(
+            language => language[0] === selectedLanguage
+        );
 
-    if (initialLanguage) {
-        currentLanguage.textContent = initialLanguage[1];
-    } else {
-        selectedLanguage = "uk";
-        localStorage.setItem("lessonsCodeLanguage", "uk");
-        currentLanguage.textContent = "Українська";
+        currentLanguage.textContent = selected
+            ? selected[1]
+            : "Українська";
     }
+
+    updateCurrentLanguage();
+    translatePage(selectedLanguage);
 
     languageButton.addEventListener("click", function () {
         const isOpen = languageDropdown.classList.toggle("open");
