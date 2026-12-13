@@ -450,26 +450,33 @@ const languages = [
 ];
 
 const supportedLanguages = ["uk","ru","en"];
+const LANGUAGE_STORAGE_KEY = "lessonsCodeLanguage";
+
 const languageButton = document.getElementById("language-button");
 const languageDropdown = document.getElementById("language-dropdown");
 const languageSearch = document.getElementById("language-search");
 const languageList = document.getElementById("language-list");
 const currentLanguage = document.getElementById("current-language");
 
-let selectedLanguage = localStorage.getItem("lessonsCodeLanguage") || "uk";
-if (!supportedLanguages.includes(selectedLanguage)) selectedLanguage = "uk";
+let selectedLanguage = localStorage.getItem(LANGUAGE_STORAGE_KEY) || "uk";
+
+if (!supportedLanguages.includes(selectedLanguage)) {
+    selectedLanguage = "uk";
+    localStorage.setItem(LANGUAGE_STORAGE_KEY, selectedLanguage);
+}
 
 const sortedLanguages = [...languages].sort((a,b)=>a[1].localeCompare(b[1],"uk"));
 
 const originalTexts = [...document.querySelectorAll("[data-translate]")].map(element=>({
-element,
-key:element.dataset.translate
+    element,
+    key:element.dataset.translate
 }));
 
 const lessonHeadings = [...document.querySelectorAll(".lesson h2")];
 const lessonDescriptions = [...document.querySelectorAll(".lesson p")];
 const lessonLinks = [...document.querySelectorAll(".lesson-menu a")];
 
+// Сохраняем оригинальный код, чтобы переводы не накладывались друг на друга.
 const originalCode = [...document.querySelectorAll("pre")].map(pre=>pre.textContent);
 
 const codeText = {
@@ -477,180 +484,233 @@ ru:{
 "Привіт, світе!":"Привет, мир!",
 "Як тебе звати?":"Как тебя зовут?",
 "Привіт,":"Привет,",
+"Привіт!":"Привет!",
 "Дорослий":"Взрослый",
 "Неповнолітній":"Несовершеннолетний",
 "Введи число:":"Введи число:",
 "Це не число!":"Это не число!",
-"яблуко":"яблоко","банан":"банан","апельсин":"апельсин",
-"червоний":"красный","синій":"синий","зелений":"зелёный"
+"яблуко":"яблоко",
+"банан":"банан",
+"апельсин":"апельсин",
+"червоний":"красный",
+"синій":"синий",
+"зелений":"зелёный"
 },
 en:{
 "Привіт, світе!":"Hello, world!",
 "Як тебе звати?":"What is your name?",
 "Привіт,":"Hello,",
+"Привіт!":"Hello!",
 "Дорослий":"Adult",
 "Неповнолітній":"Minor",
 "Введи число:":"Enter a number:",
 "Це не число!":"This is not a number!",
-"яблуко":"apple","банан":"banana","апельсин":"orange",
-"червоний":"red","синій":"blue","зелений":"green"
+"яблуко":"apple",
+"банан":"banana",
+"апельсин":"orange",
+"червоний":"red",
+"синій":"blue",
+"зелений":"green"
 }
 };
 
 function translatePage(language){
-const dictionary = translations[language];
+    const dictionary = translations[language] || translations.uk;
 
-originalTexts.forEach(item=>{
-item.element.textContent = dictionary[item.key];
-});
+    originalTexts.forEach(item=>{
+        item.element.textContent = dictionary[item.key];
+    });
 
-lessonHeadings.forEach((heading,index)=>{
-heading.textContent = language==="uk"
-? `Урок ${index+1}. ${translations.uk.lessons[index]}`
-: language==="ru"
-? `Урок ${index+1}. ${translations.ru.lessons[index]}`
-: `Lesson ${index+1}. ${translations.en.lessons[index]}`;
-});
+    lessonHeadings.forEach((heading,index)=>{
+        heading.textContent = language==="uk"
+            ? `Урок ${index+1}. ${translations.uk.lessons[index]}`
+            : language==="ru"
+            ? `Урок ${index+1}. ${translations.ru.lessons[index]}`
+            : `Lesson ${index+1}. ${translations.en.lessons[index]}`;
+    });
 
-lessonDescriptions.forEach((paragraph,index)=>{
-paragraph.textContent = dictionary.descriptions[index];
-});
+    lessonDescriptions.forEach((paragraph,index)=>{
+        paragraph.textContent = dictionary.descriptions[index];
+    });
 
-lessonLinks.forEach((link,index)=>{
-link.textContent = language==="en" ? `Lesson ${index+1}` : language==="ru" ? `Урок ${index+1}` : `Урок ${index+1}`;
-});
+    lessonLinks.forEach((link,index)=>{
+        link.textContent = language==="en"
+            ? `Lesson ${index+1}`
+            : language==="ru"
+            ? `Урок ${index+1}`
+            : `Урок ${index+1}`;
+    });
 
-document.querySelectorAll("pre").forEach((pre,index)=>{
-let code = originalCode[index];
-const replacements = codeText[language] || {};
-Object.entries(replacements).forEach(([from,to])=>{
-code = code.split(from).join(to);
-});
-pre.textContent = code;
-});
+    // Переводим только текстовые значения в примерах кода.
+    document.querySelectorAll("pre").forEach((pre,index)=>{
+        let code = originalCode[index];
+        const replacements = codeText[language] || {};
 
-document.documentElement.lang = language;
-document.title = language==="en"
-? "Python Lessons — LessonsCode"
-: language==="ru"
-? "Уроки Python — LessonsCode"
-: "Уроки Python — LessonsCode";
+        Object.entries(replacements).forEach(([from,to])=>{
+            code = code.split(from).join(to);
+        });
 
-document.querySelector('meta[name="description"]').content =
-language==="en"
-? "20 Python lessons for beginners on LessonsCode."
-: language==="ru"
-? "20 уроков Python для начинающих на LessonsCode."
-: "20 уроків Python для початківців на LessonsCode.";
+        pre.textContent = code;
+    });
 
-languageSearch.placeholder = {
-uk:"Пошук мови...",ru:"Поиск языка...",en:"Search languages..."
-}[language];
+    document.documentElement.lang = language;
+
+    document.title = language==="en"
+        ? "Python Lessons — LessonsCode"
+        : language==="ru"
+        ? "Уроки Python — LessonsCode"
+        : "Уроки Python — LessonsCode";
+
+    document.querySelector('meta[name="description"]').content =
+        language==="en"
+        ? "20 Python lessons for beginners on LessonsCode."
+        : language==="ru"
+        ? "20 уроков Python для начинающих на LessonsCode."
+        : "20 уроків Python для початківців на LessonsCode.";
+
+    languageSearch.placeholder = {
+        uk:"Пошук мови...",
+        ru:"Поиск языка...",
+        en:"Search languages..."
+    }[language];
 }
 
 function updateCurrentLanguage(){
-const selected = languages.find(item=>item[0]===selectedLanguage);
-currentLanguage.textContent = selected ? selected[1] : "Українська";
+    const selected = languages.find(item=>item[0]===selectedLanguage);
+    currentLanguage.textContent = selected ? selected[1] : "Українська";
 }
 
 function renderLanguages(searchText=""){
-languageList.innerHTML="";
-const filtered = sortedLanguages.filter(item=>
-item[1].toLowerCase().includes(searchText.toLowerCase())
-);
+    languageList.innerHTML="";
 
-if(!filtered.length){
-const empty=document.createElement("div");
-empty.className="language-empty";
-empty.textContent={
-uk:"Мову не знайдено",ru:"Язык не найден",en:"Language not found"
-}[selectedLanguage];
-languageList.appendChild(empty);
-return;
-}
+    const filtered = sortedLanguages.filter(item=>
+        item[1].toLowerCase().includes(searchText.toLowerCase())
+    );
 
-filtered.forEach(item=>{
-const option=document.createElement("button");
-option.type="button";
-option.className="language-option";
+    if(!filtered.length){
+        const empty=document.createElement("div");
+        empty.className="language-empty";
+        empty.textContent={
+            uk:"Мову не знайдено",
+            ru:"Язык не найден",
+            en:"Language not found"
+        }[selectedLanguage];
 
-const supported=supportedLanguages.includes(item[0]);
-option.textContent=supported ? item[1] : item[1]+" — "+(
-selectedLanguage==="en" ? "coming soon" :
-selectedLanguage==="ru" ? "скоро" : "скоро"
-);
+        languageList.appendChild(empty);
+        return;
+    }
 
-if(item[0]===selectedLanguage) option.classList.add("selected");
-if(!supported){
-option.disabled=true;
-}else{
-option.addEventListener("click",()=>{
-selectedLanguage=item[0];
-localStorage.setItem("lessonsCodeLanguage",selectedLanguage);
-updateCurrentLanguage();
-translatePage(selectedLanguage);
-languageDropdown.classList.remove("open");
-languageButton.setAttribute("aria-expanded","false");
-languageSearch.value="";
-renderLanguages();
-});
-}
-languageList.appendChild(option);
-});
+    filtered.forEach(item=>{
+        const option=document.createElement("button");
+        option.type="button";
+        option.className="language-option";
+
+        const supported=supportedLanguages.includes(item[0]);
+
+        option.textContent=supported
+            ? item[1]
+            : item[1]+" — "+(
+                selectedLanguage==="en" ? "coming soon" : "скоро"
+            );
+
+        if(item[0]===selectedLanguage){
+            option.classList.add("selected");
+        }
+
+        if(!supported){
+            option.disabled=true;
+        }else{
+            option.addEventListener("click",()=>{
+                selectedLanguage=item[0];
+
+                // Общий ключ с главной страницей.
+                localStorage.setItem(
+                    LANGUAGE_STORAGE_KEY,
+                    selectedLanguage
+                );
+
+                updateCurrentLanguage();
+                translatePage(selectedLanguage);
+
+                languageDropdown.classList.remove("open");
+                languageButton.setAttribute("aria-expanded","false");
+                languageSearch.value="";
+
+                renderLanguages();
+            });
+        }
+
+        languageList.appendChild(option);
+    });
 }
 
 languageButton.addEventListener("click",()=>{
-const open=languageDropdown.classList.toggle("open");
-languageButton.setAttribute("aria-expanded",open);
-if(open){
-renderLanguages(languageSearch.value);
-languageSearch.focus();
-}
+    const open=languageDropdown.classList.toggle("open");
+
+    languageButton.setAttribute("aria-expanded",open);
+
+    if(open){
+        renderLanguages(languageSearch.value);
+        languageSearch.focus();
+    }
 });
 
 languageSearch.addEventListener("input",()=>{
-renderLanguages(languageSearch.value);
+    renderLanguages(languageSearch.value);
 });
 
 document.addEventListener("click",event=>{
-if(!event.target.closest(".language-picker")){
-languageDropdown.classList.remove("open");
-languageButton.setAttribute("aria-expanded","false");
-}
+    if(!event.target.closest(".language-picker")){
+        languageDropdown.classList.remove("open");
+        languageButton.setAttribute("aria-expanded","false");
+    }
 });
 
+// При каждом открытии страницы загружаем сохранённый язык.
 updateCurrentLanguage();
 translatePage(selectedLanguage);
 renderLanguages();
+
+// НАВИГАЦИЯ ПО УРОКАМ
 
 const lessonLinksForNavigation=document.querySelectorAll(".lesson-menu a");
 const lessons=document.querySelectorAll(".lesson");
 
 function setActiveLesson(id){
-lessonLinksForNavigation.forEach(link=>{
-link.classList.toggle("active",link.getAttribute("href")==="#"+id);
-});
+    lessonLinksForNavigation.forEach(link=>{
+        link.classList.toggle(
+            "active",
+            link.getAttribute("href")==="#"+id
+        );
+    });
 }
 
 lessonLinksForNavigation.forEach(link=>{
-link.addEventListener("click",()=>{
-setActiveLesson(link.getAttribute("href").substring(1));
-});
+    link.addEventListener("click",()=>{
+        setActiveLesson(link.getAttribute("href").substring(1));
+    });
 });
 
 const observer=new IntersectionObserver(entries=>{
-const visible=entries.filter(entry=>entry.isIntersecting)
-.sort((a,b)=>b.intersectionRatio-a.intersectionRatio);
-if(visible.length) setActiveLesson(visible[0].target.id);
+    const visible=entries
+        .filter(entry=>entry.isIntersecting)
+        .sort((a,b)=>b.intersectionRatio-a.intersectionRatio);
+
+    if(visible.length){
+        setActiveLesson(visible[0].target.id);
+    }
 },{
-rootMargin:"-150px 0px -55% 0px",
-threshold:[0,.2,.5,.8]
+    rootMargin:"-150px 0px -55% 0px",
+    threshold:[0,.2,.5,.8]
 });
 
 lessons.forEach(lesson=>observer.observe(lesson));
 
-if(location.hash) setActiveLesson(location.hash.substring(1));
-else setActiveLesson("lesson1");
+if(location.hash){
+    setActiveLesson(location.hash.substring(1));
+}else{
+    setActiveLesson("lesson1");
+}
 </script>
 
 </body>
