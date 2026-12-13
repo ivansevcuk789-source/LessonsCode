@@ -4,10 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Створи акаунт LessonsCode або увійди, щоб продовжити навчання програмуванню.">
     <meta name="theme-color" content="#10152b">
-
-    <title>Акаунт — LessonsCode</title>
+    <title>Мій акаунт — LessonsCode</title>
     <link rel="stylesheet" href="style.css">
 
     <style>
@@ -16,166 +14,203 @@
         }
 
         body {
-            margin: 0;
-            min-height: 100vh;
-            background: #f4f6fc;
-            color: #202944;
             font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #eef4ff, #dce9ff);
+            margin: 0;
+            padding: 30px 15px;
+            text-align: center;
         }
 
-        header {
-            background: #10152b;
-            padding: 18px 7%;
+        .language-picker {
+            position: relative;
+            width: fit-content;
+            margin: 0 auto 20px;
+            z-index: 1000;
+        }
+
+        .language-button {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 15px;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            background: #6474e8;
+            color: white;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .language-button:hover {
+            background: #5363d4;
+        }
+
+        .language-arrow {
+            font-size: 11px;
+            transition: transform 0.2s;
+        }
+
+        .language-picker.open .language-arrow {
+            transform: rotate(180deg);
+        }
+
+        .language-dropdown {
+            display: none;
+            position: absolute;
+            top: calc(100% + 10px);
+            right: 0;
+            width: 260px;
+            max-height: 360px;
+            padding: 12px;
+            border: 1px solid #e5eaff;
+            border-radius: 14px;
+            background: #f8faff;
+            box-shadow: 0 12px 35px rgba(30,50,100,0.14);
+        }
+
+        .language-picker.open .language-dropdown {
+            display: block;
+        }
+
+        .language-search {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #dce2f0;
+            border-radius: 9px;
+            outline: none;
+            background: white;
+            color: #202944;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .language-search:focus {
+            border-color: #6474e8;
+        }
+
+        .language-list {
+            max-height: 270px;
+            overflow-y: auto;
+        }
+
+        .language-option {
+            width: 100%;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            flex-wrap: wrap;
-            gap: 15px;
+            padding: 9px 10px;
+            border: none;
+            border-radius: 8px;
+            background: transparent;
+            color: #303b5c;
+            text-align: left;
+            font-size: 14px;
+            cursor: pointer;
         }
 
-        .logo {
-            color: white;
-            font-size: 25px;
-            font-weight: bold;
-            text-decoration: none;
+        .language-option:hover:not(:disabled) {
+            background: #e9ecff;
         }
 
-        nav {
-            display: flex;
-            gap: 20px;
-            flex-wrap: wrap;
-        }
-
-        nav a {
-            color: #dce2ff;
-            text-decoration: none;
+        .language-option.selected {
+            background: #e3e7ff;
+            color: #5145b5;
             font-weight: bold;
         }
 
-        nav a:hover {
-            color: #a99aff;
+        .language-option:disabled {
+            color: #a0a7b8;
+            cursor: not-allowed;
         }
 
-        .hero {
+        .language-status {
+            font-size: 11px;
+            color: #929bb0;
+            margin-left: 8px;
+            white-space: nowrap;
+        }
+
+        .language-empty {
+            padding: 12px;
             text-align: center;
-            padding: 55px 20px 75px;
-            color: white;
-            background: linear-gradient(120deg, #18264d, #5742a8);
-        }
-
-        .hero h1 {
-            font-size: 40px;
-            margin: 0 0 12px;
-        }
-
-        .hero p {
-            color: #e1e5ff;
-            margin: 0;
+            color: #8992a8;
+            font-size: 13px;
         }
 
         .auth-container {
-            width: min(460px, 90%);
-            margin: -35px auto 60px;
-            padding: 32px;
-            position: relative;
+            max-width: 420px;
+            margin: 30px auto;
+            padding: 30px;
             background: white;
-            border-radius: 20px;
-            box-shadow: 0 12px 40px rgba(30, 40, 80, 0.12);
+            border-radius: 16px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
         }
 
-        .auth-container h2 {
-            color: #202944;
-            margin-top: 0;
-            font-size: 25px;
-        }
-
-        .auth-container input {
+        input:not(.language-search) {
+            display: block;
             width: 100%;
-            padding: 14px;
-            margin: 8px 0 15px;
-            border: 2px solid #e0e5f0;
-            border-radius: 10px;
-            font-size: 15px;
-            outline: none;
+            padding: 13px;
+            margin: 12px 0;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 16px;
         }
 
-        .auth-container input:focus {
-            border-color: #6858d8;
-        }
-
-        .auth-container label {
-            font-size: 14px;
-            font-weight: bold;
-            color: #46516b;
-        }
-
-        .auth-button {
+        button:not(.language-button):not(.language-option) {
             width: 100%;
-            padding: 14px;
-            margin-top: 8px;
+            padding: 13px;
+            margin-top: 10px;
             border: none;
-            border-radius: 10px;
-            background: linear-gradient(120deg, #5267e8, #8254d6);
+            border-radius: 8px;
+            background: #2563eb;
             color: white;
             font-size: 16px;
-            font-weight: bold;
             cursor: pointer;
-            transition: 0.2s;
         }
 
-        .auth-button:hover {
-            opacity: 0.9;
-            transform: translateY(-2px);
+        button:not(.language-button):not(.language-option):hover {
+            background: #1d4ed8;
         }
 
-        .auth-note {
-            font-size: 13px;
-            color: #7b849a;
-            line-height: 1.5;
+        .secondary-button {
+            background: #64748b !important;
         }
 
-        .divider {
-            border: none;
-            border-top: 1px solid #e8eaf2;
-            margin: 28px 0;
+        .secondary-button:hover {
+            background: #475569 !important;
         }
 
-        .back-link {
-            display: block;
-            margin-top: 25px;
-            text-align: center;
-            color: #6254c7;
-            text-decoration: none;
+        .account-section {
+            display: none;
+        }
+
+        .message {
+            margin-top: 15px;
             font-weight: bold;
+            overflow-wrap: anywhere;
         }
 
-        .back-link:hover {
+        .home-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: #2563eb;
+            text-decoration: none;
+        }
+
+        .home-link:hover {
             text-decoration: underline;
         }
 
-        footer {
-            padding: 22px;
-            text-align: center;
-            background: #10152b;
-            color: #bfc7e8;
+        .subscription-status {
+            margin-top: 15px;
+            padding: 12px;
+            border-radius: 8px;
+            background: #eef4ff;
         }
 
-        @media (max-width: 600px) {
-            header {
-                justify-content: center;
-            }
-
-            nav {
-                justify-content: center;
-                gap: 12px;
-            }
-
-            .hero h1 {
-                font-size: 32px;
-            }
-
+        @media (max-width: 500px) {
             .auth-container {
-                padding: 23px;
+                padding: 22px;
             }
         }
     </style>
@@ -183,120 +218,679 @@
 
 <body>
 
-    <header>
-        <a href="index.html" class="logo">LessonsCode</a>
+<div class="language-picker" id="language-picker">
+    <button class="language-button" id="language-button"
+            type="button" aria-expanded="false">
+        <span id="current-language">Українська</span>
+        <span class="language-arrow">▼</span>
+    </button>
 
-        <nav>
-            <a href="index.html">Головна</a>
-            <a href="index.html#courses">Курси</a>
-            <a href="index.html#about">Про нас</a>
-            <a href="tasks.html">Завдання</a>
-            <a href="login.html">Акаунт</a>
-            <a href="lessons-plus.html">Lessons+</a>
-        </nav>
-    </header>
+    <div class="language-dropdown">
+        <input type="search"
+               class="language-search"
+               id="language-search"
+               placeholder="Пошук мови..."
+               autocomplete="off">
 
-    <section class="hero">
-        <h1>Твій акаунт</h1>
-        <p>Навчайся, розвивайся та відкривай нові можливості разом із LessonsCode.</p>
-    </section>
+        <div class="language-list" id="language-list"></div>
+    </div>
+</div>
 
-    <main class="auth-container">
+<h1 id="page-title">Мій акаунт — LessonsCode</h1>
 
-        <h2>Створити акаунт</h2>
+<div class="auth-container">
+
+    <section id="auth-section">
+
+        <h2 id="register-title">Створити акаунт</h2>
 
         <form id="register-form">
-            <label for="register-name">Твоє ім'я</label>
             <input
                 type="text"
                 id="register-name"
-                placeholder="Введи своє ім'я"
+                placeholder="Ваше ім'я"
                 required
             >
 
-            <label for="register-email">Електронна пошта</label>
             <input
                 type="email"
                 id="register-email"
-                placeholder="example@email.com"
+                placeholder="Електронна пошта"
                 required
             >
 
-            <label for="register-password">Пароль</label>
             <input
                 type="password"
                 id="register-password"
-                placeholder="Мінімум 8 символів"
-                minlength="8"
+                placeholder="Пароль (мінімум 6 символів)"
+                minlength="6"
                 required
             >
 
-            <button class="auth-button" type="submit">
+            <button type="submit" id="register-button">
                 Зареєструватися
             </button>
         </form>
 
-        <p class="auth-note">
-            Створи акаунт, щоб користуватися можливостями платформи.
-        </p>
+        <hr>
 
-        <hr class="divider">
-
-        <h2>Увійти в акаунт</h2>
+        <h2 id="login-title">Увійти в акаунт</h2>
 
         <form id="login-form">
-            <label for="login-email">Електронна пошта</label>
             <input
                 type="email"
                 id="login-email"
-                placeholder="Твоя електронна пошта"
+                placeholder="Електронна пошта"
                 required
             >
 
-            <label for="login-password">Пароль</label>
             <input
                 type="password"
                 id="login-password"
-                placeholder="Твій пароль"
+                placeholder="Пароль"
                 required
             >
 
-            <button class="auth-button" type="submit">
+            <button type="submit" id="login-button">
                 Увійти
             </button>
         </form>
 
-        <p id="auth-message" class="auth-note" aria-live="polite"></p>
+    </section>
 
-        <a href="index.html" class="back-link">
-            ← Повернутися на головну
-        </a>
+    <section id="account-section" class="account-section">
 
-    </main>
+        <h2 id="welcome-title">Вітаємо!</h2>
 
-    <footer>
-        <p>© 2026 LessonsCode. Навчайся програмувати!</p>
-    </footer>
+        <p id="account-name"></p>
+        <p id="account-email"></p>
 
-    <script>
-        const message = document.getElementById("auth-message");
+        <div class="subscription-status" id="subscription-status">
+            Перевірка підписки Lessons+...
+        </div>
 
-        document.getElementById("register-form").addEventListener("submit", function(event) {
+        <button id="logout-button" class="secondary-button">
+            Вийти з акаунта
+        </button>
+
+    </section>
+
+    <p id="message" class="message"></p>
+
+    <a class="home-link" href="index.html" id="home-link">
+        ← Повернутися на головну
+    </a>
+
+</div>
+
+<script>
+const languages = [
+    ["Українська", "uk"],
+    ["Русский", "ru"],
+    ["English", "en"],
+    ["العربية", "ar"],
+    ["Azərbaycanca", "az"],
+    ["Afrikaans", "af"],
+    ["አማርኛ", "am"],
+    ["Беларуская", "be"],
+    ["Български", "bg"],
+    ["বাংলা", "bn"],
+    ["Bosanski", "bs"],
+    ["Català", "ca"],
+    ["Čeština", "cs"],
+    ["Cymraeg", "cy"],
+    ["Dansk", "da"],
+    ["Deutsch", "de"],
+    ["Ελληνικά", "el"],
+    ["Español", "es"],
+    ["Eesti", "et"],
+    ["فارسی", "fa"],
+    ["Suomi", "fi"],
+    ["Filipino", "fil"],
+    ["Français", "fr"],
+    ["Gaeilge", "ga"],
+    ["ગુજરાતી", "gu"],
+    ["עברית", "he"],
+    ["हिन्दी", "hi"],
+    ["Hrvatski", "hr"],
+    ["Magyar", "hu"],
+    ["Հայերեն", "hy"],
+    ["Bahasa Indonesia", "id"],
+    ["Íslenska", "is"],
+    ["Italiano", "it"],
+    ["日本語", "ja"],
+    ["ქართული", "ka"],
+    ["Қазақша", "kk"],
+    ["ភាសាខ្មែរ", "km"],
+    ["ಕನ್ನಡ", "kn"],
+    ["한국어", "ko"],
+    ["Кыргызча", "ky"],
+    ["Lietuvių", "lt"],
+    ["Latviešu", "lv"],
+    ["Македонски", "mk"],
+    ["മലയാളം", "ml"],
+    ["Монгол", "mn"],
+    ["मराठी", "mr"],
+    ["Bahasa Melayu", "ms"],
+    ["Malti", "mt"],
+    ["မြန်မာ", "my"],
+    ["Nederlands", "nl"],
+    ["Norsk", "no"],
+    ["नेपाली", "ne"],
+    ["Polski", "pl"],
+    ["پښتو", "ps"],
+    ["Português", "pt"],
+    ["Română", "ro"],
+    ["Српски", "sr"],
+    ["Slovenčina", "sk"],
+    ["Slovenščina", "sl"],
+    ["Shqip", "sq"],
+    ["Svenska", "sv"],
+    ["Kiswahili", "sw"],
+    ["தமிழ்", "ta"],
+    ["తెలుగు", "te"],
+    ["ไทย", "th"],
+    ["Türkçe", "tr"],
+    ["Татарча", "tt"],
+    ["اردو", "ur"],
+    ["Oʻzbekcha", "uz"],
+    ["Tiếng Việt", "vi"],
+    ["中文", "zh"],
+    ["中文（繁體）", "zh-TW"],
+    ["ייִדיש", "yi"],
+    ["Esperanto", "eo"],
+    ["Latin", "la"],
+    ["অসমীয়া", "as"],
+    ["ລາວ", "lo"],
+    ["සිංහල", "si"],
+    ["Kinyarwanda", "rw"],
+    ["ਪੰਜਾਬੀ", "pa"],
+    ["سنڌي", "sd"],
+    ["བོད་སྐད", "bo"],
+    ["Føroyskt", "fo"],
+    ["Galego", "gl"],
+    ["Kurdî", "ku"],
+    ["Lëtzebuergesch", "lb"],
+    ["Māori", "mi"],
+    ["Samoan", "sm"],
+    ["isiZulu", "zu"],
+    ["isiXhosa", "xh"],
+    ["Hausa", "ha"],
+    ["Yorùbá", "yo"],
+    ["Igbo", "ig"],
+    ["አፋር", "aa"],
+    ["Беларуская (тарашкевіца)", "be-tarask"],
+    ["Frysk", "fy"],
+    ["Corsu", "co"],
+    ["Occitan", "oc"],
+    ["Brezhoneg", "br"],
+    ["Interlingua", "ia"],
+    ["Kreyòl ayisyen", "ht"]
+];
+
+const translations = {
+    uk: {
+        pageTitle: "Мій акаунт — LessonsCode",
+        registerTitle: "Створити акаунт",
+        namePlaceholder: "Ваше ім'я",
+        emailPlaceholder: "Електронна пошта",
+        passwordPlaceholder: "Пароль",
+        registerPasswordPlaceholder: "Пароль (мінімум 6 символів)",
+        registerButton: "Зареєструватися",
+        loginTitle: "Увійти в акаунт",
+        loginButton: "Увійти",
+        welcome: "Вітаємо!",
+        nameLabel: "Ім'я",
+        emailLabel: "Електронна пошта",
+        logout: "Вийти з акаунта",
+        home: "← Повернутися на головну",
+        checking: "Перевірка підписки Lessons+...",
+        needLogin: "Увійдіть в акаунт для перевірки підписки.",
+        activated: "Lessons+ активовано!",
+        notActivated: "Підписку Lessons+ ще не активовано.",
+        checkFailed: "Не вдалося перевірити підписку. Спробуйте пізніше.",
+        serverError: "Помилка сервера",
+        registerSuccess: "Акаунт успішно створено!",
+        loginSuccess: "Ви успішно увійшли!",
+        logoutSuccess: "Ви вийшли з акаунта.",
+        emailUsed: "Ця електронна пошта вже використовується.",
+        invalidEmail: "Неправильна електронна пошта.",
+        weakPassword: "Пароль має містити щонайменше 6 символів.",
+        invalidCredentials: "Неправильна електронна пошта або пароль.",
+        networkError: "Помилка мережі. Перевірте підключення до інтернету.",
+        generalError: "Сталася помилка. Спробуйте ще раз.",
+        notSpecified: "Не вказано",
+        search: "Пошук мови...",
+        soon: "Скоро",
+        empty: "Мову не знайдено"
+    },
+
+    ru: {
+        pageTitle: "Мой аккаунт — LessonsCode",
+        registerTitle: "Создать аккаунт",
+        namePlaceholder: "Ваше имя",
+        emailPlaceholder: "Электронная почта",
+        passwordPlaceholder: "Пароль",
+        registerPasswordPlaceholder: "Пароль (минимум 6 символов)",
+        registerButton: "Зарегистрироваться",
+        loginTitle: "Войти в аккаунт",
+        loginButton: "Войти",
+        welcome: "Добро пожаловать!",
+        nameLabel: "Имя",
+        emailLabel: "Электронная почта",
+        logout: "Выйти из аккаунта",
+        home: "← Вернуться на главную",
+        checking: "Проверка подписки Lessons+...",
+        needLogin: "Войдите в аккаунт для проверки подписки.",
+        activated: "Lessons+ активирован!",
+        notActivated: "Подписка Lessons+ ещё не активирована.",
+        checkFailed: "Не удалось проверить подписку. Попробуйте позже.",
+        serverError: "Ошибка сервера",
+        registerSuccess: "Аккаунт успешно создан!",
+        loginSuccess: "Вы успешно вошли!",
+        logoutSuccess: "Вы вышли из аккаунта.",
+        emailUsed: "Эта электронная почта уже используется.",
+        invalidEmail: "Неправильная электронная почта.",
+        weakPassword: "Пароль должен содержать не менее 6 символов.",
+        invalidCredentials: "Неправильная электронная почта или пароль.",
+        networkError: "Ошибка сети. Проверьте подключение к интернету.",
+        generalError: "Произошла ошибка. Попробуйте ещё раз.",
+        notSpecified: "Не указано",
+        search: "Поиск языка...",
+        soon: "Скоро",
+        empty: "Язык не найден"
+    },
+
+    en: {
+        pageTitle: "My Account — LessonsCode",
+        registerTitle: "Create an account",
+        namePlaceholder: "Your name",
+        emailPlaceholder: "Email address",
+        passwordPlaceholder: "Password",
+        registerPasswordPlaceholder: "Password (at least 6 characters)",
+        registerButton: "Register",
+        loginTitle: "Log in to your account",
+        loginButton: "Log in",
+        welcome: "Welcome!",
+        nameLabel: "Name",
+        emailLabel: "Email",
+        logout: "Log out",
+        home: "← Return to homepage",
+        checking: "Checking Lessons+ subscription...",
+        needLogin: "Log in to your account to check your subscription.",
+        activated: "Lessons+ is activated!",
+        notActivated: "Lessons+ subscription is not activated yet.",
+        checkFailed: "Could not check the subscription. Please try again later.",
+        serverError: "Server error",
+        registerSuccess: "Account created successfully!",
+        loginSuccess: "You have successfully logged in!",
+        logoutSuccess: "You have logged out.",
+        emailUsed: "This email address is already in use.",
+        invalidEmail: "Invalid email address.",
+        weakPassword: "Password must contain at least 6 characters.",
+        invalidCredentials: "Incorrect email address or password.",
+        networkError: "Network error. Check your internet connection.",
+        generalError: "An error occurred. Please try again.",
+        notSpecified: "Not specified",
+        search: "Search language...",
+        soon: "Coming soon",
+        empty: "Language not found"
+    }
+};
+
+let currentLang = localStorage.getItem("lessonsCodeLanguage") || "uk";
+
+if (!translations[currentLang]) {
+    currentLang = "uk";
+}
+
+const languagePicker = document.getElementById("language-picker");
+const languageButton = document.getElementById("language-button");
+const currentLanguage = document.getElementById("current-language");
+const languageSearch = document.getElementById("language-search");
+const languageList = document.getElementById("language-list");
+
+const message = document.getElementById("message");
+const subscriptionStatus = document.getElementById("subscription-status");
+
+let currentMessageKey = "";
+let currentMessageError = false;
+let currentSubscriptionKey = "checking";
+
+let currentUser = null;
+
+function t(key) {
+    return translations[currentLang][key];
+}
+
+function renderLanguages(filter = "") {
+    languageList.innerHTML = "";
+
+    const filtered = languages.filter(([name]) =>
+        name.toLowerCase().includes(filter.toLowerCase())
+    );
+
+    if (filtered.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "language-empty";
+        empty.textContent = t("empty");
+        languageList.appendChild(empty);
+        return;
+    }
+
+    filtered.forEach(([name, code]) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "language-option";
+
+        const available = ["uk", "ru", "en"].includes(code);
+
+        if (code === currentLang) {
+            button.classList.add("selected");
+        }
+
+        button.disabled = !available;
+
+        const nameSpan = document.createElement("span");
+        nameSpan.textContent = name;
+        button.appendChild(nameSpan);
+
+        if (!available) {
+            const status = document.createElement("span");
+            status.className = "language-status";
+            status.textContent = t("soon");
+            button.appendChild(status);
+        }
+
+        if (available) {
+            button.addEventListener("click", () => {
+                setLanguage(code);
+
+                languagePicker.classList.remove("open");
+                languageButton.setAttribute("aria-expanded", "false");
+
+                languageSearch.value = "";
+                renderLanguages();
+            });
+        }
+
+        languageList.appendChild(button);
+    });
+}
+
+function showMessage(key, isError = false) {
+    currentMessageKey = key;
+    currentMessageError = isError;
+
+    message.textContent = t(key);
+    message.style.color = isError ? "red" : "green";
+}
+
+function showSubscription(key) {
+    currentSubscriptionKey = key;
+    subscriptionStatus.textContent = t(key);
+}
+
+function updateAccountDetails() {
+    if (!currentUser) return;
+
+    document.getElementById("account-name").textContent =
+        t("nameLabel") + ": " + (currentUser.displayName || t("notSpecified"));
+
+    document.getElementById("account-email").textContent =
+        t("emailLabel") + ": " + currentUser.email;
+}
+
+function setLanguage(lang) {
+    if (!translations[lang]) return;
+
+    currentLang = lang;
+    localStorage.setItem("lessonsCodeLanguage", lang);
+
+    document.documentElement.lang = lang;
+
+    document.title = t("pageTitle");
+
+    document.getElementById("page-title").textContent = t("pageTitle");
+    document.getElementById("register-title").textContent = t("registerTitle");
+    document.getElementById("login-title").textContent = t("loginTitle");
+    document.getElementById("register-button").textContent = t("registerButton");
+    document.getElementById("login-button").textContent = t("loginButton");
+    document.getElementById("welcome-title").textContent = t("welcome");
+    document.getElementById("logout-button").textContent = t("logout");
+    document.getElementById("home-link").textContent = t("home");
+
+    document.getElementById("register-name").placeholder = t("namePlaceholder");
+    document.getElementById("register-email").placeholder = t("emailPlaceholder");
+    document.getElementById("register-password").placeholder = t("registerPasswordPlaceholder");
+    document.getElementById("login-email").placeholder = t("emailPlaceholder");
+    document.getElementById("login-password").placeholder = t("passwordPlaceholder");
+
+    currentLanguage.textContent =
+        lang === "uk" ? "Українська" :
+        lang === "ru" ? "Русский" : "English";
+
+    languageSearch.placeholder = t("search");
+
+    updateAccountDetails();
+
+    if (currentMessageKey) {
+        message.textContent = t(currentMessageKey);
+        message.style.color = currentMessageError ? "red" : "green";
+    }
+
+    if (currentSubscriptionKey) {
+        subscriptionStatus.textContent = t(currentSubscriptionKey);
+    }
+
+    renderLanguages(languageSearch.value);
+}
+
+languageButton.addEventListener("click", () => {
+    const isOpen = languagePicker.classList.toggle("open");
+    languageButton.setAttribute("aria-expanded", String(isOpen));
+
+    if (isOpen) {
+        languageSearch.focus();
+    }
+});
+
+languageSearch.addEventListener("input", () => {
+    renderLanguages(languageSearch.value);
+});
+
+document.addEventListener("click", event => {
+    if (!languagePicker.contains(event.target)) {
+        languagePicker.classList.remove("open");
+        languageButton.setAttribute("aria-expanded", "false");
+    }
+});
+
+/* Firebase — регистрация, вход и подписка */
+
+import("https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js").then(async ({ initializeApp }) => {
+
+    const {
+        getAuth,
+        createUserWithEmailAndPassword,
+        signInWithEmailAndPassword,
+        updateProfile,
+        onAuthStateChanged,
+        signOut
+    } = await import("https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js");
+
+    const firebaseConfig = {
+        apiKey: "AIzaSyCxN39uiSTnYNyGnY7AdjhxYTpVN92fMA4",
+        authDomain: "lessonscode-79e10.firebaseapp.com",
+        projectId: "lessonscode-79e10",
+        storageBucket: "lessonscode-79e10.firebasestorage.app",
+        messagingSenderId: "1065135280023",
+        appId: "1:5135280023:web:4e59be5a0666e93ed7fed2",
+        measurementId: "G-GGVMXL5YNC"
+    };
+
+    const WORKER_URL =
+        "https://lessonscode-api.ivansevcuk789.workers.dev";
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+
+    const authSection = document.getElementById("auth-section");
+    const accountSection = document.getElementById("account-section");
+
+    function getErrorMessage(error) {
+        const errors = {
+            "auth/email-already-in-use": "emailUsed",
+            "auth/invalid-email": "invalidEmail",
+            "auth/weak-password": "weakPassword",
+            "auth/invalid-credential": "invalidCredentials",
+            "auth/network-request-failed": "networkError"
+        };
+
+        return errors[error.code] || "generalError";
+    }
+
+    async function getUserToken() {
+        const user = auth.currentUser;
+
+        if (!user) return null;
+
+        return await user.getIdToken();
+    }
+
+    async function checkLessonsPlus() {
+        showSubscription("checking");
+
+        try {
+            const token = await getUserToken();
+
+            if (!token) {
+                showSubscription("needLogin");
+                return;
+            }
+
+            const response = await fetch(
+                WORKER_URL + "/check-access",
+                {
+                    method: "GET",
+                    headers: {
+                        "Authorization": "Bearer " + token
+                    }
+                }
+            );
+
+            if (!response.ok) {
+                throw new Error("Server error");
+            }
+
+            const data = await response.json();
+
+            if (data.access === true) {
+                showSubscription("activated");
+            } else {
+                showSubscription("notActivated");
+            }
+
+        } catch (error) {
+            showSubscription("checkFailed");
+        }
+    }
+
+    document.getElementById("register-form")
+        .addEventListener("submit", async (event) => {
             event.preventDefault();
 
-            message.textContent =
-                "Реєстрацію ще потрібно підключити до Firebase.";
-            message.style.color = "#b7791f";
+            const name = document
+                .getElementById("register-name")
+                .value.trim();
+
+            const email = document
+                .getElementById("register-email")
+                .value.trim();
+
+            const password = document
+                .getElementById("register-password")
+                .value;
+
+            try {
+                const result = await createUserWithEmailAndPassword(
+                    auth, email, password
+                );
+
+                await updateProfile(result.user, {
+                    displayName: name
+                });
+
+                currentUser = result.user;
+                updateAccountDetails();
+
+                showMessage("registerSuccess");
+
+            } catch (error) {
+                showMessage(getErrorMessage(error), true);
+            }
         });
 
-        document.getElementById("login-form").addEventListener("submit", function(event) {
+    document.getElementById("login-form")
+        .addEventListener("submit", async (event) => {
             event.preventDefault();
 
-            message.textContent =
-                "Вхід ще потрібно підключити до Firebase.";
-            message.style.color = "#b7791f";
+            const email = document
+                .getElementById("login-email")
+                .value.trim();
+
+            const password = document
+                .getElementById("login-password")
+                .value;
+
+            try {
+                await signInWithEmailAndPassword(
+                    auth, email, password
+                );
+
+                showMessage("loginSuccess");
+
+            } catch (error) {
+                showMessage(getErrorMessage(error), true);
+            }
         });
-    </script>
+
+    document.getElementById("logout-button")
+        .addEventListener("click", async () => {
+            try {
+                await signOut(auth);
+                showMessage("logoutSuccess");
+
+            } catch (error) {
+                showMessage(getErrorMessage(error), true);
+            }
+        });
+
+    onAuthStateChanged(auth, async (user) => {
+        currentUser = user;
+
+        if (user) {
+            authSection.style.display = "none";
+            accountSection.style.display = "block";
+
+            updateAccountDetails();
+
+            await checkLessonsPlus();
+
+        } else {
+            authSection.style.display = "block";
+            accountSection.style.display = "none";
+
+            showSubscription("needLogin");
+        }
+    });
+
+}).catch(error => {
+    showMessage("generalError", true);
+});
+
+setLanguage(currentLang);
+</script>
 
 </body>
 </html>
