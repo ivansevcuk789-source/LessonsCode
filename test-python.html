@@ -4,10 +4,132 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Перевір свої знання Python на LessonsCode.">
+    <meta name="theme-color" content="#10152b">
     <title>Тест Python — LessonsCode</title>
     <link rel="stylesheet" href="style.css">
 
     <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        .language-picker {
+            position: relative;
+            margin-left: 15px;
+            flex-shrink: 0;
+            z-index: 1000;
+        }
+
+        .language-button {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 9px 12px;
+            border: 1px solid rgba(255,255,255,0.25);
+            border-radius: 10px;
+            background: rgba(255,255,255,0.13);
+            color: white;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .language-button:hover {
+            background: rgba(255,255,255,0.22);
+        }
+
+        .language-arrow {
+            font-size: 11px;
+            transition: transform 0.2s;
+        }
+
+        .language-picker.open .language-arrow {
+            transform: rotate(180deg);
+        }
+
+        .language-dropdown {
+            display: none;
+            position: absolute;
+            top: calc(100% + 10px);
+            right: 0;
+            width: 260px;
+            max-height: 360px;
+            padding: 12px;
+            border: 1px solid #e5eaff;
+            border-radius: 14px;
+            background: #f8faff;
+            box-shadow: 0 12px 35px rgba(30,50,100,0.14);
+        }
+
+        .language-picker.open .language-dropdown {
+            display: block;
+        }
+
+        .language-search {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #dce2f0;
+            border-radius: 9px;
+            outline: none;
+            background: white;
+            color: #202944;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .language-search:focus {
+            border-color: #6474e8;
+        }
+
+        .language-list {
+            max-height: 270px;
+            overflow-y: auto;
+        }
+
+        .language-option {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 9px 10px;
+            border: none;
+            border-radius: 8px;
+            background: transparent;
+            color: #303b5c;
+            text-align: left;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .language-option:hover:not(:disabled) {
+            background: #e9ecff;
+        }
+
+        .language-option.selected {
+            background: #e3e7ff;
+            color: #5145b5;
+            font-weight: bold;
+        }
+
+        .language-option:disabled {
+            color: #a0a7b8;
+            cursor: not-allowed;
+        }
+
+        .language-status {
+            font-size: 11px;
+            color: #929bb0;
+            margin-left: 8px;
+            white-space: nowrap;
+        }
+
+        .language-empty {
+            padding: 12px;
+            text-align: center;
+            color: #8992a8;
+            font-size: 13px;
+        }
+
         .test-container {
             max-width: 850px;
             margin: 40px auto;
@@ -81,148 +203,87 @@
             background: #2563eb;
             transition: width .3s;
         }
+
+        @media (max-width: 850px) {
+            .navbar {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .language-picker {
+                margin-left: 0;
+            }
+
+            .test-container {
+                padding: 14px;
+            }
+
+            .question {
+                padding: 17px;
+            }
+        }
     </style>
 </head>
+
 <body>
 
 <header class="header">
     <div class="navbar">
         <a href="index.html" class="logo">LessonsCode</a>
+
         <nav>
-            <a href="index.html">Головна</a>
-            <a href="index.html#courses">Курси</a>
-            <a href="index.html#about">Про нас</a>
-            <a href="tasks.html">Завдання</a>
-            <a href="login.html">Акаунт</a>
+            <a href="index.html" data-i18n="home">Головна</a>
+            <a href="index.html#courses" data-i18n="courses">Курси</a>
+            <a href="index.html#about" data-i18n="about">Про нас</a>
+            <a href="tasks.html" data-i18n="tasks">Завдання</a>
+            <a href="login.html" data-i18n="account">Акаунт</a>
             <a href="lessons-plus.html">⭐ Lessons+</a>
         </nav>
+
+        <div class="language-picker" id="language-picker">
+            <button class="language-button" id="language-button"
+                    type="button" aria-expanded="false">
+                <span id="current-language">Українська</span>
+                <span class="language-arrow">▼</span>
+            </button>
+
+            <div class="language-dropdown" id="language-dropdown">
+                <input type="search"
+                       class="language-search"
+                       id="language-search"
+                       placeholder="Пошук мови..."
+                       autocomplete="off">
+
+                <div class="language-list" id="language-list"></div>
+            </div>
+        </div>
     </div>
 </header>
 
 <section class="hero">
     <div class="hero-content">
-        <h1>Тест з Python</h1>
-        <p>Перевір, наскільки добре ти засвоїв основи Python!</p>
+        <h1 id="hero-title">Тест з Python</h1>
+        <p id="hero-description">Перевір, наскільки добре ти засвоїв основи Python!</p>
     </div>
 </section>
 
 <main class="test-container">
 
-    <h2 class="section-title">Тест: 15 запитань</h2>
-    <p class="section-description">Обери одну правильну відповідь у кожному запитанні.</p>
+    <h2 class="section-title" id="test-title">Тест: 15 запитань</h2>
+    <p class="section-description" id="test-description">
+        Обери одну правильну відповідь у кожному запитанні.
+    </p>
 
     <div class="progress">
         <div class="progress-bar" id="progressBar"></div>
     </div>
 
     <form id="pythonTest">
-
-        <div class="question">
-            <h3>1. Для чого використовують Python?</h3>
-            <label class="option"><input type="radio" name="q1" value="a"> Для програмування</label>
-            <label class="option"><input type="radio" name="q1" value="b"> Тільки для малювання</label>
-            <label class="option"><input type="radio" name="q1" value="c"> Тільки для музики</label>
-        </div>
-
-        <div class="question">
-            <h3>2. Яка команда виводить текст?</h3>
-            <label class="option"><input type="radio" name="q2" value="a"> input()</label>
-            <label class="option"><input type="radio" name="q2" value="b"> print()</label>
-            <label class="option"><input type="radio" name="q2" value="c"> writeText()</label>
-        </div>
-
-        <div class="question">
-            <h3>3. Як створити змінну?</h3>
-            <label class="option"><input type="radio" name="q3" value="a"> name = "Іван"</label>
-            <label class="option"><input type="radio" name="q3" value="b"> variable name</label>
-            <label class="option"><input type="radio" name="q3" value="c"> create name</label>
-        </div>
-
-        <div class="question">
-            <h3>4. Який тип даних зберігає ціле число?</h3>
-            <label class="option"><input type="radio" name="q4" value="a"> str</label>
-            <label class="option"><input type="radio" name="q4" value="b"> int</label>
-            <label class="option"><input type="radio" name="q4" value="c"> bool</label>
-        </div>
-
-        <div class="question">
-            <h3>5. Який оператор означає додавання?</h3>
-            <label class="option"><input type="radio" name="q5" value="a"> *</label>
-            <label class="option"><input type="radio" name="q5" value="b"> -</label>
-            <label class="option"><input type="radio" name="q5" value="c"> +</label>
-        </div>
-
-        <div class="question">
-            <h3>6. Для чого потрібен input()?</h3>
-            <label class="option"><input type="radio" name="q6" value="a"> Для отримання введення користувача</label>
-            <label class="option"><input type="radio" name="q6" value="b"> Для створення циклу</label>
-            <label class="option"><input type="radio" name="q6" value="c"> Для завершення програми</label>
-        </div>
-
-        <div class="question">
-            <h3>7. Яке слово використовується для умови?</h3>
-            <label class="option"><input type="radio" name="q7" value="a"> loop</label>
-            <label class="option"><input type="radio" name="q7" value="b"> if</label>
-            <label class="option"><input type="radio" name="q7" value="c"> print</label>
-        </div>
-
-        <div class="question">
-            <h3>8. Який цикл можна використати для повторення?</h3>
-            <label class="option"><input type="radio" name="q8" value="a"> for</label>
-            <label class="option"><input type="radio" name="q8" value="b"> text</label>
-            <label class="option"><input type="radio" name="q8" value="c"> color</label>
-        </div>
-
-        <div class="question">
-            <h3>9. Як створити список?</h3>
-            <label class="option"><input type="radio" name="q9" value="a"> (1, 2, 3)</label>
-            <label class="option"><input type="radio" name="q9" value="b"> [1, 2, 3]</label>
-            <label class="option"><input type="radio" name="q9" value="c"> {1; 2; 3}</label>
-        </div>
-
-        <div class="question">
-            <h3>10. Який результат має 5 * 3?</h3>
-            <label class="option"><input type="radio" name="q10" value="a"> 8</label>
-            <label class="option"><input type="radio" name="q10" value="b"> 15</label>
-            <label class="option"><input type="radio" name="q10" value="c"> 2</label>
-        </div>
-
-        <div class="question">
-            <h3>11. Як створити функцію?</h3>
-            <label class="option"><input type="radio" name="q11" value="a"> function</label>
-            <label class="option"><input type="radio" name="q11" value="b"> def</label>
-            <label class="option"><input type="radio" name="q11" value="c"> create</label>
-        </div>
-
-        <div class="question">
-            <h3>12. Яке значення має True?</h3>
-            <label class="option"><input type="radio" name="q12" value="a"> Істина</label>
-            <label class="option"><input type="radio" name="q12" value="b"> Хибність</label>
-            <label class="option"><input type="radio" name="q12" value="c"> Текст</label>
-        </div>
-
-        <div class="question">
-            <h3>13. Для чого потрібен len()?</h3>
-            <label class="option"><input type="radio" name="q13" value="a"> Для видалення даних</label>
-            <label class="option"><input type="radio" name="q13" value="b"> Для визначення довжини</label>
-            <label class="option"><input type="radio" name="q13" value="c"> Для створення змінної</label>
-        </div>
-
-        <div class="question">
-            <h3>14. Як записати коментар?</h3>
-            <label class="option"><input type="radio" name="q14" value="a"> // Коментар</label>
-            <label class="option"><input type="radio" name="q14" value="b"> # Коментар</label>
-            <label class="option"><input type="radio" name="q14" value="c"> &lt;!-- Коментар --&gt;</label>
-        </div>
-
-        <div class="question">
-            <h3>15. Що робить команда break?</h3>
-            <label class="option"><input type="radio" name="q15" value="a"> Зупиняє цикл</label>
-            <label class="option"><input type="radio" name="q15" value="b"> Створює список</label>
-            <label class="option"><input type="radio" name="q15" value="c"> Виводить текст</label>
-        </div>
-
-        <button type="submit" class="submit-test">Завершити тест</button>
+        <div id="questions"></div>
+        <button type="submit" class="submit-test" id="submit-button">
+            Завершити тест
+        </button>
     </form>
 
     <div id="result"></div>
@@ -232,12 +293,257 @@
 <footer class="footer">
     <div class="container">
         <h2>LessonsCode</h2>
-        <p>Навчайся. Практикуйся. Створюй!</p>
-        <p>© 2026 LessonsCode. Усі права захищені.</p>
+        <p id="footer-slogan">Навчайся. Практикуйся. Створюй!</p>
+        <p id="footer-copyright">© 2026 LessonsCode. Усі права захищені.</p>
     </div>
 </footer>
 
 <script>
+const languages = [
+    ["Українська", "uk"],
+    ["Русский", "ru"],
+    ["English", "en"],
+    ["العربية", "ar"],
+    ["Azərbaycanca", "az"],
+    ["Afrikaans", "af"],
+    ["አማርኛ", "am"],
+    ["Беларуская", "be"],
+    ["Български", "bg"],
+    ["বাংলা", "bn"],
+    ["Bosanski", "bs"],
+    ["Català", "ca"],
+    ["Čeština", "cs"],
+    ["Cymraeg", "cy"],
+    ["Dansk", "da"],
+    ["Deutsch", "de"],
+    ["Ελληνικά", "el"],
+    ["Español", "es"],
+    ["Eesti", "et"],
+    ["فارسی", "fa"],
+    ["Suomi", "fi"],
+    ["Filipino", "fil"],
+    ["Français", "fr"],
+    ["Gaeilge", "ga"],
+    ["ગુજરાતી", "gu"],
+    ["עברית", "he"],
+    ["हिन्दी", "hi"],
+    ["Hrvatski", "hr"],
+    ["Magyar", "hu"],
+    ["Հայերեն", "hy"],
+    ["Bahasa Indonesia", "id"],
+    ["Íslenska", "is"],
+    ["Italiano", "it"],
+    ["日本語", "ja"],
+    ["ქართული", "ka"],
+    ["Қазақша", "kk"],
+    ["ភាសាខ្មែរ", "km"],
+    ["ಕನ್ನಡ", "kn"],
+    ["한국어", "ko"],
+    ["Кыргызча", "ky"],
+    ["Lietuvių", "lt"],
+    ["Latviešu", "lv"],
+    ["Македонски", "mk"],
+    ["മലയാളം", "ml"],
+    ["Монгол", "mn"],
+    ["मराठी", "mr"],
+    ["Bahasa Melayu", "ms"],
+    ["Malti", "mt"],
+    ["မြန်မာ", "my"],
+    ["Nederlands", "nl"],
+    ["Norsk", "no"],
+    ["नेपाली", "ne"],
+    ["Polski", "pl"],
+    ["پښتو", "ps"],
+    ["Português", "pt"],
+    ["Română", "ro"],
+    ["Српски", "sr"],
+    ["Slovenčina", "sk"],
+    ["Slovenščina", "sl"],
+    ["Shqip", "sq"],
+    ["Svenska", "sv"],
+    ["Kiswahili", "sw"],
+    ["தமிழ்", "ta"],
+    ["తెలుగు", "te"],
+    ["ไทย", "th"],
+    ["Türkçe", "tr"],
+    ["Татарча", "tt"],
+    ["اردو", "ur"],
+    ["Oʻzbekcha", "uz"],
+    ["Tiếng Việt", "vi"],
+    ["中文", "zh"],
+    ["中文（繁體）", "zh-TW"],
+    ["ייִדיש", "yi"],
+    ["Esperanto", "eo"],
+    ["Latin", "la"],
+    ["অসমীয়া", "as"],
+    ["ລາວ", "lo"],
+    ["සිංහල", "si"],
+    ["Kinyarwanda", "rw"],
+    ["Oromoo", "om"],
+    ["ਪੰਜਾਬੀ", "pa"],
+    ["سنڌي", "sd"],
+    ["བོད་སྐད", "bo"],
+    ["Føroyskt", "fo"],
+    ["Galego", "gl"],
+    ["Kurdî", "ku"],
+    ["Lëtzebuergesch", "lb"],
+    ["Māori", "mi"],
+    ["Samoan", "sm"],
+    ["isiZulu", "zu"],
+    ["isiXhosa", "xh"],
+    ["Hausa", "ha"],
+    ["Yorùbá", "yo"],
+    ["Igbo", "ig"],
+    ["አፋር", "aa"],
+    ["Беларуская (тарашкевіца)", "be-tarask"],
+    ["Frysk", "fy"],
+    ["Corsu", "co"],
+    ["Occitan", "oc"],
+    ["Brezhoneg", "br"],
+    ["Interlingua", "ia"],
+    ["Kreyòl ayisyen", "ht"]
+];
+
+const translations = {
+    uk: {
+        home: "Головна",
+        courses: "Курси",
+        about: "Про нас",
+        tasks: "Завдання",
+        account: "Акаунт",
+        heroTitle: "Тест з Python",
+        heroDescription: "Перевір, наскільки добре ти засвоїв основи Python!",
+        testTitle: "Тест: 15 запитань",
+        testDescription: "Обери одну правильну відповідь у кожному запитанні.",
+        submit: "Завершити тест",
+        footerSlogan: "Навчайся. Практикуйся. Створюй!",
+        footerCopyright: "© 2026 LessonsCode. Усі права захищені.",
+        search: "Пошук мови...",
+        soon: "Скоро",
+        empty: "Мову не знайдено",
+        incomplete: "Ти відповів не на всі запитання. Залишилося: ",
+        resultTitle: "Результат тесту",
+        scoreText: "Правильних відповідей:",
+        outOf: "із 15",
+        retry: "Пройти ще раз",
+        messages: [
+            "Чудовий результат! Ти добре знаєш Python.",
+            "Гарна робота! Ще трохи практики — і буде ще краще.",
+            "Непогано! Повтори уроки та спробуй ще раз.",
+            "Рекомендуємо повторити курс Python і пройти тест знову."
+        ],
+        questions: [
+            ["Для чого використовують Python?", ["Для програмування", "Тільки для малювання", "Тільки для музики"]],
+            ["Яка команда виводить текст?", ["input()", "print()", "writeText()"]],
+            ["Як створити змінну?", ['name = "Іван"', "variable name", "create name"]],
+            ["Який тип даних зберігає ціле число?", ["str", "int", "bool"]],
+            ["Який оператор означає додавання?", ["*", "-", "+"]],
+            ["Для чого потрібен input()?", ["Для отримання введення користувача", "Для створення циклу", "Для завершення програми"]],
+            ["Яке слово використовується для умови?", ["loop", "if", "print"]],
+            ["Який цикл можна використати для повторення?", ["for", "text", "color"]],
+            ["Як створити список?", ["(1, 2, 3)", "[1, 2, 3]", "{1; 2; 3}"]],
+            ["Який результат має 5 * 3?", ["8", "15", "2"]],
+            ["Як створити функцію?", ["function", "def", "create"]],
+            ["Яке значення має True?", ["Істина", "Хибність", "Текст"]],
+            ["Для чого потрібен len()?", ["Для видалення даних", "Для визначення довжини", "Для створення змінної"]],
+            ["Як записати коментар?", ["// Коментар", "# Коментар", "<!-- Коментар -->"]],
+            ["Що робить команда break?", ["Зупиняє цикл", "Створює список", "Виводить текст"]]
+        ]
+    },
+
+    ru: {
+        home: "Главная",
+        courses: "Курсы",
+        about: "О нас",
+        tasks: "Задания",
+        account: "Аккаунт",
+        heroTitle: "Тест по Python",
+        heroDescription: "Проверь, насколько хорошо ты усвоил основы Python!",
+        testTitle: "Тест: 15 вопросов",
+        testDescription: "Выбери один правильный ответ в каждом вопросе.",
+        submit: "Завершить тест",
+        footerSlogan: "Учись. Практикуйся. Создавай!",
+        footerCopyright: "© 2026 LessonsCode. Все права защищены.",
+        search: "Поиск языка...",
+        soon: "Скоро",
+        empty: "Язык не найден",
+        incomplete: "Ты ответил не на все вопросы. Осталось: ",
+        resultTitle: "Результат теста",
+        scoreText: "Правильных ответов:",
+        outOf: "из 15",
+        retry: "Пройти ещё раз",
+        messages: [
+            "Отличный результат! Ты хорошо знаешь Python.",
+            "Хорошая работа! Ещё немного практики — и будет ещё лучше.",
+            "Неплохо! Повтори уроки и попробуй ещё раз.",
+            "Рекомендуем повторить курс Python и пройти тест снова."
+        ],
+        questions: [
+            ["Для чего используют Python?", ["Для программирования", "Только для рисования", "Только для музыки"]],
+            ["Какая команда выводит текст?", ["input()", "print()", "writeText()"]],
+            ["Как создать переменную?", ['name = "Иван"', "variable name", "create name"]],
+            ["Какой тип данных хранит целое число?", ["str", "int", "bool"]],
+            ["Какой оператор означает сложение?", ["*", "-", "+"]],
+            ["Для чего нужен input()?", ["Для получения ввода пользователя", "Для создания цикла", "Для завершения программы"]],
+            ["Какое слово используется для условия?", ["loop", "if", "print"]],
+            ["Какой цикл можно использовать для повторения?", ["for", "text", "color"]],
+            ["Как создать список?", ["(1, 2, 3)", "[1, 2, 3]", "{1; 2; 3}"]],
+            ["Какой результат у 5 * 3?", ["8", "15", "2"]],
+            ["Как создать функцию?", ["function", "def", "create"]],
+            ["Какое значение имеет True?", ["Истина", "Ложь", "Текст"]],
+            ["Для чего нужен len()?", ["Для удаления данных", "Для определения длины", "Для создания переменной"]],
+            ["Как записать комментарий?", ["// Комментарий", "# Комментарий", "<!-- Комментарий -->"]],
+            ["Что делает команда break?", ["Останавливает цикл", "Создаёт список", "Выводит текст"]]
+        ]
+    },
+
+    en: {
+        home: "Home",
+        courses: "Courses",
+        about: "About us",
+        tasks: "Tasks",
+        account: "Account",
+        heroTitle: "Python Test",
+        heroDescription: "Check how well you have learned the basics of Python!",
+        testTitle: "Test: 15 questions",
+        testDescription: "Choose one correct answer for each question.",
+        submit: "Finish test",
+        footerSlogan: "Learn. Practice. Create!",
+        footerCopyright: "© 2026 LessonsCode. All rights reserved.",
+        search: "Search language...",
+        soon: "Coming soon",
+        empty: "Language not found",
+        incomplete: "You have not answered all questions. Remaining: ",
+        resultTitle: "Test result",
+        scoreText: "Correct answers:",
+        outOf: "out of 15",
+        retry: "Try again",
+        messages: [
+            "Excellent result! You know Python well.",
+            "Good work! A little more practice will make it even better.",
+            "Not bad! Review the lessons and try again.",
+            "We recommend reviewing the Python course and taking the test again."
+        ],
+        questions: [
+            ["What is Python used for?", ["For programming", "Only for drawing", "Only for music"]],
+            ["Which command outputs text?", ["input()", "print()", "writeText()"]],
+            ["How do you create a variable?", ['name = "Ivan"', "variable name", "create name"]],
+            ["Which data type stores an integer?", ["str", "int", "bool"]],
+            ["Which operator means addition?", ["*", "-", "+"]],
+            ["What is input() used for?", ["To receive user input", "To create a loop", "To end a program"]],
+            ["Which word is used for a condition?", ["loop", "if", "print"]],
+            ["Which loop can be used for repetition?", ["for", "text", "color"]],
+            ["How do you create a list?", ["(1, 2, 3)", "[1, 2, 3]", "{1; 2; 3}"]],
+            ["What is the result of 5 * 3?", ["8", "15", "2"]],
+            ["How do you create a function?", ["function", "def", "create"]],
+            ["What value does True represent?", ["True", "False", "Text"]],
+            ["What is len() used for?", ["To delete data", "To determine length", "To create a variable"]],
+            ["How do you write a comment?", ["// Comment", "# Comment", "<!-- Comment -->"]],
+            ["What does the break command do?", ["Stops a loop", "Creates a list", "Outputs text"]]
+        ]
+    }
+};
+
 const answers = {
     q1: "a",
     q2: "b",
@@ -259,8 +565,60 @@ const answers = {
 const form = document.getElementById("pythonTest");
 const result = document.getElementById("result");
 const progressBar = document.getElementById("progressBar");
+const questionsContainer = document.getElementById("questions");
 
-form.addEventListener("change", function () {
+let currentLang = localStorage.getItem("lessonsCodeLanguage") || "uk";
+
+if (!translations[currentLang]) {
+    currentLang = "uk";
+}
+
+let lastScore = null;
+let lastUnanswered = null;
+
+function renderQuestions() {
+    const t = translations[currentLang];
+
+    questionsContainer.innerHTML = "";
+
+    t.questions.forEach((question, index) => {
+        const number = index + 1;
+        const questionBox = document.createElement("div");
+        questionBox.className = "question";
+
+        const heading = document.createElement("h3");
+        heading.textContent = number + ". " + question[0];
+        questionBox.appendChild(heading);
+
+        ["a", "b", "c"].forEach((value, optionIndex) => {
+            const label = document.createElement("label");
+            label.className = "option";
+
+            const input = document.createElement("input");
+            input.type = "radio";
+            input.name = "q" + number;
+            input.value = value;
+
+            const savedAnswer = form.querySelector(
+                `input[name="q${number}"]:checked`
+            );
+
+            if (savedAnswer && savedAnswer.value === value) {
+                input.checked = true;
+            }
+
+            label.appendChild(input);
+            label.appendChild(document.createTextNode(" " + question[1][optionIndex]));
+            questionBox.appendChild(label);
+        });
+
+        questionsContainer.appendChild(questionBox);
+    });
+
+    updateProgress();
+}
+
+function updateProgress() {
     let completed = 0;
 
     for (let i = 1; i <= 15; i++) {
@@ -270,9 +628,181 @@ form.addEventListener("change", function () {
     }
 
     progressBar.style.width = (completed / 15 * 100) + "%";
+}
+
+function renderResult() {
+    const t = translations[currentLang];
+
+    if (lastUnanswered !== null && lastUnanswered > 0) {
+        result.style.display = "block";
+        result.textContent = t.incomplete + lastUnanswered;
+        return;
+    }
+
+    if (lastScore === null) {
+        result.style.display = "none";
+        return;
+    }
+
+    let message;
+
+    if (lastScore >= 13) {
+        message = t.messages[0];
+    } else if (lastScore >= 10) {
+        message = t.messages[1];
+    } else if (lastScore >= 7) {
+        message = t.messages[2];
+    } else {
+        message = t.messages[3];
+    }
+
+    result.style.display = "block";
+    result.replaceChildren();
+
+    const heading = document.createElement("h2");
+    heading.textContent = t.resultTitle;
+
+    const scoreParagraph = document.createElement("p");
+    scoreParagraph.textContent = t.scoreText + " ";
+
+    const strong = document.createElement("strong");
+    strong.textContent = lastScore + " " + t.outOf;
+    scoreParagraph.appendChild(strong);
+
+    const messageParagraph = document.createElement("p");
+    messageParagraph.textContent = message;
+
+    const retryButton = document.createElement("button");
+    retryButton.className = "submit-test";
+    retryButton.type = "button";
+    retryButton.textContent = t.retry;
+    retryButton.addEventListener("click", () => location.reload());
+
+    result.appendChild(heading);
+    result.appendChild(scoreParagraph);
+    result.appendChild(messageParagraph);
+    result.appendChild(retryButton);
+}
+
+function setLanguage(lang) {
+    if (!translations[lang]) return;
+
+    currentLang = lang;
+    localStorage.setItem("lessonsCodeLanguage", lang);
+
+    const t = translations[lang];
+
+    document.documentElement.lang = lang;
+    document.title = lang === "uk"
+        ? "Тест Python — LessonsCode"
+        : lang === "ru"
+            ? "Тест Python — LessonsCode"
+            : "Python Test — LessonsCode";
+
+    document.querySelectorAll("[data-i18n]").forEach(element => {
+        const key = element.dataset.i18n;
+        if (t[key]) element.textContent = t[key];
+    });
+
+    document.getElementById("hero-title").textContent = t.heroTitle;
+    document.getElementById("hero-description").textContent = t.heroDescription;
+    document.getElementById("test-title").textContent = t.testTitle;
+    document.getElementById("test-description").textContent = t.testDescription;
+    document.getElementById("submit-button").textContent = t.submit;
+    document.getElementById("footer-slogan").textContent = t.footerSlogan;
+    document.getElementById("footer-copyright").textContent = t.footerCopyright;
+
+    document.getElementById("current-language").textContent =
+        lang === "uk" ? "Українська" :
+        lang === "ru" ? "Русский" : "English";
+
+    document.getElementById("language-search").placeholder = t.search;
+
+    renderQuestions();
+    renderResult();
+}
+
+const languagePicker = document.getElementById("language-picker");
+const languageButton = document.getElementById("language-button");
+const languageSearch = document.getElementById("language-search");
+const languageList = document.getElementById("language-list");
+
+function renderLanguages(filter = "") {
+    languageList.innerHTML = "";
+
+    const filtered = languages.filter(([name]) =>
+        name.toLowerCase().includes(filter.toLowerCase())
+    );
+
+    if (filtered.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "language-empty";
+        empty.textContent = translations[currentLang].empty;
+        languageList.appendChild(empty);
+        return;
+    }
+
+    filtered.forEach(([name, code]) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "language-option";
+
+        const available = ["uk", "ru", "en"].includes(code);
+
+        if (code === currentLang) {
+            button.classList.add("selected");
+        }
+
+        button.disabled = !available;
+
+        const nameSpan = document.createElement("span");
+        nameSpan.textContent = name;
+        button.appendChild(nameSpan);
+
+        if (!available) {
+            const status = document.createElement("span");
+            status.className = "language-status";
+            status.textContent = translations[currentLang].soon;
+            button.appendChild(status);
+        }
+
+        if (available) {
+            button.addEventListener("click", () => {
+                setLanguage(code);
+                languagePicker.classList.remove("open");
+                languageButton.setAttribute("aria-expanded", "false");
+                languageSearch.value = "";
+                renderLanguages();
+            });
+        }
+
+        languageList.appendChild(button);
+    });
+}
+
+languageButton.addEventListener("click", () => {
+    const isOpen = languagePicker.classList.toggle("open");
+    languageButton.setAttribute("aria-expanded", String(isOpen));
+
+    if (isOpen) {
+        languageSearch.focus();
+    }
 });
 
-form.addEventListener("submit", function (event) {
+languageSearch.addEventListener("input", () => {
+    renderLanguages(languageSearch.value);
+});
+
+document.addEventListener("click", event => {
+    if (!languagePicker.contains(event.target)) {
+        languagePicker.classList.remove("open");
+        languageButton.setAttribute("aria-expanded", "false");
+    }
+});
+
+form.addEventListener("change", updateProgress);
+
+form.addEventListener("submit", event => {
     event.preventDefault();
 
     let score = 0;
@@ -289,33 +819,22 @@ form.addEventListener("submit", function (event) {
     }
 
     if (unanswered > 0) {
-        result.style.display = "block";
-        result.textContent = "Ти відповів не на всі запитання. Залишилося: " + unanswered;
+        lastScore = null;
+        lastUnanswered = unanswered;
+        renderResult();
         result.scrollIntoView({ behavior: "smooth" });
         return;
     }
 
-    let message = "";
+    lastUnanswered = null;
+    lastScore = score;
 
-    if (score >= 13) {
-        message = "Чудовий результат! Ти добре знаєш Python.";
-    } else if (score >= 10) {
-        message = "Гарна робота! Ще трохи практики — і буде ще краще.";
-    } else if (score >= 7) {
-        message = "Непогано! Повтори уроки та спробуй ще раз.";
-    } else {
-        message = "Рекомендуємо повторити курс Python і пройти тест знову.";
-    }
-
-    result.style.display = "block";
-    result.innerHTML =
-        "<h2>Результат тесту</h2>" +
-        "<p>Правильних відповідей: <strong>" + score + " із 15</strong></p>" +
-        "<p>" + message + "</p>" +
-        "<button class='submit-test' onclick='location.reload()'>Пройти ще раз</button>";
-
+    renderResult();
     result.scrollIntoView({ behavior: "smooth" });
 });
+
+renderLanguages();
+setLanguage(currentLang);
 </script>
 
 </body>
