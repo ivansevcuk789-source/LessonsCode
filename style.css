@@ -1,24 +1,21 @@
-
-/* ==================================================
-   LESSONSCODE — COMPLETE HYBRID DESIGN
-   Main design for index.html
-================================================== */
-
-/* 1. DESIGN SYSTEM */
+/* =========================================
+   LESSONSCODE — COLORFUL MODERN DESIGN
+========================================= */
 
 :root {
-    --dark: #10172b;
-    --dark-soft: #182440;
-    --blue: #5278f5;
-    --purple: #9065ed;
-    --text: #202b43;
-    --muted: #71809b;
-    --light: #f4f6fc;
+    --dark: #0f0f2d;
+    --blue: #3847ff;
+    --purple: #ac4ded;
+    --pink: #ed5d9b;
+    --cyan: #279de8;
+    --green: #26c9b8;
+    --orange: #ffcd47;
+    --yellow: #fff767;
+    --text: #232851;
+    --muted: #6e749b;
     --white: #ffffff;
-    --border: #e7eaf3;
-    --shadow: 0 12px 35px rgba(36, 48, 90, .08);
-    --shadow-hover: 0 22px 45px rgba(36, 48, 90, .15);
-    --gradient: linear-gradient(110deg, #5278f5, #9065ed);
+    --light: #f5f4ff;
+    --gradient: linear-gradient(120deg, #3847ff, #ac4ded, #ed5d9b);
 }
 
 * {
@@ -27,14 +24,14 @@
 
 html {
     scroll-behavior: smooth;
-    scroll-padding-top: 95px;
+    scroll-padding-top: 90px;
 }
 
 body {
     margin: 0;
-    background: var(--light);
-    color: var(--text);
     font-family: Inter, "Segoe UI", Arial, sans-serif;
+    background: #f5f4ff;
+    color: var(--text);
     line-height: 1.7;
     overflow-x: hidden;
 }
@@ -48,21 +45,22 @@ button {
     cursor: pointer;
 }
 
-/* 2. HEADER */
+/* HEADER */
 
 .header {
     position: sticky;
     top: 0;
     z-index: 1000;
-    background: rgba(16, 23, 43, .96);
+    background: rgba(15, 15, 45, .97);
     backdrop-filter: blur(18px);
-    border-bottom: 1px solid rgba(255,255,255,.08);
-    box-shadow: 0 5px 25px rgba(0,0,0,.12);
+    border-bottom: 1px solid rgba(255, 255, 255, .1);
+    box-shadow: 0 5px 25px rgba(0, 0, 0, .15);
 }
 
 .navbar {
+    position: relative;
     width: min(1250px, 94%);
-    min-height: 76px;
+    min-height: 78px;
     margin: auto;
     display: flex;
     justify-content: space-between;
@@ -79,43 +77,43 @@ button {
 
 .logo span,
 .footer h2 span {
-    color: #83a0ff;
+    color: #8287ff;
 }
 
 nav {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 23px;
+    gap: 22px;
 }
 
 nav a {
-    color: #cbd4e9;
+    color: #ced0ef;
     font-size: 14px;
-    font-weight: 700;
-    transition: .25s ease;
+    font-weight: 750;
+    transition: .25s;
 }
 
 nav a:hover {
-    color: white;
-    transform: translateY(-2px);
+    color: #ffffff;
+    transform: translateY(-3px);
 }
 
 nav .plus-link {
-    color: #ffd477;
+    color: #ffef6c;
 }
+
+/* BUTTON */
 
 .menu-toggle {
     display: none;
     padding: 9px 13px;
-    border: 1px solid rgba(255,255,255,.15);
+    border: 1px solid rgba(255, 255, 255, .2);
     border-radius: 10px;
-    background: rgba(255,255,255,.08);
+    background: rgba(255, 255, 255, .1);
     color: white;
     font-size: 22px;
 }
-
-/* 3. BUTTONS */
 
 .btn {
     display: inline-flex;
@@ -123,111 +121,112 @@ nav .plus-link {
     align-items: center;
     gap: 8px;
     padding: 14px 25px;
-    border: 1px solid transparent;
-    border-radius: 12px;
-    background: var(--gradient);
+    border: 0;
+    border-radius: 13px;
+    background: linear-gradient(110deg, #3847ff, #ac4ded);
     color: white;
     font-weight: 800;
-    transition: .25s ease;
-    box-shadow: 0 7px 18px rgba(82,120,245,.18);
+    box-shadow: 0 8px 22px rgba(96, 80, 230, .25);
+    transition: .3s;
 }
 
 .btn:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 14px 28px rgba(82,120,245,.3);
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 15px 30px rgba(96, 80, 230, .35);
 }
 
 .btn-light {
-    background: white;
-    color: #493fae;
+    background: linear-gradient(110deg, #ffffff, #e6e6ff);
+    color: #6a3fbd;
 }
 
 .btn-outline {
     background: transparent;
-    border-color: #dce2f0;
-    color: #394663;
+    border: 2px solid #9b7ae9;
+    color: #6a3fbd;
 }
 
-/* 4. HERO */
+/* HERO */
 
 .hero {
     position: relative;
     overflow: hidden;
-    min-height: 610px;
+    min-height: 630px;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 95px 20px;
+    padding: 100px 20px;
     text-align: center;
 
     background:
-        radial-gradient(ellipse at 15% 20%, rgba(75,110,255,.34), transparent 45%),
-        radial-gradient(ellipse at 85% 75%, rgba(155,90,255,.30), transparent 45%),
-        linear-gradient(135deg, #10172b, #182342, #211a42);
+        radial-gradient(circle at 15% 25%, rgba(28, 76, 255, .45), transparent 35%),
+        radial-gradient(circle at 85% 70%, rgba(218, 58, 177, .35), transparent 35%),
+        radial-gradient(circle at 50% 100%, rgba(52, 183, 225, .18), transparent 40%),
+        linear-gradient(135deg, #0e0e2e, #241c4e, #3e1c52);
 }
 
 .hero::before,
 .hero::after {
     content: "";
     position: absolute;
+    border: 1px solid rgba(255, 255, 255, .15);
     border-radius: 50%;
-    border: 1px solid rgba(255,255,255,.09);
     pointer-events: none;
 }
 
 .hero::before {
-    width: 420px;
-    height: 420px;
-    top: -190px;
+    width: 450px;
+    height: 450px;
+    top: -200px;
     right: -100px;
 }
 
 .hero::after {
-    width: 320px;
-    height: 320px;
-    bottom: -180px;
+    width: 350px;
+    height: 350px;
+    bottom: -190px;
     left: -100px;
 }
 
 .hero-content {
     position: relative;
     z-index: 1;
-    max-width: 900px;
+    max-width: 950px;
     animation: hero-appear .8s ease both;
 }
 
 .hero-label {
     display: inline-block;
-    padding: 9px 17px;
-    border: 1px solid rgba(155,175,255,.3);
+    padding: 10px 19px;
+    border: 1px solid rgba(158, 158, 255, .4);
     border-radius: 30px;
-    background: rgba(100,130,255,.12);
-    color: #c6d1ff;
+    background: rgba(90, 88, 255, .2);
+    color: #d3d4ff;
     font-size: 12px;
-    font-weight: 800;
+    font-weight: 850;
     letter-spacing: 2px;
 }
 
 .hero h1 {
-    margin: 27px 0;
+    margin: 28px 0;
     color: white;
-    font-size: clamp(42px, 7vw, 76px);
+    font-size: clamp(42px, 7vw, 78px);
     line-height: 1.1;
     letter-spacing: -3px;
-    font-weight: 900;
+    font-weight: 950;
 }
 
 .hero h1 span {
-    background: linear-gradient(90deg, #82a5ff, #c09aff);
+    background: linear-gradient(90deg, #65b4ff, #bb8aff, #ff93bd);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
 }
 
 .hero p {
-    max-width: 690px;
-    margin: 0 auto 35px;
-    color: #c1cce3;
+    max-width: 700px;
+    margin: 0 auto 36px;
+    color: #ced0f2;
     font-size: 18px;
 }
 
@@ -235,10 +234,10 @@ nav .plus-link {
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
-    gap: 14px;
+    gap: 16px;
 }
 
-/* 5. COMMON SECTIONS */
+/* COMMON SECTIONS */
 
 .container {
     width: min(1150px, 90%);
@@ -246,22 +245,22 @@ nav .plus-link {
 }
 
 .section {
-    padding: 90px 0;
+    padding: 95px 0;
 }
 
 .section-heading {
-    margin: 0 0 12px;
-    color: #202b43;
+    margin: 0 0 15px;
+    color: #232851;
     text-align: center;
-    font-size: clamp(30px, 5vw, 43px);
-    letter-spacing: -1.5px;
+    font-size: clamp(30px, 5vw, 44px);
     line-height: 1.2;
-    font-weight: 850;
+    letter-spacing: -1.5px;
+    font-weight: 900;
 }
 
 .section-description {
-    max-width: 680px;
-    margin: 0 auto 45px;
+    max-width: 700px;
+    margin: 0 auto 48px;
     color: var(--muted);
     text-align: center;
     font-size: 16px;
@@ -269,359 +268,435 @@ nav .plus-link {
 
 .section-tag {
     display: table;
-    margin: 0 auto 15px;
-    padding: 7px 14px;
+    margin: 0 auto 17px;
+    padding: 8px 16px;
     border-radius: 30px;
-    background: #e9edff;
-    color: #526bd0;
+    background: linear-gradient(110deg, #e0e3ff, #f7e3ff);
+    color: #784dcb;
     font-size: 12px;
-    font-weight: 800;
+    font-weight: 900;
     letter-spacing: 1px;
 }
 
-/* 6. COURSES */
+/* COURSES */
 
 .courses-section {
-    background: #f4f6fc;
+    background:
+        radial-gradient(circle at 0% 50%, rgba(75, 79, 255, .08), transparent 35%),
+        #f5f4ff;
 }
 
 .courses-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 20px;
+    gap: 22px;
 }
 
 .course-card {
     position: relative;
     overflow: hidden;
-    min-height: 335px;
+    min-height: 345px;
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
-    padding: 28px 23px;
-    border: 1px solid var(--border);
-    border-radius: 20px;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 30px 22px;
+    border: 1px solid #e3e2f8;
+    border-radius: 23px;
     background: white;
-    box-shadow: var(--shadow);
-    transition: .3s ease;
+    box-shadow: 0 10px 30px rgba(46, 44, 130, .08);
+    text-align: center;
+    transition: .35s;
 }
 
 .course-card::before {
     content: "";
     position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 4px;
+    inset: 0 0 auto;
+    height: 5px;
     background: var(--gradient);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: .3s;
+}
+
+.course-card:nth-child(1)::before {
+    background: linear-gradient(90deg, #2941ff, #3387ff);
+}
+
+.course-card:nth-child(2)::before {
+    background: linear-gradient(90deg, #ffbf34, #ffee59);
+}
+
+.course-card:nth-child(3)::before {
+    background: linear-gradient(90deg, #c24eff, #ed5d9b);
+}
+
+.course-card:nth-child(4)::before {
+    background: linear-gradient(90deg, #13bfbc, #45ccd7);
 }
 
 .course-card:hover {
-    transform: translateY(-8px);
-    border-color: #c5ceff;
-    box-shadow: var(--shadow-hover);
-}
-
-.course-card:hover::before {
-    transform: scaleX(1);
+    transform: translateY(-10px);
+    box-shadow: 0 22px 45px rgba(46, 44, 130, .16);
 }
 
 .course-icon {
-    width: 62px;
-    height: 62px;
+    width: 72px;
+    height: 72px;
     display: grid;
     place-items: center;
-    border-radius: 17px;
-    background: linear-gradient(135deg, #e9edff, #f0e8ff);
-    font-size: 32px;
+    border-radius: 22px;
+    background: linear-gradient(135deg, #e2e5ff, #f4e4ff);
+    font-size: 36px;
     transition: .3s;
 }
 
+.course-card:nth-child(2) .course-icon {
+    background: linear-gradient(135deg, #fff7d6, #ffefb2);
+}
+
+.course-card:nth-child(3) .course-icon {
+    background: linear-gradient(135deg, #f6e1ff, #ffe3ee);
+}
+
+.course-card:nth-child(4) .course-icon {
+    background: linear-gradient(135deg, #d6fffb, #d6efff);
+}
+
 .course-card:hover .course-icon {
-    transform: scale(1.08) rotate(-4deg);
+    transform: rotate(-7deg) scale(1.1);
 }
 
 .course-card h3 {
-    margin: 20px 0 8px;
-    color: #263452;
-    font-size: 23px;
+    margin: 19px 0 9px;
+    color: #262a53;
+    font-size: 24px;
 }
 
 .course-card p {
     flex: 1;
     margin: 0;
-    color: var(--muted);
+    color: #72769b;
     font-size: 14px;
 }
 
 .course-card .btn {
-    margin-top: 20px;
-    padding: 11px 16px;
+    margin-top: 22px;
+    padding: 11px 17px;
     font-size: 13px;
 }
 
-/* 7. HOW IT WORKS */
+/* HOW IT WORKS */
 
 .how-section {
-    background: white;
+    background:
+        radial-gradient(circle at 100% 0%, rgba(188, 88, 255, .09), transparent 35%),
+        white;
 }
 
 .steps-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 22px;
-    margin-top: 40px;
+    gap: 23px;
+    margin-top: 45px;
 }
 
 .step-card {
-    position: relative;
-    overflow: hidden;
-    padding: 30px;
-    border: 1px solid var(--border);
-    border-radius: 19px;
-    background: #f9faff;
-    transition: .25s;
+    padding: 32px 25px;
+    border: 1px solid #e5e5f8;
+    border-radius: 22px;
+    background: linear-gradient(145deg, #ffffff, #f3f2ff);
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(46, 44, 130, .06);
+    transition: .3s;
+}
+
+.step-card:nth-child(2) {
+    background: linear-gradient(145deg, #ffffff, #f8ecff);
+}
+
+.step-card:nth-child(3) {
+    background: linear-gradient(145deg, #ffffff, #e8fbfb);
 }
 
 .step-card:hover {
-    transform: translateY(-5px);
-    border-color: #c6ceff;
-    box-shadow: var(--shadow);
+    transform: translateY(-8px);
+    box-shadow: 0 18px 35px rgba(46, 44, 130, .12);
 }
 
 .step-number {
-    color: #667ef0;
-    font-size: 35px;
-    font-weight: 900;
+    display: inline-block;
+    color: #7066ff;
+    font-size: 43px;
+    font-weight: 950;
+}
+
+.step-card:nth-child(2) .step-number {
+    color: #b861e9;
+}
+
+.step-card:nth-child(3) .step-number {
+    color: #1cb9b8;
 }
 
 .step-card h3 {
-    margin: 12px 0 8px;
-    color: #293654;
+    margin: 12px 0;
+    color: #262a53;
+    font-size: 21px;
 }
 
 .step-card p {
     margin: 0;
-    color: var(--muted);
+    color: #72769b;
     font-size: 14px;
 }
 
-/* 8. PRACTICE */
+/* PRACTICE */
 
 .practice-section {
-    background: #f4f6fc;
+    background: linear-gradient(135deg, #e8eaff, #fae8ff);
 }
 
 .practice-content {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 45px;
+    gap: 40px;
     padding: 55px;
-    border: 1px solid #dce2f3;
-    border-radius: 25px;
-    background: linear-gradient(120deg, #ffffff, #e9edff);
-    box-shadow: var(--shadow);
-    transition: .3s;
+    border: 1px solid rgba(132, 123, 220, .2);
+    border-radius: 28px;
+    background:
+        radial-gradient(circle at 100% 0%, rgba(206, 116, 255, .2), transparent 40%),
+        white;
+    box-shadow: 0 15px 40px rgba(67, 58, 150, .1);
+    text-align: center;
 }
 
-.practice-content:hover {
-    box-shadow: var(--shadow-hover);
+.practice-content > div:first-child {
+    flex: 1;
 }
 
 .practice-content h2 {
     margin-top: 0;
-    color: #253251;
-    font-size: 34px;
+    color: #262a53;
+    font-size: 36px;
     line-height: 1.2;
 }
 
 .practice-content p {
-    max-width: 550px;
-    color: #687590;
+    max-width: 600px;
+    margin: 15px auto 25px;
+    color: #6e749b;
 }
 
 .practice-icon {
-    font-size: 100px;
+    font-size: 105px;
+    filter: drop-shadow(0 10px 12px rgba(73, 72, 180, .2));
 }
 
-/* 9. LESSONS PLUS */
+/* LESSONS PLUS */
 
 .plus-section {
     position: relative;
     overflow: hidden;
-    padding: 90px 20px;
+    padding: 100px 20px;
     text-align: center;
     background:
-        radial-gradient(ellipse at 50% 100%, rgba(153,110,255,.30), transparent 60%),
-        linear-gradient(135deg, #151c38, #28204d);
+        radial-gradient(circle at 15% 20%, rgba(255, 206, 71, .2), transparent 30%),
+        radial-gradient(circle at 85% 80%, rgba(228, 78, 255, .3), transparent 35%),
+        linear-gradient(135deg, #16143c, #3c1c51, #231c4c);
 }
 
 .plus-content {
     position: relative;
     z-index: 1;
-    max-width: 760px;
+    max-width: 780px;
     margin: auto;
 }
 
 .plus-content .section-tag {
-    background: rgba(255,255,255,.1);
-    color: #e4d7ff;
+    background: rgba(255, 255, 255, .12);
+    color: #fff59e;
 }
 
 .plus-content h2 {
     margin: 20px 0;
     color: white;
-    font-size: 43px;
+    font-size: 48px;
+    text-shadow: 0 5px 25px rgba(255, 220, 88, .2);
 }
 
 .plus-content p {
-    color: #d0d4eb;
+    color: #e4d7f3;
     font-size: 17px;
-    margin-bottom: 30px;
+    margin-bottom: 32px;
 }
 
 .plus-content .btn {
-    background: linear-gradient(100deg, #ffd477, #ffae59);
-    color: #2c2141;
-    box-shadow: 0 8px 22px rgba(255,190,100,.15);
+    background: linear-gradient(100deg, #fff86e, #ffba54, #f17293);
+    color: #3a204b;
+    box-shadow: 0 10px 30px rgba(255, 198, 88, .2);
 }
 
-/* 10. ABOUT */
+/* ABOUT */
 
 .about-section {
-    background: white;
+    background:
+        radial-gradient(circle at 0% 15%, rgba(65, 90, 255, .07), transparent 35%),
+        radial-gradient(circle at 100% 80%, rgba(223, 91, 255, .07), transparent 35%),
+        white;
 }
 
 .about-header {
     max-width: 850px;
-    margin: 0 auto 40px;
+    margin: 0 auto 45px;
     text-align: center;
 }
 
 .about-description {
     max-width: 780px;
     margin: 20px auto 0;
-    color: var(--muted);
+    color: #6e749b;
     font-size: 16px;
 }
 
 .about-intro {
-    max-width: 900px;
-    margin: 0 auto 55px;
-    padding: 32px;
-    border: 1px solid #e1e5fa;
-    border-radius: 22px;
-    background: linear-gradient(135deg, #f0f2ff, #f8efff);
-    color: #52607a;
+    max-width: 950px;
+    margin: 0 auto 60px;
+    padding: 35px;
+    border: 1px solid #e7e0ff;
+    border-radius: 24px;
+    background: linear-gradient(120deg, #ececff, #fbe8ff, #e7f5ff);
+    color: #50557d;
     font-size: 16px;
-    line-height: 1.9;
+    line-height: 1.95;
+    text-align: center;
 }
 
 .about-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 22px;
-    margin-top: 35px;
+    gap: 23px;
+    margin-top: 40px;
 }
 
 .about-card {
-    padding: 28px 25px;
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    background: #f9faff;
-    text-align: left;
-    transition: .3s ease;
+    padding: 30px 25px;
+    border: 1px solid #e5e5f7;
+    border-radius: 23px;
+    background: white;
+    text-align: center;
+    box-shadow: 0 9px 28px rgba(46, 44, 130, .06);
+    transition: .3s;
+}
+
+.about-card:nth-child(3n + 1) {
+    background: linear-gradient(145deg, white, #eceeff);
+}
+
+.about-card:nth-child(3n + 2) {
+    background: linear-gradient(145deg, white, #f9ecff);
+}
+
+.about-card:nth-child(3n) {
+    background: linear-gradient(145deg, white, #e8fbfb);
 }
 
 .about-card:hover {
-    transform: translateY(-6px);
-    border-color: #c8d0ff;
-    box-shadow: var(--shadow-hover);
+    transform: translateY(-8px);
+    box-shadow: 0 20px 38px rgba(46, 44, 130, .13);
 }
 
 .about-card-icon {
-    width: 55px;
-    height: 55px;
+    width: 65px;
+    height: 65px;
     display: grid;
     place-items: center;
-    margin-bottom: 18px;
-    border-radius: 15px;
-    background: linear-gradient(135deg, #e5eaff, #efe5ff);
-    font-size: 27px;
+    margin: 0 auto 20px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #dce0ff, #f6e0ff);
+    font-size: 31px;
+}
+
+.about-card:nth-child(3n + 2) .about-card-icon {
+    background: linear-gradient(135deg, #f7daff, #ffe0eb);
+}
+
+.about-card:nth-child(3n) .about-card-icon {
+    background: linear-gradient(135deg, #d4fff8, #d9edff);
 }
 
 .about-card h3 {
-    margin: 0 0 12px;
-    color: #293654;
+    margin: 0 0 13px;
+    color: #262a53;
     font-size: 20px;
 }
 
 .about-card p {
     margin: 0;
-    color: #74809a;
+    color: #6e749b;
     font-size: 14px;
     line-height: 1.9;
 }
 
 .about-heading {
-    margin: 75px 0 15px;
+    margin: 80px 0 15px;
 }
 
 .about-mission {
     margin-top: 35px;
-    padding: 40px;
-    border: 1px solid #dce2f3;
-    border-radius: 24px;
-    background: linear-gradient(120deg, #edf0ff, #f1eaff);
+    padding: 45px;
+    border: 1px solid #e5d9ff;
+    border-radius: 26px;
+    background: linear-gradient(120deg, #e8eaff, #f9e8ff, #e6f4ff);
+    text-align: center;
 }
 
 .about-mission h3 {
     margin-top: 0;
-    color: #5146bc;
-    font-size: 25px;
+    color: #7949c8;
+    font-size: 27px;
 }
 
 .about-mission p {
     margin-bottom: 0;
-    color: #596783;
-    line-height: 1.9;
+    color: #565b83;
+    line-height: 2;
 }
 
 .about-ending {
-    margin-top: 70px;
-    padding: 45px 25px;
-    border: 1px solid #dfe3f5;
-    border-radius: 24px;
-    background: linear-gradient(135deg, #edf0ff, #f3eaff);
+    margin-top: 75px;
+    padding: 55px 25px;
+    border: 1px solid #e5d9ff;
+    border-radius: 28px;
+    background:
+        radial-gradient(circle at 10% 10%, rgba(66, 102, 255, .15), transparent 35%),
+        linear-gradient(120deg, #ececff, #f9e8ff, #e8fffe);
     text-align: center;
 }
 
 .about-ending p {
-    max-width: 650px;
-    margin: 15px auto 28px;
-    color: #69758e;
+    max-width: 680px;
+    margin: 20px auto 30px;
+    color: #666b8e;
 }
 
-/* 11. FOOTER */
+/* FOOTER */
 
 .footer {
-    padding: 50px 20px;
-    background: #10172b;
+    padding: 55px 20px;
+    background:
+        radial-gradient(circle at 80% 0%, rgba(147, 79, 230, .2), transparent 35%),
+        #0f0f2d;
     color: white;
     text-align: center;
 }
 
 .footer h2 {
     margin: 0;
-    font-size: 29px;
+    font-size: 31px;
 }
 
 .footer p {
-    color: #aebbd4;
+    color: #b6badf;
 }
 
 .footer-links {
@@ -629,46 +704,46 @@ nav .plus-link {
     justify-content: center;
     flex-wrap: wrap;
     gap: 25px;
-    margin: 25px 0;
+    margin: 28px 0;
 }
 
 .footer-links a {
-    color: #c4cee3;
-    transition: .2s;
+    color: #c8ccec;
+    transition: .25s;
 }
 
 .footer-links a:hover {
-    color: white;
+    color: #9498ff;
+    transform: translateY(-3px);
 }
 
 .copyright {
     font-size: 13px;
 }
 
-/* 12. BACK TO TOP */
+/* BACK TO TOP */
 
 #top-button {
     position: fixed;
     right: 22px;
     bottom: 22px;
-    width: 49px;
-    height: 49px;
+    width: 50px;
+    height: 50px;
     border: none;
-    border-radius: 15px;
-    background: var(--gradient);
+    border-radius: 16px;
+    background: linear-gradient(135deg, #3847ff, #ac4ded, #ed5d9b);
     color: white;
-    font-size: 23px;
-    cursor: pointer;
+    font-size: 24px;
     z-index: 50;
-    box-shadow: 0 7px 20px rgba(70,90,180,.25);
+    box-shadow: 0 8px 22px rgba(65, 61, 180, .3);
     transition: .25s;
 }
 
 #top-button:hover {
-    transform: translateY(-5px);
+    transform: translateY(-5px) rotate(5deg);
 }
 
-/* 13. ANIMATIONS */
+/* ANIMATION */
 
 @keyframes hero-appear {
     from {
@@ -682,18 +757,18 @@ nav .plus-link {
     }
 }
 
-/* 14. RESPONSIVE */
+/* RESPONSIVE */
 
 @media (max-width: 950px) {
     .navbar {
         flex-direction: column;
         justify-content: center;
-        padding: 16px 0;
+        padding: 15px 0;
     }
 
     nav {
-        gap: 16px;
         flex-wrap: wrap;
+        gap: 15px;
     }
 
     .courses-grid {
@@ -733,11 +808,11 @@ nav .plus-link {
 
     nav a {
         padding: 12px;
-        border-bottom: 1px solid rgba(255,255,255,.07);
+        border-bottom: 1px solid rgba(255, 255, 255, .08);
     }
 
     .hero {
-        min-height: 550px;
+        min-height: 540px;
         padding: 75px 20px;
     }
 
@@ -769,17 +844,16 @@ nav .plus-link {
     }
 
     .course-card {
-        min-height: 300px;
+        min-height: 310px;
     }
 
     .practice-content {
         flex-direction: column;
-        text-align: center;
         padding: 30px 22px;
     }
 
     .practice-content h2 {
-        font-size: 27px;
+        font-size: 28px;
     }
 
     .practice-icon {
@@ -787,7 +861,7 @@ nav .plus-link {
     }
 
     .plus-content h2 {
-        font-size: 34px;
+        font-size: 36px;
     }
 
     .about-intro {
@@ -796,11 +870,11 @@ nav .plus-link {
     }
 
     .about-mission {
-        padding: 28px 22px;
+        padding: 28px 20px;
     }
 
     .about-ending {
-        padding: 32px 20px;
+        padding: 35px 20px;
     }
 
     .footer-links {
