@@ -26,7 +26,7 @@ header nav a:hover{color:#a99aff}
 .language-dropdown{display:none;position:absolute;top:calc(100% + 10px);right:0;width:260px;max-height:360px;padding:12px;overflow:hidden;border:1px solid #e5eaff;border-radius:14px;background:#f8faff;color:#26334d;box-shadow:0 12px 35px rgba(30,50,100,.14)}
 .language-dropdown.open{display:block}
 .language-search{width:100%;padding:11px;margin-bottom:8px;border:1px solid #dce5f5;border-radius:9px;outline:none;background:white;color:#26334d;font-size:14px}
-.language-search:focus{border-color:#8295ff;box-shadow:0 0 0 3px rgba(130,149,255,.12)}
+.language-search:focus{border-color:#8295ff}
 .language-list{max-height:280px;overflow-y:auto}
 .language-option{display:block;width:100%;padding:10px;border:none;border-radius:8px;background:transparent;color:#34415c;text-align:left;font-size:14px;cursor:pointer}
 .language-option:hover:not(:disabled){background:#edf2ff;color:#4d5fe0}
@@ -74,7 +74,6 @@ header nav{justify-content:center;gap:12px}
 
 <header>
 <a href="index.html" class="logo">LessonsCode</a>
-
 <nav>
 <a href="index.html" data-translate="home">Головна</a>
 <a href="index.html#courses" data-translate="courses">Курси</a>
@@ -88,7 +87,6 @@ header nav{justify-content:center;gap:12px}
 <span id="current-language">Українська</span>
 <span class="language-arrow">▼</span>
 </button>
-
 <div class="language-dropdown" id="language-dropdown">
 <input type="search" class="language-search" id="language-search" placeholder="Пошук мови..." autocomplete="off">
 <div class="language-list" id="language-list"></div>
@@ -117,41 +115,19 @@ header nav{justify-content:center;gap:12px}
 <script>
 const translations = {
 uk: {
-home:"Головна",
-courses:"Курси",
-tasks:"Завдання",
-account:"Акаунт",
-lessonsPlus:"Lessons+",
+home:"Головна",courses:"Курси",tasks:"Завдання",account:"Акаунт",lessonsPlus:"Lessons+",
 courseTitle:"Курс HTML",
 courseDescription:"20 уроків для вивчення створення вебсторінок з нуля.",
 chooseLesson:"Обери потрібний урок",
 backHome:"← Повернутися на головну",
 footer:"© 2026 LessonsCode. Навчайся програмувати!",
-lessonLabel:"Урок",
-search:"Пошук мови...",
-comingSoon:"— скоро",
-notFound:"Мову не знайдено",
+lessonLabel:"Урок",search:"Пошук мови...",comingSoon:"— скоро",notFound:"Мову не знайдено",
 lessons:[
-"Що таке HTML?",
-"Перший заголовок",
-"Абзаци та текст",
-"Посилання",
-"Зображення",
-"Списки",
-"Виділення тексту",
-"Кнопки",
-"Контейнери div",
-"Розділи сторінки",
-"Таблиці",
-"Форми",
-"Поля введення",
-"Випадаючі списки",
-"Коментарі",
-"Атрибути HTML",
-"Підключення CSS",
-"Підключення JavaScript",
-"Повна структура HTML",
-"Підсумковий проєкт"
+"Що таке HTML?","Перший заголовок","Абзаци та текст","Посилання","Зображення",
+"Списки","Виділення тексту","Кнопки","Контейнери div","Розділи сторінки",
+"Таблиці","Форми","Поля введення","Випадаючі списки","Коментарі",
+"Атрибути HTML","Підключення CSS","Підключення JavaScript",
+"Повна структура HTML","Підсумковий проєкт"
 ],
 descriptions:[
 "HTML — це мова розмітки, яка використовується для створення структури вебсайтів.",
@@ -236,7 +212,7 @@ examples:[
 `<head>
     <link rel="stylesheet" href="style.css">
 </head>`,
-`<script src="script.js"></script>`,
+`<script src="script.js"><\/script>`,
 `<!DOCTYPE html>
 <html lang="uk">
 <head>
@@ -258,41 +234,19 @@ examples:[
 },
 
 ru: {
-home:"Главная",
-courses:"Курсы",
-tasks:"Задания",
-account:"Аккаунт",
-lessonsPlus:"Lessons+",
+home:"Главная",courses:"Курсы",tasks:"Задания",account:"Аккаунт",lessonsPlus:"Lessons+",
 courseTitle:"Курс HTML",
 courseDescription:"20 уроков по созданию веб-страниц с нуля.",
 chooseLesson:"Выбери нужный урок",
 backHome:"← Вернуться на главную",
 footer:"© 2026 LessonsCode. Учись программировать!",
-lessonLabel:"Урок",
-search:"Поиск языка...",
-comingSoon:"— скоро",
-notFound:"Язык не найден",
+lessonLabel:"Урок",search:"Поиск языка...",comingSoon:"— скоро",notFound:"Язык не найден",
 lessons:[
-"Что такое HTML?",
-"Первый заголовок",
-"Абзацы и текст",
-"Ссылки",
-"Изображения",
-"Списки",
-"Выделение текста",
-"Кнопки",
-"Контейнеры div",
-"Разделы страницы",
-"Таблицы",
-"Формы",
-"Поля ввода",
-"Выпадающие списки",
-"Комментарии",
-"Атрибуты HTML",
-"Подключение CSS",
-"Подключение JavaScript",
-"Полная структура HTML",
-"Итоговый проект"
+"Что такое HTML?","Первый заголовок","Абзацы и текст","Ссылки","Изображения",
+"Списки","Выделение текста","Кнопки","Контейнеры div","Разделы страницы",
+"Таблицы","Формы","Поля ввода","Выпадающие списки","Комментарии",
+"Атрибуты HTML","Подключение CSS","Подключение JavaScript",
+"Полная структура HTML","Итоговый проект"
 ],
 descriptions:[
 "HTML — это язык разметки, который используется для создания структуры веб-сайтов.",
@@ -377,7 +331,7 @@ examples:[
 `<head>
     <link rel="stylesheet" href="style.css">
 </head>`,
-`<script src="script.js"></script>`,
+`<script src="script.js"><\/script>`,
 `<!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -399,41 +353,19 @@ examples:[
 },
 
 en: {
-home:"Home",
-courses:"Courses",
-tasks:"Tasks",
-account:"Account",
-lessonsPlus:"Lessons+",
+home:"Home",courses:"Courses",tasks:"Tasks",account:"Account",lessonsPlus:"Lessons+",
 courseTitle:"HTML Course",
 courseDescription:"20 lessons on creating web pages from scratch.",
 chooseLesson:"Choose a lesson",
 backHome:"← Back to home",
 footer:"© 2026 LessonsCode. Learn programming!",
-lessonLabel:"Lesson",
-search:"Search languages...",
-comingSoon:"— coming soon",
-notFound:"Language not found",
+lessonLabel:"Lesson",search:"Search languages...",comingSoon:"— coming soon",notFound:"Language not found",
 lessons:[
-"What is HTML?",
-"First heading",
-"Paragraphs and text",
-"Links",
-"Images",
-"Lists",
-"Text formatting",
-"Buttons",
-"div containers",
-"Page sections",
-"Tables",
-"Forms",
-"Input fields",
-"Dropdown lists",
-"Comments",
-"HTML attributes",
-"Connecting CSS",
-"Connecting JavaScript",
-"Complete HTML structure",
-"Final project"
+"What is HTML?","First heading","Paragraphs and text","Links","Images",
+"Lists","Text formatting","Buttons","div containers","Page sections",
+"Tables","Forms","Input fields","Dropdown lists","Comments",
+"HTML attributes","Connecting CSS","Connecting JavaScript",
+"Complete HTML structure","Final project"
 ],
 descriptions:[
 "HTML is a markup language used to create the structure of websites.",
@@ -518,7 +450,7 @@ examples:[
 `<head>
     <link rel="stylesheet" href="style.css">
 </head>`,
-`<script src="script.js"></script>`,
+`<script src="script.js"><\/script>`,
 `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -640,8 +572,6 @@ function translatePage(language){
 
     document.title = language === "en"
         ? "HTML Lessons — LessonsCode"
-        : language === "ru"
-        ? "Уроки HTML — LessonsCode"
         : "Уроки HTML — LessonsCode";
 
     document.querySelector('meta[name="description"]').content =
@@ -779,7 +709,7 @@ function setupLessonNavigation(){
 
     lessons.forEach(lesson=>lessonObserver.observe(lesson));
 
-    if(location.hash && document.querySelector(location.hash)){
+    if(location.hash && document.getElementById(location.hash.substring(1))){
         setActiveLesson(location.hash.substring(1));
     }else{
         setActiveLesson("lesson1");
