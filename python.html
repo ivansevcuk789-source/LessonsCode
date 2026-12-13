@@ -1,4 +1,4 @@
-```html
+
 <!DOCTYPE html>
 <html lang="uk">
 <head>
@@ -11,13 +11,9 @@
     <link rel="stylesheet" href="style.css">
 
     <style>
-        * {
-            box-sizing: border-box;
-        }
+        * { box-sizing: border-box; }
 
-        html {
-            scroll-behavior: smooth;
-        }
+        html { scroll-behavior: smooth; }
 
         body {
             margin: 0;
@@ -56,8 +52,111 @@
             font-weight: bold;
         }
 
-        header nav a:hover {
-            color: #a99aff;
+        header nav a:hover { color: #a99aff; }
+
+        /* ВЫБОР ЯЗЫКА */
+
+        .language-picker {
+            position: relative;
+            margin-left: 15px;
+            flex-shrink: 0;
+            z-index: 1000;
+        }
+
+        .language-button {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            padding: 9px 12px;
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 10px;
+            background: rgba(255,255,255,0.13);
+            color: white;
+            font: inherit;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .language-button:hover {
+            background: rgba(255,255,255,0.22);
+        }
+
+        .language-arrow { font-size: 11px; }
+
+        .language-dropdown {
+            display: none;
+            position: absolute;
+            top: calc(100% + 10px);
+            right: 0;
+            width: 260px;
+            max-height: 360px;
+            padding: 12px;
+            overflow: hidden;
+            border: 1px solid #e5eaff;
+            border-radius: 14px;
+            background: #f8faff;
+            color: #26334d;
+            box-shadow: 0 12px 35px rgba(30,50,100,0.14);
+        }
+
+        .language-dropdown.open { display: block; }
+
+        .language-search {
+            width: 100%;
+            padding: 11px;
+            margin-bottom: 8px;
+            border: 1px solid #dce5f5;
+            border-radius: 9px;
+            outline: none;
+            background: white;
+            color: #26334d;
+            font-size: 14px;
+        }
+
+        .language-search:focus {
+            border-color: #8295ff;
+            box-shadow: 0 0 0 3px rgba(130,149,255,0.12);
+        }
+
+        .language-list {
+            max-height: 280px;
+            overflow-y: auto;
+        }
+
+        .language-option {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 8px;
+            background: transparent;
+            color: #34415c;
+            text-align: left;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .language-option:hover:not(:disabled) {
+            background: #edf2ff;
+            color: #4d5fe0;
+        }
+
+        .language-option.selected {
+            background: #e2eaff;
+            color: #4055d6;
+            font-weight: 600;
+        }
+
+        .language-option:disabled {
+            color: #9aa4b7;
+            cursor: not-allowed;
+        }
+
+        .language-empty {
+            padding: 12px;
+            color: #737f96;
+            font-size: 13px;
+            text-align: center;
         }
 
         .hero {
@@ -81,9 +180,9 @@
             position: sticky;
             top: 0;
             z-index: 100;
-            background: rgba(255, 255, 255, 0.97);
+            background: rgba(255,255,255,0.97);
             padding: 15px 20px;
-            box-shadow: 0 5px 18px rgba(30, 40, 80, 0.09);
+            box-shadow: 0 5px 18px rgba(30,40,80,0.09);
             border-bottom: 1px solid #e5e9f3;
         }
 
@@ -94,7 +193,6 @@
             color: #303b5c;
         }
 
-        /* Два ряди по 10 кнопок */
         .lesson-menu {
             display: grid;
             grid-template-columns: repeat(10, minmax(0, 1fr));
@@ -141,7 +239,7 @@
             margin-bottom: 25px;
             border-radius: 17px;
             border: 1px solid #e7eaf3;
-            box-shadow: 0 7px 25px rgba(30, 40, 80, 0.06);
+            box-shadow: 0 7px 25px rgba(30,40,80,0.06);
         }
 
         .lesson h2 {
@@ -150,9 +248,7 @@
             font-size: 24px;
         }
 
-        .lesson p {
-            color: #65708a;
-        }
+        .lesson p { color: #65708a; }
 
         pre {
             background: #151b31;
@@ -183,30 +279,40 @@
             padding: 22px;
         }
 
-        @media (max-width: 600px) {
-            header {
-                justify-content: center;
+        @media (max-width: 850px) {
+            .language-picker {
+                margin-left: auto;
+                margin-right: 10px;
             }
+        }
+
+        @media (max-width: 600px) {
+            header { justify-content: center; }
 
             header nav {
                 justify-content: center;
                 gap: 12px;
             }
 
-            .hero h1 {
-                font-size: 30px;
-            }
+            .hero h1 { font-size: 30px; }
 
-            .lesson {
-                padding: 20px;
-            }
+            .lesson { padding: 20px; }
 
-            .lesson h2 {
-                font-size: 21px;
-            }
+            .lesson h2 { font-size: 21px; }
 
             .lesson-menu {
                 grid-template-columns: repeat(5, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 480px) {
+            .language-button {
+                padding: 8px;
+                font-size: 12px;
+            }
+
+            .language-dropdown {
+                width: min(260px, 85vw);
             }
         }
     </style>
@@ -214,287 +320,680 @@
 
 <body>
 
-    <header>
-        <a href="index.html" class="logo">LessonsCode</a>
+<header>
+    <a href="index.html" class="logo">LessonsCode</a>
 
-        <nav>
-            <a href="index.html">Головна</a>
-            <a href="index.html#courses">Курси</a>
-            <a href="tasks.html">Завдання</a>
-            <a href="login.html">Акаунт</a>
-            <a href="lessons-plus.html">Lessons+</a>
-        </nav>
-    </header>
+    <nav>
+        <a href="index.html">Головна</a>
+        <a href="index.html#courses">Курси</a>
+        <a href="tasks.html">Завдання</a>
+        <a href="login.html">Акаунт</a>
+        <a href="lessons-plus.html">Lessons+</a>
+    </nav>
 
-    <section class="hero">
-        <h1>Курс Python</h1>
-        <p>20 уроків для вивчення програмування з нуля.</p>
+    <div class="language-picker">
+        <button class="language-button" id="language-button" type="button"
+                aria-expanded="false" aria-controls="language-dropdown">
+            <span id="current-language">Українська</span>
+            <span class="language-arrow">▼</span>
+        </button>
+
+        <div class="language-dropdown" id="language-dropdown">
+            <input type="search" class="language-search" id="language-search"
+                   placeholder="Пошук мови..." autocomplete="off">
+            <div class="language-list" id="language-list"></div>
+        </div>
+    </div>
+</header>
+
+<section class="hero">
+    <h1>Курс Python</h1>
+    <p>20 уроків для вивчення програмування з нуля.</p>
+</section>
+
+<div class="lesson-navigation">
+    <div class="navigation-title" id="navigation-title">Обери потрібний урок</div>
+
+    <nav class="lesson-menu" id="lesson-menu">
+        <a href="#lesson1">Урок 1</a>
+        <a href="#lesson2">Урок 2</a>
+        <a href="#lesson3">Урок 3</a>
+        <a href="#lesson4">Урок 4</a>
+        <a href="#lesson5">Урок 5</a>
+        <a href="#lesson6">Урок 6</a>
+        <a href="#lesson7">Урок 7</a>
+        <a href="#lesson8">Урок 8</a>
+        <a href="#lesson9">Урок 9</a>
+        <a href="#lesson10">Урок 10</a>
+        <a href="#lesson11">Урок 11</a>
+        <a href="#lesson12">Урок 12</a>
+        <a href="#lesson13">Урок 13</a>
+        <a href="#lesson14">Урок 14</a>
+        <a href="#lesson15">Урок 15</a>
+        <a href="#lesson16">Урок 16</a>
+        <a href="#lesson17">Урок 17</a>
+        <a href="#lesson18">Урок 18</a>
+        <a href="#lesson19">Урок 19</a>
+        <a href="#lesson20">Урок 20</a>
+    </nav>
+</div>
+
+<main class="lessons-container">
+
+    <section class="lesson" id="lesson1">
+        <h2>Урок 1. Що таке Python?</h2>
+        <p>Python — це мова програмування, за допомогою якої можна створювати програми, сайти та ігри.</p>
+        <pre>print("Привіт, світе!")</pre>
     </section>
 
-    <div class="lesson-navigation">
-        <div class="navigation-title">Обери потрібний урок</div>
-
-        <nav class="lesson-menu" id="lesson-menu">
-            <a href="#lesson1">Урок 1</a>
-            <a href="#lesson2">Урок 2</a>
-            <a href="#lesson3">Урок 3</a>
-            <a href="#lesson4">Урок 4</a>
-            <a href="#lesson5">Урок 5</a>
-            <a href="#lesson6">Урок 6</a>
-            <a href="#lesson7">Урок 7</a>
-            <a href="#lesson8">Урок 8</a>
-            <a href="#lesson9">Урок 9</a>
-            <a href="#lesson10">Урок 10</a>
-            <a href="#lesson11">Урок 11</a>
-            <a href="#lesson12">Урок 12</a>
-            <a href="#lesson13">Урок 13</a>
-            <a href="#lesson14">Урок 14</a>
-            <a href="#lesson15">Урок 15</a>
-            <a href="#lesson16">Урок 16</a>
-            <a href="#lesson17">Урок 17</a>
-            <a href="#lesson18">Урок 18</a>
-            <a href="#lesson19">Урок 19</a>
-            <a href="#lesson20">Урок 20</a>
-        </nav>
-    </div>
-
-    <main class="lessons-container">
-
-        <section class="lesson" id="lesson1">
-            <h2>Урок 1. Що таке Python?</h2>
-            <p>Python — це мова програмування, за допомогою якої можна створювати програми, сайти та ігри.</p>
-            <pre>print("Привіт, світе!")</pre>
-        </section>
-
-        <section class="lesson" id="lesson2">
-            <h2>Урок 2. Змінні</h2>
-            <p>Змінні зберігають інформацію.</p>
-            <pre>name = "Іван"
+    <section class="lesson" id="lesson2">
+        <h2>Урок 2. Змінні</h2>
+        <p>Змінні зберігають інформацію.</p>
+        <pre>name = "Іван"
 age = 13
 
 print(name)
 print(age)</pre>
-        </section>
+    </section>
 
-        <section class="lesson" id="lesson3">
-            <h2>Урок 3. Типи даних</h2>
-            <p>Python має різні типи даних: рядки, числа та логічні значення.</p>
-            <pre>name = "Іван"
+    <section class="lesson" id="lesson3">
+        <h2>Урок 3. Типи даних</h2>
+        <p>Python має різні типи даних: рядки, числа та логічні значення.</p>
+        <pre>name = "Іван"
 age = 13
 height = 158.5
 is_student = True</pre>
-        </section>
+    </section>
 
-        <section class="lesson" id="lesson4">
-            <h2>Урок 4. Математичні операції</h2>
-            <p>У Python можна виконувати математичні обчислення.</p>
-            <pre>a = 10
+    <section class="lesson" id="lesson4">
+        <h2>Урок 4. Математичні операції</h2>
+        <p>У Python можна виконувати математичні обчислення.</p>
+        <pre>a = 10
 b = 5
 
 print(a + b)
 print(a - b)
 print(a * b)
 print(a / b)</pre>
-        </section>
+    </section>
 
-        <section class="lesson" id="lesson5">
-            <h2>Урок 5. Введення даних</h2>
-            <p>Команда input() дозволяє отримати інформацію від користувача.</p>
-            <pre>name = input("Як тебе звати?")
+    <section class="lesson" id="lesson5">
+        <h2>Урок 5. Введення даних</h2>
+        <p>Команда input() дозволяє отримати інформацію від користувача.</p>
+        <pre>name = input("Як тебе звати?")
 
 print("Привіт,", name)</pre>
-        </section>
+    </section>
 
-        <section class="lesson" id="lesson6">
-            <h2>Урок 6. Умови if</h2>
-            <p>Умови дозволяють програмі приймати рішення.</p>
-            <pre>age = 18
+    <section class="lesson" id="lesson6">
+        <h2>Урок 6. Умови if</h2>
+        <p>Умови дозволяють програмі приймати рішення.</p>
+        <pre>age = 18
 
 if age >= 18:
     print("Дорослий")
 else:
     print("Неповнолітній")</pre>
-        </section>
+    </section>
 
-        <section class="lesson" id="lesson7">
-            <h2>Урок 7. Оператори порівняння</h2>
-            <p>Оператори порівняння перевіряють, чи є одне значення більшим, меншим або рівним іншому.</p>
-            <pre>a = 10
+    <section class="lesson" id="lesson7">
+        <h2>Урок 7. Оператори порівняння</h2>
+        <p>Оператори порівняння перевіряють, чи є одне значення більшим, меншим або рівним іншому.</p>
+        <pre>a = 10
 b = 5
 
 print(a > b)
 print(a < b)
 print(a == b)
 print(a != b)</pre>
-        </section>
+    </section>
 
-        <section class="lesson" id="lesson8">
-            <h2>Урок 8. Цикл while</h2>
-            <p>Цикл while повторює код, поки умова залишається істинною.</p>
-            <pre>number = 1
+    <section class="lesson" id="lesson8">
+        <h2>Урок 8. Цикл while</h2>
+        <p>Цикл while повторює код, поки умова залишається істинною.</p>
+        <pre>number = 1
 
 while number <= 5:
     print(number)
     number += 1</pre>
-        </section>
+    </section>
 
-        <section class="lesson" id="lesson9">
-            <h2>Урок 9. Цикл for</h2>
-            <p>Цикл for використовується для повторення дій певну кількість разів.</p>
-            <pre>for number in range(5):
+    <section class="lesson" id="lesson9">
+        <h2>Урок 9. Цикл for</h2>
+        <p>Цикл for використовується для повторення дій певну кількість разів.</p>
+        <pre>for number in range(5):
     print(number)</pre>
-        </section>
+    </section>
 
-        <section class="lesson" id="lesson10">
-            <h2>Урок 10. Списки</h2>
-            <p>Список дозволяє зберігати декілька значень в одній змінній.</p>
-            <pre>fruits = ["яблуко", "банан", "апельсин"]
+    <section class="lesson" id="lesson10">
+        <h2>Урок 10. Списки</h2>
+        <p>Список дозволяє зберігати декілька значень в одній змінній.</p>
+        <pre>fruits = ["яблуко", "банан", "апельсин"]
 
 print(fruits[0])</pre>
-        </section>
+    </section>
 
-        <section class="lesson" id="lesson11">
-            <h2>Урок 11. Функції</h2>
-            <p>Функції дозволяють створювати власні команди.</p>
-            <pre>def greeting():
+    <section class="lesson" id="lesson11">
+        <h2>Урок 11. Функції</h2>
+        <p>Функції дозволяють створювати власні команди.</p>
+        <pre>def greeting():
     print("Привіт!")
 
 greeting()</pre>
-        </section>
+    </section>
 
-        <section class="lesson" id="lesson12">
-            <h2>Урок 12. Параметри функцій</h2>
-            <p>Параметри дозволяють передавати дані у функцію.</p>
-            <pre>def greeting(name):
+    <section class="lesson" id="lesson12">
+        <h2>Урок 12. Параметри функцій</h2>
+        <p>Параметри дозволяють передавати дані у функцію.</p>
+        <pre>def greeting(name):
     print("Привіт,", name)
 
 greeting("Іван")</pre>
-        </section>
+    </section>
 
-        <section class="lesson" id="lesson13">
-            <h2>Урок 13. Рядки</h2>
-            <p>Рядки використовуються для роботи з текстом.</p>
-            <pre>text = "Python"
+    <section class="lesson" id="lesson13">
+        <h2>Урок 13. Рядки</h2>
+        <p>Рядки використовуються для роботи з текстом.</p>
+        <pre>text = "Python"
 
 print(text.upper())
 print(text.lower())
 print(len(text))</pre>
-        </section>
+    </section>
 
-        <section class="lesson" id="lesson14">
-            <h2>Урок 14. Словники</h2>
-            <p>Словники зберігають дані у вигляді пар ключ і значення.</p>
-            <pre>person = {
+    <section class="lesson" id="lesson14">
+        <h2>Урок 14. Словники</h2>
+        <p>Словники зберігають дані у вигляді пар ключ і значення.</p>
+        <pre>person = {
     "name": "Іван",
     "age": 13
 }
 
 print(person["name"])</pre>
-        </section>
+    </section>
 
-        <section class="lesson" id="lesson15">
-            <h2>Урок 15. Кортежі</h2>
-            <p>Кортеж схожий на список, але його елементи не можна змінювати.</p>
-            <pre>colors = ("червоний", "синій", "зелений")
+    <section class="lesson" id="lesson15">
+        <h2>Урок 15. Кортежі</h2>
+        <p>Кортеж схожий на список, але його елементи не можна змінювати.</p>
+        <pre>colors = ("червоний", "синій", "зелений")
 
 print(colors[0])</pre>
-        </section>
+    </section>
 
-        <section class="lesson" id="lesson16">
-            <h2>Урок 16. Множини</h2>
-            <p>Множини зберігають унікальні значення без повторень.</p>
-            <pre>numbers = {1, 2, 3, 3, 4}
+    <section class="lesson" id="lesson16">
+        <h2>Урок 16. Множини</h2>
+        <p>Множини зберігають унікальні значення без повторень.</p>
+        <pre>numbers = {1, 2, 3, 3, 4}
 
 print(numbers)</pre>
-        </section>
+    </section>
 
-        <section class="lesson" id="lesson17">
-            <h2>Урок 17. Обробка помилок</h2>
-            <p>Конструкція try-except дозволяє обробляти помилки.</p>
-            <pre>try:
+    <section class="lesson" id="lesson17">
+        <h2>Урок 17. Обробка помилок</h2>
+        <p>Конструкція try-except дозволяє обробляти помилки.</p>
+        <pre>try:
     number = int(input("Введи число:"))
     print(number)
 except ValueError:
     print("Це не число!")</pre>
-        </section>
+    </section>
 
-        <section class="lesson" id="lesson18">
-            <h2>Урок 18. Робота з файлами</h2>
-            <p>Python дозволяє записувати інформацію у файли.</p>
-            <pre>with open("text.txt", "w", encoding="utf-8") as file:
+    <section class="lesson" id="lesson18">
+        <h2>Урок 18. Робота з файлами</h2>
+        <p>Python дозволяє записувати інформацію у файли.</p>
+        <pre>with open("text.txt", "w", encoding="utf-8") as file:
     file.write("Привіт!")</pre>
-        </section>
+    </section>
 
-        <section class="lesson" id="lesson19">
-            <h2>Урок 19. Імпорт модулів</h2>
-            <p>Модулі додають програмам нові можливості.</p>
-            <pre>import random
+    <section class="lesson" id="lesson19">
+        <h2>Урок 19. Імпорт модулів</h2>
+        <p>Модулі додають програмам нові можливості.</p>
+        <pre>import random
 
 number = random.randint(1, 10)
 
 print(number)</pre>
-        </section>
+    </section>
 
-        <section class="lesson" id="lesson20">
-            <h2>Урок 20. Підсумок</h2>
-            <p>Тепер ти знаєш основи Python: змінні, умови, цикли, списки та функції.</p>
-            <pre>def hello(name):
+    <section class="lesson" id="lesson20">
+        <h2>Урок 20. Підсумок</h2>
+        <p>Тепер ти знаєш основи Python: змінні, умови, цикли, списки та функції.</p>
+        <pre>def hello(name):
     print("Привіт,", name)
 
 hello("Іван")</pre>
-        </section>
+    </section>
 
-    </main>
+</main>
 
-    <a href="index.html" class="back-link">← Повернутися на головну</a>
+<a href="index.html" class="back-link">← Повернутися на головну</a>
 
-    <footer>
-        <p>© 2026 LessonsCode. Навчайся програмувати!</p>
-    </footer>
+<footer>
+    <p>© 2026 LessonsCode. Навчайся програмувати!</p>
+</footer>
 
-    <script>
-        const lessonLinks = document.querySelectorAll(".lesson-menu a");
-        const lessons = document.querySelectorAll(".lesson");
+<script>
+    // ПЕРЕКЛАДИ
 
-        function setActiveLesson(id) {
-            lessonLinks.forEach(link => {
-                link.classList.toggle(
-                    "active",
-                    link.getAttribute("href") === "#" + id
-                );
+    const translations = {
+        ru: {
+            "Головна": "Главная",
+            "Курси": "Курсы",
+            "Завдання": "Задания",
+            "Акаунт": "Аккаунт",
+            "Уроки Python — LessonsCode": "Уроки Python — LessonsCode",
+            "Курс Python": "Курс Python",
+            "20 уроків для вивчення програмування з нуля.": "20 уроков для изучения программирования с нуля.",
+            "Обери потрібний урок": "Выбери нужный урок",
+            "Повернутися на головну": "Вернуться на главную",
+            "Навчайся програмувати!": "Учись программировать!",
+
+            "Урок 1. Що таке Python?": "Урок 1. Что такое Python?",
+            "Python — це мова програмування, за допомогою якої можна створювати програми, сайти та ігри.": "Python — это язык программирования, с помощью которого можно создавать программы, сайты и игры.",
+
+            "Урок 2. Змінні": "Урок 2. Переменные",
+            "Змінні зберігають інформацію.": "Переменные хранят информацию.",
+
+            "Урок 3. Типи даних": "Урок 3. Типы данных",
+            "Python має різні типи даних: рядки, числа та логічні значення.": "В Python есть разные типы данных: строки, числа и логические значения.",
+
+            "Урок 4. Математичні операції": "Урок 4. Математические операции",
+            "У Python можна виконувати математичні обчислення.": "В Python можно выполнять математические вычисления.",
+
+            "Урок 5. Введення даних": "Урок 5. Ввод данных",
+            "Команда input() дозволяє отримати інформацію від користувача.": "Команда input() позволяет получать информацию от пользователя.",
+
+            "Урок 6. Умови if": "Урок 6. Условия if",
+            "Умови дозволяють програмі приймати рішення.": "Условия позволяют программе принимать решения.",
+
+            "Урок 7. Оператори порівняння": "Урок 7. Операторы сравнения",
+            "Оператори порівняння перевіряють, чи є одне значення більшим, меншим або рівним іншому.": "Операторы сравнения проверяют, больше, меньше или равно одно значение другому.",
+
+            "Урок 8. Цикл while": "Урок 8. Цикл while",
+            "Цикл while повторює код, поки умова залишається істинною.": "Цикл while повторяет код, пока условие остаётся истинным.",
+
+            "Урок 9. Цикл for": "Урок 9. Цикл for",
+            "Цикл for використовується для повторення дій певну кількість разів.": "Цикл for используется для повторения действий определённое количество раз.",
+
+            "Урок 10. Списки": "Урок 10. Списки",
+            "Список дозволяє зберігати декілька значень в одній змінній.": "Список позволяет хранить несколько значений в одной переменной.",
+
+            "Урок 11. Функції": "Урок 11. Функции",
+            "Функції дозволяють створювати власні команди.": "Функции позволяют создавать собственные команды.",
+
+            "Урок 12. Параметри функцій": "Урок 12. Параметры функций",
+            "Параметри дозволяють передавати дані у функцію.": "Параметры позволяют передавать данные в функцию.",
+
+            "Урок 13. Рядки": "Урок 13. Строки",
+            "Рядки використовуються для роботи з текстом.": "Строки используются для работы с текстом.",
+
+            "Урок 14. Словники": "Урок 14. Словари",
+            "Словники зберігають дані у вигляді пар ключ і значення.": "Словари хранят данные в виде пар ключ и значение.",
+
+            "Урок 15. Кортежі": "Урок 15. Кортежи",
+            "Кортеж схожий на список, але його елементи не можна змінювати.": "Кортеж похож на список, но его элементы нельзя изменять.",
+
+            "Урок 16. Множини": "Урок 16. Множества",
+            "Множини зберігають унікальні значення без повторень.": "Множества хранят уникальные значения без повторений.",
+
+            "Урок 17. Обробка помилок": "Урок 17. Обработка ошибок",
+            "Конструкція try-except дозволяє обробляти помилки.": "Конструкция try-except позволяет обрабатывать ошибки.",
+
+            "Урок 18. Робота з файлами": "Урок 18. Работа с файлами",
+            "Python дозволяє записувати інформацію у файли.": "Python позволяет записывать информацию в файлы.",
+
+            "Урок 19. Імпорт модулів": "Урок 19. Импорт модулей",
+            "Модулі додають програмам нові можливості.": "Модули добавляют программам новые возможности.",
+
+            "Урок 20. Підсумок": "Урок 20. Итоги",
+            "Тепер ти знаєш основи Python: змінні, умови, цикли, списки та функції.": "Теперь ты знаешь основы Python: переменные, условия, циклы, списки и функции."
+        },
+
+        en: {
+            "Головна": "Home",
+            "Курси": "Courses",
+            "Завдання": "Tasks",
+            "Акаунт": "Account",
+            "Курс Python": "Python Course",
+            "20 уроків для вивчення програмування з нуля.": "20 lessons to learn programming from scratch.",
+            "Обери потрібний урок": "Choose a lesson",
+            "Повернутися на головну": "Back to home",
+            "Навчайся програмувати!": "Learn programming!",
+
+            "Урок 1. Що таке Python?": "Lesson 1. What is Python?",
+            "Python — це мова програмування, за допомогою якої можна створювати програми, сайти та ігри.": "Python is a programming language used to create programs, websites and games.",
+
+            "Урок 2. Змінні": "Lesson 2. Variables",
+            "Змінні зберігають інформацію.": "Variables store information.",
+
+            "Урок 3. Типи даних": "Lesson 3. Data types",
+            "Python має різні типи даних: рядки, числа та логічні значення.": "Python has different data types: strings, numbers and Boolean values.",
+
+            "Урок 4. Математичні операції": "Lesson 4. Mathematical operations",
+            "У Python можна виконувати математичні обчислення.": "You can perform mathematical calculations in Python.",
+
+            "Урок 5. Введення даних": "Lesson 5. User input",
+            "Команда input() дозволяє отримати інформацію від користувача.": "The input() command allows you to get information from the user.",
+
+            "Урок 6. Умови if": "Lesson 6. If statements",
+            "Умови дозволяють програмі приймати рішення.": "Conditions allow a program to make decisions.",
+
+            "Урок 7. Оператори порівняння": "Lesson 7. Comparison operators",
+            "Оператори порівняння перевіряють, чи є одне значення більшим, меншим або рівним іншому.": "Comparison operators check whether one value is greater than, less than or equal to another.",
+
+            "Урок 8. Цикл while": "Lesson 8. While loop",
+            "Цикл while повторює код, поки умова залишається істинною.": "A while loop repeats code while a condition remains true.",
+
+            "Урок 9. Цикл for": "Lesson 9. For loop",
+            "Цикл for використовується для повторення дій певну кількість разів.": "A for loop is used to repeat actions a specific number of times.",
+
+            "Урок 10. Списки": "Lesson 10. Lists",
+            "Список дозволяє зберігати декілька значень в одній змінній.": "A list allows you to store multiple values in one variable.",
+
+            "Урок 11. Функції": "Lesson 11. Functions",
+            "Функції дозволяють створювати власні команди.": "Functions allow you to create your own commands.",
+
+            "Урок 12. Параметри функцій": "Lesson 12. Function parameters",
+            "Параметри дозволяють передавати дані у функцію.": "Parameters allow you to pass data to a function.",
+
+            "Урок 13. Рядки": "Lesson 13. Strings",
+            "Рядки використовуються для роботи з текстом.": "Strings are used to work with text.",
+
+            "Урок 14. Словники": "Lesson 14. Dictionaries",
+            "Словники зберігають дані у вигляді пар ключ і значення.": "Dictionaries store data as key-value pairs.",
+
+            "Урок 15. Кортежі": "Lesson 15. Tuples",
+            "Кортеж схожий на список, але його елементи не можна змінювати.": "A tuple is similar to a list, but its elements cannot be changed.",
+
+            "Урок 16. Множини": "Lesson 16. Sets",
+            "Множини зберігають унікальні значення без повторень.": "Sets store unique values without duplicates.",
+
+            "Урок 17. Обробка помилок": "Lesson 17. Error handling",
+            "Конструкція try-except дозволяє обробляти помилки.": "The try-except structure allows you to handle errors.",
+
+            "Урок 18. Робота з файлами": "Lesson 18. Working with files",
+            "Python дозволяє записувати інформацію у файли.": "Python allows you to write information to files.",
+
+            "Урок 19. Імпорт модулів": "Lesson 19. Importing modules",
+            "Модулі додають програмам нові можливості.": "Modules add new capabilities to programs.",
+
+            "Урок 20. Підсумок": "Lesson 20. Summary",
+            "Тепер ти знаєш основи Python: змінні, умови, цикли, списки та функції.": "You now know the basics of Python: variables, conditions, loops, lists and functions."
+        }
+    };
+
+    // СПИСОК ЯЗЫКОВ
+
+    const languages = [
+        ["af","Afrikaans"],["sq","Shqip"],["am","አማርኛ"],
+        ["ar","العربية"],["hy","Հայերեն"],["az","Azərbaycan"],
+        ["eu","Euskara"],["be","Беларуская"],["bn","বাংলা"],
+        ["bs","Bosanski"],["bg","Български"],["my","မြန်မာ"],
+        ["ca","Català"],["zh","中文"],["hr","Hrvatski"],
+        ["cs","Čeština"],["da","Dansk"],["nl","Nederlands"],
+        ["en","English"],["et","Eesti"],["tl","Filipino"],
+        ["fi","Suomi"],["fr","Français"],["gl","Galego"],
+        ["ka","ქართული"],["de","Deutsch"],["el","Ελληνικά"],
+        ["gu","ગુજરાતી"],["ht","Kreyòl ayisyen"],["ha","Hausa"],
+        ["he","עברית"],["hi","हिन्दी"],["hu","Magyar"],
+        ["is","Íslenska"],["ig","Igbo"],["id","Bahasa Indonesia"],
+        ["ga","Gaeilge"],["it","Italiano"],["ja","日本語"],
+        ["jv","Basa Jawa"],["kn","ಕನ್ನಡ"],["kk","Қазақша"],
+        ["km","ខ្មែរ"],["ko","한국어"],["ku","Kurdî"],
+        ["ky","Кыргызча"],["lo","ລາວ"],["la","Latina"],
+        ["lv","Latviešu"],["lt","Lietuvių"],["lb","Lëtzebuergesch"],
+        ["mk","Македонски"],["mg","Malagasy"],["ms","Bahasa Melayu"],
+        ["ml","മലയാളം"],["mt","Malti"],["mi","Māori"],
+        ["mr","मराठी"],["mn","Монгол"],["ne","नेपाली"],
+        ["no","Norsk"],["ny","Chichewa"],["or","ଓଡ଼ିଆ"],
+        ["ps","پښتو"],["fa","فارسی"],["pl","Polski"],
+        ["pt","Português"],["pa","ਪੰਜਾਬੀ"],["ro","Română"],
+        ["ru","Русский"],["sm","Gagana Samoa"],["gd","Gàidhlig"],
+        ["sr","Српски"],["st","Sesotho"],["sn","Shona"],
+        ["sd","سنڌي"],["si","සිංහල"],["sk","Slovenčina"],
+        ["sl","Slovenščina"],["so","Soomaali"],["es","Español"],
+        ["su","Basa Sunda"],["sw","Kiswahili"],["sv","Svenska"],
+        ["tg","Тоҷикӣ"],["ta","தமிழ்"],["tt","Татарча"],
+        ["te","తెలుగు"],["th","ไทย"],["tr","Türkçe"],
+        ["tk","Türkmençe"],["uk","Українська"],["ur","اردو"],
+        ["uz","O‘zbekcha"],["vi","Tiếng Việt"],["cy","Cymraeg"],
+        ["xh","isiXhosa"],["yi","ייִדיש"],["yo","Yorùbá"],
+        ["zu","isiZulu"]
+    ];
+
+    const supportedLanguages = ["uk", "ru", "en"];
+
+    const languageButton = document.getElementById("language-button");
+    const languageDropdown = document.getElementById("language-dropdown");
+    const languageSearch = document.getElementById("language-search");
+    const languageList = document.getElementById("language-list");
+    const currentLanguage = document.getElementById("current-language");
+
+    let selectedLanguage =
+        localStorage.getItem("lessonsCodeLanguage") || "uk";
+
+    if (!supportedLanguages.includes(selectedLanguage)) {
+        selectedLanguage = "uk";
+    }
+
+    const sortedLanguages = [...languages].sort((a, b) =>
+        a[1].localeCompare(b[1], "uk")
+    );
+
+    // СОХРАНЯЕМ ИСХОДНЫЕ ТЕКСТЫ, НЕ ЗАТРАГИВАЯ ПРИМЕРЫ КОДА
+
+    const textNodes = [];
+
+    const walker = document.createTreeWalker(
+        document.body,
+        NodeFilter.SHOW_TEXT
+    );
+
+    while (walker.nextNode()) {
+        const node = walker.currentNode;
+
+        if (
+            node.textContent.trim() &&
+            !node.parentElement.closest("pre, script, style")
+        ) {
+            textNodes.push({
+                node: node,
+                original: node.textContent,
+                key: node.textContent.trim().replace(/\s+/g, " ")
             });
         }
+    }
 
-        lessonLinks.forEach(link => {
-            link.addEventListener("click", function() {
-                setActiveLesson(this.getAttribute("href").substring(1));
-            });
-        });
+    function translatePage(language) {
+        const dictionary = translations[language] || {};
 
-        const observer = new IntersectionObserver(entries => {
-            const visibleLessons = entries
-                .filter(entry => entry.isIntersecting)
-                .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        textNodes.forEach(function(item) {
+            const leading = item.original.match(/^\s*/)[0];
+            const trailing = item.original.match(/\s*$/)[0];
 
-            if (visibleLessons.length > 0) {
-                setActiveLesson(visibleLessons[0].target.id);
+            let translated = dictionary[item.key] || item.key;
+
+            // Перевод кнопок уроков
+            const lessonMatch = item.key.match(/^Урок (\d+)$/);
+
+            if (lessonMatch) {
+                if (language === "ru") {
+                    translated = "Урок " + lessonMatch[1];
+                } else if (language === "en") {
+                    translated = "Lesson " + lessonMatch[1];
+                }
             }
-        }, {
-            rootMargin: "-150px 0px -55% 0px",
-            threshold: [0, 0.2, 0.5, 0.8]
+
+            item.node.textContent = leading + translated + trailing;
         });
 
-        lessons.forEach(lesson => observer.observe(lesson));
+        document.documentElement.lang = language;
 
-        const selectedLesson = window.location.hash;
+        const placeholders = {
+            uk: "Пошук мови...",
+            ru: "Поиск языка...",
+            en: "Search languages..."
+        };
 
-        if (selectedLesson) {
-            setActiveLesson(selectedLesson.substring(1));
-        } else {
-            setActiveLesson("lesson1");
+        languageSearch.placeholder = placeholders[language];
+
+        const titles = {
+            uk: "Уроки Python — LessonsCode",
+            ru: "Уроки Python — LessonsCode",
+            en: "Python Lessons — LessonsCode"
+        };
+
+        document.title = titles[language];
+    }
+
+    function renderLanguages(searchText = "") {
+        languageList.innerHTML = "";
+
+        const filteredLanguages = sortedLanguages.filter(language =>
+            language[1].toLowerCase().includes(searchText.toLowerCase())
+        );
+
+        if (filteredLanguages.length === 0) {
+            const empty = document.createElement("div");
+            empty.className = "language-empty";
+
+            empty.textContent = {
+                uk: "Мову не знайдено",
+                ru: "Язык не найден",
+                en: "Language not found"
+            }[selectedLanguage];
+
+            languageList.appendChild(empty);
+            return;
         }
-    </script>
+
+        filteredLanguages.forEach(language => {
+            const option = document.createElement("button");
+            option.type = "button";
+            option.className = "language-option";
+
+            const isSupported = supportedLanguages.includes(language[0]);
+
+            option.textContent = isSupported
+                ? language[1]
+                : language[1] + " — " + (
+                    selectedLanguage === "ru" ? "скоро" :
+                    selectedLanguage === "en" ? "coming soon" : "скоро"
+                );
+
+            if (language[0] === selectedLanguage) {
+                option.classList.add("selected");
+            }
+
+            if (!isSupported) {
+                option.disabled = true;
+            }
+
+            option.addEventListener("click", function() {
+                if (!isSupported) return;
+
+                selectedLanguage = language[0];
+
+                localStorage.setItem(
+                    "lessonsCodeLanguage",
+                    selectedLanguage
+                );
+
+                currentLanguage.textContent = language[1];
+
+                translatePage(selectedLanguage);
+
+                languageDropdown.classList.remove("open");
+                languageButton.setAttribute("aria-expanded", "false");
+                languageSearch.value = "";
+
+                renderLanguages();
+            });
+
+            languageList.appendChild(option);
+        });
+    }
+
+    function updateCurrentLanguage() {
+        const selected = languages.find(
+            language => language[0] === selectedLanguage
+        );
+
+        currentLanguage.textContent = selected
+            ? selected[1]
+            : "Українська";
+    }
+
+    updateCurrentLanguage();
+    translatePage(selectedLanguage);
+
+    languageButton.addEventListener("click", function() {
+        const isOpen = languageDropdown.classList.toggle("open");
+
+        languageButton.setAttribute("aria-expanded", isOpen);
+
+        if (isOpen) {
+            languageSearch.focus();
+            renderLanguages(languageSearch.value);
+        }
+    });
+
+    languageSearch.addEventListener("input", function() {
+        renderLanguages(languageSearch.value);
+    });
+
+    document.addEventListener("click", function(event) {
+        if (!event.target.closest(".language-picker")) {
+            languageDropdown.classList.remove("open");
+            languageButton.setAttribute("aria-expanded", "false");
+        }
+    });
+
+    renderLanguages();
+
+    // НАВИГАЦИЯ ПО УРОКАМ
+
+    const lessonLinks = document.querySelectorAll(".lesson-menu a");
+    const lessons = document.querySelectorAll(".lesson");
+
+    function setActiveLesson(id) {
+        lessonLinks.forEach(link => {
+            link.classList.toggle(
+                "active",
+                link.getAttribute("href") === "#" + id
+            );
+        });
+    }
+
+    lessonLinks.forEach(link => {
+        link.addEventListener("click", function() {
+            setActiveLesson(this.getAttribute("href").substring(1));
+        });
+    });
+
+    const observer = new IntersectionObserver(entries => {
+        const visibleLessons = entries
+            .filter(entry => entry.isIntersecting)
+            .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+
+        if (visibleLessons.length > 0) {
+            setActiveLesson(visibleLessons[0].target.id);
+        }
+    }, {
+        rootMargin: "-150px 0px -55% 0px",
+        threshold: [0, 0.2, 0.5, 0.8]
+    });
+
+    lessons.forEach(lesson => observer.observe(lesson));
+
+    const selectedLesson = window.location.hash;
+
+    if (selectedLesson) {
+        setActiveLesson(selectedLesson.substring(1));
+    } else {
+        setActiveLesson("lesson1");
+    }
+</script>
 
 </body>
 </html>
-```
