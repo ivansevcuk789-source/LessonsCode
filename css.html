@@ -38,6 +38,14 @@ header {
     text-decoration: none;
 }
 
+.header-right {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
 header nav {
     display: flex;
     gap: 18px;
@@ -53,14 +61,122 @@ header nav a {
 
 header nav a:hover { color: #a99aff; }
 
-.language-select {
-    background: #28345b;
-    color: white;
-    border: 1px solid #6474b4;
-    border-radius: 8px;
+/* Вибір мови — такий самий, як на сторінці Python */
+
+.language-picker {
+    position: relative;
+    margin-left: 15px;
+    flex-shrink: 0;
+    z-index: 1000;
+}
+
+.language-button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
     padding: 9px 12px;
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 10px;
+    background: rgba(255,255,255,0.13);
+    color: white;
     font-size: 14px;
     cursor: pointer;
+}
+
+.language-button:hover {
+    background: rgba(255,255,255,0.22);
+}
+
+.language-arrow {
+    font-size: 11px;
+    transition: transform 0.2s;
+}
+
+.language-picker.open .language-arrow {
+    transform: rotate(180deg);
+}
+
+.language-dropdown {
+    display: none;
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    width: 260px;
+    max-height: 360px;
+    padding: 12px;
+    border: 1px solid #e5eaff;
+    border-radius: 14px;
+    background: #f8faff;
+    box-shadow: 0 12px 35px rgba(30,50,100,0.14);
+}
+
+.language-picker.open .language-dropdown {
+    display: block;
+}
+
+.language-search {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #dce2f0;
+    border-radius: 9px;
+    outline: none;
+    background: white;
+    color: #202944;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.language-search:focus {
+    border-color: #6474e8;
+}
+
+.language-list {
+    max-height: 270px;
+    overflow-y: auto;
+}
+
+.language-option {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 9px 10px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: #303b5c;
+    text-align: left;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.language-option:hover:not(:disabled) {
+    background: #e9ecff;
+}
+
+.language-option.selected {
+    background: #e3e7ff;
+    color: #5145b5;
+    font-weight: bold;
+}
+
+.language-option:disabled {
+    color: #a0a7b8;
+    cursor: not-allowed;
+}
+
+.language-status {
+    font-size: 11px;
+    color: #929bb0;
+    margin-left: 8px;
+    white-space: nowrap;
+}
+
+.language-empty {
+    padding: 12px;
+    text-align: center;
+    color: #8992a8;
+    font-size: 13px;
 }
 
 .hero {
@@ -180,15 +296,32 @@ footer {
     padding: 22px;
 }
 
+@media (max-width: 850px) {
+    header {
+        justify-content: center;
+    }
+
+    .header-right {
+        justify-content: center;
+    }
+
+    header nav {
+        justify-content: center;
+    }
+}
+
 @media (max-width: 600px) {
-    header { justify-content: center; }
-    header nav { justify-content: center; gap: 12px; }
+    header nav { gap: 12px; }
     .hero h1 { font-size: 30px; }
     .lesson { padding: 20px; }
     .lesson h2 { font-size: 21px; }
 
     .lesson-menu {
         grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+
+    .language-picker {
+        margin-left: 0;
     }
 }
 </style>
@@ -199,20 +332,33 @@ footer {
 <header>
     <a href="index.html" class="logo">LessonsCode</a>
 
-    <nav>
-        <a href="index.html" data-i18n="home">Головна</a>
-        <a href="index.html#courses" data-i18n="courses">Курси</a>
-        <a href="tasks.html" data-i18n="tasks">Завдання</a>
-        <a href="login.html" data-i18n="account">Акаунт</a>
-        <a href="lessons-plus.html">Lessons+</a>
+    <div class="header-right">
+        <nav>
+            <a href="index.html" data-i18n="home">Головна</a>
+            <a href="index.html#courses" data-i18n="courses">Курси</a>
+            <a href="tasks.html" data-i18n="tasks">Завдання</a>
+            <a href="login.html" data-i18n="account">Акаунт</a>
+            <a href="lessons-plus.html">Lessons+</a>
+        </nav>
 
-        <select class="language-select" id="language-select"
-                aria-label="Language">
-            <option value="uk">🇺🇦 Українська</option>
-            <option value="ru">🇷🇺 Русский</option>
-            <option value="en">🇬🇧 English</option>
-        </select>
-    </nav>
+        <div class="language-picker" id="language-picker">
+            <button class="language-button" id="language-button"
+                    type="button" aria-expanded="false">
+                <span id="current-language">Українська</span>
+                <span class="language-arrow">▼</span>
+            </button>
+
+            <div class="language-dropdown" id="language-dropdown">
+                <input type="search"
+                       class="language-search"
+                       id="language-search"
+                       placeholder="Пошук мови..."
+                       autocomplete="off">
+
+                <div class="language-list" id="language-list"></div>
+            </div>
+        </div>
+    </div>
 </header>
 
 <section class="hero">
@@ -250,6 +396,9 @@ const translations = {
         lesson: "Урок",
         back: "← Повернутися на головну",
         footer: "© 2026 LessonsCode. Навчайся програмувати!",
+        search: "Пошук мови...",
+        soon: "Скоро",
+        empty: "Мову не знайдено",
         lessons: [
             ["Що таке CSS?", "CSS — це мова стилів, яка допомагає змінювати зовнішній вигляд сайтів."],
             ["Колір тексту", "Властивість color змінює колір тексту."],
@@ -285,6 +434,9 @@ const translations = {
         lesson: "Урок",
         back: "← Вернуться на главную",
         footer: "© 2026 LessonsCode. Учись программировать!",
+        search: "Поиск языка...",
+        soon: "Скоро",
+        empty: "Язык не найден",
         lessons: [
             ["Что такое CSS?", "CSS — это язык стилей, который помогает изменять внешний вид сайтов."],
             ["Цвет текста", "Свойство color изменяет цвет текста."],
@@ -320,6 +472,9 @@ const translations = {
         lesson: "Lesson",
         back: "← Back to home",
         footer: "© 2026 LessonsCode. Learn to code!",
+        search: "Search language...",
+        soon: "Coming soon",
+        empty: "Language not found",
         lessons: [
             ["What is CSS?", "CSS is a style language that helps change the appearance of websites."],
             ["Text color", "The color property changes the color of text."],
@@ -446,7 +601,123 @@ button:hover {
 }`
 ];
 
-const languageSelect = document.getElementById("language-select");
+const languages = [
+    ["Англійська", "English", "Английский", "en"],
+    ["Арабська", "Arabic", "Арабский", "ar"],
+    ["Бенгальська", "Bengali", "Бенгальский", "bn"],
+    ["Болгарська", "Bulgarian", "Болгарский", "bg"],
+    ["Боснійська", "Bosnian", "Боснийский", "bs"],
+    ["В'єтнамська", "Vietnamese", "Вьетнамский", "vi"],
+    ["Вірменська", "Armenian", "Армянский", "hy"],
+    ["Грецька", "Greek", "Греческий", "el"],
+    ["Грузинська", "Georgian", "Грузинский", "ka"],
+    ["Данська", "Danish", "Датский", "da"],
+    ["Естонська", "Estonian", "Эстонский", "et"],
+    ["Іврит", "Hebrew", "Иврит", "he"],
+    ["Індонезійська", "Indonesian", "Индонезийский", "id"],
+    ["Ісландська", "Icelandic", "Исландский", "is"],
+    ["Іспанська", "Spanish", "Испанский", "es"],
+    ["Італійська", "Italian", "Итальянский", "it"],
+    ["Казахська", "Kazakh", "Казахский", "kk"],
+    ["Каталанська", "Catalan", "Каталанский", "ca"],
+    ["Китайська", "Chinese", "Китайский", "zh"],
+    ["Корейська", "Korean", "Корейский", "ko"],
+    ["Латвійська", "Latvian", "Латышский", "lv"],
+    ["Литовська", "Lithuanian", "Литовский", "lt"],
+    ["Македонська", "Macedonian", "Македонский", "mk"],
+    ["Малайська", "Malay", "Малайский", "ms"],
+    ["Мальтійська", "Maltese", "Мальтийский", "mt"],
+    ["Нідерландська", "Dutch", "Нидерландский", "nl"],
+    ["Німецька", "German", "Немецкий", "de"],
+    ["Норвезька", "Norwegian", "Норвежский", "no"],
+    ["Перська", "Persian", "Персидский", "fa"],
+    ["Польська", "Polish", "Польский", "pl"],
+    ["Португальська", "Portuguese", "Португальский", "pt"],
+    ["Румунська", "Romanian", "Румынский", "ro"],
+    ["Російська", "Russian", "Русский", "ru"],
+    ["Сербська", "Serbian", "Сербский", "sr"],
+    ["Словацька", "Slovak", "Словацкий", "sk"],
+    ["Словенська", "Slovenian", "Словенский", "sl"],
+    ["Тайська", "Thai", "Тайский", "th"],
+    ["Турецька", "Turkish", "Турецкий", "tr"],
+    ["Угорська", "Hungarian", "Венгерский", "hu"],
+    ["Українська", "Ukrainian", "Украинский", "uk"],
+    ["Фінська", "Finnish", "Финский", "fi"],
+    ["Французька", "French", "Французский", "fr"],
+    ["Хінді", "Hindi", "Хинди", "hi"],
+    ["Хорватська", "Croatian", "Хорватский", "hr"],
+    ["Чеська", "Czech", "Чешский", "cs"],
+    ["Шведська", "Swedish", "Шведский", "sv"],
+    ["Японська", "Japanese", "Японский", "ja"],
+    ["Африкаанс", "Afrikaans", "Африкаанс", "af"],
+    ["Албанська", "Albanian", "Албанский", "sq"],
+    ["Амхарська", "Amharic", "Амхарский", "am"],
+    ["Азербайджанська", "Azerbaijani", "Азербайджанский", "az"],
+    ["Баскська", "Basque", "Баскский", "eu"],
+    ["Білоруська", "Belarusian", "Белорусский", "be"],
+    ["Бірманська", "Burmese", "Бирманский", "my"],
+    ["Валлійська", "Welsh", "Валлийский", "cy"],
+    ["Галісійська", "Galician", "Галисийский", "gl"],
+    ["Гаїтянська креольська", "Haitian Creole", "Гаитянский креольский", "ht"],
+    ["Гавайська", "Hawaiian", "Гавайский", "haw"],
+    ["Гуджараті", "Gujarati", "Гуджарати", "gu"],
+    ["Деванагарі", "Nepali", "Непальский", "ne"],
+    ["Зулу", "Zulu", "Зулусский", "zu"],
+    ["Ігбо", "Igbo", "Игбо", "ig"],
+    ["Йоруба", "Yoruba", "Йоруба", "yo"],
+    ["Каннада", "Kannada", "Каннада", "kn"],
+    ["Киргизька", "Kyrgyz", "Киргизский", "ky"],
+    ["Кхмерська", "Khmer", "Кхмерский", "km"],
+    ["Курдська", "Kurdish", "Курдский", "ku"],
+    ["Лаоська", "Lao", "Лаосский", "lo"],
+    ["Люксембурзька", "Luxembourgish", "Люксембургский", "lb"],
+    ["Малаялам", "Malayalam", "Малаялам", "ml"],
+    ["Маорі", "Maori", "Маори", "mi"],
+    ["Маратхі", "Marathi", "Маратхи", "mr"],
+    ["Монгольська", "Mongolian", "Монгольский", "mn"],
+    ["Одія", "Odia", "Одия", "or"],
+    ["Панджабі", "Punjabi", "Панджаби", "pa"],
+    ["Пушту", "Pashto", "Пушту", "ps"],
+    ["Самоанська", "Samoan", "Самоанский", "sm"],
+    ["Санскрит", "Sanskrit", "Санскрит", "sa"],
+    ["Сингальська", "Sinhala", "Сингальский", "si"],
+    ["Сомалійська", "Somali", "Сомалийский", "so"],
+    ["Сунданська", "Sundanese", "Сунданский", "su"],
+    ["Таджицька", "Tajik", "Таджикский", "tg"],
+    ["Тамільська", "Tamil", "Тамильский", "ta"],
+    ["Телугу", "Telugu", "Телугу", "te"],
+    ["Тибетська", "Tibetan", "Тибетский", "bo"],
+    ["Тигринья", "Tigrinya", "Тигринья", "ti"],
+    ["Узбецька", "Uzbek", "Узбекский", "uz"],
+    ["Урду", "Urdu", "Урду", "ur"],
+    ["Фарерська", "Faroese", "Фарерский", "fo"],
+    ["Фіджійська", "Fijian", "Фиджийский", "fj"],
+    ["Філіппінська", "Filipino", "Филиппинский", "fil"],
+    ["Хауса", "Hausa", "Хауса", "ha"],
+    ["Черокі", "Cherokee", "Чероки", "chr"],
+    ["Шона", "Shona", "Шона", "sn"],
+    ["Есперанто", "Esperanto", "Эсперанто", "eo"],
+    ["Яванська", "Javanese", "Яванский", "jv"],
+    ["Йоруба", "Yoruba", "Йоруба", "yo"],
+    ["Кечуа", "Quechua", "Кечуа", "qu"],
+    ["Латынь", "Latin", "Латынь", "la"],
+    ["Малагасійська", "Malagasy", "Малагасийский", "mg"],
+    ["Північна саамська", "Northern Sami", "Северносаамский", "se"],
+    ["Татарська", "Tatar", "Татарский", "tt"],
+    ["Уйгурська", "Uyghur", "Уйгурский", "ug"],
+    ["Фризька", "Frisian", "Фризский", "fy"],
+    ["Чеченська", "Chechen", "Чеченский", "ce"],
+    ["Шотландська гельська", "Scottish Gaelic", "Шотландский гэльский", "gd"]
+];
+
+const supportedLanguages = ["uk", "ru", "en"];
+
+const languagePicker = document.getElementById("language-picker");
+const languageButton = document.getElementById("language-button");
+const currentLanguage = document.getElementById("current-language");
+const languageSearch = document.getElementById("language-search");
+const languageList = document.getElementById("language-list");
+
 const lessonMenu = document.getElementById("lesson-menu");
 const lessonsContainer = document.getElementById("lessons-container");
 
@@ -454,8 +725,107 @@ let observer = null;
 
 function getSavedLanguage() {
     const saved = localStorage.getItem("lessonsCodeLanguage");
-    return translations[saved] ? saved : "uk";
+    return supportedLanguages.includes(saved) ? saved : "uk";
 }
+
+function getLanguageName(code) {
+    const names = {
+        uk: "Українська",
+        ru: "Русский",
+        en: "English"
+    };
+
+    return names[code] || "Українська";
+}
+
+function renderLanguages(filter = "") {
+    languageList.innerHTML = "";
+
+    const query = filter.trim().toLowerCase();
+
+    const sortedLanguages = [...languages].sort((a, b) =>
+        a[0].localeCompare(b[0], "uk")
+    );
+
+    const filtered = sortedLanguages.filter(language =>
+        language.join(" ").toLowerCase().includes(query)
+    );
+
+    if (filtered.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "language-empty";
+        empty.textContent = translations[getSavedLanguage()].empty;
+        languageList.appendChild(empty);
+        return;
+    }
+
+    filtered.forEach(language => {
+        const [ukName, enName, ruName, code] = language;
+        const supported = supportedLanguages.includes(code);
+
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "language-option";
+
+        if (code === getSavedLanguage()) {
+            button.classList.add("selected");
+        }
+
+        button.disabled = !supported;
+
+        const label = document.createElement("span");
+        label.textContent = code === "uk" ? ukName :
+                            code === "ru" ? ruName :
+                            code === "en" ? enName : ukName;
+
+        button.appendChild(label);
+
+        if (!supported) {
+            const status = document.createElement("span");
+            status.className = "language-status";
+            status.textContent = translations[getSavedLanguage()].soon;
+            button.appendChild(status);
+        }
+
+        if (supported) {
+            button.addEventListener("click", () => {
+                changeLanguage(code);
+                closeLanguagePicker();
+            });
+        }
+
+        languageList.appendChild(button);
+    });
+}
+
+function openLanguagePicker() {
+    languagePicker.classList.add("open");
+    languageButton.setAttribute("aria-expanded", "true");
+    languageSearch.focus();
+}
+
+function closeLanguagePicker() {
+    languagePicker.classList.remove("open");
+    languageButton.setAttribute("aria-expanded", "false");
+}
+
+languageButton.addEventListener("click", () => {
+    if (languagePicker.classList.contains("open")) {
+        closeLanguagePicker();
+    } else {
+        openLanguagePicker();
+    }
+});
+
+languageSearch.addEventListener("input", () => {
+    renderLanguages(languageSearch.value);
+});
+
+document.addEventListener("click", event => {
+    if (!languagePicker.contains(event.target)) {
+        closeLanguagePicker();
+    }
+});
 
 function setActiveLesson(id) {
     document.querySelectorAll(".lesson-menu a").forEach(link => {
@@ -491,15 +861,12 @@ function translatePage(language) {
     const t = translations[language];
 
     document.documentElement.lang = language;
-    document.title = language === "uk"
-        ? "Уроки CSS — LessonsCode"
-        : language === "ru"
-        ? "Уроки CSS — LessonsCode"
-        : "CSS Lessons — LessonsCode";
+    document.title = language === "en"
+        ? "CSS Lessons — LessonsCode"
+        : "Уроки CSS — LessonsCode";
 
     document.querySelectorAll("[data-i18n]").forEach(element => {
-        const key = element.dataset.i18n;
-        element.textContent = t[key];
+        element.textContent = t[element.dataset.i18n];
     });
 
     document.getElementById("course-title").textContent = t.course;
@@ -507,6 +874,9 @@ function translatePage(language) {
     document.getElementById("navigation-title").textContent = t.navigation;
     document.getElementById("back-link").textContent = t.back;
     document.getElementById("footer-text").textContent = t.footer;
+
+    languageSearch.placeholder = t.search;
+    currentLanguage.textContent = getLanguageName(language);
 
     lessonMenu.innerHTML = "";
     lessonsContainer.innerHTML = "";
@@ -553,18 +923,19 @@ function translatePage(language) {
     } else {
         setActiveLesson("lesson1");
     }
+
+    renderLanguages(languageSearch.value);
 }
 
-languageSelect.addEventListener("change", function() {
-    const language = this.value;
+function changeLanguage(language) {
+    if (!supportedLanguages.includes(language)) return;
 
     localStorage.setItem("lessonsCodeLanguage", language);
+    languageSearch.value = "";
     translatePage(language);
-});
+}
 
 const selectedLanguage = getSavedLanguage();
-
-languageSelect.value = selectedLanguage;
 translatePage(selectedLanguage);
 </script>
 
