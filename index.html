@@ -27,17 +27,17 @@
             align-items: center;
             gap: 7px;
             padding: 9px 12px;
-            border: 1px solid rgba(255,255,255,0.2);
+            border: 1px solid rgba(255,255,255,0.3);
             border-radius: 10px;
-            background: rgba(255,255,255,0.08);
-            color: inherit;
+            background: rgba(255,255,255,0.13);
+            color: #ffffff;
             font: inherit;
             cursor: pointer;
             white-space: nowrap;
         }
 
         .language-button:hover {
-            background: rgba(255,255,255,0.15);
+            background: rgba(255,255,255,0.22);
         }
 
         .language-arrow {
@@ -51,13 +51,13 @@
             right: 0;
             width: 260px;
             max-height: 360px;
-            padding: 10px;
+            padding: 12px;
             overflow: hidden;
-            border: 1px solid #dfe3ee;
-            border-radius: 12px;
-            background: #ffffff;
-            color: #172033;
-            box-shadow: 0 12px 35px rgba(0,0,0,0.2);
+            border: 1px solid #e5eaff;
+            border-radius: 14px;
+            background: #f8faff;
+            color: #26334d;
+            box-shadow: 0 12px 35px rgba(30,50,100,0.14);
         }
 
         .language-dropdown.open {
@@ -69,14 +69,17 @@
             box-sizing: border-box;
             padding: 11px;
             margin-bottom: 8px;
-            border: 1px solid #dfe3ee;
-            border-radius: 8px;
+            border: 1px solid #dce5f5;
+            border-radius: 9px;
             outline: none;
+            background: #ffffff;
+            color: #26334d;
             font-size: 14px;
         }
 
         .language-search:focus {
-            border-color: #635bff;
+            border-color: #8295ff;
+            box-shadow: 0 0 0 3px rgba(130,149,255,0.12);
         }
 
         .language-list {
@@ -87,25 +90,30 @@
         .language-option {
             display: block;
             width: 100%;
-            padding: 9px 10px;
+            padding: 10px;
             border: none;
-            border-radius: 7px;
+            border-radius: 8px;
             background: transparent;
-            color: #172033;
+            color: #34415c;
             text-align: left;
             font-size: 14px;
             cursor: pointer;
         }
 
-        .language-option:hover,
+        .language-option:hover {
+            background: #edf2ff;
+            color: #4d5fe0;
+        }
+
         .language-option.selected {
-            background: #eef0ff;
-            color: #5148dc;
+            background: #e2eaff;
+            color: #4055d6;
+            font-weight: 600;
         }
 
         .language-empty {
             padding: 12px;
-            color: #737b8c;
+            color: #737f96;
             font-size: 13px;
             text-align: center;
         }
@@ -192,6 +200,8 @@
 
 <main>
 
+    <!-- ГОЛОВНИЙ ЕКРАН -->
+
     <section class="hero" id="home">
         <div class="hero-content">
 
@@ -222,6 +232,8 @@
         </div>
     </section>
 
+    <!-- КУРСИ -->
+
     <section class="section courses-section" id="courses">
         <div class="container">
 
@@ -245,7 +257,9 @@
                         Вивчай основи програмування, створюй програми,
                         автоматизацію та власні ігри.
                     </p>
-                    <a href="python.html" class="btn">Відкрити курс →</a>
+                    <a href="python.html" class="btn">
+                        Відкрити курс →
+                    </a>
                 </article>
 
                 <article class="course-card">
@@ -255,7 +269,9 @@
                         Навчися створювати структуру вебсторінок
                         та будувати власні сайти.
                     </p>
-                    <a href="html.html" class="btn">Відкрити курс →</a>
+                    <a href="html.html" class="btn">
+                        Відкрити курс →
+                    </a>
                 </article>
 
                 <article class="course-card">
@@ -265,7 +281,9 @@
                         Опануй дизайн сайтів, кольори, анімації
                         та сучасне оформлення.
                     </p>
-                    <a href="css.html" class="btn">Відкрити курс →</a>
+                    <a href="css.html" class="btn">
+                        Відкрити курс →
+                    </a>
                 </article>
 
                 <article class="course-card">
@@ -275,12 +293,16 @@
                         Додавай інтерактивність, створюй функції
                         та розробляй вебзастосунки.
                     </p>
-                    <a href="javascript.html" class="btn">Відкрити курс →</a>
+                    <a href="javascript.html" class="btn">
+                        Відкрити курс →
+                    </a>
                 </article>
 
             </div>
         </div>
     </section>
+
+    <!-- ЯК ПОЧАТИ -->
 
     <section class="section how-section">
         <div class="container">
@@ -300,24 +322,32 @@
                 <article class="step-card">
                     <span class="step-number">01</span>
                     <h3>Обери курс</h3>
-                    <p>Визнач напрямок, який хочеш вивчати.</p>
+                    <p>
+                        Визнач напрямок, який хочеш вивчати.
+                    </p>
                 </article>
 
                 <article class="step-card">
                     <span class="step-number">02</span>
                     <h3>Вивчай матеріали</h3>
-                    <p>Читай пояснення та розбирай приклади коду.</p>
+                    <p>
+                        Читай пояснення та розбирай приклади коду.
+                    </p>
                 </article>
 
                 <article class="step-card">
                     <span class="step-number">03</span>
                     <h3>Створюй проєкти</h3>
-                    <p>Виконуй завдання та застосовуй знання.</p>
+                    <p>
+                        Виконуй завдання та застосовуй знання.
+                    </p>
                 </article>
 
             </div>
         </div>
     </section>
+
+    <!-- ПРАКТИКА -->
 
     <section class="section practice-section">
         <div class="container">
@@ -327,7 +357,9 @@
                 <div>
                     <span class="section-tag">БІЛЬШЕ ПРАКТИКИ</span>
 
-                    <h2>Теорія — це лише початок.</h2>
+                    <h2>
+                        Теорія — це лише початок.
+                    </h2>
 
                     <p>
                         Справжні навички з'являються під час практики.
@@ -346,10 +378,14 @@
         </div>
     </section>
 
+    <!-- LESSONS PLUS -->
+
     <section class="plus-section">
         <div class="plus-content">
 
-            <span class="section-tag">ДОДАТКОВІ МОЖЛИВОСТІ</span>
+            <span class="section-tag">
+                ДОДАТКОВІ МОЖЛИВОСТІ
+            </span>
 
             <h2>⭐ Lessons+</h2>
 
@@ -365,12 +401,16 @@
         </div>
     </section>
 
+    <!-- ПРО НАС -->
+
     <section class="section about-section" id="about">
         <div class="container">
 
             <div class="about-header">
 
-                <span class="section-tag">ПРО НАШУ ПЛАТФОРМУ</span>
+                <span class="section-tag">
+                    ПРО НАШУ ПЛАТФОРМУ
+                </span>
 
                 <h2 class="section-heading">
                     Більше, ніж просто уроки програмування
@@ -398,7 +438,9 @@
                 та поступово переходити від теорії до практики.
             </div>
 
-            <h2 class="section-heading">Що пропонує LessonsCode?</h2>
+            <h2 class="section-heading">
+                Що пропонує LessonsCode?
+            </h2>
 
             <div class="about-grid">
 
@@ -464,7 +506,9 @@
 
             </div>
 
-            <h2 class="section-heading about-heading">Наша місія</h2>
+            <h2 class="section-heading about-heading">
+                Наша місія
+            </h2>
 
             <div class="about-mission">
 
@@ -492,7 +536,9 @@
 
             </div>
 
-            <h2 class="section-heading about-heading">Наші цінності</h2>
+            <h2 class="section-heading about-heading">
+                Наші цінності
+            </h2>
 
             <div class="about-grid">
 
@@ -540,7 +586,9 @@
                     разом із LessonsCode!
                 </p>
 
-                <a href="#courses" class="btn">Переглянути курси →</a>
+                <a href="#courses" class="btn">
+                    Переглянути курси →
+                </a>
 
             </div>
 
@@ -548,6 +596,8 @@
     </section>
 
 </main>
+
+<!-- FOOTER -->
 
 <footer class="footer">
     <div class="container">
@@ -589,6 +639,8 @@
         menuToggle.setAttribute("aria-expanded", isOpen);
         menuToggle.textContent = isOpen ? "✕" : "☰";
     });
+
+    // ЗАКРИТТЯ МЕНЮ ПІСЛЯ ПЕРЕХОДУ
 
     mainNav.querySelectorAll("a").forEach(function (link) {
         link.addEventListener("click", function () {
@@ -709,7 +761,8 @@
     const languageList = document.getElementById("language-list");
     const currentLanguage = document.getElementById("current-language");
 
-    let selectedLanguage = localStorage.getItem("lessonsCodeLanguage") || "uk";
+    let selectedLanguage =
+        localStorage.getItem("lessonsCodeLanguage") || "uk";
 
     const sortedLanguages = [...languages].sort((a, b) =>
         a[1].localeCompare(b[1], "uk")
