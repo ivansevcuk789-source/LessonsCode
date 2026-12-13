@@ -635,7 +635,7 @@
         });
     });
 
-    // ПЕРЕВОДЫ
+    // ПЕРЕКЛАДИ
 
     const translations = {
         ru: {
@@ -686,7 +686,6 @@
             "Що пропонує LessonsCode?": "Что предлагает LessonsCode?",
             "Навчання з нуля": "Обучение с нуля",
             "Починай без попереднього досвіду. Розбирай базові поняття, вивчай нові команди та поступово переходь до складніших тем.": "Начинай без предварительного опыта. Разбирай основные понятия, изучай новые команды и постепенно переходи к более сложным темам.",
-            "Практичні завдання": "Практические задания",
             "Перевіряй свої знання, розв'язуй задачі та закріплюй матеріал на практиці. Навчайся не лише читати код, а й писати його.": "Проверяй свои знания, решай задачи и закрепляй материал на практике. Учись не только читать код, но и писать его.",
             "Різні напрямки": "Разные направления",
             "Вивчай Python, HTML, CSS та JavaScript. Обирай напрямок відповідно до своїх інтересів і цілей.": "Изучай Python, HTML, CSS и JavaScript. Выбирай направление в соответствии со своими интересами и целями.",
@@ -763,7 +762,6 @@
             "Що пропонує LessonsCode?": "What does LessonsCode offer?",
             "Навчання з нуля": "Learn from scratch",
             "Починай без попереднього досвіду. Розбирай базові поняття, вивчай нові команди та поступово переходь до складніших тем.": "Start with no previous experience. Learn basic concepts, explore new commands and gradually move on to more advanced topics.",
-            "Практичні завдання": "Practical tasks",
             "Перевіряй свої знання, розв'язуй задачі та закріплюй матеріал на практиці. Навчайся не лише читати код, а й писати його.": "Test your knowledge, solve problems and reinforce what you learn through practice. Learn not only to read code, but also to write it.",
             "Різні напрямки": "Different learning paths",
             "Вивчай Python, HTML, CSS та JavaScript. Обирай напрямок відповідно до своїх інтересів і цілей.": "Learn Python, HTML, CSS and JavaScript. Choose a path that matches your interests and goals.",
@@ -899,6 +897,7 @@
     ];
 
     const supportedLanguages = ["uk", "ru", "en"];
+    const LANGUAGE_STORAGE_KEY = "lessonsCodeLanguage";
 
     const languageButton = document.getElementById("language-button");
     const languageDropdown = document.getElementById("language-dropdown");
@@ -906,18 +905,24 @@
     const languageList = document.getElementById("language-list");
     const currentLanguage = document.getElementById("current-language");
 
-    let selectedLanguage =
-        localStorage.getItem("lessonsCodeLanguage") || "uk";
+    // ЗАГРУЖАЕМ СОХРАНЁННЫЙ ЯЗЫК
+
+    let selectedLanguage = localStorage.getItem(LANGUAGE_STORAGE_KEY) || "uk";
 
     if (!supportedLanguages.includes(selectedLanguage)) {
         selectedLanguage = "uk";
+        localStorage.setItem(LANGUAGE_STORAGE_KEY, "uk");
     }
 
     const sortedLanguages = [...languages].sort((a, b) =>
         a[1].localeCompare(b[1], "uk")
     );
 
-    // ЗБЕРІГАЄМО ОРИГІНАЛЬНІ ТЕКСТИ
+    // СОХРАНЯЕМ ОРИГИНАЛЬНЫЕ ТЕКСТЫ
+
+    function normalizeText(text) {
+        return text.replace(/\s+/g, " ").trim();
+    }
 
     const textNodes = [];
 
@@ -933,10 +938,12 @@
             textNodes.push({
                 node: node,
                 original: node.textContent,
-                key: node.textContent.trim()
+                key: normalizeText(node.textContent)
             });
         }
     }
+
+    // ПЕРЕВОД СТРАНИЦЫ
 
     function translatePage(language) {
         const dictionary = translations[language] || {};
@@ -976,7 +983,15 @@
 
         document.getElementById("top-button")
             .setAttribute("aria-label", topLabels[language]);
+
+        document.title = {
+            uk: "LessonsCode — Навчайся програмувати",
+            ru: "LessonsCode — Учись программировать",
+            en: "LessonsCode — Learn programming"
+        }[language];
     }
+
+    // СПИСОК ЯЗЫКОВ
 
     function renderLanguages(searchText = "") {
         languageList.innerHTML = "";
@@ -1021,7 +1036,11 @@
 
             if (!isSupported) {
                 option.disabled = true;
-                option.title = "Переклад цією мовою ще не готовий";
+                option.title = {
+                    uk: "Переклад цією мовою ще не готовий",
+                    ru: "Перевод на этот язык ещё не готов",
+                    en: "Translation into this language is not ready yet"
+                }[selectedLanguage];
             }
 
             option.addEventListener("click", function () {
@@ -1029,8 +1048,9 @@
 
                 selectedLanguage = language[0];
 
+                // СОХРАНЯЕМ ВЫБРАННЫЙ ЯЗЫК
                 localStorage.setItem(
-                    "lessonsCodeLanguage",
+                    LANGUAGE_STORAGE_KEY,
                     selectedLanguage
                 );
 
@@ -1049,6 +1069,8 @@
         });
     }
 
+    // НАЗВАНИЕ ТЕКУЩЕГО ЯЗЫКА
+
     function updateCurrentLanguage() {
         const selected = languages.find(
             language => language[0] === selectedLanguage
@@ -1059,8 +1081,13 @@
             : "Українська";
     }
 
+    // ПРИ ЗАГРУЗКЕ СТРАНИЦЫ
+
     updateCurrentLanguage();
     translatePage(selectedLanguage);
+    renderLanguages();
+
+    // ОТКРЫТИЕ ВЫБОРА ЯЗЫКА
 
     languageButton.addEventListener("click", function () {
         const isOpen = languageDropdown.classList.toggle("open");
@@ -1073,9 +1100,13 @@
         }
     });
 
+    // ПОИСК ЯЗЫКА
+
     languageSearch.addEventListener("input", function () {
         renderLanguages(languageSearch.value);
     });
+
+    // ЗАКРЫТИЕ СПИСКА ПРИ НАЖАТИИ СНАРУЖИ
 
     document.addEventListener("click", function (event) {
         if (!event.target.closest(".language-picker")) {
@@ -1083,8 +1114,6 @@
             languageButton.setAttribute("aria-expanded", "false");
         }
     });
-
-    renderLanguages();
 </script>
 
 </body>
