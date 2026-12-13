@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ivansevcuk789-source.github.io/LessonsCode/sitemap.xml
