@@ -273,6 +273,7 @@ pre {
     overflow-x: auto;
     text-align: left;
     font-size: 15px;
+    white-space: pre;
 }
 
 .back-link {
@@ -485,7 +486,8 @@ const translations = {
     }
 };
 
-const examples = [
+const examples = {
+    uk: [
 `console.log("Привіт, JavaScript!");`,
 `alert("Привіт!");`,
 `let name = "Іван";
@@ -574,7 +576,190 @@ document.getElementById("button").addEventListener("click", function() {
     document.getElementById("title").textContent = "Вітаю!";
 });
 <\/script>`
-];
+    ],
+
+    ru: [
+`console.log("Привет, JavaScript!");`,
+`alert("Привет!");`,
+`let name = "Иван";
+const age = 13;
+
+console.log(name);
+console.log(age);`,
+`let name = "Оля";
+let age = 15;
+let isStudent = true;`,
+`let a = 10;
+let b = 5;
+
+console.log(a + b);
+console.log(a - b);
+console.log(a * b);
+console.log(a / b);`,
+`let age = 18;
+
+if (age >= 18) {
+    console.log("Совершеннолетний");
+} else {
+    console.log("Несовершеннолетний");
+}`,
+`console.log(5 > 3);
+console.log(5 < 3);
+console.log(5 === 5);
+console.log(5 !== 3);`,
+`let age = 16;
+let hasTicket = true;
+
+if (age >= 16 && hasTicket) {
+    console.log("Условия выполнены");
+}`,
+`for (let i = 1; i <= 5; i++) {
+    console.log(i);
+}`,
+`let i = 1;
+
+while (i <= 5) {
+    console.log(i);
+    i++;
+}`,
+`function sayHello() {
+    console.log("Привет!");
+}
+
+sayHello();`,
+`function greet(name) {
+    console.log("Привет, " + name);
+}
+
+greet("Иван");`,
+`let fruits = ["Яблоко", "Банан", "Груша"];
+
+console.log(fruits[0]);
+console.log(fruits[1]);`,
+`let user = {
+    name: "Иван",
+    age: 13
+};
+
+console.log(user.name);`,
+`button.addEventListener("click", function() {
+    alert("Кнопка нажата!");
+});`,
+`document.getElementById("title").textContent =
+    "Новый заголовок";`,
+`const title = document.getElementById("title");
+
+title.style.color = "blue";
+title.style.fontSize = "30px";`,
+`const greet = () => {
+    console.log("Привет!");
+};
+
+greet();`,
+`setTimeout(() => {
+    console.log("Прошло 2 секунды");
+}, 2000);`,
+`<h1 id="title">Привет!</h1>
+<button id="button">Нажми меня</button>
+
+<script>
+document.getElementById("button").addEventListener("click", function() {
+    document.getElementById("title").textContent = "Поздравляю!";
+});
+<\/script>`
+    ],
+
+    en: [
+`console.log("Hello, JavaScript!");`,
+`alert("Hello!");`,
+`let name = "Ivan";
+const age = 13;
+
+console.log(name);
+console.log(age);`,
+`let name = "Olivia";
+let age = 15;
+let isStudent = true;`,
+`let a = 10;
+let b = 5;
+
+console.log(a + b);
+console.log(a - b);
+console.log(a * b);
+console.log(a / b);`,
+`let age = 18;
+
+if (age >= 18) {
+    console.log("Adult");
+} else {
+    console.log("Underage");
+}`,
+`console.log(5 > 3);
+console.log(5 < 3);
+console.log(5 === 5);
+console.log(5 !== 3);`,
+`let age = 16;
+let hasTicket = true;
+
+if (age >= 16 && hasTicket) {
+    console.log("Conditions are met");
+}`,
+`for (let i = 1; i <= 5; i++) {
+    console.log(i);
+}`,
+`let i = 1;
+
+while (i <= 5) {
+    console.log(i);
+    i++;
+}`,
+`function sayHello() {
+    console.log("Hello!");
+}
+
+sayHello();`,
+`function greet(name) {
+    console.log("Hello, " + name);
+}
+
+greet("Ivan");`,
+`let fruits = ["Apple", "Banana", "Pear"];
+
+console.log(fruits[0]);
+console.log(fruits[1]);`,
+`let user = {
+    name: "Ivan",
+    age: 13
+};
+
+console.log(user.name);`,
+`button.addEventListener("click", function() {
+    alert("Button clicked!");
+});`,
+`document.getElementById("title").textContent =
+    "New heading";`,
+`const title = document.getElementById("title");
+
+title.style.color = "blue";
+title.style.fontSize = "30px";`,
+`const greet = () => {
+    console.log("Hello!");
+};
+
+greet();`,
+`setTimeout(() => {
+    console.log("2 seconds have passed");
+}, 2000);`,
+`<h1 id="title">Hello!</h1>
+<button id="button">Click me</button>
+
+<script>
+document.getElementById("button").addEventListener("click", function() {
+    document.getElementById("title").textContent = "Welcome!";
+});
+<\/script>`
+    ]
+};
 
 const languages = [
     ["Англійська", "English", "Английский", "en"],
@@ -833,8 +1018,11 @@ function translatePage(language) {
     const t = translations[language];
 
     document.documentElement.lang = language;
+
     document.title = language === "en"
         ? "JavaScript Lessons — LessonsCode"
+        : language === "ru"
+        ? "Уроки JavaScript — LessonsCode"
         : "Уроки JavaScript — LessonsCode";
 
     document.querySelectorAll("[data-i18n]").forEach(element => {
@@ -878,7 +1066,7 @@ function translatePage(language) {
         description.textContent = lesson[1];
 
         const code = document.createElement("pre");
-        code.textContent = examples[index];
+        code.textContent = examples[language][index];
 
         section.appendChild(heading);
         section.appendChild(description);
