@@ -11,6 +11,127 @@
     <title>LessonsCode — Навчайся програмувати</title>
 
     <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* ПЕРЕМИКАЧ МОВ */
+
+        .language-picker {
+            position: relative;
+            margin-left: 15px;
+            flex-shrink: 0;
+            z-index: 1000;
+        }
+
+        .language-button {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            padding: 9px 12px;
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 10px;
+            background: rgba(255,255,255,0.08);
+            color: inherit;
+            font: inherit;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .language-button:hover {
+            background: rgba(255,255,255,0.15);
+        }
+
+        .language-arrow {
+            font-size: 11px;
+        }
+
+        .language-dropdown {
+            display: none;
+            position: absolute;
+            top: calc(100% + 10px);
+            right: 0;
+            width: 260px;
+            max-height: 360px;
+            padding: 10px;
+            overflow: hidden;
+            border: 1px solid #dfe3ee;
+            border-radius: 12px;
+            background: #ffffff;
+            color: #172033;
+            box-shadow: 0 12px 35px rgba(0,0,0,0.2);
+        }
+
+        .language-dropdown.open {
+            display: block;
+        }
+
+        .language-search {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 11px;
+            margin-bottom: 8px;
+            border: 1px solid #dfe3ee;
+            border-radius: 8px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        .language-search:focus {
+            border-color: #635bff;
+        }
+
+        .language-list {
+            max-height: 280px;
+            overflow-y: auto;
+        }
+
+        .language-option {
+            display: block;
+            width: 100%;
+            padding: 9px 10px;
+            border: none;
+            border-radius: 7px;
+            background: transparent;
+            color: #172033;
+            text-align: left;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .language-option:hover,
+        .language-option.selected {
+            background: #eef0ff;
+            color: #5148dc;
+        }
+
+        .language-empty {
+            padding: 12px;
+            color: #737b8c;
+            font-size: 13px;
+            text-align: center;
+        }
+
+        @media (max-width: 850px) {
+            .language-picker {
+                margin-left: auto;
+                margin-right: 10px;
+            }
+
+            .language-dropdown {
+                right: 0;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .language-button {
+                padding: 8px;
+                font-size: 12px;
+            }
+
+            .language-dropdown {
+                width: min(260px, 85vw);
+            }
+        }
+    </style>
 </head>
 
 <body>
@@ -41,12 +162,35 @@
             <a href="lessons-plus.html" class="plus-link">⭐ Lessons+</a>
         </nav>
 
+        <!-- ВИБІР МОВИ -->
+
+        <div class="language-picker">
+            <button
+                class="language-button"
+                id="language-button"
+                type="button"
+                aria-expanded="false"
+                aria-controls="language-dropdown">
+                <span id="current-language">Українська</span>
+                <span class="language-arrow">▼</span>
+            </button>
+
+            <div class="language-dropdown" id="language-dropdown">
+                <input
+                    type="search"
+                    class="language-search"
+                    id="language-search"
+                    placeholder="Пошук мови..."
+                    autocomplete="off">
+
+                <div class="language-list" id="language-list"></div>
+            </div>
+        </div>
+
     </div>
 </header>
 
 <main>
-
-    <!-- ГОЛОВНИЙ ЕКРАН -->
 
     <section class="hero" id="home">
         <div class="hero-content">
@@ -78,8 +222,6 @@
         </div>
     </section>
 
-    <!-- КУРСИ -->
-
     <section class="section courses-section" id="courses">
         <div class="container">
 
@@ -98,69 +240,47 @@
 
                 <article class="course-card">
                     <div class="course-icon">🐍</div>
-
                     <h3>Python</h3>
-
                     <p>
                         Вивчай основи програмування, створюй програми,
                         автоматизацію та власні ігри.
                     </p>
-
-                    <a href="python.html" class="btn">
-                        Відкрити курс →
-                    </a>
+                    <a href="python.html" class="btn">Відкрити курс →</a>
                 </article>
 
                 <article class="course-card">
                     <div class="course-icon">🌐</div>
-
                     <h3>HTML</h3>
-
                     <p>
                         Навчися створювати структуру вебсторінок
                         та будувати власні сайти.
                     </p>
-
-                    <a href="html.html" class="btn">
-                        Відкрити курс →
-                    </a>
+                    <a href="html.html" class="btn">Відкрити курс →</a>
                 </article>
 
                 <article class="course-card">
                     <div class="course-icon">🎨</div>
-
                     <h3>CSS</h3>
-
                     <p>
                         Опануй дизайн сайтів, кольори, анімації
                         та сучасне оформлення.
                     </p>
-
-                    <a href="css.html" class="btn">
-                        Відкрити курс →
-                    </a>
+                    <a href="css.html" class="btn">Відкрити курс →</a>
                 </article>
 
                 <article class="course-card">
                     <div class="course-icon">⚡</div>
-
                     <h3>JavaScript</h3>
-
                     <p>
                         Додавай інтерактивність, створюй функції
                         та розробляй вебзастосунки.
                     </p>
-
-                    <a href="javascript.html" class="btn">
-                        Відкрити курс →
-                    </a>
+                    <a href="javascript.html" class="btn">Відкрити курс →</a>
                 </article>
 
             </div>
         </div>
     </section>
-
-    <!-- ЯК ПОЧАТИ -->
 
     <section class="section how-section">
         <div class="container">
@@ -180,32 +300,24 @@
                 <article class="step-card">
                     <span class="step-number">01</span>
                     <h3>Обери курс</h3>
-                    <p>
-                        Визнач напрямок, який хочеш вивчати.
-                    </p>
+                    <p>Визнач напрямок, який хочеш вивчати.</p>
                 </article>
 
                 <article class="step-card">
                     <span class="step-number">02</span>
                     <h3>Вивчай матеріали</h3>
-                    <p>
-                        Читай пояснення та розбирай приклади коду.
-                    </p>
+                    <p>Читай пояснення та розбирай приклади коду.</p>
                 </article>
 
                 <article class="step-card">
                     <span class="step-number">03</span>
                     <h3>Створюй проєкти</h3>
-                    <p>
-                        Виконуй завдання та застосовуй знання.
-                    </p>
+                    <p>Виконуй завдання та застосовуй знання.</p>
                 </article>
 
             </div>
         </div>
     </section>
-
-    <!-- ПРАКТИКА -->
 
     <section class="section practice-section">
         <div class="container">
@@ -215,9 +327,7 @@
                 <div>
                     <span class="section-tag">БІЛЬШЕ ПРАКТИКИ</span>
 
-                    <h2>
-                        Теорія — це лише початок.
-                    </h2>
+                    <h2>Теорія — це лише початок.</h2>
 
                     <p>
                         Справжні навички з'являються під час практики.
@@ -236,14 +346,10 @@
         </div>
     </section>
 
-    <!-- LESSONS PLUS -->
-
     <section class="plus-section">
         <div class="plus-content">
 
-            <span class="section-tag">
-                ДОДАТКОВІ МОЖЛИВОСТІ
-            </span>
+            <span class="section-tag">ДОДАТКОВІ МОЖЛИВОСТІ</span>
 
             <h2>⭐ Lessons+</h2>
 
@@ -259,16 +365,12 @@
         </div>
     </section>
 
-    <!-- ПРО НАС -->
-
     <section class="section about-section" id="about">
         <div class="container">
 
             <div class="about-header">
 
-                <span class="section-tag">
-                    ПРО НАШУ ПЛАТФОРМУ
-                </span>
+                <span class="section-tag">ПРО НАШУ ПЛАТФОРМУ</span>
 
                 <h2 class="section-heading">
                     Більше, ніж просто уроки програмування
@@ -296,9 +398,7 @@
                 та поступово переходити від теорії до практики.
             </div>
 
-            <h2 class="section-heading">
-                Що пропонує LessonsCode?
-            </h2>
+            <h2 class="section-heading">Що пропонує LessonsCode?</h2>
 
             <div class="about-grid">
 
@@ -364,9 +464,7 @@
 
             </div>
 
-            <h2 class="section-heading about-heading">
-                Наша місія
-            </h2>
+            <h2 class="section-heading about-heading">Наша місія</h2>
 
             <div class="about-mission">
 
@@ -394,9 +492,7 @@
 
             </div>
 
-            <h2 class="section-heading about-heading">
-                Наші цінності
-            </h2>
+            <h2 class="section-heading about-heading">Наші цінності</h2>
 
             <div class="about-grid">
 
@@ -444,9 +540,7 @@
                     разом із LessonsCode!
                 </p>
 
-                <a href="#courses" class="btn">
-                    Переглянути курси →
-                </a>
+                <a href="#courses" class="btn">Переглянути курси →</a>
 
             </div>
 
@@ -454,8 +548,6 @@
     </section>
 
 </main>
-
-<!-- FOOTER -->
 
 <footer class="footer">
     <div class="container">
@@ -498,8 +590,6 @@
         menuToggle.textContent = isOpen ? "✕" : "☰";
     });
 
-    // ЗАКРИТТЯ МЕНЮ ПІСЛЯ ПЕРЕХОДУ
-
     mainNav.querySelectorAll("a").forEach(function (link) {
         link.addEventListener("click", function () {
             mainNav.classList.remove("open");
@@ -507,6 +597,204 @@
             menuToggle.textContent = "☰";
         });
     });
+
+    // СПИСОК МОВ
+
+    const languages = [
+        ["af", "Afrikaans"],
+        ["sq", "Shqip"],
+        ["am", "አማርኛ"],
+        ["ar", "العربية"],
+        ["hy", "Հայերեն"],
+        ["az", "Azərbaycan"],
+        ["eu", "Euskara"],
+        ["be", "Беларуская"],
+        ["bn", "বাংলা"],
+        ["bs", "Bosanski"],
+        ["bg", "Български"],
+        ["my", "မြန်မာ"],
+        ["ca", "Català"],
+        ["zh", "中文"],
+        ["hr", "Hrvatski"],
+        ["cs", "Čeština"],
+        ["da", "Dansk"],
+        ["nl", "Nederlands"],
+        ["en", "English"],
+        ["et", "Eesti"],
+        ["tl", "Filipino"],
+        ["fi", "Suomi"],
+        ["fr", "Français"],
+        ["gl", "Galego"],
+        ["ka", "ქართული"],
+        ["de", "Deutsch"],
+        ["el", "Ελληνικά"],
+        ["gu", "ગુજરાતી"],
+        ["ht", "Kreyòl ayisyen"],
+        ["ha", "Hausa"],
+        ["he", "עברית"],
+        ["hi", "हिन्दी"],
+        ["hu", "Magyar"],
+        ["is", "Íslenska"],
+        ["ig", "Igbo"],
+        ["id", "Bahasa Indonesia"],
+        ["ga", "Gaeilge"],
+        ["it", "Italiano"],
+        ["ja", "日本語"],
+        ["jv", "Basa Jawa"],
+        ["kn", "ಕನ್ನಡ"],
+        ["kk", "Қазақша"],
+        ["km", "ខ្មែរ"],
+        ["ko", "한국어"],
+        ["ku", "Kurdî"],
+        ["ky", "Кыргызча"],
+        ["lo", "ລາວ"],
+        ["la", "Latina"],
+        ["lv", "Latviešu"],
+        ["lt", "Lietuvių"],
+        ["lb", "Lëtzebuergesch"],
+        ["mk", "Македонски"],
+        ["mg", "Malagasy"],
+        ["ms", "Bahasa Melayu"],
+        ["ml", "മലയാളം"],
+        ["mt", "Malti"],
+        ["mi", "Māori"],
+        ["mr", "मराठी"],
+        ["mn", "Монгол"],
+        ["ne", "नेपाली"],
+        ["no", "Norsk"],
+        ["ny", "Chichewa"],
+        ["or", "ଓଡ଼ିଆ"],
+        ["ps", "پښتو"],
+        ["fa", "فارسی"],
+        ["pl", "Polski"],
+        ["pt", "Português"],
+        ["pa", "ਪੰਜਾਬੀ"],
+        ["ro", "Română"],
+        ["ru", "Русский"],
+        ["sm", "Gagana Samoa"],
+        ["gd", "Gàidhlig"],
+        ["sr", "Српски"],
+        ["st", "Sesotho"],
+        ["sn", "Shona"],
+        ["sd", "سنڌي"],
+        ["si", "සිංහල"],
+        ["sk", "Slovenčina"],
+        ["sl", "Slovenščina"],
+        ["so", "Soomaali"],
+        ["es", "Español"],
+        ["su", "Basa Sunda"],
+        ["sw", "Kiswahili"],
+        ["sv", "Svenska"],
+        ["tg", "Тоҷикӣ"],
+        ["ta", "தமிழ்"],
+        ["tt", "Татарча"],
+        ["te", "తెలుగు"],
+        ["th", "ไทย"],
+        ["tr", "Türkçe"],
+        ["tk", "Türkmençe"],
+        ["uk", "Українська"],
+        ["ur", "اردو"],
+        ["uz", "O‘zbekcha"],
+        ["vi", "Tiếng Việt"],
+        ["cy", "Cymraeg"],
+        ["xh", "isiXhosa"],
+        ["yi", "ייִדיש"],
+        ["yo", "Yorùbá"],
+        ["zu", "isiZulu"]
+    ];
+
+    const languageButton = document.getElementById("language-button");
+    const languageDropdown = document.getElementById("language-dropdown");
+    const languageSearch = document.getElementById("language-search");
+    const languageList = document.getElementById("language-list");
+    const currentLanguage = document.getElementById("current-language");
+
+    let selectedLanguage = localStorage.getItem("lessonsCodeLanguage") || "uk";
+
+    const sortedLanguages = [...languages].sort((a, b) =>
+        a[1].localeCompare(b[1], "uk")
+    );
+
+    function renderLanguages(searchText = "") {
+        languageList.innerHTML = "";
+
+        const filteredLanguages = sortedLanguages.filter(language =>
+            language[1].toLowerCase().includes(searchText.toLowerCase())
+        );
+
+        if (filteredLanguages.length === 0) {
+            languageList.innerHTML =
+                '<div class="language-empty">Мову не знайдено</div>';
+            return;
+        }
+
+        filteredLanguages.forEach(language => {
+            const option = document.createElement("button");
+
+            option.type = "button";
+            option.className = "language-option";
+            option.textContent = language[1];
+
+            if (language[0] === selectedLanguage) {
+                option.classList.add("selected");
+            }
+
+            option.addEventListener("click", function () {
+                selectedLanguage = language[0];
+
+                localStorage.setItem(
+                    "lessonsCodeLanguage",
+                    selectedLanguage
+                );
+
+                currentLanguage.textContent = language[1];
+
+                languageDropdown.classList.remove("open");
+                languageButton.setAttribute("aria-expanded", "false");
+                languageSearch.value = "";
+
+                renderLanguages();
+            });
+
+            languageList.appendChild(option);
+        });
+    }
+
+    const initialLanguage = languages.find(
+        language => language[0] === selectedLanguage
+    );
+
+    if (initialLanguage) {
+        currentLanguage.textContent = initialLanguage[1];
+    } else {
+        selectedLanguage = "uk";
+        localStorage.setItem("lessonsCodeLanguage", "uk");
+        currentLanguage.textContent = "Українська";
+    }
+
+    languageButton.addEventListener("click", function () {
+        const isOpen = languageDropdown.classList.toggle("open");
+
+        languageButton.setAttribute("aria-expanded", isOpen);
+
+        if (isOpen) {
+            languageSearch.focus();
+            renderLanguages(languageSearch.value);
+        }
+    });
+
+    languageSearch.addEventListener("input", function () {
+        renderLanguages(languageSearch.value);
+    });
+
+    document.addEventListener("click", function (event) {
+        if (!event.target.closest(".language-picker")) {
+            languageDropdown.classList.remove("open");
+            languageButton.setAttribute("aria-expanded", "false");
+        }
+    });
+
+    renderLanguages();
 </script>
 
 </body>
