@@ -83,18 +83,20 @@
         }
 
         .lesson-menu {
-            display: flex;
+            display: grid;
+            grid-template-columns: repeat(10, minmax(0, 1fr));
             gap: 9px;
-            overflow-x: auto;
             max-width: 1100px;
             margin: auto;
-            padding: 4px 2px 10px;
-            scrollbar-width: thin;
+            padding: 4px 2px;
         }
 
         .lesson-menu a {
-            flex: 0 0 auto;
-            padding: 9px 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-width: 0;
+            padding: 9px 5px;
             border-radius: 10px;
             background: #eef0fa;
             color: #46516b;
@@ -172,6 +174,10 @@
             .hero h1 { font-size: 30px; }
             .lesson { padding: 20px; }
             .lesson h2 { font-size: 21px; }
+
+            .lesson-menu {
+                grid-template-columns: repeat(5, minmax(0, 1fr));
+            }
         }
     </style>
 </head>
