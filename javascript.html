@@ -1,452 +1,819 @@
-```html
+
 <!DOCTYPE html>
 <html lang="uk">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="20 уроків JavaScript для початківців на LessonsCode.">
-    <meta name="theme-color" content="#10152b">
-    <title>Уроки JavaScript — LessonsCode</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="20 уроків JavaScript для початківців на LessonsCode.">
+<meta name="theme-color" content="#10152b">
+<title>Уроки JavaScript — LessonsCode</title>
+<link rel="stylesheet" href="style.css">
 
-    <style>
-        * { box-sizing: border-box; }
+<style>
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
 
-        html { scroll-behavior: smooth; }
+body {
+    margin: 0;
+    background: #f4f6fc;
+    color: #202944;
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+}
 
-        body {
-            margin: 0;
-            background: #f4f6fc;
-            color: #202944;
-            font-family: Arial, sans-serif;
-            line-height: 1.6;
-        }
+header {
+    background: #10152b;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
 
-        header {
-            background: #10152b;
-            padding: 18px 7%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 15px;
-        }
+.logo {
+    color: white;
+    font-size: 25px;
+    font-weight: bold;
+    text-decoration: none;
+}
 
-        .logo {
-            color: white;
-            font-size: 25px;
-            font-weight: bold;
-            text-decoration: none;
-        }
+.header-right {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 15px;
+    flex-wrap: wrap;
+}
 
-        header nav {
-            display: flex;
-            gap: 18px;
-            flex-wrap: wrap;
-        }
+header nav {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+    align-items: center;
+}
 
-        header nav a {
-            color: #dce2ff;
-            text-decoration: none;
-            font-weight: bold;
-        }
+header nav a {
+    color: #dce2ff;
+    text-decoration: none;
+    font-weight: bold;
+}
 
-        header nav a:hover { color: #a99aff; }
+header nav a:hover { color: #a99aff; }
 
-        .hero {
-            padding: 45px 20px;
-            text-align: center;
-            color: white;
-            background: linear-gradient(120deg, #18264d, #5742a8);
-        }
+.language-picker {
+    position: relative;
+    margin-left: 15px;
+    flex-shrink: 0;
+    z-index: 1000;
+}
 
-        .hero h1 {
-            margin: 0 0 10px;
-            font-size: 38px;
-        }
+.language-button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 12px;
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 10px;
+    background: rgba(255,255,255,0.13);
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+}
 
-        .hero p { color: #e1e5ff; }
+.language-button:hover {
+    background: rgba(255,255,255,0.22);
+}
 
-        .lesson-navigation {
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            background: rgba(255,255,255,0.97);
-            padding: 15px 20px;
-            box-shadow: 0 5px 18px rgba(30,40,80,0.09);
-            border-bottom: 1px solid #e5e9f3;
-        }
+.language-arrow {
+    font-size: 11px;
+    transition: transform 0.2s;
+}
 
-        .navigation-title {
-            text-align: center;
-            font-weight: bold;
-            margin-bottom: 12px;
-            color: #303b5c;
-        }
+.language-picker.open .language-arrow {
+    transform: rotate(180deg);
+}
 
-        /* 10 кнопок у кожному ряду */
-        .lesson-menu {
-            display: grid;
-            grid-template-columns: repeat(10, minmax(0, 1fr));
-            gap: 9px;
-            max-width: 1100px;
-            margin: auto;
-            padding: 4px 2px;
-        }
+.language-dropdown {
+    display: none;
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    width: 260px;
+    max-height: 360px;
+    padding: 12px;
+    border: 1px solid #e5eaff;
+    border-radius: 14px;
+    background: #f8faff;
+    box-shadow: 0 12px 35px rgba(30,50,100,0.14);
+}
 
-        .lesson-menu a {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-width: 0;
-            padding: 9px 5px;
-            border-radius: 10px;
-            background: #eef0fa;
-            color: #46516b;
-            text-decoration: none;
-            font-size: 14px;
-            font-weight: bold;
-            transition: 0.2s;
-        }
+.language-picker.open .language-dropdown {
+    display: block;
+}
 
-        .lesson-menu a:hover {
-            background: #dedaff;
-            color: #5543b5;
-        }
+.language-search {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #dce2f0;
+    border-radius: 9px;
+    outline: none;
+    background: white;
+    color: #202944;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
 
-        .lesson-menu a.active {
-            background: linear-gradient(120deg, #5267e8, #8254d6);
-            color: white;
-        }
+.language-search:focus {
+    border-color: #6474e8;
+}
 
-        .lessons-container {
-            width: min(900px, 90%);
-            margin: 40px auto;
-        }
+.language-list {
+    max-height: 270px;
+    overflow-y: auto;
+}
 
-        .lesson {
-            scroll-margin-top: 150px;
-            background: white;
-            padding: 28px;
-            margin-bottom: 25px;
-            border-radius: 17px;
-            border: 1px solid #e7eaf3;
-            box-shadow: 0 7px 25px rgba(30,40,80,0.06);
-        }
+.language-option {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 9px 10px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: #303b5c;
+    text-align: left;
+    font-size: 14px;
+    cursor: pointer;
+}
 
-        .lesson h2 {
-            color: #5145b5;
-            margin-top: 0;
-            font-size: 24px;
-        }
+.language-option:hover:not(:disabled) {
+    background: #e9ecff;
+}
 
-        .lesson p { color: #65708a; }
+.language-option.selected {
+    background: #e3e7ff;
+    color: #5145b5;
+    font-weight: bold;
+}
 
-        pre {
-            background: #151b31;
-            color: #dce5ff;
-            padding: 20px;
-            border-radius: 12px;
-            overflow-x: auto;
-            text-align: left;
-            font-size: 15px;
-        }
+.language-option:disabled {
+    color: #a0a7b8;
+    cursor: not-allowed;
+}
 
-        .back-link {
-            display: block;
-            width: fit-content;
-            margin: 35px auto 50px;
-            padding: 12px 22px;
-            background: linear-gradient(120deg, #5267e8, #8254d6);
-            color: white;
-            text-decoration: none;
-            border-radius: 10px;
-            font-weight: bold;
-        }
+.language-status {
+    font-size: 11px;
+    color: #929bb0;
+    margin-left: 8px;
+    white-space: nowrap;
+}
 
-        footer {
-            background: #10152b;
-            color: #bfc7e8;
-            text-align: center;
-            padding: 22px;
-        }
+.language-empty {
+    padding: 12px;
+    text-align: center;
+    color: #8992a8;
+    font-size: 13px;
+}
 
-        @media (max-width: 600px) {
-            header { justify-content: center; }
-            header nav { justify-content: center; gap: 12px; }
-            .hero h1 { font-size: 30px; }
-            .lesson { padding: 20px; }
-            .lesson h2 { font-size: 21px; }
+.hero {
+    padding: 45px 20px;
+    text-align: center;
+    color: white;
+    background: linear-gradient(120deg, #18264d, #5742a8);
+}
 
-            .lesson-menu {
-                grid-template-columns: repeat(5, minmax(0, 1fr));
-            }
-        }
-    </style>
+.hero h1 {
+    margin: 0 0 10px;
+    font-size: 38px;
+}
+
+.hero p { color: #e1e5ff; }
+
+.lesson-navigation {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255,255,255,0.97);
+    padding: 15px 20px;
+    box-shadow: 0 5px 18px rgba(30,40,80,0.09);
+    border-bottom: 1px solid #e5e9f3;
+}
+
+.navigation-title {
+    text-align: center;
+    font-weight: bold;
+    margin-bottom: 12px;
+    color: #303b5c;
+}
+
+.lesson-menu {
+    display: grid;
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+    gap: 9px;
+    max-width: 1100px;
+    margin: auto;
+    padding: 4px 2px;
+}
+
+.lesson-menu a {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 0;
+    padding: 9px 5px;
+    border-radius: 10px;
+    background: #eef0fa;
+    color: #46516b;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.lesson-menu a:hover {
+    background: #dedaff;
+    color: #5543b5;
+}
+
+.lesson-menu a.active {
+    background: linear-gradient(120deg, #5267e8, #8254d6);
+    color: white;
+}
+
+.lessons-container {
+    width: min(900px, 90%);
+    margin: 40px auto;
+}
+
+.lesson {
+    scroll-margin-top: 150px;
+    background: white;
+    padding: 28px;
+    margin-bottom: 25px;
+    border-radius: 17px;
+    border: 1px solid #e7eaf3;
+    box-shadow: 0 7px 25px rgba(30,40,80,0.06);
+}
+
+.lesson h2 {
+    color: #5145b5;
+    margin-top: 0;
+    font-size: 24px;
+}
+
+.lesson p { color: #65708a; }
+
+pre {
+    background: #151b31;
+    color: #dce5ff;
+    padding: 20px;
+    border-radius: 12px;
+    overflow-x: auto;
+    text-align: left;
+    font-size: 15px;
+}
+
+.back-link {
+    display: block;
+    width: fit-content;
+    margin: 35px auto 50px;
+    padding: 12px 22px;
+    background: linear-gradient(120deg, #5267e8, #8254d6);
+    color: white;
+    text-decoration: none;
+    border-radius: 10px;
+    font-weight: bold;
+}
+
+footer {
+    background: #10152b;
+    color: #bfc7e8;
+    text-align: center;
+    padding: 22px;
+}
+
+@media (max-width: 850px) {
+    header { justify-content: center; }
+    .header-right { justify-content: center; }
+    header nav { justify-content: center; }
+}
+
+@media (max-width: 600px) {
+    header nav { gap: 12px; }
+    .hero h1 { font-size: 30px; }
+    .lesson { padding: 20px; }
+    .lesson h2 { font-size: 21px; }
+    .lesson-menu {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+    .language-picker { margin-left: 0; }
+}
+</style>
 </head>
 
 <body>
 
 <header>
     <a href="index.html" class="logo">LessonsCode</a>
-    <nav>
-        <a href="index.html">Головна</a>
-        <a href="index.html#courses">Курси</a>
-        <a href="tasks.html">Завдання</a>
-        <a href="login.html">Акаунт</a>
-        <a href="lessons-plus.html">Lessons+</a>
-    </nav>
+
+    <div class="header-right">
+        <nav>
+            <a href="index.html" data-i18n="home">Головна</a>
+            <a href="index.html#courses" data-i18n="courses">Курси</a>
+            <a href="tasks.html" data-i18n="tasks">Завдання</a>
+            <a href="login.html" data-i18n="account">Акаунт</a>
+            <a href="lessons-plus.html">Lessons+</a>
+        </nav>
+
+        <div class="language-picker" id="language-picker">
+            <button class="language-button" id="language-button"
+                    type="button" aria-expanded="false">
+                <span id="current-language">Українська</span>
+                <span class="language-arrow">▼</span>
+            </button>
+
+            <div class="language-dropdown" id="language-dropdown">
+                <input type="search"
+                       class="language-search"
+                       id="language-search"
+                       placeholder="Пошук мови..."
+                       autocomplete="off">
+                <div class="language-list" id="language-list"></div>
+            </div>
+        </div>
+    </div>
 </header>
 
 <section class="hero">
-    <h1>Курс JavaScript</h1>
-    <p>20 уроків для вивчення JavaScript з нуля.</p>
+    <h1 id="course-title">Курс JavaScript</h1>
+    <p id="course-description">20 уроків для вивчення JavaScript з нуля.</p>
 </section>
 
 <div class="lesson-navigation">
-    <div class="navigation-title">Обери потрібний урок</div>
-    <nav class="lesson-menu" id="lesson-menu">
-        <a href="#lesson1">Урок 1</a>
-        <a href="#lesson2">Урок 2</a>
-        <a href="#lesson3">Урок 3</a>
-        <a href="#lesson4">Урок 4</a>
-        <a href="#lesson5">Урок 5</a>
-        <a href="#lesson6">Урок 6</a>
-        <a href="#lesson7">Урок 7</a>
-        <a href="#lesson8">Урок 8</a>
-        <a href="#lesson9">Урок 9</a>
-        <a href="#lesson10">Урок 10</a>
-        <a href="#lesson11">Урок 11</a>
-        <a href="#lesson12">Урок 12</a>
-        <a href="#lesson13">Урок 13</a>
-        <a href="#lesson14">Урок 14</a>
-        <a href="#lesson15">Урок 15</a>
-        <a href="#lesson16">Урок 16</a>
-        <a href="#lesson17">Урок 17</a>
-        <a href="#lesson18">Урок 18</a>
-        <a href="#lesson19">Урок 19</a>
-        <a href="#lesson20">Урок 20</a>
-    </nav>
+    <div class="navigation-title" id="navigation-title">
+        Обери потрібний урок
+    </div>
+    <nav class="lesson-menu" id="lesson-menu"></nav>
 </div>
 
-<main class="lessons-container">
+<main class="lessons-container" id="lessons-container"></main>
 
-    <section class="lesson" id="lesson1">
-        <h2>Урок 1. Що таке JavaScript?</h2>
-        <p>JavaScript — це мова програмування, яка додає інтерактивність вебсайтам.</p>
-        <pre>console.log("Привіт, JavaScript!");</pre>
-    </section>
+<a href="index.html" class="back-link" id="back-link">
+    ← Повернутися на головну
+</a>
 
-    <section class="lesson" id="lesson2">
-        <h2>Урок 2. Перше повідомлення</h2>
-        <p>Команда alert() показує повідомлення на екрані.</p>
-        <pre>alert("Привіт!");</pre>
-    </section>
+<footer>
+    <p id="footer-text">© 2026 LessonsCode. Навчайся програмувати!</p>
+</footer>
 
-    <section class="lesson" id="lesson3">
-        <h2>Урок 3. Змінні</h2>
-        <p>Змінні зберігають інформацію. Для створення змінних використовують let та const.</p>
-        <pre>let name = "Іван";
+<script>
+const translations = {
+    uk: {
+        home: "Головна",
+        courses: "Курси",
+        tasks: "Завдання",
+        account: "Акаунт",
+        course: "Курс JavaScript",
+        description: "20 уроків для вивчення JavaScript з нуля.",
+        navigation: "Обери потрібний урок",
+        lesson: "Урок",
+        back: "← Повернутися на головну",
+        footer: "© 2026 LessonsCode. Навчайся програмувати!",
+        search: "Пошук мови...",
+        soon: "Скоро",
+        empty: "Мову не знайдено",
+        lessons: [
+            ["Що таке JavaScript?", "JavaScript — це мова програмування, яка додає інтерактивність вебсайтам."],
+            ["Перше повідомлення", "Команда alert() показує повідомлення на екрані."],
+            ["Змінні", "Змінні зберігають інформацію. Для створення змінних використовують let та const."],
+            ["Типи даних", "Основні типи даних: рядки, числа та логічні значення."],
+            ["Математичні операції", "JavaScript підтримує додавання, віднімання, множення та ділення."],
+            ["Умови if та else", "Умови дозволяють виконувати різний код залежно від ситуації."],
+            ["Оператори порівняння", "Оператори порівняння перевіряють відношення між значеннями."],
+            ["Логічні оператори", "Оператори &&, || та ! використовуються для роботи з логічними умовами."],
+            ["Цикл for", "Цикл for повторює блок коду задану кількість разів."],
+            ["Цикл while", "Цикл while працює, поки умова залишається істинною."],
+            ["Функції", "Функції дозволяють об'єднувати команди та використовувати їх повторно."],
+            ["Параметри функцій", "Параметри дозволяють передавати функціям різні значення."],
+            ["Масиви", "Масиви зберігають декілька значень в одній змінній."],
+            ["Об'єкти", "Об'єкти зберігають дані у вигляді пар ключ-значення."],
+            ["Події", "Події дозволяють реагувати на дії користувача, наприклад натискання кнопки."],
+            ["Робота з HTML", "JavaScript може знаходити HTML-елементи та змінювати їхній вміст."],
+            ["Зміна стилів", "За допомогою JavaScript можна змінювати CSS-властивості елементів."],
+            ["Стрілкові функції", "Стрілкові функції — коротший спосіб запису функцій."],
+            ["Таймери", "setTimeout() виконує код із затримкою, а setInterval() повторює його через інтервали."],
+            ["Підсумковий проєкт", "Створи просту кнопку, яка змінює текст на сторінці після натискання."]
+        ]
+    },
+
+    ru: {
+        home: "Главная",
+        courses: "Курсы",
+        tasks: "Задания",
+        account: "Аккаунт",
+        course: "Курс JavaScript",
+        description: "20 уроков для изучения JavaScript с нуля.",
+        navigation: "Выбери нужный урок",
+        lesson: "Урок",
+        back: "← Вернуться на главную",
+        footer: "© 2026 LessonsCode. Учись программировать!",
+        search: "Поиск языка...",
+        soon: "Скоро",
+        empty: "Язык не найден",
+        lessons: [
+            ["Что такое JavaScript?", "JavaScript — это язык программирования, который добавляет интерактивность сайтам."],
+            ["Первое сообщение", "Команда alert() показывает сообщение на экране."],
+            ["Переменные", "Переменные хранят информацию. Для создания переменных используют let и const."],
+            ["Типы данных", "Основные типы данных: строки, числа и логические значения."],
+            ["Математические операции", "JavaScript поддерживает сложение, вычитание, умножение и деление."],
+            ["Условия if и else", "Условия позволяют выполнять разный код в зависимости от ситуации."],
+            ["Операторы сравнения", "Операторы сравнения проверяют отношения между значениями."],
+            ["Логические операторы", "Операторы &&, || и ! используются для работы с логическими условиями."],
+            ["Цикл for", "Цикл for повторяет блок кода заданное количество раз."],
+            ["Цикл while", "Цикл while работает, пока условие остаётся истинным."],
+            ["Функции", "Функции позволяют объединять команды и использовать их повторно."],
+            ["Параметры функций", "Параметры позволяют передавать функциям разные значения."],
+            ["Массивы", "Массивы хранят несколько значений в одной переменной."],
+            ["Объекты", "Объекты хранят данные в виде пар ключ-значение."],
+            ["События", "События позволяют реагировать на действия пользователя, например нажатие кнопки."],
+            ["Работа с HTML", "JavaScript может находить HTML-элементы и изменять их содержимое."],
+            ["Изменение стилей", "С помощью JavaScript можно изменять CSS-свойства элементов."],
+            ["Стрелочные функции", "Стрелочные функции — более короткий способ записи функций."],
+            ["Таймеры", "setTimeout() выполняет код с задержкой, а setInterval() повторяет его через интервалы."],
+            ["Итоговый проект", "Создай простую кнопку, которая меняет текст на странице после нажатия."]
+        ]
+    },
+
+    en: {
+        home: "Home",
+        courses: "Courses",
+        tasks: "Tasks",
+        account: "Account",
+        course: "JavaScript Course",
+        description: "20 lessons to learn JavaScript from scratch.",
+        navigation: "Choose a lesson",
+        lesson: "Lesson",
+        back: "← Back to home",
+        footer: "© 2026 LessonsCode. Learn to code!",
+        search: "Search language...",
+        soon: "Coming soon",
+        empty: "Language not found",
+        lessons: [
+            ["What is JavaScript?", "JavaScript is a programming language that adds interactivity to websites."],
+            ["First message", "The alert() command displays a message on the screen."],
+            ["Variables", "Variables store information. Use let and const to create variables."],
+            ["Data types", "The main data types are strings, numbers, and boolean values."],
+            ["Math operations", "JavaScript supports addition, subtraction, multiplication, and division."],
+            ["If and else conditions", "Conditions let you run different code depending on the situation."],
+            ["Comparison operators", "Comparison operators check relationships between values."],
+            ["Logical operators", "The &&, ||, and ! operators are used with logical conditions."],
+            ["For loop", "A for loop repeats a block of code a specified number of times."],
+            ["While loop", "A while loop runs as long as its condition remains true."],
+            ["Functions", "Functions let you group commands and reuse them."],
+            ["Function parameters", "Parameters let you pass different values to functions."],
+            ["Arrays", "Arrays store multiple values in a single variable."],
+            ["Objects", "Objects store data as key-value pairs."],
+            ["Events", "Events let you respond to user actions, such as clicking a button."],
+            ["Working with HTML", "JavaScript can find HTML elements and change their content."],
+            ["Changing styles", "JavaScript can change CSS properties of elements."],
+            ["Arrow functions", "Arrow functions provide a shorter way to write functions."],
+            ["Timers", "setTimeout() runs code after a delay, while setInterval() repeats it at intervals."],
+            ["Final project", "Create a simple button that changes text on the page when clicked."]
+        ]
+    }
+};
+
+const examples = [
+`console.log("Привіт, JavaScript!");`,
+`alert("Привіт!");`,
+`let name = "Іван";
 const age = 13;
 
 console.log(name);
-console.log(age);</pre>
-    </section>
-
-    <section class="lesson" id="lesson4">
-        <h2>Урок 4. Типи даних</h2>
-        <p>Основні типи даних: рядки, числа та логічні значення.</p>
-        <pre>let name = "Оля";
+console.log(age);`,
+`let name = "Оля";
 let age = 15;
-let isStudent = true;</pre>
-    </section>
-
-    <section class="lesson" id="lesson5">
-        <h2>Урок 5. Математичні операції</h2>
-        <p>JavaScript підтримує додавання, віднімання, множення та ділення.</p>
-        <pre>let a = 10;
+let isStudent = true;`,
+`let a = 10;
 let b = 5;
 
 console.log(a + b);
 console.log(a - b);
 console.log(a * b);
-console.log(a / b);</pre>
-    </section>
-
-    <section class="lesson" id="lesson6">
-        <h2>Урок 6. Умови if та else</h2>
-        <p>Умови дозволяють виконувати різний код залежно від ситуації.</p>
-        <pre>let age = 18;
+console.log(a / b);`,
+`let age = 18;
 
 if (age >= 18) {
     console.log("Повнолітній");
 } else {
     console.log("Неповнолітній");
-}</pre>
-    </section>
-
-    <section class="lesson" id="lesson7">
-        <h2>Урок 7. Оператори порівняння</h2>
-        <p>Оператори порівняння перевіряють відношення між значеннями.</p>
-        <pre>console.log(5 > 3);
+}`,
+`console.log(5 > 3);
 console.log(5 < 3);
 console.log(5 === 5);
-console.log(5 !== 3);</pre>
-    </section>
-
-    <section class="lesson" id="lesson8">
-        <h2>Урок 8. Логічні оператори</h2>
-        <p>Оператори &&, || та ! використовуються для роботи з логічними умовами.</p>
-        <pre>let age = 16;
+console.log(5 !== 3);`,
+`let age = 16;
 let hasTicket = true;
 
 if (age >= 16 && hasTicket) {
     console.log("Умови виконані");
-}</pre>
-    </section>
-
-    <section class="lesson" id="lesson9">
-        <h2>Урок 9. Цикл for</h2>
-        <p>Цикл for повторює блок коду задану кількість разів.</p>
-        <pre>for (let i = 1; i <= 5; i++) {
+}`,
+`for (let i = 1; i <= 5; i++) {
     console.log(i);
-}</pre>
-    </section>
-
-    <section class="lesson" id="lesson10">
-        <h2>Урок 10. Цикл while</h2>
-        <p>Цикл while працює, поки умова залишається істинною.</p>
-        <pre>let i = 1;
+}`,
+`let i = 1;
 
 while (i <= 5) {
     console.log(i);
     i++;
-}</pre>
-    </section>
-
-    <section class="lesson" id="lesson11">
-        <h2>Урок 11. Функції</h2>
-        <p>Функції дозволяють об'єднувати команди та використовувати їх повторно.</p>
-        <pre>function sayHello() {
+}`,
+`function sayHello() {
     console.log("Привіт!");
 }
 
-sayHello();</pre>
-    </section>
-
-    <section class="lesson" id="lesson12">
-        <h2>Урок 12. Параметри функцій</h2>
-        <p>Параметри дозволяють передавати функціям різні значення.</p>
-        <pre>function greet(name) {
+sayHello();`,
+`function greet(name) {
     console.log("Привіт, " + name);
 }
 
-greet("Іван");</pre>
-    </section>
-
-    <section class="lesson" id="lesson13">
-        <h2>Урок 13. Масиви</h2>
-        <p>Масиви зберігають декілька значень в одній змінній.</p>
-        <pre>let fruits = ["Яблуко", "Банан", "Груша"];
+greet("Іван");`,
+`let fruits = ["Яблуко", "Банан", "Груша"];
 
 console.log(fruits[0]);
-console.log(fruits[1]);</pre>
-    </section>
-
-    <section class="lesson" id="lesson14">
-        <h2>Урок 14. Об'єкти</h2>
-        <p>Об'єкти зберігають дані у вигляді пар ключ-значення.</p>
-        <pre>let user = {
+console.log(fruits[1]);`,
+`let user = {
     name: "Іван",
     age: 13
 };
 
-console.log(user.name);</pre>
-    </section>
-
-    <section class="lesson" id="lesson15">
-        <h2>Урок 15. Події</h2>
-        <p>Події дозволяють реагувати на дії користувача, наприклад натискання кнопки.</p>
-        <pre>button.addEventListener("click", function() {
+console.log(user.name);`,
+`button.addEventListener("click", function() {
     alert("Кнопку натиснуто!");
-});</pre>
-    </section>
-
-    <section class="lesson" id="lesson16">
-        <h2>Урок 16. Робота з HTML</h2>
-        <p>JavaScript може знаходити HTML-елементи та змінювати їхній вміст.</p>
-        <pre>document.getElementById("title").textContent =
-    "Новий заголовок";</pre>
-    </section>
-
-    <section class="lesson" id="lesson17">
-        <h2>Урок 17. Зміна стилів</h2>
-        <p>За допомогою JavaScript можна змінювати CSS-властивості елементів.</p>
-        <pre>const title = document.getElementById("title");
+});`,
+`document.getElementById("title").textContent =
+    "Новий заголовок";`,
+`const title = document.getElementById("title");
 
 title.style.color = "blue";
-title.style.fontSize = "30px";</pre>
-    </section>
-
-    <section class="lesson" id="lesson18">
-        <h2>Урок 18. Стрілкові функції</h2>
-        <p>Стрілкові функції — коротший спосіб запису функцій.</p>
-        <pre>const greet = () => {
+title.style.fontSize = "30px";`,
+`const greet = () => {
     console.log("Привіт!");
 };
 
-greet();</pre>
-    </section>
-
-    <section class="lesson" id="lesson19">
-        <h2>Урок 19. Таймери</h2>
-        <p>setTimeout() виконує код із затримкою, а setInterval() повторює його через інтервали.</p>
-        <pre>setTimeout(() => {
+greet();`,
+`setTimeout(() => {
     console.log("Минуло 2 секунди");
-}, 2000);</pre>
-    </section>
+}, 2000);`,
+`<h1 id="title">Привіт!</h1>
+<button id="button">Натисни мене</button>
 
-    <section class="lesson" id="lesson20">
-        <h2>Урок 20. Підсумковий проєкт</h2>
-        <p>Створи просту кнопку, яка змінює текст на сторінці після натискання.</p>
-        <pre>&lt;h1 id="title"&gt;Привіт!&lt;/h1&gt;
-&lt;button id="button"&gt;Натисни мене&lt;/button&gt;
-
-&lt;script&gt;
+<script>
 document.getElementById("button").addEventListener("click", function() {
     document.getElementById("title").textContent = "Вітаю!";
 });
-&lt;/script&gt;</pre>
-    </section>
+<\/script>`
+];
 
-</main>
+const languages = [
+    ["Англійська", "English", "Английский", "en"],
+    ["Арабська", "Arabic", "Арабский", "ar"],
+    ["Бенгальська", "Bengali", "Бенгальский", "bn"],
+    ["Болгарська", "Bulgarian", "Болгарский", "bg"],
+    ["Боснійська", "Bosnian", "Боснийский", "bs"],
+    ["В'єтнамська", "Vietnamese", "Вьетнамский", "vi"],
+    ["Вірменська", "Armenian", "Армянский", "hy"],
+    ["Грецька", "Greek", "Греческий", "el"],
+    ["Грузинська", "Georgian", "Грузинский", "ka"],
+    ["Данська", "Danish", "Датский", "da"],
+    ["Естонська", "Estonian", "Эстонский", "et"],
+    ["Іврит", "Hebrew", "Иврит", "he"],
+    ["Індонезійська", "Indonesian", "Индонезийский", "id"],
+    ["Ісландська", "Icelandic", "Исландский", "is"],
+    ["Іспанська", "Spanish", "Испанский", "es"],
+    ["Італійська", "Italian", "Итальянский", "it"],
+    ["Казахська", "Kazakh", "Казахский", "kk"],
+    ["Каталанська", "Catalan", "Каталанский", "ca"],
+    ["Китайська", "Chinese", "Китайский", "zh"],
+    ["Корейська", "Korean", "Корейский", "ko"],
+    ["Латвійська", "Latvian", "Латышский", "lv"],
+    ["Литовська", "Lithuanian", "Литовский", "lt"],
+    ["Македонська", "Macedonian", "Македонский", "mk"],
+    ["Малайська", "Malay", "Малайский", "ms"],
+    ["Мальтійська", "Maltese", "Мальтийский", "mt"],
+    ["Нідерландська", "Dutch", "Нидерландский", "nl"],
+    ["Німецька", "German", "Немецкий", "de"],
+    ["Норвезька", "Norwegian", "Норвежский", "no"],
+    ["Перська", "Persian", "Персидский", "fa"],
+    ["Польська", "Polish", "Польский", "pl"],
+    ["Португальська", "Portuguese", "Португальский", "pt"],
+    ["Румунська", "Romanian", "Румынский", "ro"],
+    ["Російська", "Russian", "Русский", "ru"],
+    ["Сербська", "Serbian", "Сербский", "sr"],
+    ["Словацька", "Slovak", "Словацкий", "sk"],
+    ["Словенська", "Slovenian", "Словенский", "sl"],
+    ["Тайська", "Thai", "Тайский", "th"],
+    ["Турецька", "Turkish", "Турецкий", "tr"],
+    ["Угорська", "Hungarian", "Венгерский", "hu"],
+    ["Українська", "Ukrainian", "Украинский", "uk"],
+    ["Фінська", "Finnish", "Финский", "fi"],
+    ["Французька", "French", "Французский", "fr"],
+    ["Хінді", "Hindi", "Хинди", "hi"],
+    ["Хорватська", "Croatian", "Хорватский", "hr"],
+    ["Чеська", "Czech", "Чешский", "cs"],
+    ["Шведська", "Swedish", "Шведский", "sv"],
+    ["Японська", "Japanese", "Японский", "ja"],
+    ["Африкаанс", "Afrikaans", "Африкаанс", "af"],
+    ["Албанська", "Albanian", "Албанский", "sq"],
+    ["Амхарська", "Amharic", "Амхарский", "am"],
+    ["Азербайджанська", "Azerbaijani", "Азербайджанский", "az"],
+    ["Баскська", "Basque", "Баскский", "eu"],
+    ["Білоруська", "Belarusian", "Белорусский", "be"],
+    ["Бірманська", "Burmese", "Бирманский", "my"],
+    ["Валлійська", "Welsh", "Валлийский", "cy"],
+    ["Галісійська", "Galician", "Галисийский", "gl"],
+    ["Гаїтянська креольська", "Haitian Creole", "Гаитянский креольский", "ht"],
+    ["Гавайська", "Hawaiian", "Гавайский", "haw"],
+    ["Гуджараті", "Gujarati", "Гуджарати", "gu"],
+    ["Зулу", "Zulu", "Зулусский", "zu"],
+    ["Ігбо", "Igbo", "Игбо", "ig"],
+    ["Йоруба", "Yoruba", "Йоруба", "yo"],
+    ["Каннада", "Kannada", "Каннада", "kn"],
+    ["Киргизька", "Kyrgyz", "Киргизский", "ky"],
+    ["Кхмерська", "Khmer", "Кхмерский", "km"],
+    ["Курдська", "Kurdish", "Курдский", "ku"],
+    ["Лаоська", "Lao", "Лаосский", "lo"],
+    ["Люксембурзька", "Luxembourgish", "Люксембургский", "lb"],
+    ["Малаялам", "Malayalam", "Малаялам", "ml"],
+    ["Маорі", "Maori", "Маори", "mi"],
+    ["Маратхі", "Marathi", "Маратхи", "mr"],
+    ["Монгольська", "Mongolian", "Монгольский", "mn"],
+    ["Одія", "Odia", "Одия", "or"],
+    ["Панджабі", "Punjabi", "Панджаби", "pa"],
+    ["Пушту", "Pashto", "Пушту", "ps"],
+    ["Самоанська", "Samoan", "Самоанский", "sm"],
+    ["Санскрит", "Sanskrit", "Санскрит", "sa"],
+    ["Сингальська", "Sinhala", "Сингальский", "si"],
+    ["Сомалійська", "Somali", "Сомалийский", "so"],
+    ["Сунданська", "Sundanese", "Сунданский", "su"],
+    ["Таджицька", "Tajik", "Таджикский", "tg"],
+    ["Тамільська", "Tamil", "Тамильский", "ta"],
+    ["Телугу", "Telugu", "Телугу", "te"],
+    ["Тибетська", "Tibetan", "Тибетский", "bo"],
+    ["Тигринья", "Tigrinya", "Тигринья", "ti"],
+    ["Узбецька", "Uzbek", "Узбекский", "uz"],
+    ["Урду", "Urdu", "Урду", "ur"],
+    ["Фарерська", "Faroese", "Фарерский", "fo"],
+    ["Фіджійська", "Fijian", "Фиджийский", "fj"],
+    ["Філіппінська", "Filipino", "Филиппинский", "fil"],
+    ["Хауса", "Hausa", "Хауса", "ha"],
+    ["Черокі", "Cherokee", "Чероки", "chr"],
+    ["Шона", "Shona", "Шона", "sn"],
+    ["Есперанто", "Esperanto", "Эсперанто", "eo"],
+    ["Яванська", "Javanese", "Яванский", "jv"],
+    ["Кечуа", "Quechua", "Кечуа", "qu"],
+    ["Латинська", "Latin", "Латинский", "la"],
+    ["Малагасійська", "Malagasy", "Малагасийский", "mg"],
+    ["Північна саамська", "Northern Sami", "Северносаамский", "se"],
+    ["Татарська", "Tatar", "Татарский", "tt"],
+    ["Уйгурська", "Uyghur", "Уйгурский", "ug"],
+    ["Фризька", "Frisian", "Фризский", "fy"],
+    ["Чеченська", "Chechen", "Чеченский", "ce"],
+    ["Шотландська гельська", "Scottish Gaelic", "Шотландский гэльский", "gd"]
+];
 
-<a href="index.html" class="back-link">← Повернутися на головну</a>
+const supportedLanguages = ["uk", "ru", "en"];
 
-<footer>
-    <p>© 2026 LessonsCode. Навчайся програмувати!</p>
-</footer>
+const languagePicker = document.getElementById("language-picker");
+const languageButton = document.getElementById("language-button");
+const currentLanguage = document.getElementById("current-language");
+const languageSearch = document.getElementById("language-search");
+const languageList = document.getElementById("language-list");
 
-<script>
-    const lessonLinks = document.querySelectorAll(".lesson-menu a");
-    const lessons = document.querySelectorAll(".lesson");
+const lessonMenu = document.getElementById("lesson-menu");
+const lessonsContainer = document.getElementById("lessons-container");
 
-    function setActiveLesson(id) {
-        lessonLinks.forEach(link => {
-            link.classList.toggle(
-                "active",
-                link.getAttribute("href") === "#" + id
-            );
-        });
+let observer = null;
+
+function getSavedLanguage() {
+    const saved = localStorage.getItem("lessonsCodeLanguage");
+    return supportedLanguages.includes(saved) ? saved : "uk";
+}
+
+function getLanguageName(code) {
+    const names = {
+        uk: "Українська",
+        ru: "Русский",
+        en: "English"
+    };
+    return names[code] || "Українська";
+}
+
+function renderLanguages(filter = "") {
+    languageList.innerHTML = "";
+
+    const query = filter.trim().toLowerCase();
+
+    const sortedLanguages = [...languages].sort((a, b) =>
+        a[0].localeCompare(b[0], "uk")
+    );
+
+    const filtered = sortedLanguages.filter(language =>
+        language.join(" ").toLowerCase().includes(query)
+    );
+
+    if (filtered.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "language-empty";
+        empty.textContent = translations[getSavedLanguage()].empty;
+        languageList.appendChild(empty);
+        return;
     }
 
-    lessonLinks.forEach(link => {
-        link.addEventListener("click", function() {
-            setActiveLesson(this.getAttribute("href").substring(1));
-        });
-    });
+    filtered.forEach(language => {
+        const [ukName, enName, ruName, code] = language;
+        const supported = supportedLanguages.includes(code);
 
-    const observer = new IntersectionObserver(entries => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "language-option";
+
+        if (code === getSavedLanguage()) {
+            button.classList.add("selected");
+        }
+
+        button.disabled = !supported;
+
+        const label = document.createElement("span");
+        label.textContent = code === "uk" ? ukName :
+                            code === "ru" ? ruName :
+                            code === "en" ? enName : ukName;
+
+        button.appendChild(label);
+
+        if (!supported) {
+            const status = document.createElement("span");
+            status.className = "language-status";
+            status.textContent = translations[getSavedLanguage()].soon;
+            button.appendChild(status);
+        }
+
+        if (supported) {
+            button.addEventListener("click", () => {
+                changeLanguage(code);
+                closeLanguagePicker();
+            });
+        }
+
+        languageList.appendChild(button);
+    });
+}
+
+function openLanguagePicker() {
+    languagePicker.classList.add("open");
+    languageButton.setAttribute("aria-expanded", "true");
+    languageSearch.focus();
+}
+
+function closeLanguagePicker() {
+    languagePicker.classList.remove("open");
+    languageButton.setAttribute("aria-expanded", "false");
+}
+
+languageButton.addEventListener("click", () => {
+    if (languagePicker.classList.contains("open")) {
+        closeLanguagePicker();
+    } else {
+        openLanguagePicker();
+    }
+});
+
+languageSearch.addEventListener("input", () => {
+    renderLanguages(languageSearch.value);
+});
+
+document.addEventListener("click", event => {
+    if (!languagePicker.contains(event.target)) {
+        closeLanguagePicker();
+    }
+});
+
+function setActiveLesson(id) {
+    document.querySelectorAll(".lesson-menu a").forEach(link => {
+        link.classList.toggle(
+            "active",
+            link.getAttribute("href") === "#" + id
+        );
+    });
+}
+
+function setupLessonNavigation() {
+    if (observer) observer.disconnect();
+
+    const lessons = document.querySelectorAll(".lesson");
+
+    observer = new IntersectionObserver(entries => {
         const visibleLessons = entries
             .filter(entry => entry.isIntersecting)
             .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
@@ -460,14 +827,89 @@ document.getElementById("button").addEventListener("click", function() {
     });
 
     lessons.forEach(lesson => observer.observe(lesson));
+}
 
-    if (window.location.hash) {
+function translatePage(language) {
+    const t = translations[language];
+
+    document.documentElement.lang = language;
+    document.title = language === "en"
+        ? "JavaScript Lessons — LessonsCode"
+        : "Уроки JavaScript — LessonsCode";
+
+    document.querySelectorAll("[data-i18n]").forEach(element => {
+        element.textContent = t[element.dataset.i18n];
+    });
+
+    document.getElementById("course-title").textContent = t.course;
+    document.getElementById("course-description").textContent = t.description;
+    document.getElementById("navigation-title").textContent = t.navigation;
+    document.getElementById("back-link").textContent = t.back;
+    document.getElementById("footer-text").textContent = t.footer;
+
+    languageSearch.placeholder = t.search;
+    currentLanguage.textContent = getLanguageName(language);
+
+    lessonMenu.innerHTML = "";
+    lessonsContainer.innerHTML = "";
+
+    t.lessons.forEach((lesson, index) => {
+        const number = index + 1;
+        const id = "lesson" + number;
+
+        const link = document.createElement("a");
+        link.href = "#" + id;
+        link.textContent = t.lesson + " " + number;
+
+        link.addEventListener("click", () => {
+            setActiveLesson(id);
+        });
+
+        lessonMenu.appendChild(link);
+
+        const section = document.createElement("section");
+        section.className = "lesson";
+        section.id = id;
+
+        const heading = document.createElement("h2");
+        heading.textContent = t.lesson + " " + number + ". " + lesson[0];
+
+        const description = document.createElement("p");
+        description.textContent = lesson[1];
+
+        const code = document.createElement("pre");
+        code.textContent = examples[index];
+
+        section.appendChild(heading);
+        section.appendChild(description);
+        section.appendChild(code);
+
+        lessonsContainer.appendChild(section);
+    });
+
+    setupLessonNavigation();
+
+    if (window.location.hash &&
+        document.querySelector(window.location.hash)) {
         setActiveLesson(window.location.hash.substring(1));
     } else {
         setActiveLesson("lesson1");
     }
+
+    renderLanguages(languageSearch.value);
+}
+
+function changeLanguage(language) {
+    if (!supportedLanguages.includes(language)) return;
+
+    localStorage.setItem("lessonsCodeLanguage", language);
+    languageSearch.value = "";
+    translatePage(language);
+}
+
+const selectedLanguage = getSavedLanguage();
+translatePage(selectedLanguage);
 </script>
 
 </body>
 </html>
-```
