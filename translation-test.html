@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LessonsCode — Тест перекладу</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:30px;font-family:Arial,sans-serif;background:#10172b;color:white}
+.container{max-width:850px;margin:auto}
+h1{color:#70a5ff}
+.card{background:#1b2944;padding:22px;border-radius:16px;margin:18px 0}
+button,input{padding:12px;border-radius:9px;border:1px solid #52688d}
+button{cursor:pointer;background:#3978ed;color:white}
+input{width:100%;margin:10px 0}
+#language-dropdown{display:none;background:#263451;padding:12px;border-radius:12px;margin-top:10px}
+#language-dropdown.active{display:block}
+#language-list{max-height:260px;overflow:auto}
+.language-option{display:block;width:100%;margin:3px 0;text-align:left}
+.language-option:disabled{opacity:.4;cursor:not-allowed}
+#status{color:#a9c5ff}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>LessonsCode</h1>
+<div class="card">
+<h2>Автоматичний переклад</h2>
+<p>Навчайся програмувати разом з LessonsCode!</p>
+<p>Вивчай Python, HTML, CSS та JavaScript з нуля.</p>
+<p>Практичні завдання допоможуть закріпити знання.</p>
+<p>Почни навчання програмуванню вже сьогодні!</p>
+</div>
+<button id="language-button">Мова: <span id="current-language">Українська</span></button>
+<div id="language-dropdown">
+<input id="language-search" placeholder="Знайти мову...">
+<div id="language-list"></div>
+</div>
+<div class="card">
+<h3>Стан перекладача</h3>
+<p id="status">Завантаження...</p>
+</div>
+</div>
+
+<script>
+(() => {
+"use strict";
+
+const API="https://api.mymemory.translated.net/get";
+const STORAGE="lessonsCodeLanguage";
+const languages=[
+["uk","Українська"],["en","English"],["ru","Русский"],
+["pl","Polski"],["de","Deutsch"],["fr","Français"],
+["es","Español"],["it","Italiano"],["pt","Português"],
+["nl","Nederlands"],["sv","Svenska"],["no","Norsk"],
+["da","Dansk"],["fi","Suomi"],["cs","Čeština"],
+["sk","Slovenčina"],["sl","Slovenščina"],["hr","Hrvatski"],
+["sr","Српски"],["bg","Български"],["ro","Română"],
+["hu","Magyar"],["el","Ελληνικά"],["tr","Türkçe"],
+["ar","العربية"],["he","עברית"],["fa","فارسی"],
+["hi","हिन्दी"],["bn","বাংলা"],["zh","中文"],
+["ja","日本語"],["ko","한국어"],["th","ไทย"],
+["vi","Tiếng Việt"],["id","Bahasa Indonesia"],
+["ms","Bahasa Melayu"],["tl","Filipino"],
+["sw","Kiswahili"],["af","Afrikaans"],["sq","Shqip"],
+["hy","Հայերեն"],["ka","ქართული"],["az","Azərbaycan"],
+["kk","Қазақша"],["uz","Oʻzbek"],["et","Eesti"],
+["lv","Latviešu"],["lt","Lietuvių"],["ga","Gaeilge"],
+["cy","Cymraeg"],["ca","Català"],["eu","Euskara"],
+["mk","Македонски"],["be","Беларуская"],["bs","Bosanski"],
+["mt","Malti"],["ur","اردو"],["ne","नेपाली"],
+["ta","தமிழ்"],["te","తెలుగు"],["ml","മലയാളം"],
+["kn","ಕನ್ನಡ"],["gu","ગુજરાતી"],["pa","ਪੰਜਾਬੀ"],
+["mr","मराठी"],["si","සිංහල"],["km","ខ្មែរ"],
+["my","မြန်မာ"],["lo","ລາວ"],["mn","Монгол"],
+["ps","پښتو"],["ku","Kurdî"],["ha","Hausa"],
+["yo","Yorùbá"],["ig","Igbo"],["am","አማርኛ"],
+["so","Soomaali"],["zu","isiZulu"],["xh","isiXhosa"],
+["mi","Māori"],["sm","Gagana Sāmoa"],["la","Latina"],
+["eo","Esperanto"],["fy","Frysk"],["br","Brezhoneg"],
+["oc","Occitan"],["co","Corsu"],["fo","Føroyskt"],
+["or","ଓଡ଼ିଆ"],["as","অসমীয়া"],["rw","Kinyarwanda"],
+["mg","Malagasy"],["st","Sesotho"],["yi","ייִדיש"],
+["se","Davvisámegiella"],["haw","ʻŌlelo Hawaiʻi"]
+];
+
+const button=document.getElementById("language-button");
+const dropdown=document.getElementById("language-dropdown");
+const current=document.getElementById("current-language");
+const search=document.getElementById("language-search");
+const list=document.getElementById("language-list");
+const status=document.getElementById("status");
+
+const originals=new Map();
+const cache=new Map();
+let activeLanguage="uk";
+let operation=0;
+
+function collectText(){
+ const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+ const nodes=[];
+ while(walker.nextNode()){
+  const node=walker.currentNode;
+  const parent=node.parentElement;
+  if(!parent||!node.nodeValue.trim())continue;
+  if(parent.closest("script,style,noscript,textarea,input,select,option,button,code,pre"))continue;
+  if(!originals.has(node))originals.set(node,node.nodeValue);
+  nodes.push(node);
+ }
+ return nodes;
+}
+
+function restore(){
+ for(const [node,text] of originals){
+  if(node.isConnected)node.nodeValue=text;
+ }
+ document.documentElement.lang="uk";
+ document.documentElement.dir="ltr";
+}
+
+async function translate(text,target){
+ const key=target+"|"+text;
+ if(cache.has(key))return cache.get(key);
+
+ const params=new URLSearchParams({
+  q:text,
+  langpair:"uk|"+target
+ });
+
+ const response=await fetch(API+"?"+params.toString());
+ if(!response.ok)throw new Error("HTTP "+response.status);
+
+ const data=await response.json();
+ if(Number(data.responseStatus)!==200)throw new Error(data.responseDetails||"Переклад недоступний");
+
+ const result=data.responseData.translatedText;
+ if(!result)throw new Error("Порожній переклад");
+
+ cache.set(key,result);
+ return result;
+}
+
+async function translatePage(target,id){
+ const nodes=collectText();
+ let completed=0;
+ let failed=0;
+
+ for(const node of nodes){
+  if(id!==operation)return;
+
+  const original=originals.get(node);
+  if(!original||!original.trim())continue;
+
+  try{
+   const chunks=original.match(/.{1,350}(?:\s|$)|.{1,350}/gs)||[original];
+   let result="";
+
+   for(const chunk of chunks){
+    if(id!==operation)return;
+    result+=await translate(chunk,target);
+   }
+
+   node.nodeValue=result;
+   completed++;
+  }catch(error){
+   node.nodeValue=original;
+   failed++;
+   console.warn("Ошибка перевода:",error);
+  }
+
+  status.textContent="Переведено: "+completed+" · Ошибок: "+failed;
+  await new Promise(resolve=>setTimeout(resolve,300));
+ }
+
+ if(id===operation){
+  status.textContent="Готово. Переведено: "+completed+" · Ошибок: "+failed;
+ }
+}
+
+async function applyLanguage(code){
+ const language=languages.find(item=>item[0]===code);
+ if(!language)return;
+
+ operation++;
+ const id=operation;
+ activeLanguage=code;
+ current.textContent=language[1];
+ dropdown.classList.remove("active");
+
+ try{localStorage.setItem(STORAGE,code)}catch(e){}
+
+ if(code==="uk"){
+  restore();
+  status.textContent="Исходный украинский язык.";
+  return;
+ }
+
+ document.documentElement.lang=code;
+ document.documentElement.dir=["ar","he","fa","ur"].includes(code)?"rtl":"ltr";
+
+ status.textContent="Переводим страницу...";
+ await translatePage(code,id);
+}
+
+function renderLanguages(query=""){
+ list.innerHTML="";
+ const filtered=languages.filter(item=>
+  item[1].toLowerCase().includes(query.toLowerCase())||
+  item[0].toLowerCase().includes(query.toLowerCase())
+ );
+
+ for(const language of filtered){
+  const item=document.createElement("button");
+  item.className="language-option";
+  item.textContent=language[1];
+  item.type="button";
+  item.addEventListener("click",()=>applyLanguage(language[0]));
+  list.appendChild(item);
+ }
+}
+
+button.addEventListener("click",()=>{
+ dropdown.classList.toggle("active");
+});
+
+document.addEventListener("click",event=>{
+ if(!dropdown.contains(event.target)&&!button.contains(event.target)){
+  dropdown.classList.remove("active");
+ }
+});
+
+search.addEventListener("input",()=>{
+ renderLanguages(search.value);
+});
+
+renderLanguages();
+
+let saved="uk";
+try{saved=localStorage.getItem(STORAGE)||"uk"}catch(e){}
+
+if(!languages.some(item=>item[0]===saved))saved="uk";
+
+collectText();
+applyLanguage(saved);
+
+})();
+</script>
+</body>
+</html>
