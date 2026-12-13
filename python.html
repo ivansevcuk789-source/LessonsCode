@@ -45,7 +45,7 @@ header nav a:hover{color:#a99aff}
 .lesson{scroll-margin-top:150px;background:white;padding:28px;margin-bottom:25px;border-radius:17px;border:1px solid #e7eaf3;box-shadow:0 7px 25px rgba(30,40,80,.06)}
 .lesson h2{color:#5145b5;margin-top:0;font-size:24px}
 .lesson p{color:#65708a}
-pre{background:#151b31;color:#dce5ff;padding:20px;border-radius:12px;overflow-x:auto;text-align:left;font-size:15px}
+pre{background:#151b31;color:#dce5ff;padding:20px;border-radius:12px;overflow-x:auto;text-align:left;font-size:15px;white-space:pre}
 .back-link{display:block;width:fit-content;margin:35px auto 50px;padding:12px 22px;background:linear-gradient(120deg,#5267e8,#8254d6);color:white;text-decoration:none;border-radius:10px;font-weight:bold}
 footer{background:#10152b;color:#bfc7e8;text-align:center;padding:22px}
 @media(max-width:850px){.language-picker{margin-left:auto;margin-right:10px}}
@@ -91,218 +91,21 @@ header nav{justify-content:center;gap:12px}
 </header>
 
 <section class="hero">
-<h1 data-translate="courseTitle">Курс Python</h1>
-<p data-translate="courseDescription">20 уроків для вивчення програмування з нуля.</p>
+<h1 id="course-title">Курс Python</h1>
+<p id="course-description">20 уроків для вивчення програмування з нуля.</p>
 </section>
 
 <div class="lesson-navigation">
-<div class="navigation-title" id="navigation-title" data-translate="chooseLesson">Обери потрібний урок</div>
-<nav class="lesson-menu" id="lesson-menu">
-<a href="#lesson1">Урок 1</a><a href="#lesson2">Урок 2</a>
-<a href="#lesson3">Урок 3</a><a href="#lesson4">Урок 4</a>
-<a href="#lesson5">Урок 5</a><a href="#lesson6">Урок 6</a>
-<a href="#lesson7">Урок 7</a><a href="#lesson8">Урок 8</a>
-<a href="#lesson9">Урок 9</a><a href="#lesson10">Урок 10</a>
-<a href="#lesson11">Урок 11</a><a href="#lesson12">Урок 12</a>
-<a href="#lesson13">Урок 13</a><a href="#lesson14">Урок 14</a>
-<a href="#lesson15">Урок 15</a><a href="#lesson16">Урок 16</a>
-<a href="#lesson17">Урок 17</a><a href="#lesson18">Урок 18</a>
-<a href="#lesson19">Урок 19</a><a href="#lesson20">Урок 20</a>
-</nav>
+<div class="navigation-title" id="navigation-title">Обери потрібний урок</div>
+<nav class="lesson-menu" id="lesson-menu"></nav>
 </div>
 
-<main class="lessons-container">
+<main class="lessons-container" id="lessons-container"></main>
 
-<section class="lesson" id="lesson1">
-<h2>Урок 1. Що таке Python?</h2>
-<p>Python — це мова програмування, за допомогою якої можна створювати програми, сайти та ігри.</p>
-<pre>print("Привіт, світе!")</pre>
-</section>
-
-<section class="lesson" id="lesson2">
-<h2>Урок 2. Змінні</h2>
-<p>Змінні зберігають інформацію.</p>
-<pre>name = "Іван"
-age = 13
-
-print(name)
-print(age)</pre>
-</section>
-
-<section class="lesson" id="lesson3">
-<h2>Урок 3. Типи даних</h2>
-<p>Python має різні типи даних: рядки, числа та логічні значення.</p>
-<pre>name = "Іван"
-age = 13
-height = 158.5
-is_student = True</pre>
-</section>
-
-<section class="lesson" id="lesson4">
-<h2>Урок 4. Математичні операції</h2>
-<p>У Python можна виконувати математичні обчислення.</p>
-<pre>a = 10
-b = 5
-
-print(a + b)
-print(a - b)
-print(a * b)
-print(a / b)</pre>
-</section>
-
-<section class="lesson" id="lesson5">
-<h2>Урок 5. Введення даних</h2>
-<p>Команда input() дозволяє отримати інформацію від користувача.</p>
-<pre>name = input("Як тебе звати?")
-
-print("Привіт,", name)</pre>
-</section>
-
-<section class="lesson" id="lesson6">
-<h2>Урок 6. Умови if</h2>
-<p>Умови дозволяють програмі приймати рішення.</p>
-<pre>age = 18
-
-if age >= 18:
-    print("Дорослий")
-else:
-    print("Неповнолітній")</pre>
-</section>
-
-<section class="lesson" id="lesson7">
-<h2>Урок 7. Оператори порівняння</h2>
-<p>Оператори порівняння перевіряють, чи є одне значення більшим, меншим або рівним іншому.</p>
-<pre>a = 10
-b = 5
-
-print(a > b)
-print(a < b)
-print(a == b)
-print(a != b)</pre>
-</section>
-
-<section class="lesson" id="lesson8">
-<h2>Урок 8. Цикл while</h2>
-<p>Цикл while повторює код, поки умова залишається істинною.</p>
-<pre>number = 1
-
-while number <= 5:
-    print(number)
-    number += 1</pre>
-</section>
-
-<section class="lesson" id="lesson9">
-<h2>Урок 9. Цикл for</h2>
-<p>Цикл for використовується для повторення дій певну кількість разів.</p>
-<pre>for number in range(5):
-    print(number)</pre>
-</section>
-
-<section class="lesson" id="lesson10">
-<h2>Урок 10. Списки</h2>
-<p>Список дозволяє зберігати декілька значень в одній змінній.</p>
-<pre>fruits = ["яблуко", "банан", "апельсин"]
-
-print(fruits[0])</pre>
-</section>
-
-<section class="lesson" id="lesson11">
-<h2>Урок 11. Функції</h2>
-<p>Функції дозволяють створювати власні команди.</p>
-<pre>def greeting():
-    print("Привіт!")
-
-greeting()</pre>
-</section>
-
-<section class="lesson" id="lesson12">
-<h2>Урок 12. Параметри функцій</h2>
-<p>Параметри дозволяють передавати дані у функцію.</p>
-<pre>def greeting(name):
-    print("Привіт,", name)
-
-greeting("Іван")</pre>
-</section>
-
-<section class="lesson" id="lesson13">
-<h2>Урок 13. Рядки</h2>
-<p>Рядки використовуються для роботи з текстом.</p>
-<pre>text = "Python"
-
-print(text.upper())
-print(text.lower())
-print(len(text))</pre>
-</section>
-
-<section class="lesson" id="lesson14">
-<h2>Урок 14. Словники</h2>
-<p>Словники зберігають дані у вигляді пар ключ і значення.</p>
-<pre>person = {
-    "name": "Іван",
-    "age": 13
-}
-
-print(person["name"])</pre>
-</section>
-
-<section class="lesson" id="lesson15">
-<h2>Урок 15. Кортежі</h2>
-<p>Кортеж схожий на список, але його елементи не можна змінювати.</p>
-<pre>colors = ("червоний", "синій", "зелений")
-
-print(colors[0])</pre>
-</section>
-
-<section class="lesson" id="lesson16">
-<h2>Урок 16. Множини</h2>
-<p>Множини зберігають унікальні значення без повторень.</p>
-<pre>numbers = {1, 2, 3, 3, 4}
-
-print(numbers)</pre>
-</section>
-
-<section class="lesson" id="lesson17">
-<h2>Урок 17. Обробка помилок</h2>
-<p>Конструкція try-except дозволяє обробляти помилки.</p>
-<pre>try:
-    number = int(input("Введи число:"))
-    print(number)
-except ValueError:
-    print("Це не число!")</pre>
-</section>
-
-<section class="lesson" id="lesson18">
-<h2>Урок 18. Робота з файлами</h2>
-<p>Python дозволяє записувати інформацію у файли.</p>
-<pre>with open("text.txt", "w", encoding="utf-8") as file:
-    file.write("Привіт!")</pre>
-</section>
-
-<section class="lesson" id="lesson19">
-<h2>Урок 19. Імпорт модулів</h2>
-<p>Модулі додають програмам нові можливості.</p>
-<pre>import random
-
-number = random.randint(1, 10)
-
-print(number)</pre>
-</section>
-
-<section class="lesson" id="lesson20">
-<h2>Урок 20. Підсумок</h2>
-<p>Тепер ти знаєш основи Python: змінні, умови, цикли, списки та функції.</p>
-<pre>def hello(name):
-    print("Привіт,", name)
-
-hello("Іван")</pre>
-</section>
-
-</main>
-
-<a href="index.html" class="back-link" data-translate="backHome">← Повернутися на головну</a>
+<a href="index.html" class="back-link" id="back-home">← Повернутися на головну</a>
 
 <footer>
-<p data-translate="footer">© 2026 LessonsCode. Навчайся програмувати!</p>
+<p id="footer-text">© 2026 LessonsCode. Навчайся програмувати!</p>
 </footer>
 
 <script>
@@ -350,6 +153,92 @@ descriptions:[
 "Python дозволяє записувати інформацію у файли.",
 "Модулі додають програмам нові можливості.",
 "Тепер ти знаєш основи Python: змінні, умови, цикли, списки та функції."
+],
+examples:[
+`print("Привіт, світе!")`,
+`name = "Іван"
+age = 13
+
+print(name)
+print(age)`,
+`name = "Іван"
+age = 13
+height = 158.5
+is_student = True`,
+`a = 10
+b = 5
+
+print(a + b)
+print(a - b)
+print(a * b)
+print(a / b)`,
+`name = input("Як тебе звати?")
+
+print("Привіт,", name)`,
+`age = 18
+
+if age >= 18:
+    print("Дорослий")
+else:
+    print("Неповнолітній")`,
+`a = 10
+b = 5
+
+print(a > b)
+print(a < b)
+print(a == b)
+print(a != b)`,
+`number = 1
+
+while number <= 5:
+    print(number)
+    number += 1`,
+`for number in range(5):
+    print(number)`,
+`fruits = ["яблуко", "банан", "апельсин"]
+
+print(fruits[0])`,
+`def greeting():
+    print("Привіт!")
+
+greeting()`,
+`def greeting(name):
+    print("Привіт,", name)
+
+greeting("Іван")`,
+`text = "Python"
+
+print(text.upper())
+print(text.lower())
+print(len(text))`,
+`person = {
+    "name": "Іван",
+    "age": 13
+}
+
+print(person["name"])`,
+`colors = ("червоний", "синій", "зелений")
+
+print(colors[0])`,
+`numbers = {1, 2, 3, 3, 4}
+
+print(numbers)`,
+`try:
+    number = int(input("Введи число:"))
+    print(number)
+except ValueError:
+    print("Це не число!")`,
+`with open("text.txt", "w", encoding="utf-8") as file:
+    file.write("Привіт!")`,
+`import random
+
+number = random.randint(1, 10)
+
+print(number)`,
+`def hello(name):
+    print("Привіт,", name)
+
+hello("Іван")`
 ]
 },
 
@@ -396,6 +285,92 @@ descriptions:[
 "Python позволяет записывать информацию в файлы.",
 "Модули добавляют программам новые возможности.",
 "Теперь ты знаешь основы Python: переменные, условия, циклы, списки и функции."
+],
+examples:[
+`print("Привет, мир!")`,
+`name = "Иван"
+age = 13
+
+print(name)
+print(age)`,
+`name = "Иван"
+age = 13
+height = 158.5
+is_student = True`,
+`a = 10
+b = 5
+
+print(a + b)
+print(a - b)
+print(a * b)
+print(a / b)`,
+`name = input("Как тебя зовут?")
+
+print("Привет,", name)`,
+`age = 18
+
+if age >= 18:
+    print("Совершеннолетний")
+else:
+    print("Несовершеннолетний")`,
+`a = 10
+b = 5
+
+print(a > b)
+print(a < b)
+print(a == b)
+print(a != b)`,
+`number = 1
+
+while number <= 5:
+    print(number)
+    number += 1`,
+`for number in range(5):
+    print(number)`,
+`fruits = ["яблоко", "банан", "апельсин"]
+
+print(fruits[0])`,
+`def greeting():
+    print("Привет!")
+
+greeting()`,
+`def greeting(name):
+    print("Привет,", name)
+
+greeting("Иван")`,
+`text = "Python"
+
+print(text.upper())
+print(text.lower())
+print(len(text))`,
+`person = {
+    "name": "Иван",
+    "age": 13
+}
+
+print(person["name"])`,
+`colors = ("красный", "синий", "зелёный")
+
+print(colors[0])`,
+`numbers = {1, 2, 3, 3, 4}
+
+print(numbers)`,
+`try:
+    number = int(input("Введи число:"))
+    print(number)
+except ValueError:
+    print("Это не число!")`,
+`with open("text.txt", "w", encoding="utf-8") as file:
+    file.write("Привет!")`,
+`import random
+
+number = random.randint(1, 10)
+
+print(number)`,
+`def hello(name):
+    print("Привет,", name)
+
+hello("Иван")`
 ]
 },
 
@@ -442,6 +417,92 @@ descriptions:[
 "Python allows you to write information to files.",
 "Modules add new capabilities to programs.",
 "You now know the basics of Python: variables, conditions, loops, lists and functions."
+],
+examples:[
+`print("Hello, world!")`,
+`name = "John"
+age = 13
+
+print(name)
+print(age)`,
+`name = "John"
+age = 13
+height = 158.5
+is_student = True`,
+`a = 10
+b = 5
+
+print(a + b)
+print(a - b)
+print(a * b)
+print(a / b)`,
+`name = input("What is your name?")
+
+print("Hello,", name)`,
+`age = 18
+
+if age >= 18:
+    print("Adult")
+else:
+    print("Underage")`,
+`a = 10
+b = 5
+
+print(a > b)
+print(a < b)
+print(a == b)
+print(a != b)`,
+`number = 1
+
+while number <= 5:
+    print(number)
+    number += 1`,
+`for number in range(5):
+    print(number)`,
+`fruits = ["apple", "banana", "orange"]
+
+print(fruits[0])`,
+`def greeting():
+    print("Hello!")
+
+greeting()`,
+`def greeting(name):
+    print("Hello,", name)
+
+greeting("John")`,
+`text = "Python"
+
+print(text.upper())
+print(text.lower())
+print(len(text))`,
+`person = {
+    "name": "John",
+    "age": 13
+}
+
+print(person["name"])`,
+`colors = ("red", "blue", "green")
+
+print(colors[0])`,
+`numbers = {1, 2, 3, 3, 4}
+
+print(numbers)`,
+`try:
+    number = int(input("Enter a number:"))
+    print(number)
+except ValueError:
+    print("This is not a number!")`,
+`with open("text.txt", "w", encoding="utf-8") as file:
+    file.write("Hello!")`,
+`import random
+
+number = random.randint(1, 10)
+
+print(number)`,
+`def hello(name):
+    print("Hello,", name)
+
+hello("John")`
 ]
 }
 };
@@ -493,53 +554,73 @@ if (!supportedLanguages.includes(selectedLanguage)) {
 
 const sortedLanguages = [...languages].sort((a,b)=>a[1].localeCompare(b[1],"uk"));
 
-const originalTexts = [...document.querySelectorAll("[data-translate]")].map(element=>({
-    element,
-    key:element.dataset.translate
-}));
-
-const lessonHeadings = [...document.querySelectorAll(".lesson h2")];
-const lessonDescriptions = [...document.querySelectorAll(".lesson p")];
-const lessonLinks = [...document.querySelectorAll(".lesson-menu a")];
-
 function translatePage(language){
     const dictionary = translations[language] || translations.uk;
 
-    originalTexts.forEach(item=>{
-        item.element.textContent = dictionary[item.key];
-    });
+    document.querySelector('[data-translate="home"]').textContent = dictionary.home;
+    document.querySelector('[data-translate="courses"]').textContent = dictionary.courses;
+    document.querySelector('[data-translate="tasks"]').textContent = dictionary.tasks;
+    document.querySelector('[data-translate="account"]').textContent = dictionary.account;
+    document.querySelector('[data-translate="lessonsPlus"]').textContent = dictionary.lessonsPlus;
 
-    lessonHeadings.forEach((heading,index)=>{
-        heading.textContent =
-            `${dictionary.lessonLabel} ${index+1}. ${dictionary.lessons[index]}`;
-    });
+    document.getElementById("course-title").textContent = dictionary.courseTitle;
+    document.getElementById("course-description").textContent = dictionary.courseDescription;
+    document.getElementById("navigation-title").textContent = dictionary.chooseLesson;
+    document.getElementById("back-home").textContent = dictionary.backHome;
+    document.getElementById("footer-text").textContent = dictionary.footer;
 
-    lessonDescriptions.forEach((paragraph,index)=>{
-        paragraph.textContent = dictionary.descriptions[index];
-    });
+    const menu = document.getElementById("lesson-menu");
+    const container = document.getElementById("lessons-container");
 
-    lessonLinks.forEach((link,index)=>{
-        link.textContent = `${dictionary.lessonLabel} ${index+1}`;
-    });
+    menu.innerHTML = "";
+    container.innerHTML = "";
 
-    // ВАЖНО: Python-примеры не переводятся и всегда остаются неизменными.
+    dictionary.lessons.forEach((lesson,index)=>{
+        const number = index + 1;
+
+        const link = document.createElement("a");
+        link.href = "#lesson" + number;
+        link.textContent = dictionary.lessonLabel + " " + number;
+        menu.appendChild(link);
+
+        const section = document.createElement("section");
+        section.className = "lesson";
+        section.id = "lesson" + number;
+
+        const heading = document.createElement("h2");
+        heading.textContent = dictionary.lessonLabel + " " + number + ". " + lesson;
+
+        const description = document.createElement("p");
+        description.textContent = dictionary.descriptions[index];
+
+        const code = document.createElement("pre");
+        code.textContent = dictionary.examples[index];
+
+        section.appendChild(heading);
+        section.appendChild(description);
+        section.appendChild(code);
+
+        container.appendChild(section);
+    });
 
     document.documentElement.lang = language;
 
-    document.title = language==="en"
+    document.title = language === "en"
         ? "Python Lessons — LessonsCode"
-        : language==="ru"
+        : language === "ru"
         ? "Уроки Python — LessonsCode"
         : "Уроки Python — LessonsCode";
 
     document.querySelector('meta[name="description"]').content =
-        language==="en"
+        language === "en"
         ? "20 Python lessons for beginners on LessonsCode."
-        : language==="ru"
+        : language === "ru"
         ? "20 уроков Python для начинающих на LessonsCode."
         : "20 уроків Python для початківців на LessonsCode.";
 
     languageSearch.placeholder = dictionary.search;
+
+    setupLessonNavigation();
 }
 
 function updateCurrentLanguage(){
@@ -548,40 +629,40 @@ function updateCurrentLanguage(){
 }
 
 function renderLanguages(searchText=""){
-    languageList.innerHTML="";
+    languageList.innerHTML = "";
 
     const filtered = sortedLanguages.filter(item=>
         item[1].toLowerCase().includes(searchText.toLowerCase())
     );
 
     if(!filtered.length){
-        const empty=document.createElement("div");
-        empty.className="language-empty";
-        empty.textContent=translations[selectedLanguage].notFound;
+        const empty = document.createElement("div");
+        empty.className = "language-empty";
+        empty.textContent = translations[selectedLanguage].notFound;
         languageList.appendChild(empty);
         return;
     }
 
     filtered.forEach(item=>{
-        const option=document.createElement("button");
-        option.type="button";
-        option.className="language-option";
+        const option = document.createElement("button");
+        option.type = "button";
+        option.className = "language-option";
 
-        const supported=supportedLanguages.includes(item[0]);
+        const supported = supportedLanguages.includes(item[0]);
 
-        option.textContent=supported
+        option.textContent = supported
             ? item[1]
-            : item[1]+" "+translations[selectedLanguage].comingSoon;
+            : item[1] + " " + translations[selectedLanguage].comingSoon;
 
         if(item[0]===selectedLanguage){
             option.classList.add("selected");
         }
 
         if(!supported){
-            option.disabled=true;
+            option.disabled = true;
         }else{
             option.addEventListener("click",()=>{
-                selectedLanguage=item[0];
+                selectedLanguage = item[0];
 
                 localStorage.setItem(
                     LANGUAGE_STORAGE_KEY,
@@ -593,7 +674,7 @@ function renderLanguages(searchText=""){
 
                 languageDropdown.classList.remove("open");
                 languageButton.setAttribute("aria-expanded","false");
-                languageSearch.value="";
+                languageSearch.value = "";
 
                 renderLanguages();
             });
@@ -604,7 +685,7 @@ function renderLanguages(searchText=""){
 }
 
 languageButton.addEventListener("click",()=>{
-    const open=languageDropdown.classList.toggle("open");
+    const open = languageDropdown.classList.toggle("open");
 
     languageButton.setAttribute("aria-expanded",open);
 
@@ -625,50 +706,56 @@ document.addEventListener("click",event=>{
     }
 });
 
+let lessonObserver = null;
+
+function setupLessonNavigation(){
+    const links = document.querySelectorAll(".lesson-menu a");
+    const lessons = document.querySelectorAll(".lesson");
+
+    if(lessonObserver){
+        lessonObserver.disconnect();
+    }
+
+    function setActiveLesson(id){
+        links.forEach(link=>{
+            link.classList.toggle(
+                "active",
+                link.getAttribute("href")==="#" + id
+            );
+        });
+    }
+
+    links.forEach(link=>{
+        link.addEventListener("click",()=>{
+            setActiveLesson(link.getAttribute("href").substring(1));
+        });
+    });
+
+    lessonObserver = new IntersectionObserver(entries=>{
+        const visible = entries
+            .filter(entry=>entry.isIntersecting)
+            .sort((a,b)=>b.intersectionRatio-a.intersectionRatio);
+
+        if(visible.length){
+            setActiveLesson(visible[0].target.id);
+        }
+    },{
+        rootMargin:"-150px 0px -55% 0px",
+        threshold:[0,.2,.5,.8]
+    });
+
+    lessons.forEach(lesson=>lessonObserver.observe(lesson));
+
+    if(location.hash && document.querySelector(location.hash)){
+        setActiveLesson(location.hash.substring(1));
+    }else{
+        setActiveLesson("lesson1");
+    }
+}
+
 updateCurrentLanguage();
 translatePage(selectedLanguage);
 renderLanguages();
-
-// Навигация по урокам
-
-const lessonLinksForNavigation=document.querySelectorAll(".lesson-menu a");
-const lessons=document.querySelectorAll(".lesson");
-
-function setActiveLesson(id){
-    lessonLinksForNavigation.forEach(link=>{
-        link.classList.toggle(
-            "active",
-            link.getAttribute("href")==="#"+id
-        );
-    });
-}
-
-lessonLinksForNavigation.forEach(link=>{
-    link.addEventListener("click",()=>{
-        setActiveLesson(link.getAttribute("href").substring(1));
-    });
-});
-
-const observer=new IntersectionObserver(entries=>{
-    const visible=entries
-        .filter(entry=>entry.isIntersecting)
-        .sort((a,b)=>b.intersectionRatio-a.intersectionRatio);
-
-    if(visible.length){
-        setActiveLesson(visible[0].target.id);
-    }
-},{
-    rootMargin:"-150px 0px -55% 0px",
-    threshold:[0,.2,.5,.8]
-});
-
-lessons.forEach(lesson=>observer.observe(lesson));
-
-if(location.hash){
-    setActiveLesson(location.hash.substring(1));
-}else{
-    setActiveLesson("lesson1");
-}
 </script>
 
 </body>
