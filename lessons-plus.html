@@ -10,9 +10,7 @@
     <link rel="stylesheet" href="style.css">
 
     <style>
-        * {
-            box-sizing: border-box;
-        }
+        * { box-sizing: border-box; }
 
         .language-picker {
             position: relative;
@@ -296,13 +294,8 @@
         </div>
 
         <div class="plus-card">
-            <h3 id="card-title5">🌍 Нові мови</h3>
-            <p id="card-text5">Планується підтримка різних мов для учнів з інших країн.</p>
-        </div>
-
-        <div class="plus-card">
-            <h3 id="card-title6">⭐ Нові матеріали</h3>
-            <p id="card-text6">Поступове додавання нових уроків і корисних матеріалів.</p>
+            <h3 id="card-title5">⭐ Нові матеріали</h3>
+            <p id="card-text5">Поступове додавання нових уроків і корисних матеріалів.</p>
         </div>
 
     </div>
@@ -409,26 +402,18 @@ const languages = [
     ["中文", "zh"],
     ["中文（繁體）", "zh-TW"],
     ["ייִדיש", "yi"],
-    ["日本語（簡体字）", "zh-CN"],
     ["Esperanto", "eo"],
     ["Latin", "la"],
-    ["ქართული", "ka"],
+    ["ქართული ენა", "ka-GE"],
     ["অসমীয়া", "as"],
-    ["ಕನ್ನಡ", "kn-IN"],
     ["ລາວ", "lo"],
     ["සිංහල", "si"],
     ["Kinyarwanda", "rw"],
-    ["Հայերեն", "hy-AM"],
-    ["Oromoo", "om"],
-    ["မြန်မာဘာသာ", "my-MM"],
-    ["ኦሮምኛ", "om-ET"],
-    ["ગુજરાતી", "gu-IN"],
-    ["پنجابی", "pa"],
+    ["ਪੰਜਾਬੀ", "pa"],
     ["سنڌي", "sd"],
     ["བོད་སྐད", "bo"],
     ["Føroyskt", "fo"],
     ["Galego", "gl"],
-    ["ქართული ენა", "ka-GE"],
     ["Kurdî", "ku"],
     ["Lëtzebuergesch", "lb"],
     ["Māori", "mi"],
@@ -439,7 +424,13 @@ const languages = [
     ["Yorùbá", "yo"],
     ["Igbo", "ig"],
     ["አፋር", "aa"],
-    ["Беларуская (тарашкевіца)", "be-tarask"]
+    ["Беларуская (тарашкевіца)", "be-tarask"],
+    ["Frysk", "fy"],
+    ["Corsu", "co"],
+    ["Occitan", "oc"],
+    ["Brezhoneg", "br"],
+    ["Interlingua", "ia"],
+    ["Kreyòl ayisyen", "ht"]
 ];
 
 const translations = {
@@ -455,13 +446,18 @@ const translations = {
         introText2: "Поглиблені уроки, додаткові завдання та нові навчальні проєкти.",
         featuresTitle: "Що планується у Lessons+?",
         featuresDescription: "Розширюй свої знання та створюй власні проєкти.",
-        cardTitles: ["📚 100 уроків", "💻 Більше практики", "🚀 Проєкти", "🏆 Перевірка знань", "🌍 Нові мови", "⭐ Нові матеріали"],
+        cardTitles: [
+            "📚 100 уроків",
+            "💻 Більше практики",
+            "🚀 Проєкти",
+            "🏆 Перевірка знань",
+            "⭐ Нові матеріали"
+        ],
         cardTexts: [
             "Розширені навчальні матеріали з Python, HTML, CSS та JavaScript.",
             "Додаткові завдання для закріплення знань і розвитку навичок.",
             "Створюй власні сайти, програми та невеликі ігри.",
             "Додаткові тести та навчальні випробування.",
-            "Планується підтримка різних мов для учнів з інших країн.",
             "Поступове додавання нових уроків і корисних матеріалів."
         ],
         subscriptionTitle: "Підписка Lessons+",
@@ -491,13 +487,18 @@ const translations = {
         introText2: "Углублённые уроки, дополнительные задания и новые учебные проекты.",
         featuresTitle: "Что планируется в Lessons+?",
         featuresDescription: "Расширяй свои знания и создавай собственные проекты.",
-        cardTitles: ["📚 100 уроков", "💻 Больше практики", "🚀 Проекты", "🏆 Проверка знаний", "🌍 Новые языки", "⭐ Новые материалы"],
+        cardTitles: [
+            "📚 100 уроков",
+            "💻 Больше практики",
+            "🚀 Проекты",
+            "🏆 Проверка знаний",
+            "⭐ Новые материалы"
+        ],
         cardTexts: [
             "Расширенные учебные материалы по Python, HTML, CSS и JavaScript.",
             "Дополнительные задания для закрепления знаний и развития навыков.",
             "Создавай собственные сайты, программы и небольшие игры.",
             "Дополнительные тесты и учебные испытания.",
-            "Планируется поддержка разных языков для учеников из других стран.",
             "Постепенное добавление новых уроков и полезных материалов."
         ],
         subscriptionTitle: "Подписка Lessons+",
@@ -527,13 +528,18 @@ const translations = {
         introText2: "Advanced lessons, extra tasks, and new learning projects.",
         featuresTitle: "What's planned for Lessons+?",
         featuresDescription: "Expand your knowledge and create your own projects.",
-        cardTitles: ["📚 100 lessons", "💻 More practice", "🚀 Projects", "🏆 Knowledge checks", "🌍 New languages", "⭐ New materials"],
+        cardTitles: [
+            "📚 100 lessons",
+            "💻 More practice",
+            "🚀 Projects",
+            "🏆 Knowledge checks",
+            "⭐ New materials"
+        ],
         cardTexts: [
             "Extended learning materials for Python, HTML, CSS, and JavaScript.",
             "Extra tasks to reinforce knowledge and develop skills.",
             "Create your own websites, programs, and small games.",
             "Additional tests and learning challenges.",
-            "Support for different languages is planned for students from other countries.",
             "New lessons and useful materials will be added gradually."
         ],
         subscriptionTitle: "Lessons+ Subscription",
@@ -630,12 +636,7 @@ function setLanguage(lang) {
     const t = translations[lang];
 
     document.documentElement.lang = lang;
-
-    document.title = lang === "ru"
-        ? "Lessons+ — LessonsCode"
-        : lang === "en"
-            ? "Lessons+ — LessonsCode"
-            : "Lessons+ — LessonsCode";
+    document.title = "Lessons+ — LessonsCode";
 
     document.querySelectorAll("[data-i18n]").forEach(element => {
         const key = element.dataset.i18n;
@@ -649,7 +650,7 @@ function setLanguage(lang) {
     setText("features-title", t.featuresTitle);
     setText("features-description", t.featuresDescription);
 
-    for (let i = 0; i < 6; i++) {
+    for (let i = 0; i < 5; i++) {
         setText("card-title" + (i + 1), t.cardTitles[i]);
         setText("card-text" + (i + 1), t.cardTexts[i]);
     }
