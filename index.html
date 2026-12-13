@@ -36,6 +36,55 @@
 }
 </script>
 
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "З чого почати вивчення програмування?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Початківцям можна почати з Python або HTML. На LessonsCode є навчальні матеріали, які допомагають поступово розібратися з основами програмування."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Чи можна вивчати програмування без досвіду?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Так. Матеріали LessonsCode розраховані на початківців і допомагають вивчати основи програмування поступово."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Які мови програмування можна вивчати на LessonsCode?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "На платформі є курси Python, HTML, CSS та JavaScript."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Чи є на LessonsCode практичні завдання?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Так. На платформі є розділ із практичними завданнями для закріплення знань."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Чи можна навчатися у власному темпі?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Так. Ви можете проходити матеріали поступово, повторювати теми та повертатися до уроків у зручний час."
+      }
+    }
+  ]
+}
+</script>
+
 <style>
 .language-picker{position:relative;margin-left:15px;flex-shrink:0;z-index:1000}
 .language-button{display:flex;align-items:center;gap:7px;padding:9px 12px;border:1px solid rgba(255,255,255,.3);border-radius:10px;background:rgba(255,255,255,.13);color:#fff;font:inherit;cursor:pointer;white-space:nowrap}
@@ -50,6 +99,13 @@
 .language-option.selected{background:#e2eaff;color:#4055d6;font-weight:600}
 .language-option:disabled{color:#9aa4b7;cursor:not-allowed}
 .language-empty{padding:12px;color:#737f96;font-size:13px;text-align:center}
+
+.faq-section{background:#f7f9ff}
+.faq-list{max-width:900px;margin:35px auto 0;display:grid;gap:15px}
+.faq-item{padding:22px 25px;border:1px solid #e1e8f5;border-radius:14px;background:#fff;box-shadow:0 5px 18px rgba(30,50,100,.05)}
+.faq-item h3{margin:0 0 10px;color:#243454;font-size:18px}
+.faq-item p{margin:0;color:#596780;line-height:1.7}
+@media(max-width:600px){.faq-item{padding:18px}.faq-item h3{font-size:16px}}
 @media(max-width:850px){.language-picker{margin-left:auto;margin-right:10px}}
 @media(max-width:480px){.language-button{padding:8px;font-size:12px}.language-dropdown{width:min(260px,85vw)}}
 </style>
@@ -221,6 +277,42 @@ placeholder="Пошук мови..." autocomplete="off">
 </div>
 </div>
 </section>
+
+<section class="section faq-section" id="faq">
+<div class="container">
+<span class="section-tag" data-i18n="faqTag">ПОШИРЕНІ ЗАПИТАННЯ</span>
+<h2 class="section-heading" data-i18n="faqTitle">Часті запитання про програмування</h2>
+<p class="section-description" data-i18n="faqDescription">Відповіді на запитання про навчання та можливості LessonsCode.</p>
+
+<div class="faq-list">
+<article class="faq-item">
+<h3 data-i18n="faqQ1">З чого почати вивчення програмування?</h3>
+<p data-i18n="faqA1">Початківцям можна почати з Python або HTML. На LessonsCode є навчальні матеріали, які допомагають поступово розібратися з основами програмування.</p>
+</article>
+
+<article class="faq-item">
+<h3 data-i18n="faqQ2">Чи можна вивчати програмування без досвіду?</h3>
+<p data-i18n="faqA2">Так. Матеріали LessonsCode розраховані на початківців і допомагають вивчати основи програмування поступово.</p>
+</article>
+
+<article class="faq-item">
+<h3 data-i18n="faqQ3">Які мови програмування можна вивчати на LessonsCode?</h3>
+<p data-i18n="faqA3">На платформі є курси Python, HTML, CSS та JavaScript.</p>
+</article>
+
+<article class="faq-item">
+<h3 data-i18n="faqQ4">Чи є на LessonsCode практичні завдання?</h3>
+<p data-i18n="faqA4">Так. На платформі є розділ із практичними завданнями для закріплення знань.</p>
+</article>
+
+<article class="faq-item">
+<h3 data-i18n="faqQ5">Чи можна навчатися у власному темпі?</h3>
+<p data-i18n="faqA5">Так. Ви можете проходити матеріали поступово, повторювати теми та повертатися до уроків у зручний час.</p>
+</article>
+</div>
+</div>
+</section>
+
 </main>
 
 <footer class="footer">
@@ -290,7 +382,19 @@ growthTitle:"Постійний розвиток",growthText:"Нові знан�
 creativityTitle:"Творчість",creativityText:"Можливість перетворювати власні ідеї на сайти, програми, ігри та інші цифрові проєкти.",
 endingTitle:"Твоє навчання починається тут",endingText:"Обирай курс, відкривай нові можливості, практикуйся та створюй своє майбутнє разом із LessonsCode!",
 viewCourses:"Переглянути курси →",footerSlogan:"Навчайся. Практикуйся. Створюй.",
-rights:"Усі права захищені.",search:"Пошук мови...",notFound:"Мову не знайдено",coming:"скоро"
+rights:"Усі права захищені.",search:"Пошук мови...",notFound:"Мову не знайдено",coming:"скоро",
+faqTag:"ПОШИРЕНІ ЗАПИТАННЯ",faqTitle:"Часті запитання про програмування",
+faqDescription:"Відповіді на запитання про навчання та можливості LessonsCode.",
+faqQ1:"З чого почати вивчення програмування?",
+faqA1:"Початківцям можна почати з Python або HTML. На LessonsCode є навчальні матеріали, які допомагають поступово розібратися з основами програмування.",
+faqQ2:"Чи можна вивчати програмування без досвіду?",
+faqA2:"Так. Матеріали LessonsCode розраховані на початківців і допомагають вивчати основи програмування поступово.",
+faqQ3:"Які мови програмування можна вивчати на LessonsCode?",
+faqA3:"На платформі є курси Python, HTML, CSS та JavaScript.",
+faqQ4:"Чи є на LessonsCode практичні завдання?",
+faqA4:"Так. На платформі є розділ із практичними завданнями для закріплення знань.",
+faqQ5:"Чи можна навчатися у власному темпі?",
+faqA5:"Так. Ви можете проходити матеріали поступово, повторювати теми та повертатися до уроків у зручний час."
 },
 
 ru: {
@@ -337,7 +441,19 @@ growthTitle:"Постоянное развитие",growthText:"Новые зн�
 creativityTitle:"Творчество",creativityText:"Возможность превращать собственные идеи в сайты, программы, игры и другие цифровые проекты.",
 endingTitle:"Твоё обучение начинается здесь",endingText:"Выбирай курс, открывай новые возможности, практикуйся и создавай своё будущее вместе с LessonsCode!",
 viewCourses:"Посмотреть курсы →",footerSlogan:"Учись. Практикуйся. Создавай.",
-rights:"Все права защищены.",search:"Поиск языка...",notFound:"Язык не найден",coming:"скоро"
+rights:"Все права защищены.",search:"Поиск языка...",notFound:"Язык не найден",coming:"скоро",
+faqTag:"ЧАСТЫЕ ВОПРОСЫ",faqTitle:"Частые вопросы о программировании",
+faqDescription:"Ответы на вопросы об обучении и возможностях LessonsCode.",
+faqQ1:"С чего начать изучение программирования?",
+faqA1:"Новичкам можно начать с Python или HTML. На LessonsCode есть учебные материалы, которые помогают постепенно разобраться с основами программирования.",
+faqQ2:"Можно ли изучать программирование без опыта?",
+faqA2:"Да. Материалы LessonsCode рассчитаны на начинающих и помогают постепенно изучать основы программирования.",
+faqQ3:"Какие языки программирования можно изучать на LessonsCode?",
+faqA3:"На платформе есть курсы Python, HTML, CSS и JavaScript.",
+faqQ4:"Есть ли на LessonsCode практические задания?",
+faqA4:"Да. На платформе есть раздел с практическими заданиями для закрепления знаний.",
+faqQ5:"Можно ли учиться в собственном темпе?",
+faqA5:"Да. Вы можете проходить материалы постепенно, повторять темы и возвращаться к урокам в удобное время."
 },
 
 en: {
@@ -384,7 +500,19 @@ growthTitle:"Continuous growth",growthText:"New knowledge, practical skills, per
 creativityTitle:"Creativity",creativityText:"The opportunity to turn your ideas into websites, programs, games and other digital projects.",
 endingTitle:"Your learning starts here",endingText:"Choose a course, discover new opportunities, practise and build your future with LessonsCode!",
 viewCourses:"Explore courses →",footerSlogan:"Learn. Practise. Create.",
-rights:"All rights reserved.",search:"Search languages...",notFound:"Language not found",coming:"coming soon"
+rights:"All rights reserved.",search:"Search languages...",notFound:"Language not found",coming:"coming soon",
+faqTag:"FREQUENTLY ASKED QUESTIONS",faqTitle:"Frequently asked programming questions",
+faqDescription:"Answers to questions about learning and LessonsCode features.",
+faqQ1:"Where should I start learning programming?",
+faqA1:"Beginners can start with Python or HTML. LessonsCode offers learning materials that help you gradually understand programming basics.",
+faqQ2:"Can I learn programming without experience?",
+faqA2:"Yes. LessonsCode materials are designed for beginners and help them learn programming basics step by step.",
+faqQ3:"Which programming languages can I learn on LessonsCode?",
+faqA3:"The platform offers courses in Python, HTML, CSS and JavaScript.",
+faqQ4:"Does LessonsCode have practical tasks?",
+faqA4:"Yes. The platform has a section with practical tasks to help reinforce your knowledge.",
+faqQ5:"Can I learn at my own pace?",
+faqA5:"Yes. You can study the materials gradually, review topics and return to lessons whenever it is convenient."
 }
 };
 
