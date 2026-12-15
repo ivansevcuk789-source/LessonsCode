@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="uk" dir="ltr">
 <head>
@@ -102,7 +101,6 @@ footer{background:#10152b;color:#bfc7e8;text-align:center;padding:22px}
 <script>
 "use strict";
 
-/* Усі мови, які вже підтримуються сайтом. */
 const supportedLanguages=[
 "uk","ru","en","pl","de","fr","es","ar","pt-BR","tr",
 "en-CA","ar-EG","fi",
@@ -112,114 +110,113 @@ const supportedLanguages=[
 const languages=[
 ["Англійська","English","Английский","en"],
 ["Арабська","العربية","Арабский","ar"],
-["Бенгальська","Bengali","Бенгальский","bn"],
-["Болгарська","Bulgarian","Болгарский","bg"],
-["Боснійська","Bosnian","Боснийский","bs"],
-["В'єтнамська","Vietnamese","Вьетнамский","vi"],
-["Вірменська","Armenian","Армянский","hy"],
-["Грецька","Greek","Греческий","el"],
-["Грузинська","Georgian","Грузинский","ka"],
-["Данська","Danish","Датский","da"],
-["Естонська","Estonian","Эстонский","et"],
-["Іврит","Hebrew","Иврит","he"],
-["Індонезійська","Indonesian","Индонезийский","id"],
-["Ісландська","Icelandic","Исландский","is"],
-["Іспанська","Spanish","Испанский","es"],
-["Італійська","Italian","Итальянский","it"],
-["Казахська","Kazakh","Казахский","kk"],
-["Каталанська","Catalan","Каталанский","ca"],
-["Китайська","Chinese","Китайский","zh"],
-["Корейська","Korean","Корейский","ko"],
-["Латвійська","Latvian","Латышский","lv"],
-["Литовська","Lithuanian","Литовский","lt"],
-["Македонська","Macedonian","Македонский","mk"],
-["Малайська","Malay","Малайский","ms"],
-["Мальтійська","Maltese","Мальтийский","mt"],
-["Нідерландська","Dutch","Нидерландский","nl"],
-["Німецька","German","Немецкий","de"],
-["Норвезька","Norwegian","Норвежский","no"],
-["Перська","Persian","Персидский","fa"],
-["Польська","Polish","Польский","pl"],
-["Португальська","Portuguese","Португальский","pt"],
+["Бенгальська","বাংলা","Бенгальский","bn"],
+["Болгарська","Български","Болгарский","bg"],
+["Боснійська","Bosanski","Боснийский","bs"],
+["В'єтнамська","Tiếng Việt","Вьетнамский","vi"],
+["Вірменська","Հայերեն","Армянский","hy"],
+["Грецька","Ελληνικά","Греческий","el"],
+["Грузинська","ქართული","Грузинский","ka"],
+["Данська","Dansk","Датский","da"],
+["Естонська","Eesti","Эстонский","et"],
+["Іврит","עברית","Иврит","he"],
+["Індонезійська","Bahasa Indonesia","Индонезийский","id"],
+["Ісландська","Íslenska","Исландский","is"],
+["Іспанська","Español","Испанский","es"],
+["Італійська","Italiano","Итальянский","it"],
+["Казахська","Қазақша","Казахский","kk"],
+["Каталанська","Català","Каталанский","ca"],
+["Китайська","中文","Китайский","zh"],
+["Корейська","한국어","Корейский","ko"],
+["Латвійська","Latviešu","Латышский","lv"],
+["Литовська","Lietuvių","Литовский","lt"],
+["Македонська","Македонски","Македонский","mk"],
+["Малайська","Bahasa Melayu","Малайский","ms"],
+["Мальтійська","Malti","Мальтийский","mt"],
+["Нідерландська","Nederlands","Нидерландский","nl"],
+["Німецька","Deutsch","Немецкий","de"],
+["Норвезька","Norsk","Норвежский","no"],
+["Перська","فارسی","Персидский","fa"],
+["Польська","Polski","Польский","pl"],
+["Португальська","Português","Португальский","pt"],
 ["Бразильська португальська","Português (Brasil)","Португальский (Бразилия)","pt-BR"],
-["Румунська","Romanian","Румынский","ro"],
-["Російська","Russian","Русский","ru"],
-["Сербська","Serbian","Сербский","sr"],
-["Словацька","Slovak","Словацкий","sk"],
-["Словенська","Slovenian","Словенский","sl"],
-["Тайська","Thai","Тайский","th"],
-["Турецька","Turkish","Турецкий","tr"],
-["Угорська","Hungarian","Венгерский","hu"],
-["Українська","Ukrainian","Украинский","uk"],
-["Фінська","Finnish","Финский","fi"],
-["Французька","French","Французский","fr"],
-["Хінді","Hindi","Хинди","hi"],
-["Хорватська","Croatian","Хорватский","hr"],
-["Чеська","Czech","Чешский","cs"],
-["Шведська","Swedish","Шведский","sv"],
-["Японська","Japanese","Японский","ja"],
+["Румунська","Română","Румынский","ro"],
+["Російська","Русский","Русский","ru"],
+["Сербська","Српски","Сербский","sr"],
+["Словацька","Slovenčina","Словацкий","sk"],
+["Словенська","Slovenščina","Словенский","sl"],
+["Тайська","ไทย","Тайский","th"],
+["Турецька","Türkçe","Турецкий","tr"],
+["Угорська","Magyar","Венгерский","hu"],
+["Українська","Українська","Украинский","uk"],
+["Фінська","Suomi","Финский","fi"],
+["Французька","Français","Французский","fr"],
+["Хінді","हिन्दी","Хинди","hi"],
+["Хорватська","Hrvatski","Хорватский","hr"],
+["Чеська","Čeština","Чешский","cs"],
+["Шведська","Svenska","Шведский","sv"],
+["Японська","日本語","Японский","ja"],
 ["Канадська англійська","English (Canada)","Английский (Канада)","en-CA"],
 ["Єгипетська арабська","العربية (مصر)","Арабский (Египет)","ar-EG"],
 ["Африкаанс","Afrikaans","Африкаанс","af"],
-["Албанська","Albanian","Албанский","sq"],
-["Амхарська","Amharic","Амхарский","am"],
-["Азербайджанська","Azerbaijani","Азербайджанский","az"],
-["Баскська","Basque","Баскский","eu"],
-["Білоруська","Belarusian","Белорусский","be"],
-["Бірманська","Burmese","Бирманский","my"],
-["Валлійська","Welsh","Валлийский","cy"],
-["Галісійська","Galician","Галисийский","gl"],
-["Гаїтянська креольська","Haitian Creole","Гаитянский креольский","ht"],
-["Гавайська","Hawaiian","Гавайский","haw"],
-["Гуджараті","Gujarati","Гуджарати","gu"],
-["Зулу","Zulu","Зулусский","zu"],
-["Ігбо","Igbo","Игбо","ig"],
-["Йоруба","Yoruba","Йоруба","yo"],
-["Каннада","Kannada","Каннада","kn"],
-["Киргизька","Kyrgyz","Киргизский","ky"],
-["Кхмерська","Khmer","Кхмерский","km"],
-["Курдська","Kurdish","Курдский","ku"],
-["Лаоська","Lao","Лаосский","lo"],
-["Люксембурзька","Luxembourgish","Люксембургский","lb"],
-["Малаялам","Malayalam","Малаялам","ml"],
-["Маорі","Maori","Маори","mi"],
-["Маратхі","Marathi","Маратхи","mr"],
-["Монгольська","Mongolian","Монгольский","mn"],
-["Одія","Odia","Одия","or"],
-["Панджабі","Punjabi","Панджаби","pa"],
-["Пушту","Pashto","Пушту","ps"],
-["Самоанська","Samoan","Самоанский","sm"],
-["Санскрит","Sanskrit","Санскрит","sa"],
-["Сингальська","Sinhala","Сингальский","si"],
-["Сомалійська","Somali","Сомалийский","so"],
-["Сунданська","Sundanese","Сунданский","su"],
-["Таджицька","Tajik","Таджикский","tg"],
-["Тамільська","Tamil","Тамильский","ta"],
-["Телугу","Telugu","Телугу","te"],
-["Тибетська","Tibetan","Тибетский","bo"],
-["Тигринья","Tigrinya","Тигринья","ti"],
-["Узбецька","Uzbek","Узбекский","uz"],
-["Урду","Urdu","Урду","ur"],
-["Фарерська","Faroese","Фарерский","fo"],
-["Фіджійська","Fijian","Фиджийский","fj"],
+["Албанська","Shqip","Албанский","sq"],
+["Амхарська","አማርኛ","Амхарский","am"],
+["Азербайджанська","Azərbaycanca","Азербайджанский","az"],
+["Баскська","Euskara","Баскский","eu"],
+["Білоруська","Беларуская","Белорусский","be"],
+["Бірманська","မြန်မာ","Бирманский","my"],
+["Валлійська","Cymraeg","Валлийский","cy"],
+["Галісійська","Galego","Галисийский","gl"],
+["Гаїтянська креольська","Kreyòl ayisyen","Гаитянский креольский","ht"],
+["Гавайська","ʻŌlelo Hawaiʻi","Гавайский","haw"],
+["Гуджараті","ગુજરાતી","Гуджарати","gu"],
+["Зулу","isiZulu","Зулусский","zu"],
+["Ігбо","Asụsụ Igbo","Игбо","ig"],
+["Йоруба","Yorùbá","Йоруба","yo"],
+["Каннада","ಕನ್ನಡ","Каннада","kn"],
+["Киргизька","Кыргызча","Киргизский","ky"],
+["Кхмерська","ខ្មែរ","Кхмерский","km"],
+["Курдська","Kurdî","Курдский","ku"],
+["Лаоська","ລາວ","Лаосский","lo"],
+["Люксембурзька","Lëtzebuergesch","Люксембургский","lb"],
+["Малаялам","മലയാളം","Малаялам","ml"],
+["Маорі","Māori","Маори","mi"],
+["Маратхі","मराठी","Маратхи","mr"],
+["Монгольська","Монгол","Монгольский","mn"],
+["Одія","ଓଡ଼ିଆ","Одия","or"],
+["Панджабі","ਪੰਜਾਬੀ","Панджаби","pa"],
+["Пушту","پښتو","Пушту","ps"],
+["Самоанська","Gagana Sāmoa","Самоанский","sm"],
+["Санскрит","संस्कृतम्","Санскрит","sa"],
+["Сингальська","සිංහල","Сингальский","si"],
+["Сомалійська","Soomaali","Сомалийский","so"],
+["Сунданська","Basa Sunda","Сунданский","su"],
+["Таджицька","Тоҷикӣ","Таджикский","tg"],
+["Тамільська","தமிழ்","Тамильский","ta"],
+["Телугу","తెలుగు","Телугу","te"],
+["Тибетська","བོད་སྐད་","Тибетский","bo"],
+["Тигринья","ትግርኛ","Тигринья","ti"],
+["Узбецька","O‘zbekcha","Узбекский","uz"],
+["Урду","اردو","Урду","ur"],
+["Фарерська","Føroyskt","Фарерский","fo"],
+["Фіджійська","Vosa Vakaviti","Фиджийский","fj"],
 ["Філіппінська","Filipino","Филиппинский","fil"],
 ["Хауса","Hausa","Хауса","ha"],
-["Черокі","Cherokee","Чероки","chr"],
-["Шона","Shona","Шона","sn"],
+["Черокі","ᏣᎳᎩ","Чероки","chr"],
+["Шона","chiShona","Шона","sn"],
 ["Есперанто","Esperanto","Эсперанто","eo"],
-["Яванська","Javanese","Яванский","jv"],
-["Кечуа","Quechua","Кечуа","qu"],
-["Латинська","Latin","Латинский","la"],
+["Яванська","Basa Jawa","Яванский","jv"],
+["Кечуа","Runasimi","Кечуа","qu"],
+["Латинська","Latina","Латинский","la"],
 ["Малагасійська","Malagasy","Малагасийский","mg"],
-["Північна саамська","Northern Sami","Северносаамский","se"],
-["Татарська","Tatar","Татарский","tt"],
-["Уйгурська","Uyghur","Уйгурский","ug"],
-["Фризька","Frisian","Фризский","fy"],
-["Чеченська","Chechen","Чеченский","ce"],
-["Шотландська гельська","Scottish Gaelic","Шотландский гэльский","gd"]
+["Північна саамська","Davvisámegiella","Северносаамский","se"],
+["Татарська","Татарча","Татарский","tt"],
+["Уйгурська","ئۇيغۇرچە","Уйгурский","ug"],
+["Фризька","Frysk","Фризский","fy"],
+["Чеченська","Нохчийн","Чеченский","ce"],
+["Шотландська гельська","Gàidhlig","Шотландский гэльский","gd"]
 ];
 
-/* Основний текст курсу українською. */
 const baseTitles=[
 "Що таке JavaScript?","Перше повідомлення","Змінні","Типи даних",
 "Математичні операції","Умови if та else","Оператори порівняння",
@@ -252,7 +249,6 @@ const baseDescriptions=[
 "Створи просту кнопку, яка змінює текст на сторінці після натискання."
 ];
 
-/* Назви та підписи інтерфейсу. */
 const baseUI={
 name:"Українська",
 home:"Головна",
@@ -270,99 +266,25 @@ soon:"Скоро",
 empty:"Мову не знайдено"
 };
 
-/* Власні переклади для основних мов. */
 const manual={
 uk:baseUI,
-ru:{
-name:"Русский",home:"Главная",courses:"Курсы",tasks:"Задания",account:"Аккаунт",
-course:"Курс JavaScript",description:"20 уроков для изучения JavaScript с нуля.",
-navigation:"Выбери нужный урок",lesson:"Урок",back:"← Вернуться на главную",
-footer:"© 2026 LessonsCode. Учись программировать!",search:"Поиск языка...",
-soon:"Скоро",empty:"Язык не найден"
-},
-en:{
-name:"English",home:"Home",courses:"Courses",tasks:"Tasks",account:"Account",
-course:"JavaScript Course",description:"20 lessons to learn JavaScript from scratch.",
-navigation:"Choose a lesson",lesson:"Lesson",back:"← Back to home",
-footer:"© 2026 LessonsCode. Learn to code!",search:"Search language...",
-soon:"Coming soon",empty:"Language not found"
-},
-pl:{
-name:"Polski",home:"Strona główna",courses:"Kursy",tasks:"Zadania",account:"Konto",
-course:"Kurs JavaScript",description:"20 lekcji nauki JavaScript od podstaw.",
-navigation:"Wybierz lekcję",lesson:"Lekcja",back:"← Wróć na stronę główną",
-footer:"© 2026 LessonsCode. Ucz się programować!",search:"Szukaj języka...",
-soon:"Wkrótce",empty:"Nie znaleziono języka"
-},
-de:{
-name:"Deutsch",home:"Startseite",courses:"Kurse",tasks:"Aufgaben",account:"Konto",
-course:"JavaScript-Kurs",description:"20 Lektionen, um JavaScript von Grund auf zu lernen.",
-navigation:"Wähle eine Lektion",lesson:"Lektion",back:"← Zurück zur Startseite",
-footer:"© 2026 LessonsCode. Lerne programmieren!",search:"Sprache suchen...",
-soon:"Demnächst",empty:"Sprache nicht gefunden"
-},
-fr:{
-name:"Français",home:"Accueil",courses:"Cours",tasks:"Exercices",account:"Compte",
-course:"Cours JavaScript",description:"20 leçons pour apprendre JavaScript depuis zéro.",
-navigation:"Choisissez une leçon",lesson:"Leçon",back:"← Retour à l'accueil",
-footer:"© 2026 LessonsCode. Apprenez à programmer !",search:"Rechercher une langue...",
-soon:"Bientôt",empty:"Langue introuvable"
-},
-es:{
-name:"Español",home:"Inicio",courses:"Cursos",tasks:"Tareas",account:"Cuenta",
-course:"Curso de JavaScript",description:"20 lecciones para aprender JavaScript desde cero.",
-navigation:"Elige una lección",lesson:"Lección",back:"← Volver al inicio",
-footer:"© 2026 LessonsCode. ¡Aprende a programar!",search:"Buscar idioma...",
-soon:"Próximamente",empty:"Idioma no encontrado"
-},
-ar:{
-name:"العربية",home:"الرئيسية",courses:"الدورات",tasks:"المهام",account:"الحساب",
-course:"دورة JavaScript",description:"20 درسًا لتعلم JavaScript من الصفر.",
-navigation:"اختر درسًا",lesson:"الدرس",back:"العودة إلى الصفحة الرئيسية ←",
-footer:"© 2026 LessonsCode. تعلم البرمجة!",search:"ابحث عن لغة...",
-soon:"قريبًا",empty:"لم يتم العثور على اللغة"
-},
-"pt-BR":{
-name:"Português (Brasil)",home:"Início",courses:"Cursos",tasks:"Tarefas",account:"Conta",
-course:"Curso de JavaScript",description:"20 aulas para aprender JavaScript do zero.",
-navigation:"Escolha uma aula",lesson:"Aula",back:"← Voltar ao início",
-footer:"© 2026 LessonsCode. Aprenda a programar!",search:"Pesquisar idioma...",
-soon:"Em breve",empty:"Idioma não encontrado"
-},
-tr:{
-name:"Türkçe",home:"Ana sayfa",courses:"Kurslar",tasks:"Görevler",account:"Hesap",
-course:"JavaScript Kursu",description:"JavaScript'i sıfırdan öğrenmek için 20 ders.",
-navigation:"Bir ders seç",lesson:"Ders",back:"← Ana sayfaya dön",
-footer:"© 2026 LessonsCode. Kodlamayı öğren!",search:"Dil ara...",
-soon:"Yakında",empty:"Dil bulunamadı"
-},
-"en-CA":{
-name:"English (Canada)",home:"Home",courses:"Courses",tasks:"Tasks",account:"Account",
-course:"JavaScript Course",description:"20 lessons to learn JavaScript from the beginning.",
-navigation:"Choose a lesson",lesson:"Lesson",back:"← Return to home",
-footer:"© 2026 LessonsCode. Learn to code!",search:"Search languages...",
-soon:"Coming soon",empty:"Language not found"
-},
-"ar-EG":{
-name:"العربية (مصر)",home:"الرئيسية",courses:"الكورسات",tasks:"التدريبات",account:"الحساب",
-course:"كورس JavaScript",description:"20 درس لتعلم JavaScript من البداية.",
-navigation:"اختار درس",lesson:"الدرس",back:"الرجوع للصفحة الرئيسية ←",
-footer:"© 2026 LessonsCode. اتعلم البرمجة!",search:"ابحث عن لغة...",
-soon:"قريبًا",empty:"اللغة مش موجودة"
-},
-fi:{
-name:"Suomi",home:"Etusivu",courses:"Kurssit",tasks:"Tehtävät",account:"Tili",
-course:"JavaScript-kurssi",description:"20 oppituntia JavaScriptin opiskeluun alusta alkaen.",
-navigation:"Valitse oppitunti",lesson:"Oppitunti",back:"← Takaisin etusivulle",
-footer:"© 2026 LessonsCode. Opi ohjelmoimaan!",search:"Hae kieltä...",
-soon:"Tulossa pian",empty:"Kieltä ei löytynyt"
-}
+ru:{name:"Русский",home:"Главная",courses:"Курсы",tasks:"Задания",account:"Аккаунт",course:"Курс JavaScript",description:"20 уроков для изучения JavaScript с нуля.",navigation:"Выбери нужный урок",lesson:"Урок",back:"← Вернуться на главную",footer:"© 2026 LessonsCode. Учись программировать!",search:"Поиск языка...",soon:"Скоро",empty:"Язык не найден"},
+en:{name:"English",home:"Home",courses:"Courses",tasks:"Tasks",account:"Account",course:"JavaScript Course",description:"20 lessons to learn JavaScript from scratch.",navigation:"Choose a lesson",lesson:"Lesson",back:"← Back to home",footer:"© 2026 LessonsCode. Learn to code!",search:"Search language...",soon:"Coming soon",empty:"Language not found"},
+pl:{name:"Polski",home:"Strona główna",courses:"Kursy",tasks:"Zadania",account:"Konto",course:"Kurs JavaScript",description:"20 lekcji nauki JavaScript od podstaw.",navigation:"Wybierz lekcję",lesson:"Lekcja",back:"← Wróć na stronę główną",footer:"© 2026 LessonsCode. Ucz się programować!",search:"Szukaj języka...",soon:"Wkrótce",empty:"Nie znaleziono języka"},
+de:{name:"Deutsch",home:"Startseite",courses:"Kurse",tasks:"Aufgaben",account:"Konto",course:"JavaScript-Kurs",description:"20 Lektionen, um JavaScript von Grund auf zu lernen.",navigation:"Wähle eine Lektion",lesson:"Lektion",back:"← Zurück zur Startseite",footer:"© 2026 LessonsCode. Lerne programmieren!",search:"Sprache suchen...",soon:"Demnächst",empty:"Sprache nicht gefunden"},
+fr:{name:"Français",home:"Accueil",courses:"Cours",tasks:"Exercices",account:"Compte",course:"Cours JavaScript",description:"20 leçons pour apprendre JavaScript depuis zéro.",navigation:"Choisissez une leçon",lesson:"Leçon",back:"← Retour à l'accueil",footer:"© 2026 LessonsCode. Apprenez à programmer !",search:"Rechercher une langue...",soon:"Bientôt",empty:"Langue introuvable"},
+es:{name:"Español",home:"Inicio",courses:"Cursos",tasks:"Tareas",account:"Cuenta",course:"Curso de JavaScript",description:"20 lecciones para aprender JavaScript desde cero.",navigation:"Elige una lección",lesson:"Lección",back:"← Volver al inicio",footer:"© 2026 LessonsCode. ¡Aprende a programar!",search:"Buscar idioma...",soon:"Próximamente",empty:"Idioma no encontrado"},
+ar:{name:"العربية",home:"الرئيسية",courses:"الدورات",tasks:"المهام",account:"الحساب",course:"دورة JavaScript",description:"20 درسًا لتعلم JavaScript من الصفر.",navigation:"اختر درسًا",lesson:"الدرس",back:"العودة إلى الصفحة الرئيسية ←",footer:"© 2026 LessonsCode. تعلم البرمجة!",search:"ابحث عن لغة...",soon:"قريبًا",empty:"لم يتم العثور على اللغة"},
+"pt-BR":{name:"Português (Brasil)",home:"Início",courses:"Cursos",tasks:"Tarefas",account:"Conta",course:"Curso de JavaScript",description:"20 aulas para aprender JavaScript do zero.",navigation:"Escolha uma aula",lesson:"Aula",back:"← Voltar ao início",footer:"© 2026 LessonsCode. Aprenda a programar!",search:"Pesquisar idioma...",soon:"Em breve",empty:"Idioma não encontrado"},
+tr:{name:"Türkçe",home:"Ana sayfa",courses:"Kurslar",tasks:"Görevler",account:"Hesap",course:"JavaScript Kursu",description:"JavaScript'i sıfırdan öğrenmek için 20 ders.",navigation:"Bir ders seç",lesson:"Ders",back:"← Ana sayfaya dön",footer:"© 2026 LessonsCode. Kodlamayı öğren!",search:"Dil ara...",soon:"Yakında",empty:"Dil bulunamadı"},
+"en-CA":{name:"English (Canada)",home:"Home",courses:"Courses",tasks:"Tasks",account:"Account",course:"JavaScript Course",description:"20 lessons to learn JavaScript from the beginning.",navigation:"Choose a lesson",lesson:"Lesson",back:"← Return to home",footer:"© 2026 LessonsCode. Learn to code!",search:"Search languages...",soon:"Coming soon",empty:"Language not found"},
+"ar-EG":{name:"العربية (مصر)",home:"الرئيسية",courses:"الكورسات",tasks:"التدريبات",account:"الحساب",course:"كورس JavaScript",description:"20 درس لتعلم JavaScript من البداية.",navigation:"اختار درس",lesson:"الدرس",back:"الرجوع للصفحة الرئيسية ←",footer:"© 2026 LessonsCode. اتعلم البرمجة!",search:"ابحث عن لغة...",soon:"قريبًا",empty:"اللغة مش موجودة"},
+fi:{name:"Suomi",home:"Etusivu",courses:"Kurssit",tasks:"Tehtävät",account:"Tili",course:"JavaScript-kurssi",description:"20 oppituntia JavaScriptin opiskeluun alusta alkaen.",navigation:"Valitse oppitunti",lesson:"Oppitunti",back:"← Takaisin etusivulle",footer:"© 2026 LessonsCode. Opi ohjelmoimaan!",search:"Hae kieltä...",soon:"Tulossa pian",empty:"Kieltä ei löytynyt"}
 };
 
 const languageNames={};
 languages.forEach(item=>languageNames[item[3]]=item[1]);
 
-/* Приклади коду. Синтаксис JavaScript не перекладається. */
 const sampleWords={
 uk:["Привіт, JavaScript!","Привіт!","Олексій","Олена","Повнолітній","Неповнолітній","Умови виконано","Привіт, ","Яблуко","Банан","Груша","Кнопку натиснуто!","Новий заголовок","Привіт!","Ласкаво просимо!","Минуло 2 секунди","Повідомлення повторюється","Натисни мене"],
 ru:["Привет, JavaScript!","Привет!","Алексей","Ольга","Совершеннолетний","Несовершеннолетний","Условия выполнены","Привет, ","Яблоко","Банан","Груша","Кнопка нажата!","Новый заголовок","Привет!","Добро пожаловать!","Прошло 2 секунды","Повторяющееся сообщение","Нажми меня"],
@@ -491,7 +413,6 @@ document.getElementById("button").addEventListener("click", function() {
 ];
 }
 
-/* Автоматичний переклад для мов без ручного перекладу. */
 const translationCache=new Map();
 
 async function translateText(text,language){
@@ -504,14 +425,10 @@ if(translationCache.has(key))return translationCache.get(key);
 try{
 const url="https://translate.googleapis.com/translate_a/single?client=gtx&sl=uk&tl="+encodeURIComponent(language)+"&dt=t&q="+encodeURIComponent(text);
 const response=await fetch(url);
-
 if(!response.ok)throw new Error("Translation request failed");
-
 const data=await response.json();
 const translated=data[0].map(part=>part[0]).join("");
-
 if(!translated)throw new Error("Empty translation");
-
 translationCache.set(key,translated);
 return translated;
 }catch(error){
@@ -524,9 +441,7 @@ async function translateList(list,language){
 const result=[];
 for(let i=0;i<list.length;i+=4){
 const batch=list.slice(i,i+4);
-const translated=await Promise.all(
-batch.map(item=>translateText(item,language))
-);
+const translated=await Promise.all(batch.map(item=>translateText(item,language)));
 result.push(...translated);
 }
 return result;
@@ -534,30 +449,17 @@ return result;
 
 async function getTranslations(language){
 if(manual[language]){
-return {
-...manual[language],
-titles:baseTitles,
-descriptions:baseDescriptions
-};
+return {...manual[language],titles:baseTitles,descriptions:baseDescriptions};
 }
 
-const translatedUI=await translateList(
-Object.values(baseUI),
-language
-);
-
+const translatedUI=await translateList(Object.values(baseUI),language);
 const uiKeys=Object.keys(baseUI);
 const ui={};
-
-uiKeys.forEach((key,index)=>{
-ui[key]=translatedUI[index];
-});
-
+uiKeys.forEach((key,index)=>ui[key]=translatedUI[index]);
 ui.name=languageNames[language]||language;
 
 const titles=await translateList(baseTitles,language);
 const descriptions=await translateList(baseDescriptions,language);
-
 return {...ui,titles,descriptions};
 }
 
@@ -598,7 +500,7 @@ return;
 }
 
 filtered.forEach(item=>{
-const [ukName,enName,ruName,code]=item;
+const [ukName,nativeName,ruName,code]=item;
 const supported=supportedLanguages.includes(code);
 
 const button=document.createElement("button");
@@ -609,13 +511,7 @@ button.disabled=!supported;
 if(code===getSavedLanguage())button.classList.add("selected");
 
 const label=document.createElement("span");
-
-if(code==="ar")label.textContent="العربية";
-else if(code==="ar-EG")label.textContent="العربية (مصر)";
-else if(code==="uk")label.textContent=ukName;
-else if(code==="ru")label.textContent=ruName;
-else label.textContent=enName;
-
+label.textContent=nativeName;
 button.appendChild(label);
 
 if(!supported){
@@ -646,9 +542,7 @@ languageButton.setAttribute("aria-expanded","false");
 }
 
 languageButton.addEventListener("click",()=>{
-picker.classList.contains("open")
-?closeLanguagePicker()
-:openLanguagePicker();
+picker.classList.contains("open")?closeLanguagePicker():openLanguagePicker();
 });
 
 languageSearch.addEventListener("input",()=>{
@@ -665,10 +559,7 @@ if(event.key==="Escape")closeLanguagePicker();
 
 function setActiveLesson(id){
 document.querySelectorAll(".lesson-menu a").forEach(link=>{
-link.classList.toggle(
-"active",
-link.getAttribute("href")==="#"+id
-);
+link.classList.toggle("active",link.getAttribute("href")==="#"+id);
 });
 }
 
@@ -677,21 +568,16 @@ if(observer)observer.disconnect();
 if(!("IntersectionObserver" in window))return;
 
 observer=new IntersectionObserver(entries=>{
-const visible=entries
-.filter(entry=>entry.isIntersecting)
+const visible=entries.filter(entry=>entry.isIntersecting)
 .sort((a,b)=>b.intersectionRatio-a.intersectionRatio);
 
-if(visible.length){
-setActiveLesson(visible[0].target.id);
-}
+if(visible.length)setActiveLesson(visible[0].target.id);
 },{
 rootMargin:"-150px 0px -55% 0px",
 threshold:[0,.2,.5,.8]
 });
 
-document.querySelectorAll(".lesson").forEach(lesson=>{
-observer.observe(lesson);
-});
+document.querySelectorAll(".lesson").forEach(lesson=>observer.observe(lesson));
 }
 
 function renderLessons(t,language){
@@ -707,9 +593,7 @@ const id="lesson"+number;
 const link=document.createElement("a");
 link.href="#"+id;
 link.textContent=t.lesson+" "+number;
-link.addEventListener("click",()=>{
-setActiveLesson(id);
-});
+link.addEventListener("click",()=>setActiveLesson(id));
 lessonMenu.appendChild(link);
 
 const section=document.createElement("section");
@@ -738,13 +622,8 @@ targetId=decodeURIComponent(window.location.hash.substring(1));
 }catch(error){
 targetId="";
 }
-
 const target=document.getElementById(targetId);
-setActiveLesson(
-target&&target.classList.contains("lesson")
-?targetId
-:"lesson1"
-);
+setActiveLesson(target&&target.classList.contains("lesson")?targetId:"lesson1");
 }else{
 setActiveLesson("lesson1");
 }
@@ -754,14 +633,11 @@ async function translatePage(language){
 const currentRender=++renderNumber;
 
 document.documentElement.lang=language;
-document.documentElement.dir=
-(language==="ar"||language==="ar-EG")?"rtl":"ltr";
+document.documentElement.dir=(language==="ar"||language==="ar-EG")?"rtl":"ltr";
 
 currentLanguage.textContent=languageNames[language]||language;
 
 const t=await getTranslations(language);
-
-/* Якщо користувач уже вибрав іншу мову — не показуємо старий переклад. */
 if(currentRender!==renderNumber)return;
 
 const pageTitles={
@@ -794,9 +670,7 @@ document.getElementById("back-link").textContent=t.back;
 document.getElementById("footer-text").textContent=t.footer;
 
 const descriptionMeta=document.querySelector('meta[name="description"]');
-if(descriptionMeta){
-descriptionMeta.content=t.description;
-}
+if(descriptionMeta)descriptionMeta.content=t.description;
 
 languageSearch.placeholder=t.search;
 
