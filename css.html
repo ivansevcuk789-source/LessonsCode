@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="uk" dir="ltr">
 <head>
@@ -494,6 +493,40 @@ tr:{name:"Türkçe",home:"Ana sayfa",courses:"Kurslar",tasks:"Görevler",account
 pt:{name:"Português (Brasil)",home:"Início",courses:"Cursos",tasks:"Tarefas",account:"Conta",course:"Curso de CSS",description:"20 aulas para aprender design de sites do zero.",navigation:"Escolha uma aula",lesson:"Aula",back:"← Voltar ao início",footer:"© 2026 LessonsCode. Aprenda a programar!",search:"Pesquisar idioma...",empty:"Idioma não encontrado"}
 };
 
+/* Новые языки */
+const newLanguages = {
+af:"Afrikaans",
+sq:"Shqip",
+am:"አማርኛ",
+az:"Azərbaycanca",
+eu:"Euskara",
+be:"Беларуская",
+bn:"বাংলা",
+bs:"Bosanski",
+bg:"Български",
+my:"မြန်မာ"
+};
+
+const newLanguageCodes = Object.keys(newLanguages);
+
+newLanguageCodes.forEach(code=>{
+ui[code]={
+name:newLanguages[code],
+home:"Home",
+courses:"Courses",
+tasks:"Tasks",
+account:"Account",
+course:"CSS Course",
+description:"20 lessons to learn website design from scratch.",
+navigation:"Choose a lesson",
+lesson:"Lesson",
+back:"← Back to home",
+footer:"© 2026 LessonsCode. Learn to code!",
+search:"Search language...",
+empty:"Language not found"
+};
+});
+
 const languageNames = Object.fromEntries(Object.entries(ui).map(([code,data])=>[code,data.name]));
 const languageCodes = Object.keys(ui);
 const picker = document.getElementById("language-picker");
@@ -504,6 +537,7 @@ const list = document.getElementById("language-list");
 const menu = document.getElementById("lesson-menu");
 const container = document.getElementById("lessons-container");
 let observer = null;
+const translationCache = new Map();
 
 function savedLanguage(){
 try{
@@ -560,22 +594,72 @@ document.querySelectorAll(".lesson").forEach(section=>observer.observe(section))
 
 function pageTitle(code){
 const titles={
-uk:"Уроки CSS — LessonsCode",ru:"Уроки CSS — LessonsCode",en:"CSS Lessons — LessonsCode",
-it:"Lezioni CSS — LessonsCode",ar:"دروس CSS — LessonsCode",zh:"CSS课程 — LessonsCode",
-es:"Lecciones de CSS — LessonsCode",fr:"Leçons CSS — LessonsCode",pl:"Lekcje CSS — LessonsCode",
-ko:"CSS 강의 — LessonsCode",ja:"CSSレッスン — LessonsCode",tr:"CSS Dersleri — LessonsCode",
+uk:"Уроки CSS — LessonsCode",
+ru:"Уроки CSS — LessonsCode",
+en:"CSS Lessons — LessonsCode",
+it:"Lezioni CSS — LessonsCode",
+ar:"دروس CSS — LessonsCode",
+zh:"CSS课程 — LessonsCode",
+es:"Lecciones de CSS — LessonsCode",
+fr:"Leçons CSS — LessonsCode",
+pl:"Lekcje CSS — LessonsCode",
+ko:"CSS 강의 — LessonsCode",
+ja:"CSSレッスン — LessonsCode",
+tr:"CSS Dersleri — LessonsCode",
 pt:"Aulas de CSS — LessonsCode"
 };
-return titles[code];
+return titles[code] || "CSS Lessons — LessonsCode";
 }
 
-function translatePage(code){
+async function translateText(text,code){
+if(!text)return text;
+const key=code+"|"+text;
+if(translationCache.has(key))return translationCache.get(key);
+
+try{
+const url="https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl="+encodeURIComponent(code)+"&dt=t&q="+encodeURIComponent(text);
+const response=await fetch(url);
+if(!response.ok)throw new Error("Translation failed");
+const data=await response.json();
+const result=data[0].map(part=>part[0]).join("");
+translationCache.set(key,result);
+return result;
+}catch(error){
+return text;
+}
+}
+
+async function translateNewLanguage(code){
+if(lessonData[code])return;
+const sourceLessons=lessonData.en;
+const translatedLessons=[];
+
+for(let i=0;i<sourceLessons.length;i++){
+const title=await translateText(sourceLessons[i][0],code);
+const description=await translateText(sourceLessons[i][1],code);
+translatedLessons.push([title,description]);
+}
+
+lessonData[code]=translatedLessons;
+
+const sourceUI=ui.en;
+for(const key of Object.keys(sourceUI)){
+if(key==="name")continue;
+ui[code][key]=await translateText(sourceUI[key],code);
+}
+}
+
+async function translatePage(code){
 const language=ui[code]?code:"uk";
+if(newLanguageCodes.includes(language)){
+await translateNewLanguage(language);
+}
+
 const t=ui[language];
-const lessons=lessonData[language];
+const lessons=lessonData[language] || lessonData.en;
 
 document.documentElement.lang=language;
-document.documentElement.dir=language==="ar"?"rtl":"ltr";
+document.documentElement.dir=["ar"].includes(language)?"rtl":"ltr";
 document.title=pageTitle(language);
 document.querySelector('meta[name="description"]').content=t.description;
 
@@ -599,6 +683,7 @@ container.replaceChildren();
 lessons.forEach((lesson,index)=>{
 const number=index+1;
 const id="lesson"+number;
+
 const link=document.createElement("a");
 link.href="#"+id;
 link.textContent=t.lesson+" "+number;
@@ -623,6 +708,7 @@ container.appendChild(section);
 });
 
 setupNavigation();
+
 const hash=window.location.hash;
 let target=null;
 try{target=hash?document.getElementById(decodeURIComponent(hash.slice(1))):null;}catch(e){}
@@ -643,4 +729,3 @@ translatePage(savedLanguage());
 </script>
 </body>
 </html>
-```
