@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="uk" dir="ltr">
 <head>
@@ -170,7 +169,6 @@ testDescription:"Пройди тест з Python та перевір, наскі
 testButton:"Почати тест",
 footer:"© 2026 LessonsCode. Навчайся програмувати!"
 },
-
 ru:{
 home:"Главная",courses:"Курсы",about:"О нас",tasks:"Задания",account:"Аккаунт",
 heroTitle:"Практические задания",
@@ -191,7 +189,6 @@ testDescription:"Пройди тест по Python и проверь, наско
 testButton:"Начать тест",
 footer:"© 2026 LessonsCode. Учись программировать!"
 },
-
 en:{
 home:"Home",courses:"Courses",about:"About",tasks:"Tasks",account:"Account",
 heroTitle:"Practical Tasks",
@@ -212,7 +209,6 @@ testDescription:"Take the Python test and check how well you have learned the ma
 testButton:"Start the test",
 footer:"© 2026 LessonsCode. Learn programming!"
 },
-
 "en-CA":{
 home:"Home",courses:"Courses",about:"About",tasks:"Tasks",account:"Account",
 heroTitle:"Practice Tasks",
@@ -233,7 +229,6 @@ testDescription:"Take the Python test and see how well you have learned the mate
 testButton:"Start the test",
 footer:"© 2026 LessonsCode. Learn to code!"
 },
-
 pl:{
 home:"Strona główna",courses:"Kursy",about:"O nas",tasks:"Zadania",account:"Konto",
 heroTitle:"Zadania praktyczne",
@@ -254,7 +249,6 @@ testDescription:"Rozwiąż test z Python i sprawdź, jak dobrze opanowałeś mat
 testButton:"Rozpocznij test",
 footer:"© 2026 LessonsCode. Ucz się programowania!"
 },
-
 de:{
 home:"Startseite",courses:"Kurse",about:"Über uns",tasks:"Aufgaben",account:"Konto",
 heroTitle:"Praktische Aufgaben",
@@ -275,7 +269,6 @@ testDescription:"Mache den Python-Test und überprüfe, wie gut du den Stoff ver
 testButton:"Test starten",
 footer:"© 2026 LessonsCode. Programmieren lernen!"
 },
-
 fr:{
 home:"Accueil",courses:"Cours",about:"À propos",tasks:"Exercices",account:"Compte",
 heroTitle:"Exercices pratiques",
@@ -296,7 +289,6 @@ testDescription:"Passe le test Python et vérifie si tu as bien compris le conte
 testButton:"Commencer le test",
 footer:"© 2026 LessonsCode. Apprends à programmer !"
 },
-
 es:{
 home:"Inicio",courses:"Cursos",about:"Sobre nosotros",tasks:"Tareas",account:"Cuenta",
 heroTitle:"Tareas prácticas",
@@ -317,7 +309,6 @@ testDescription:"Haz el test de Python y comprueba cuánto has aprendido.",
 testButton:"Empezar el test",
 footer:"© 2026 LessonsCode. ¡Aprende a programar!"
 },
-
 ar:{
 home:"الرئيسية",courses:"الدورات",about:"معلومات عنا",tasks:"المهام",account:"الحساب",
 heroTitle:"المهام التطبيقية",
@@ -338,7 +329,6 @@ testDescription:"أجرِ اختبار Python وتحقق من مدى فهمك ل
 testButton:"ابدأ الاختبار",
 footer:"© 2026 LessonsCode. تعلّم البرمجة!"
 },
-
 "ar-EG":{
 home:"الرئيسية",courses:"الكورسات",about:"عن الموقع",tasks:"التدريبات",account:"الحساب",
 heroTitle:"تدريبات عملية",
@@ -359,7 +349,6 @@ testDescription:"حل اختبار Python وشوف مدى فهمك للدروس.
 testButton:"ابدأ الاختبار",
 footer:"© 2026 LessonsCode. اتعلم البرمجة!"
 },
-
 "pt-BR":{
 home:"Início",courses:"Cursos",about:"Sobre nós",tasks:"Exercícios",account:"Conta",
 heroTitle:"Exercícios práticos",
@@ -380,7 +369,6 @@ testDescription:"Faça o teste de Python e confira o quanto você aprendeu.",
 testButton:"Começar o teste",
 footer:"© 2026 LessonsCode. Aprenda a programar!"
 },
-
 tr:{
 home:"Ana Sayfa",courses:"Kurslar",about:"Hakkımızda",tasks:"Görevler",account:"Hesap",
 heroTitle:"Uygulamalı Görevler",
@@ -401,7 +389,6 @@ testDescription:"Python testini çöz ve konuyu ne kadar iyi öğrendiğini kont
 testButton:"Teste başla",
 footer:"© 2026 LessonsCode. Programlama öğren!"
 },
-
 fi:{
 home:"Etusivu",courses:"Kurssit",about:"Tietoa meistä",tasks:"Tehtävät",account:"Tili",
 heroTitle:"Käytännön tehtävät",
@@ -453,8 +440,13 @@ const languages=[
 ["yo","Yorùbá"],["zu","isiZulu"]
 ];
 
+const automaticLanguages=[
+"af","sq","am","az","eu","be","bn","bs","bg","my"
+];
+
 const supportedLanguages=[
-"uk","ru","en","pl","de","fr","es","ar","pt-BR","tr","en-CA","ar-EG","fi"
+"uk","ru","en","pl","de","fr","es","ar","pt-BR","tr","en-CA","ar-EG","fi",
+...automaticLanguages
 ];
 
 const LANGUAGE_STORAGE_KEY="lessonsCodeLanguage";
@@ -478,7 +470,17 @@ ar:{search:"ابحث عن لغة...",empty:"لم يتم العثور على ال
 "ar-EG":{search:"دور على لغة...",empty:"اللغة مش موجودة",soon:"قريبًا"},
 "pt-BR":{search:"Pesquisar idioma...",empty:"Idioma não encontrado",soon:"em breve"},
 tr:{search:"Dil ara...",empty:"Dil bulunamadı",soon:"yakında"},
-fi:{search:"Hae kieltä...",empty:"Kieltä ei löytynyt",soon:"tulossa"}
+fi:{search:"Hae kieltä...",empty:"Kieltä ei löytynyt",soon:"tulossa"},
+af:{search:"Soek tale...",empty:"Taal nie gevind nie",soon:"binnekort"},
+sq:{search:"Kërko gjuhë...",empty:"Gjuha nuk u gjet",soon:"së shpejti"},
+am:{search:"ቋንቋ ፈልግ...",empty:"ቋንቋ አልተገኘም",soon:"በቅርቡ"},
+az:{search:"Dil axtar...",empty:"Dil tapılmadı",soon:"tezliklə"},
+eu:{search:"Bilatu hizkuntza...",empty:"Ez da hizkuntzarik aurkitu",soon:"laster"},
+be:{search:"Пошук мовы...",empty:"Мова не знойдзена",soon:"хутка"},
+bn:{search:"ভাষা খুঁজুন...",empty:"ভাষা পাওয়া যায়নি",soon:"শীঘ্রই"},
+bs:{search:"Pretraži jezike...",empty:"Jezik nije pronađen",soon:"uskoro"},
+bg:{search:"Търсене на език...",empty:"Езикът не е намерен",soon:"скоро"},
+my:{search:"ဘာသာစကားရှာရန်...",empty:"ဘာသာစကားမတွေ့ပါ",soon:"မကြာမီ"}
 };
 
 const rtlLanguages=["ar","ar-EG","he","fa","ur","ps","sd","yi"];
@@ -549,6 +551,75 @@ languageSearch.placeholder=ui.search;
 languageSearch.setAttribute("aria-label",ui.search);
 }
 
+const originalTexts=new Map();
+let translationRun=0;
+
+function rememberOriginalTexts(){
+document.querySelectorAll("body *").forEach(element=>{
+if(element.closest(".language-picker"))return;
+if(["SCRIPT","STYLE","NOSCRIPT","CODE","PRE"].includes(element.tagName))return;
+if(element.children.length>0)return;
+
+const text=element.textContent.trim();
+if(text&&!originalTexts.has(element)){
+originalTexts.set(element,text);
+}
+});
+}
+
+async function translateAutomatically(language){
+const run=++translationRun;
+
+rememberOriginalTexts();
+
+const entries=[...originalTexts.entries()].filter(([element,text])=>
+element.isConnected&&text.length>0&&!element.closest(".language-picker")
+);
+
+const batchSize=15;
+
+for(let start=0;start<entries.length;start+=batchSize){
+if(run!==translationRun)return;
+
+const batch=entries.slice(start,start+batchSize);
+
+await Promise.all(batch.map(async([element,original])=>{
+try{
+const url="https://translate.googleapis.com/translate_a/single?client=gtx&sl=uk&tl="+encodeURIComponent(language)+"&dt=t&q="+encodeURIComponent(original);
+const response=await fetch(url);
+
+if(!response.ok)throw new Error("Translation request failed");
+
+const data=await response.json();
+const translated=data?.[0]?.map(part=>part[0]).join("");
+
+if(translated&&run===translationRun&&element.isConnected){
+element.textContent=translated;
+}
+}catch(error){
+console.warn("Automatic translation failed:",error);
+}
+}));
+
+}
+}
+
+function applyLanguage(language){
+translationRun++;
+
+originalTexts.forEach((original,element)=>{
+if(element.isConnected){
+element.textContent=original;
+}
+});
+
+translatePage(language);
+
+if(automaticLanguages.includes(language)){
+translateAutomatically(language);
+}
+}
+
 function updateCurrentLanguage(){
 const selected=languages.find(item=>item[0]===selectedLanguage);
 currentLanguage.textContent=selected?selected[1]:"Українська";
@@ -581,9 +652,7 @@ option.className="language-option";
 
 const supported=supportedLanguages.includes(item[0]);
 
-option.textContent=supported
-?item[1]
-:item[1]+" — "+ui.soon;
+option.textContent=supported?item[1]:item[1]+" — "+ui.soon;
 
 if(item[0]===selectedLanguage){
 option.classList.add("selected");
@@ -603,7 +672,7 @@ console.warn("Could not save selected language.");
 }
 
 updateCurrentLanguage();
-translatePage(selectedLanguage);
+applyLanguage(selectedLanguage);
 
 languageDropdown.classList.remove("open");
 languageButton.setAttribute("aria-expanded","false");
@@ -645,11 +714,11 @@ languageButton.focus();
 }
 });
 
+rememberOriginalTexts();
 updateCurrentLanguage();
-translatePage(selectedLanguage);
+applyLanguage(selectedLanguage);
 renderLanguages();
 </script>
 
 </body>
 </html>
-```
