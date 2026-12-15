@@ -2,720 +2,388 @@
 <!DOCTYPE html>
 <html lang="uk">
 <head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Практичні завдання з Python, HTML, CSS та JavaScript на LessonsCode.">
+<meta name="theme-color" content="#10152b">
+<title>Практичні завдання — LessonsCode</title>
+<link rel="stylesheet" href="style.css">
 
-
-    
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Практичні завдання з Python, HTML, CSS та JavaScript на LessonsCode.">
-    <meta name="theme-color" content="#10152b">
-
-    <title>Практичні завдання — LessonsCode</title>
-
-    <link rel="stylesheet" href="style.css">
-
-    <style>
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            margin: 0;
-            background: #f4f6fc;
-            color: #202944;
-            font-family: Arial, sans-serif;
-            line-height: 1.6;
-        }
-
-        header {
-            background: #10152b;
-            color: white;
-            padding: 18px 7%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 15px;
-        }
-
-        .logo {
-            color: white;
-            font-size: 25px;
-            font-weight: bold;
-            text-decoration: none;
-        }
-
-        nav {
-            display: flex;
-            gap: 22px;
-            flex-wrap: wrap;
-        }
-
-        nav a {
-            color: #dce2ff;
-            text-decoration: none;
-            font-weight: bold;
-            transition: 0.2s;
-        }
-
-        nav a:hover {
-            color: #9c8cff;
-        }
-
-        /* ВЫБОР ЯЗЫКА */
-
-        .language-picker {
-            position: relative;
-            margin-left: 15px;
-            flex-shrink: 0;
-            z-index: 1000;
-        }
-
-        .language-button {
-            display: flex;
-            align-items: center;
-            gap: 7px;
-            padding: 9px 12px;
-            border: 1px solid rgba(255,255,255,0.3);
-            border-radius: 10px;
-            background: rgba(255,255,255,0.13);
-            color: white;
-            font: inherit;
-            cursor: pointer;
-            white-space: nowrap;
-        }
-
-        .language-button:hover {
-            background: rgba(255,255,255,0.22);
-        }
-
-        .language-arrow {
-            font-size: 11px;
-        }
-
-        .language-dropdown {
-            display: none;
-            position: absolute;
-            top: calc(100% + 10px);
-            right: 0;
-            width: 260px;
-            max-height: 360px;
-            padding: 12px;
-            overflow: hidden;
-            border: 1px solid #e5eaff;
-            border-radius: 14px;
-            background: #f8faff;
-            color: #26334d;
-            box-shadow: 0 12px 35px rgba(30,50,100,0.14);
-        }
-
-        .language-dropdown.open {
-            display: block;
-        }
-
-        .language-search {
-            width: 100%;
-            padding: 11px;
-            margin-bottom: 8px;
-            border: 1px solid #dce5f5;
-            border-radius: 9px;
-            outline: none;
-            background: white;
-            color: #26334d;
-            font-size: 14px;
-        }
-
-        .language-search:focus {
-            border-color: #8295ff;
-            box-shadow: 0 0 0 3px rgba(130,149,255,0.12);
-        }
-
-        .language-list {
-            max-height: 280px;
-            overflow-y: auto;
-        }
-
-        .language-option {
-            display: block;
-            width: 100%;
-            padding: 10px;
-            border: none;
-            border-radius: 8px;
-            background: transparent;
-            color: #34415c;
-            text-align: left;
-            font-size: 14px;
-            cursor: pointer;
-        }
-
-        .language-option:hover:not(:disabled) {
-            background: #edf2ff;
-            color: #4d5fe0;
-        }
-
-        .language-option.selected {
-            background: #e2eaff;
-            color: #4055d6;
-            font-weight: 600;
-        }
-
-        .language-option:disabled {
-            color: #9aa4b7;
-            cursor: not-allowed;
-        }
-
-        .language-empty {
-            padding: 12px;
-            color: #737f96;
-            font-size: 13px;
-            text-align: center;
-        }
-
-        .hero {
-            padding: 75px 20px;
-            text-align: center;
-            color: white;
-            background: linear-gradient(120deg, #18264d, #5742a8);
-        }
-
-        .hero h1 {
-            font-size: clamp(32px, 5vw, 48px);
-            margin: 0 0 15px;
-        }
-
-        .hero p {
-            max-width: 650px;
-            margin: auto;
-            color: #e1e5ff;
-            font-size: 17px;
-        }
-
-        .container {
-            width: min(1100px, 90%);
-            margin: 55px auto;
-        }
-
-        .section-title {
-            text-align: center;
-            font-size: 30px;
-            margin-bottom: 12px;
-        }
-
-        .section-description {
-            text-align: center;
-            color: #68738d;
-            margin-bottom: 35px;
-        }
-
-        .tasks-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 22px;
-        }
-
-        .task-card {
-            background: white;
-            padding: 25px;
-            border-radius: 18px;
-            box-shadow: 0 8px 28px rgba(30, 40, 80, 0.07);
-            border: 1px solid #e9ecf5;
-            transition: 0.25s;
-        }
-
-        .task-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 14px 35px rgba(55, 60, 120, 0.13);
-        }
-
-        .task-icon {
-            font-size: 35px;
-            margin-bottom: 10px;
-        }
-
-        .task-card h3 {
-            margin: 5px 0 12px;
-            font-size: 22px;
-        }
-
-        .task-card p {
-            color: #68738d;
-            min-height: 75px;
-        }
-
-        .level {
-            display: inline-block;
-            padding: 5px 12px;
-            border-radius: 20px;
-            background: #eeeaff;
-            color: #6548c5;
-            font-size: 13px;
-            font-weight: bold;
-            margin-bottom: 12px;
-        }
-
-        .task-button {
-            display: inline-block;
-            margin-top: 10px;
-            padding: 11px 18px;
-            border-radius: 10px;
-            background: linear-gradient(120deg, #5267e8, #8254d6);
-            color: white;
-            text-decoration: none;
-            font-weight: bold;
-            transition: 0.2s;
-        }
-
-        .task-button:hover {
-            transform: translateY(-2px);
-            opacity: 0.9;
-        }
-
-        .test-section {
-            margin-top: 55px;
-            padding: 40px 25px;
-            border-radius: 20px;
-            text-align: center;
-            background: linear-gradient(120deg, #17234b, #493b91);
-            color: white;
-        }
-
-        .test-section p {
-            color: #e0e4ff;
-        }
-
-        .test-section .task-button {
-            background: white;
-            color: #5145b5;
-        }
-
-        footer {
-            margin-top: 60px;
-            padding: 25px;
-            background: #10152b;
-            color: #bfc7e8;
-            text-align: center;
-        }
-
-        @media (max-width: 850px) {
-            .language-picker {
-                margin-left: auto;
-                margin-right: 10px;
-            }
-        }
-
-        @media (max-width: 650px) {
-            header {
-                justify-content: center;
-            }
-
-            nav {
-                justify-content: center;
-                gap: 14px;
-            }
-
-            .hero {
-                padding: 55px 18px;
-            }
-
-            .container {
-                margin: 35px auto;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .language-button {
-                padding: 8px;
-                font-size: 12px;
-            }
-
-            .language-dropdown {
-                width: min(260px, 85vw);
-            }
-        }
-    </style>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6fc;color:#202944;font-family:Arial,sans-serif;line-height:1.6}
+header{background:#10152b;color:white;padding:18px 7%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
+.logo{color:white;font-size:25px;font-weight:bold;text-decoration:none}
+header nav{display:flex;gap:22px;flex-wrap:wrap}
+header nav a{color:#dce2ff;text-decoration:none;font-weight:bold;transition:.2s}
+header nav a:hover{color:#9c8cff}
+.language-picker{position:relative;margin-left:15px;flex-shrink:0;z-index:1000}
+.language-button{display:flex;align-items:center;gap:7px;padding:9px 12px;border:1px solid rgba(255,255,255,.3);border-radius:10px;background:rgba(255,255,255,.13);color:white;font:inherit;cursor:pointer;white-space:nowrap}
+.language-button:hover{background:rgba(255,255,255,.22)}
+.language-arrow{font-size:11px}
+.language-dropdown{display:none;position:absolute;top:calc(100% + 10px);right:0;width:260px;max-height:360px;padding:12px;overflow:hidden;border:1px solid #e5eaff;border-radius:14px;background:#f8faff;color:#26334d;box-shadow:0 12px 35px rgba(30,50,100,.14)}
+.language-dropdown.open{display:block}
+.language-search{width:100%;padding:11px;margin-bottom:8px;border:1px solid #dce5f5;border-radius:9px;outline:none;background:white;color:#26334d;font-size:14px}
+.language-search:focus{border-color:#8295ff;box-shadow:0 0 0 3px rgba(130,149,255,.12)}
+.language-list{max-height:280px;overflow-y:auto}
+.language-option{display:block;width:100%;padding:10px;border:none;border-radius:8px;background:transparent;color:#34415c;text-align:left;font-size:14px;cursor:pointer}
+.language-option:hover:not(:disabled){background:#edf2ff;color:#4d5fe0}
+.language-option.selected{background:#e2eaff;color:#4055d6;font-weight:600}
+.language-option:disabled{color:#9aa4b7;cursor:not-allowed}
+.language-empty{padding:12px;color:#737f96;font-size:13px;text-align:center}
+.hero{padding:75px 20px;text-align:center;color:white;background:linear-gradient(120deg,#18264d,#5742a8)}
+.hero h1{font-size:clamp(32px,5vw,48px);margin:0 0 15px}
+.hero p{max-width:650px;margin:auto;color:#e1e5ff;font-size:17px}
+.container{width:min(1100px,90%);margin:55px auto}
+.section-title{text-align:center;font-size:30px;margin-bottom:12px}
+.section-description{text-align:center;color:#68738d;margin-bottom:35px}
+.tasks-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
+.task-card{background:white;padding:25px;border-radius:18px;box-shadow:0 8px 28px rgba(30,40,80,.07);border:1px solid #e9ecf5;transition:.25s}
+.task-card:hover{transform:translateY(-5px);box-shadow:0 14px 35px rgba(55,60,120,.13)}
+.task-icon{font-size:35px;margin-bottom:10px}
+.task-card h3{margin:5px 0 12px;font-size:22px}
+.task-card p{color:#68738d;min-height:75px}
+.level{display:inline-block;padding:5px 12px;border-radius:20px;background:#eeeaff;color:#6548c5;font-size:13px;font-weight:bold;margin-bottom:12px}
+.task-button{display:inline-block;margin-top:10px;padding:11px 18px;border-radius:10px;background:linear-gradient(120deg,#5267e8,#8254d6);color:white;text-decoration:none;font-weight:bold;transition:.2s}
+.task-button:hover{transform:translateY(-2px);opacity:.9}
+.test-section{margin-top:55px;padding:40px 25px;border-radius:20px;text-align:center;background:linear-gradient(120deg,#17234b,#493b91);color:white}
+.test-section p{color:#e0e4ff}
+.test-section .task-button{background:white;color:#5145b5}
+footer{margin-top:60px;padding:25px;background:#10152b;color:#bfc7e8;text-align:center}
+@media(max-width:850px){.language-picker{margin-left:auto;margin-right:10px}}
+@media(max-width:650px){
+header{justify-content:center}
+header nav{justify-content:center;gap:14px}
+.hero{padding:55px 18px}
+.container{margin:35px auto}
+}
+@media(max-width:480px){
+.language-button{padding:8px;font-size:12px}
+.language-dropdown{width:min(260px,85vw)}
+}
+</style>
 </head>
 
 <body>
-
 <header>
-    <a href="index.html" class="logo">LessonsCode</a>
+<a href="index.html" class="logo">LessonsCode</a>
 
-    <nav>
-        <a href="index.html">Головна</a>
-        <a href="index.html#courses">Курси</a>
-        <a href="index.html#about">Про нас</a>
-        <a href="tasks.html">Завдання</a>
-        <a href="login.html">Акаунт</a>
-        <a href="lessons-plus.html">Lessons+</a>
-    </nav>
+<nav>
+<a href="index.html" data-i18n="home">Головна</a>
+<a href="index.html#courses" data-i18n="courses">Курси</a>
+<a href="index.html#about" data-i18n="about">Про нас</a>
+<a href="tasks.html" data-i18n="tasks">Завдання</a>
+<a href="login.html" data-i18n="account">Акаунт</a>
+<a href="lessons-plus.html">Lessons+</a>
+</nav>
 
-    <div class="language-picker">
-        <button
-            class="language-button"
-            id="language-button"
-            type="button"
-            aria-expanded="false"
-            aria-controls="language-dropdown">
-            <span id="current-language">Українська</span>
-            <span class="language-arrow">▼</span>
-        </button>
+<div class="language-picker">
+<button class="language-button" id="language-button" type="button" aria-expanded="false" aria-controls="language-dropdown">
+<span id="current-language">Українська</span>
+<span class="language-arrow">▼</span>
+</button>
 
-        <div class="language-dropdown" id="language-dropdown">
-            <input
-                type="search"
-                class="language-search"
-                id="language-search"
-                placeholder="Пошук мови..."
-                autocomplete="off">
-
-            <div class="language-list" id="language-list"></div>
-        </div>
-    </div>
+<div class="language-dropdown" id="language-dropdown">
+<input type="search" class="language-search" id="language-search" placeholder="Пошук мови..." autocomplete="off">
+<div class="language-list" id="language-list"></div>
+</div>
+</div>
 </header>
 
 <section class="hero">
-    <h1>Практичні завдання</h1>
-    <p>
-        Перевір свої знання на практиці!
-        Виконуй завдання, розвивай навички та навчайся програмувати крок за кроком.
-    </p>
+<h1 data-i18n="heroTitle">Практичні завдання</h1>
+<p data-i18n="heroDescription">Перевір свої знання на практиці! Виконуй завдання, розвивай навички та навчайся програмувати крок за кроком.</p>
 </section>
 
 <main class="container">
+<h2 class="section-title" data-i18n="sectionTitle">Обери напрям навчання</h2>
+<p class="section-description" data-i18n="sectionDescription">Почни з простих завдань і поступово переходь до складніших.</p>
 
-    <h2 class="section-title">Обери напрям навчання</h2>
+<div class="tasks-grid">
+<article class="task-card">
+<div class="task-icon">🐍</div>
+<span class="level" data-i18n="beginner">Початковий рівень</span>
+<h3>Python</h3>
+<p data-i18n="pythonDescription">Створи програму, яка запитує ім'я користувача та вітає його за допомогою print().</p>
+<a href="python.html" class="task-button" data-i18n="pythonButton">Вивчати Python</a>
+</article>
 
-    <p class="section-description">
-        Почни з простих завдань і поступово переходь до складніших.
-    </p>
+<article class="task-card">
+<div class="task-icon">🌐</div>
+<span class="level" data-i18n="beginner">Початковий рівень</span>
+<h3>HTML</h3>
+<p data-i18n="htmlDescription">Створи просту вебсторінку із заголовком «Мій сайт» та абзацом тексту.</p>
+<a href="html.html" class="task-button" data-i18n="htmlButton">Вивчати HTML</a>
+</article>
 
-    <div class="tasks-grid">
+<article class="task-card">
+<div class="task-icon">🎨</div>
+<span class="level" data-i18n="beginner">Початковий рівень</span>
+<h3>CSS</h3>
+<p data-i18n="cssDescription">Зміни колір заголовка на синій, додай фон та налаштуй розмір тексту.</p>
+<a href="css.html" class="task-button" data-i18n="cssButton">Вивчати CSS</a>
+</article>
 
-        <article class="task-card">
-            <div class="task-icon">🐍</div>
-            <span class="level">Початковий рівень</span>
-            <h3>Python</h3>
-            <p>
-                Створи програму, яка запитує ім'я користувача
-                та вітає його за допомогою print().
-            </p>
-            <a href="python.html" class="task-button">Вивчати Python</a>
-        </article>
+<article class="task-card">
+<div class="task-icon">⚡</div>
+<span class="level" data-i18n="beginner">Початковий рівень</span>
+<h3>JavaScript</h3>
+<p data-i18n="jsDescription">Створи повідомлення за допомогою alert() та спробуй додати кнопку на сторінку.</p>
+<a href="javascript.html" class="task-button" data-i18n="jsButton">Вивчати JavaScript</a>
+</article>
+</div>
 
-        <article class="task-card">
-            <div class="task-icon">🌐</div>
-            <span class="level">Початковий рівень</span>
-            <h3>HTML</h3>
-            <p>
-                Створи просту вебсторінку із заголовком
-                «Мій сайт» та абзацом тексту.
-            </p>
-            <a href="html.html" class="task-button">Вивчати HTML</a>
-        </article>
-
-        <article class="task-card">
-            <div class="task-icon">🎨</div>
-            <span class="level">Початковий рівень</span>
-            <h3>CSS</h3>
-            <p>
-                Зміни колір заголовка на синій,
-                додай фон та налаштуй розмір тексту.
-            </p>
-            <a href="css.html" class="task-button">Вивчати CSS</a>
-        </article>
-
-        <article class="task-card">
-            <div class="task-icon">⚡</div>
-            <span class="level">Початковий рівень</span>
-            <h3>JavaScript</h3>
-            <p>
-                Створи повідомлення за допомогою alert()
-                та спробуй додати кнопку на сторінку.
-            </p>
-            <a href="javascript.html" class="task-button">Вивчати JavaScript</a>
-        </article>
-
-    </div>
-
-    <section class="test-section">
-        <h2>Готовий перевірити свої знання?</h2>
-        <p>
-            Пройди тест з Python та перевір,
-            наскільки добре ти засвоїв матеріал.
-        </p>
-        <a href="test-python.html" class="task-button">
-            Почати тест
-        </a>
-    </section>
-
+<section class="test-section">
+<h2 data-i18n="testTitle">Готовий перевірити свої знання?</h2>
+<p data-i18n="testDescription">Пройди тест з Python та перевір, наскільки добре ти засвоїв матеріал.</p>
+<a href="test-python.html" class="task-button" data-i18n="testButton">Почати тест</a>
+</section>
 </main>
 
 <footer>
-    <p>© 2026 LessonsCode. Навчайся програмувати!</p>
+<p data-i18n="footer">© 2026 LessonsCode. Навчайся програмувати!</p>
 </footer>
 
 <script>
-    const translations = {
-        ru: {
-            "Головна": "Главная",
-            "Курси": "Курсы",
-            "Про нас": "О нас",
-            "Завдання": "Задания",
-            "Акаунт": "Аккаунт",
-            "Пошук мови...": "Поиск языка...",
-            "Мову не знайдено": "Язык не найден",
-            "Практичні завдання": "Практические задания",
-            "Перевір свої знання на практиці! Виконуй завдання, розвивай навички та навчайся програмувати крок за кроком.": "Проверяй свои знания на практике! Выполняй задания, развивай навыки и учись программировать шаг за шагом.",
-            "Обери напрям навчання": "Выбери направление обучения",
-            "Почни з простих завдань і поступово переходь до складніших.": "Начни с простых заданий и постепенно переходи к более сложным.",
-            "Початковий рівень": "Начальный уровень",
-            "Створи програму, яка запитує ім'я користувача та вітає його за допомогою print().": "Создай программу, которая спрашивает имя пользователя и приветствует его с помощью print().",
-            "Вивчати Python": "Изучать Python",
-            "Створи просту вебсторінку із заголовком «Мій сайт» та абзацом тексту.": "Создай простую веб-страницу с заголовком «Мой сайт» и абзацем текста.",
-            "Вивчати HTML": "Изучать HTML",
-            "Зміни колір заголовка на синій, додай фон та налаштуй розмір тексту.": "Измени цвет заголовка на синий, добавь фон и настрой размер текста.",
-            "Вивчати CSS": "Изучать CSS",
-            "Створи повідомлення за допомогою alert() та спробуй додати кнопку на сторінку.": "Создай сообщение с помощью alert() и попробуй добавить кнопку на страницу.",
-            "Вивчати JavaScript": "Изучать JavaScript",
-            "Готовий перевірити свої знання?": "Готов проверить свои знания?",
-            "Пройди тест з Python та перевір, наскільки добре ти засвоїв матеріал.": "Пройди тест по Python и проверь, насколько хорошо ты усвоил материал.",
-            "Почати тест": "Начать тест",
-            "Навчайся програмувати!": "Учись программировать!"
-        },
+const translations = {
+uk:{
+home:"Головна",courses:"Курси",about:"Про нас",tasks:"Завдання",account:"Акаунт",
+heroTitle:"Практичні завдання",
+heroDescription:"Перевір свої знання на практиці! Виконуй завдання, розвивай навички та навчайся програмувати крок за кроком.",
+sectionTitle:"Обери напрям навчання",
+sectionDescription:"Почни з простих завдань і поступово переходь до складніших.",
+beginner:"Початковий рівень",
+pythonDescription:"Створи програму, яка запитує ім'я користувача та вітає його за допомогою print().",
+pythonButton:"Вивчати Python",
+htmlDescription:"Створи просту вебсторінку із заголовком «Мій сайт» та абзацом тексту.",
+htmlButton:"Вивчати HTML",
+cssDescription:"Зміни колір заголовка на синій, додай фон та налаштуй розмір тексту.",
+cssButton:"Вивчати CSS",
+jsDescription:"Створи повідомлення за допомогою alert() та спробуй додати кнопку на сторінку.",
+jsButton:"Вивчати JavaScript",
+testTitle:"Готовий перевірити свої знання?",
+testDescription:"Пройди тест з Python та перевір, наскільки добре ти засвоїв матеріал.",
+testButton:"Почати тест",
+footer:"© 2026 LessonsCode. Навчайся програмувати!"
+},
+ru:{
+home:"Главная",courses:"Курсы",about:"О нас",tasks:"Задания",account:"Аккаунт",
+heroTitle:"Практические задания",
+heroDescription:"Проверяй свои знания на практике! Выполняй задания, развивай навыки и учись программировать шаг за шагом.",
+sectionTitle:"Выбери направление обучения",
+sectionDescription:"Начни с простых заданий и постепенно переходи к более сложным.",
+beginner:"Начальный уровень",
+pythonDescription:"Создай программу, которая спрашивает имя пользователя и приветствует его с помощью print().",
+pythonButton:"Изучать Python",
+htmlDescription:"Создай простую веб-страницу с заголовком «Мой сайт» и абзацем текста.",
+htmlButton:"Изучать HTML",
+cssDescription:"Измени цвет заголовка на синий, добавь фон и настрой размер текста.",
+cssButton:"Изучать CSS",
+jsDescription:"Создай сообщение с помощью alert() и попробуй добавить кнопку на страницу.",
+jsButton:"Изучать JavaScript",
+testTitle:"Готов проверить свои знания?",
+testDescription:"Пройди тест по Python и проверь, насколько хорошо ты усвоил материал.",
+testButton:"Начать тест",
+footer:"© 2026 LessonsCode. Учись программировать!"
+},
+en:{
+home:"Home",courses:"Courses",about:"About",tasks:"Tasks",account:"Account",
+heroTitle:"Practical Tasks",
+heroDescription:"Test your knowledge in practice! Complete tasks, develop your skills and learn programming step by step.",
+sectionTitle:"Choose a learning path",
+sectionDescription:"Start with simple tasks and gradually move on to more difficult ones.",
+beginner:"Beginner level",
+pythonDescription:"Create a program that asks for the user's name and greets them using print().",
+pythonButton:"Learn Python",
+htmlDescription:"Create a simple web page with the heading “My website” and a paragraph of text.",
+htmlButton:"Learn HTML",
+cssDescription:"Change the heading color to blue, add a background and adjust the text size.",
+cssButton:"Learn CSS",
+jsDescription:"Create a message using alert() and try adding a button to the page.",
+jsButton:"Learn JavaScript",
+testTitle:"Ready to test your knowledge?",
+testDescription:"Take the Python test and check how well you have learned the material.",
+testButton:"Start the test",
+footer:"© 2026 LessonsCode. Learn programming!"
+}
+};
 
-        en: {
-            "Головна": "Home",
-            "Курси": "Courses",
-            "Про нас": "About",
-            "Завдання": "Tasks",
-            "Акаунт": "Account",
-            "Пошук мови...": "Search languages...",
-            "Мову не знайдено": "Language not found",
-            "Практичні завдання": "Practical tasks",
-            "Перевір свої знання на практиці! Виконуй завдання, розвивай навички та навчайся програмувати крок за кроком.": "Test your knowledge in practice! Complete tasks, develop your skills and learn programming step by step.",
-            "Обери напрям навчання": "Choose a learning path",
-            "Почни з простих завдань і поступово переходь до складніших.": "Start with simple tasks and gradually move on to more difficult ones.",
-            "Початковий рівень": "Beginner level",
-            "Створи програму, яка запитує ім'я користувача та вітає його за допомогою print().": "Create a program that asks for the user's name and greets them using print().",
-            "Вивчати Python": "Study Python",
-            "Створи просту вебсторінку із заголовком «Мій сайт» та абзацом тексту.": "Create a simple web page with the heading “My website” and a paragraph of text.",
-            "Вивчати HTML": "Study HTML",
-            "Зміни колір заголовка на синій, додай фон та налаштуй розмір тексту.": "Change the heading color to blue, add a background and adjust the text size.",
-            "Вивчати CSS": "Study CSS",
-            "Створи повідомлення за допомогою alert() та спробуй додати кнопку на сторінку.": "Create a message using alert() and try adding a button to the page.",
-            "Вивчати JavaScript": "Study JavaScript",
-            "Готовий перевірити свої знання?": "Ready to test your knowledge?",
-            "Пройди тест з Python та перевір, наскільки добре ти засвоїв матеріал.": "Take the Python test and check how well you have learned the material.",
-            "Почати тест": "Start the test",
-            "Навчайся програмувати!": "Learn programming!"
-        }
-    };
+const languages=[
+["af","Afrikaans"],["sq","Shqip"],["am","አማርኛ"],["ar","العربية"],
+["hy","Հայերեն"],["az","Azərbaycan"],["eu","Euskara"],["be","Беларуская"],
+["bn","বাংলা"],["bs","Bosanski"],["bg","Български"],["my","မြန်မာ"],
+["ca","Català"],["zh","中文"],["hr","Hrvatski"],["cs","Čeština"],
+["da","Dansk"],["nl","Nederlands"],["en","English"],["et","Eesti"],
+["tl","Filipino"],["fi","Suomi"],["fr","Français"],["gl","Galego"],
+["ka","ქართული"],["de","Deutsch"],["el","Ελληνικά"],["gu","ગુજરાતી"],
+["ht","Kreyòl ayisyen"],["ha","Hausa"],["he","עברית"],["hi","हिन्दी"],
+["hu","Magyar"],["is","Íslenska"],["ig","Igbo"],["id","Bahasa Indonesia"],
+["ga","Gaeilge"],["it","Italiano"],["ja","日本語"],["jv","Basa Jawa"],
+["kn","ಕನ್ನಡ"],["kk","Қазақша"],["km","ខ្មែរ"],["ko","한국어"],
+["ku","Kurdî"],["ky","Кыргызча"],["lo","ລາວ"],["la","Latina"],
+["lv","Latviešu"],["lt","Lietuvių"],["lb","Lëtzebuergesch"],
+["mk","Македонски"],["mg","Malagasy"],["ms","Bahasa Melayu"],
+["ml","മലയാളം"],["mt","Malti"],["mi","Māori"],["mr","मराठी"],
+["mn","Монгол"],["ne","नेपाली"],["no","Norsk"],["ny","Chichewa"],
+["or","ଓଡ଼ିଆ"],["ps","پښتو"],["fa","فارسی"],["pl","Polski"],
+["pt","Português"],["pa","ਪੰਜਾਬੀ"],["ro","Română"],["ru","Русский"],
+["sm","Gagana Samoa"],["gd","Gàidhlig"],["sr","Српски"],["st","Sesotho"],
+["sn","Shona"],["sd","سنڌي"],["si","සිංහල"],["sk","Slovenčina"],
+["sl","Slovenščina"],["so","Soomaali"],["es","Español"],["su","Basa Sunda"],
+["sw","Kiswahili"],["sv","Svenska"],["tg","Тоҷикӣ"],["ta","தமிழ்"],
+["tt","Татарча"],["te","తెలుగు"],["th","ไทย"],["tr","Türkçe"],
+["tk","Türkmençe"],["uk","Українська"],["ur","اردو"],["uz","O‘zbekcha"],
+["vi","Tiếng Việt"],["cy","Cymraeg"],["xh","isiXhosa"],["yi","ייִדיש"],
+["yo","Yorùbá"],["zu","isiZulu"]
+];
 
-    const languages = [
-        ["af", "Afrikaans"], ["sq", "Shqip"], ["am", "አማርኛ"],
-        ["ar", "العربية"], ["hy", "Հայերեն"], ["az", "Azərbaycan"],
-        ["eu", "Euskara"], ["be", "Беларуская"], ["bn", "বাংলা"],
-        ["bs", "Bosanski"], ["bg", "Български"], ["my", "မြန်မာ"],
-        ["ca", "Català"], ["zh", "中文"], ["hr", "Hrvatski"],
-        ["cs", "Čeština"], ["da", "Dansk"], ["nl", "Nederlands"],
-        ["en", "English"], ["et", "Eesti"], ["tl", "Filipino"],
-        ["fi", "Suomi"], ["fr", "Français"], ["gl", "Galego"],
-        ["ka", "ქართული"], ["de", "Deutsch"], ["el", "Ελληνικά"],
-        ["gu", "ગુજરાતી"], ["ht", "Kreyòl ayisyen"], ["ha", "Hausa"],
-        ["he", "עברית"], ["hi", "हिन्दी"], ["hu", "Magyar"],
-        ["is", "Íslenska"], ["ig", "Igbo"], ["id", "Bahasa Indonesia"],
-        ["ga", "Gaeilge"], ["it", "Italiano"], ["ja", "日本語"],
-        ["jv", "Basa Jawa"], ["kn", "ಕನ್ನಡ"], ["kk", "Қазақша"],
-        ["km", "ខ្មែរ"], ["ko", "한국어"], ["ku", "Kurdî"],
-        ["ky", "Кыргызча"], ["lo", "ລາວ"], ["la", "Latina"],
-        ["lv", "Latviešu"], ["lt", "Lietuvių"], ["lb", "Lëtzebuergesch"],
-        ["mk", "Македонски"], ["mg", "Malagasy"], ["ms", "Bahasa Melayu"],
-        ["ml", "മലയാളം"], ["mt", "Malti"], ["mi", "Māori"],
-        ["mr", "मराठी"], ["mn", "Монгол"], ["ne", "नेपाली"],
-        ["no", "Norsk"], ["ny", "Chichewa"], ["or", "ଓଡ଼ିଆ"],
-        ["ps", "پښتو"], ["fa", "فارسی"], ["pl", "Polski"],
-        ["pt", "Português"], ["pa", "ਪੰਜਾਬੀ"], ["ro", "Română"],
-        ["ru", "Русский"], ["sm", "Gagana Samoa"], ["gd", "Gàidhlig"],
-        ["sr", "Српски"], ["st", "Sesotho"], ["sn", "Shona"],
-        ["sd", "سنڌي"], ["si", "සිංහල"], ["sk", "Slovenčina"],
-        ["sl", "Slovenščina"], ["so", "Soomaali"], ["es", "Español"],
-        ["su", "Basa Sunda"], ["sw", "Kiswahili"], ["sv", "Svenska"],
-        ["tg", "Тоҷикӣ"], ["ta", "தமிழ்"], ["tt", "Татарча"],
-        ["te", "తెలుగు"], ["th", "ไทย"], ["tr", "Türkçe"],
-        ["tk", "Türkmençe"], ["uk", "Українська"], ["ur", "اردو"],
-        ["uz", "O‘zbekcha"], ["vi", "Tiếng Việt"], ["cy", "Cymraeg"],
-        ["xh", "isiXhosa"], ["yi", "ייִדיש"], ["yo", "Yorùbá"],
-        ["zu", "isiZulu"]
-    ];
+const supportedLanguages=["uk","ru","en"];
+const LANGUAGE_STORAGE_KEY="lessonsCodeLanguage";
 
-    const supportedLanguages = ["uk", "ru", "en"];
+const languageButton=document.getElementById("language-button");
+const languageDropdown=document.getElementById("language-dropdown");
+const languageSearch=document.getElementById("language-search");
+const languageList=document.getElementById("language-list");
+const currentLanguage=document.getElementById("current-language");
 
-    const languageButton = document.getElementById("language-button");
-    const languageDropdown = document.getElementById("language-dropdown");
-    const languageSearch = document.getElementById("language-search");
-    const languageList = document.getElementById("language-list");
-    const currentLanguage = document.getElementById("current-language");
+let selectedLanguage=localStorage.getItem(LANGUAGE_STORAGE_KEY)||"uk";
 
-    let selectedLanguage =
-        localStorage.getItem("lessonsCodeLanguage") || "uk";
+if(!supportedLanguages.includes(selectedLanguage)){
+selectedLanguage="uk";
+}
 
-    if (!supportedLanguages.includes(selectedLanguage)) {
-        selectedLanguage = "uk";
-    }
+const sortedLanguages=[...languages].sort((a,b)=>a[1].localeCompare(b[1]));
 
-    const sortedLanguages = [...languages].sort((a, b) =>
-        a[1].localeCompare(b[1], "uk")
-    );
+function translatePage(language){
+const dictionary=translations[language]||translations.uk;
 
-    // СОХРАНЯЕМ ИСХОДНЫЕ ТЕКСТЫ
+document.querySelectorAll("[data-i18n]").forEach(element=>{
+const key=element.dataset.i18n;
+if(dictionary[key]!==undefined){
+element.textContent=dictionary[key];
+}
+});
 
-    const textNodes = [];
+document.documentElement.lang=language;
 
-    const walker = document.createTreeWalker(
-        document.body,
-        NodeFilter.SHOW_TEXT
-    );
+const titles={
+uk:"Практичні завдання — LessonsCode",
+ru:"Практические задания — LessonsCode",
+en:"Practical Tasks — LessonsCode"
+};
 
-    while (walker.nextNode()) {
-        const node = walker.currentNode;
+const descriptions={
+uk:"Практичні завдання з Python, HTML, CSS та JavaScript на LessonsCode.",
+ru:"Практические задания по Python, HTML, CSS и JavaScript на LessonsCode.",
+en:"Practical tasks in Python, HTML, CSS and JavaScript on LessonsCode."
+};
 
-        if (node.textContent.trim()) {
-            textNodes.push({
-                node: node,
-                original: node.textContent,
-                key: node.textContent.trim().replace(/\s+/g, " ")
-            });
-        }
-    }
+document.title=titles[language];
+document.querySelector('meta[name="description"]').content=descriptions[language];
 
-    function translatePage(language) {
-        const dictionary = translations[language] || {};
+languageSearch.placeholder={
+uk:"Пошук мови...",
+ru:"Поиск языка...",
+en:"Search languages..."
+}[language];
+}
 
-        textNodes.forEach(function(item) {
-            const leading = item.original.match(/^\s*/)[0];
-            const trailing = item.original.match(/\s*$/)[0];
+function updateCurrentLanguage(){
+const selected=languages.find(item=>item[0]===selectedLanguage);
+currentLanguage.textContent=selected?selected[1]:"Українська";
+}
 
-            const translated = dictionary[item.key] || item.key;
+function renderLanguages(searchText=""){
+languageList.replaceChildren();
 
-            item.node.textContent = leading + translated + trailing;
-        });
+const filtered=sortedLanguages.filter(item=>
+item[1].toLowerCase().includes(searchText.trim().toLowerCase())
+);
 
-        document.documentElement.lang = language;
+if(!filtered.length){
+const empty=document.createElement("div");
+empty.className="language-empty";
+empty.textContent={
+uk:"Мову не знайдено",
+ru:"Язык не найден",
+en:"Language not found"
+}[selectedLanguage];
+languageList.appendChild(empty);
+return;
+}
 
-        const placeholders = {
-            uk: "Пошук мови...",
-            ru: "Поиск языка...",
-            en: "Search languages..."
-        };
+filtered.forEach(item=>{
+const option=document.createElement("button");
+option.type="button";
+option.className="language-option";
 
-        languageSearch.placeholder = placeholders[language];
-    }
+const supported=supportedLanguages.includes(item[0]);
 
-    function renderLanguages(searchText = "") {
-        languageList.innerHTML = "";
+option.textContent=supported
+?item[1]
+:item[1]+" — "+({
+uk:"скоро",
+ru:"скоро",
+en:"coming soon"
+}[selectedLanguage]);
 
-        const filteredLanguages = sortedLanguages.filter(language =>
-            language[1].toLowerCase().includes(searchText.toLowerCase())
-        );
+if(item[0]===selectedLanguage){
+option.classList.add("selected");
+}
 
-        if (filteredLanguages.length === 0) {
-            const empty = document.createElement("div");
-            empty.className = "language-empty";
+option.disabled=!supported;
 
-            const messages = {
-                uk: "Мову не знайдено",
-                ru: "Язык не найден",
-                en: "Language not found"
-            };
+if(supported){
+option.addEventListener("click",()=>{
+selectedLanguage=item[0];
+localStorage.setItem(LANGUAGE_STORAGE_KEY,selectedLanguage);
 
-            empty.textContent = messages[selectedLanguage];
-            languageList.appendChild(empty);
-            return;
-        }
+updateCurrentLanguage();
+translatePage(selectedLanguage);
 
-        filteredLanguages.forEach(language => {
-            const option = document.createElement("button");
-            option.type = "button";
-            option.className = "language-option";
+languageDropdown.classList.remove("open");
+languageButton.setAttribute("aria-expanded","false");
+languageSearch.value="";
+renderLanguages();
+});
+}
 
-            const isSupported = supportedLanguages.includes(language[0]);
+languageList.appendChild(option);
+});
+}
 
-            option.textContent = isSupported
-                ? language[1]
-                : language[1] + " — " + (
-                    selectedLanguage === "ru" ? "скоро" :
-                    selectedLanguage === "en" ? "coming soon" : "скоро"
-                );
+languageButton.addEventListener("click",()=>{
+const isOpen=languageDropdown.classList.toggle("open");
+languageButton.setAttribute("aria-expanded",String(isOpen));
 
-            if (language[0] === selectedLanguage) {
-                option.classList.add("selected");
-            }
+if(isOpen){
+renderLanguages(languageSearch.value);
+languageSearch.focus();
+}
+});
 
-            if (!isSupported) {
-                option.disabled = true;
-            }
+languageSearch.addEventListener("input",()=>{
+renderLanguages(languageSearch.value);
+});
 
-            option.addEventListener("click", function() {
-                if (!isSupported) return;
+document.addEventListener("click",event=>{
+if(!event.target.closest(".language-picker")){
+languageDropdown.classList.remove("open");
+languageButton.setAttribute("aria-expanded","false");
+}
+});
 
-                selectedLanguage = language[0];
+document.addEventListener("keydown",event=>{
+if(event.key==="Escape"){
+languageDropdown.classList.remove("open");
+languageButton.setAttribute("aria-expanded","false");
+languageButton.focus();
+}
+});
 
-                localStorage.setItem(
-                    "lessonsCodeLanguage",
-                    selectedLanguage
-                );
-
-                currentLanguage.textContent = language[1];
-
-                translatePage(selectedLanguage);
-
-                languageDropdown.classList.remove("open");
-                languageButton.setAttribute("aria-expanded", "false");
-                languageSearch.value = "";
-
-                renderLanguages();
-            });
-
-            languageList.appendChild(option);
-        });
-    }
-
-    function updateCurrentLanguage() {
-        const selected = languages.find(
-            language => language[0] === selectedLanguage
-        );
-
-        currentLanguage.textContent = selected
-            ? selected[1]
-            : "Українська";
-    }
-
-    updateCurrentLanguage();
-    translatePage(selectedLanguage);
-
-    languageButton.addEventListener("click", function() {
-        const isOpen = languageDropdown.classList.toggle("open");
-
-        languageButton.setAttribute("aria-expanded", isOpen);
-
-        if (isOpen) {
-            languageSearch.focus();
-            renderLanguages(languageSearch.value);
-        }
-    });
-
-    languageSearch.addEventListener("input", function() {
-        renderLanguages(languageSearch.value);
-    });
-
-    document.addEventListener("click", function(event) {
-        if (!event.target.closest(".language-picker")) {
-            languageDropdown.classList.remove("open");
-            languageButton.setAttribute("aria-expanded", "false");
-        }
-    });
-
-    renderLanguages();
+updateCurrentLanguage();
+translatePage(selectedLanguage);
+renderLanguages();
 </script>
 
 </body>
