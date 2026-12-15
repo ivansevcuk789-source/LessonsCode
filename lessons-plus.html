@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="uk" dir="ltr">
 <head>
@@ -165,56 +164,123 @@
 <script>
 "use strict";
 
-/* Мови, які вже мають повний переклад */
+/* Мови з готовим перекладом або автоматичним перекладом */
 const supportedLanguages = [
     "uk","ru","en","pl","de","fr","es","ar",
-    "pt-BR","tr","en-CA","ar-EG","fi"
+    "pt-BR","tr","en-CA","ar-EG","fi",
+    "af","sq","am","az","eu","be","bn","bs","bg","my"
 ];
 
-/* Список мов */
+/* Назви мов написані їхньою рідною мовою */
 const languages = [
-["Українська","uk"],["Русский","ru"],["English","en"],
-["العربية","ar"],["Azərbaycanca","az"],["Afrikaans","af"],
-["አማርኛ","am"],["Беларуская","be"],["Български","bg"],
-["বাংলা","bn"],["Bosanski","bs"],["Català","ca"],
-["Čeština","cs"],["Cymraeg","cy"],["Dansk","da"],
-["Deutsch","de"],["Ελληνικά","el"],["Español","es"],
-["Eesti","et"],["فارسی","fa"],["Suomi","fi"],
-["Filipino","fil"],["Français","fr"],["Gaeilge","ga"],
-["ગુજરાતી","gu"],["עברית","he"],["हिन्दी","hi"],
-["Hrvatski","hr"],["Magyar","hu"],["Հայերեն","hy"],
-["Bahasa Indonesia","id"],["Íslenska","is"],["Italiano","it"],
-["日本語","ja"],["ქართული","ka"],["Қазақша","kk"],
-["ភាសាខ្មែរ","km"],["ಕನ್ನಡ","kn"],["한국어","ko"],
-["Кыргызча","ky"],["Lietuvių","lt"],["Latviešu","lv"],
-["Македонски","mk"],["മലയാളം","ml"],["Монгол","mn"],
-["मराठी","mr"],["Bahasa Melayu","ms"],["Malti","mt"],
-["မြန်မာ","my"],["Nederlands","nl"],["Norsk","no"],
-["नेपाली","ne"],["Polski","pl"],["پښتو","ps"],
-["Português","pt"],["Română","ro"],["Српски","sr"],
-["Slovenčina","sk"],["Slovenščina","sl"],["Shqip","sq"],
-["Svenska","sv"],["Kiswahili","sw"],["தமிழ்","ta"],
-["తెలుగు","te"],["ไทย","th"],["Türkçe","tr"],
-["Татарча","tt"],["اردو","ur"],["Oʻzbekcha","uz"],
-["Tiếng Việt","vi"],["中文","zh"],["中文（繁體）","zh-TW"],
-["ייִדיש","yi"],["Esperanto","eo"],["Latin","la"],
-["অসমীয়া","as"],["ລາວ","lo"],["සිංහල","si"],
-["Kinyarwanda","rw"],["ਪੰਜਾਬੀ","pa"],["سنڌي","sd"],
-["བོད་སྐད","bo"],["Føroyskt","fo"],["Galego","gl"],
-["Kurdî","ku"],["Lëtzebuergesch","lb"],["Māori","mi"],
-["Samoan","sm"],["isiZulu","zu"],["isiXhosa","xh"],
-["Hausa","ha"],["Yorùbá","yo"],["Igbo","ig"],
-["Беларуская (тарашкевіца)","be-tarask"],["Frysk","fy"],
-["Corsu","co"],["Occitan","oc"],["Brezhoneg","br"],
-["Interlingua","ia"],["Kreyòl ayisyen","ht"],
-["Português (Brasil)","pt-BR"],
-["English (Canada)","en-CA"],
-["العربية (مصر)","ar-EG"]
+["Українська","Українська","Ukrainian","uk"],
+["Русский","Русский","Russian","ru"],
+["English","English","Английский","en"],
+["Polski","Polski","Польский","pl"],
+["Deutsch","Deutsch","Немецкий","de"],
+["Français","Français","Французский","fr"],
+["Español","Español","Испанский","es"],
+["العربية","العربية","Арабский","ar"],
+["Português (Brasil)","Português (Brasil)","Португальский (Бразилия)","pt-BR"],
+["Türkçe","Türkçe","Турецкий","tr"],
+["English (Canada)","English (Canada)","Английский (Канада)","en-CA"],
+["العربية (مصر)","العربية (مصر)","Арабский (Египет)","ar-EG"],
+["Suomi","Suomi","Финский","fi"],
+
+["Afrikaans","Afrikaans","Африкаанс","af"],
+["Shqip","Shqip","Албанский","sq"],
+["አማርኛ","አማርኛ","Амхарский","am"],
+["Azərbaycanca","Azərbaycanca","Азербайджанский","az"],
+["Euskara","Euskara","Баскский","eu"],
+["Беларуская","Беларуская","Белорусский","be"],
+["বাংলা","বাংলা","Бенгальский","bn"],
+["Bosanski","Bosanski","Боснийский","bs"],
+["Български","Български","Болгарский","bg"],
+["မြန်မာ","မြန်မာ","Бирманский","my"],
+
+["Català","Català","Каталанский","ca"],
+["Čeština","Čeština","Чешский","cs"],
+["Cymraeg","Cymraeg","Валлийский","cy"],
+["Dansk","Dansk","Датский","da"],
+["Ελληνικά","Ελληνικά","Греческий","el"],
+["Eesti","Eesti","Эстонский","et"],
+["فارسی","فارسی","Персидский","fa"],
+["Filipino","Filipino","Филиппинский","fil"],
+["Gaeilge","Gaeilge","Ирландский","ga"],
+["ગુજરાતી","ગુજરાતી","Гуджарати","gu"],
+["עברית","עברית","Иврит","he"],
+["हिन्दी","हिन्दी","Хинди","hi"],
+["Hrvatski","Hrvatski","Хорватский","hr"],
+["Magyar","Magyar","Венгерский","hu"],
+["Հայերեն","Հայերեն","Армянский","hy"],
+["Bahasa Indonesia","Bahasa Indonesia","Индонезийский","id"],
+["Íslenska","Íslenska","Исландский","is"],
+["Italiano","Italiano","Итальянский","it"],
+["日本語","日本語","Японский","ja"],
+["ქართული","ქართული","Грузинский","ka"],
+["Қазақша","Қазақша","Казахский","kk"],
+["ភាសាខ្មែរ","ភាសាខ្មែរ","Кхмерский","km"],
+["ಕನ್ನಡ","ಕನ್ನಡ","Каннада","kn"],
+["한국어","한국어","Корейский","ko"],
+["Кыргызча","Кыргызча","Киргизский","ky"],
+["Lietuvių","Lietuvių","Литовский","lt"],
+["Latviešu","Latviešu","Латышский","lv"],
+["Македонски","Македонски","Македонский","mk"],
+["മലയാളം","മലയാളം","Малаялам","ml"],
+["Монгол","Монгол","Монгольский","mn"],
+["मराठी","मराठी","Маратхи","mr"],
+["Bahasa Melayu","Bahasa Melayu","Малайский","ms"],
+["Malti","Malti","Мальтийский","mt"],
+["Nederlands","Nederlands","Нидерландский","nl"],
+["Norsk","Norsk","Норвежский","no"],
+["नेपाली","नेपाली","Непальский","ne"],
+["پښتو","پښتو","Пушту","ps"],
+["Română","Română","Румынский","ro"],
+["Српски","Српски","Сербский","sr"],
+["Slovenčina","Slovenčina","Словацкий","sk"],
+["Slovenščina","Slovenščina","Словенский","sl"],
+["Svenska","Svenska","Шведский","sv"],
+["Kiswahili","Kiswahili","Суахили","sw"],
+["தமிழ்","தமிழ்","Тамильский","ta"],
+["తెలుగు","తెలుగు","Телугу","te"],
+["ไทย","ไทย","Тайский","th"],
+["Татарча","Татарча","Татарский","tt"],
+["اردو","اردو","Урду","ur"],
+["Oʻzbekcha","Oʻzbekcha","Узбекский","uz"],
+["Tiếng Việt","Tiếng Việt","Вьетнамский","vi"],
+["中文","中文","Китайский","zh"],
+["中文（繁體）","中文（繁體）","Китайский традиционный","zh-TW"],
+["ייִדיש","ייִדיש","Идиш","yi"],
+["Esperanto","Esperanto","Эсперанто","eo"],
+["Latin","Latin","Латынь","la"],
+["অসমীয়া","অসমীয়া","Ассамский","as"],
+["ລາວ","ລາວ","Лаосский","lo"],
+["සිංහල","සිංහල","Сингальский","si"],
+["Kinyarwanda","Kinyarwanda","Киньяруанда","rw"],
+["ਪੰਜਾਬੀ","ਪੰਜਾਬੀ","Панджаби","pa"],
+["سنڌي","سنڌي","Синдхи","sd"],
+["བོད་སྐད","བོད་སྐད","Тибетский","bo"],
+["Føroyskt","Føroyskt","Фарерский","fo"],
+["Galego","Galego","Галисийский","gl"],
+["Kurdî","Kurdî","Курдский","ku"],
+["Lëtzebuergesch","Lëtzebuergesch","Люксембургский","lb"],
+["Māori","Māori","Маори","mi"],
+["Samoan","Samoan","Самоанский","sm"],
+["isiZulu","isiZulu","Зулу","zu"],
+["isiXhosa","isiXhosa","Коса","xh"],
+["Hausa","Hausa","Хауса","ha"],
+["Yorùbá","Yorùbá","Йоруба","yo"],
+["Igbo","Igbo","Игбо","ig"],
+["Frysk","Frysk","Фризский","fy"],
+["Corsu","Corsu","Корсиканский","co"],
+["Occitan","Occitan","Окситанский","oc"],
+["Brezhoneg","Brezhoneg","Бретонский","br"],
+["Interlingua","Interlingua","Интерлингва","ia"],
+["Kreyòl ayisyen","Kreyòl ayisyen","Гаитянский креольский","ht"]
 ];
 
-/* Переводы страницы */
+/* Готовые переводы */
 const translations = {
-
 uk:{
 name:"Українська",home:"Головна",courses:"Курси",about:"Про нас",tasks:"Завдання",account:"Акаунт",
 heroDescription:"Більше знань, більше практики, більше можливостей!",
@@ -513,14 +579,13 @@ footerSlogan:"Opiskele. Harjoittele. Luo!",
 footerCopyright:"© 2026 LessonsCode. Kaikki oikeudet pidätetään.",
 search:"Hae kieltä...",soon:"Tulossa pian",empty:"Kieltä ei löytynyt"
 }
-
 };
 
 /* Получение сохранённого языка */
 function getSavedLanguage(){
     try{
-        const saved = localStorage.getItem("lessonsCodeLanguage");
-        return supportedLanguages.includes(saved) ? saved : "uk";
+        const saved=localStorage.getItem("lessonsCodeLanguage");
+        return supportedLanguages.includes(saved)?saved:"uk";
     }catch(error){
         return "uk";
     }
@@ -534,49 +599,42 @@ function saveLanguage(language){
     }
 }
 
-/* Элементы */
-const languagePicker = document.getElementById("language-picker");
-const languageButton = document.getElementById("language-button");
-const currentLanguage = document.getElementById("current-language");
-const languageSearch = document.getElementById("language-search");
-const languageList = document.getElementById("language-list");
+/* Элементы страницы */
+const languagePicker=document.getElementById("language-picker");
+const languageButton=document.getElementById("language-button");
+const currentLanguage=document.getElementById("current-language");
+const languageSearch=document.getElementById("language-search");
+const languageList=document.getElementById("language-list");
 
-let currentLang = "uk";
+let currentLang="uk";
 
-/* Перевод элементов */
+/* Перевод текста */
 function setText(id,value){
-    const element = document.getElementById(id);
-    if(element) element.textContent = value;
+    const element=document.getElementById(id);
+    if(element) element.textContent=value;
 }
 
-function translatePage(language){
-    const t = translations[language];
-    if(!t) return;
+function applyTranslation(t,language){
+    currentLang=language;
 
-    currentLang = language;
+    document.documentElement.lang=language;
+    document.documentElement.dir=
+        language==="ar"||language==="ar-EG"?"rtl":"ltr";
 
-    document.documentElement.lang = language;
-    document.documentElement.dir =
-        language === "ar" || language === "ar-EG" ? "rtl" : "ltr";
-
-    document.title = "Lessons+ — LessonsCode";
-
-    const metaDescription = document.querySelector('meta[name="description"]');
+    const metaDescription=document.querySelector('meta[name="description"]');
     if(metaDescription){
-        metaDescription.content = t.introText1 + " " + t.introText2;
+        metaDescription.content=t.introText1+" "+t.introText2;
     }
 
     document.querySelectorAll("[data-i18n]").forEach(element=>{
-        const key = element.dataset.i18n;
-        if(t[key]) element.textContent = t[key];
+        const key=element.dataset.i18n;
+        if(t[key]) element.textContent=t[key];
     });
 
     setText("hero-description",t.heroDescription);
-
     setText("intro-title",t.introTitle);
     setText("intro-text1",t.introText1);
     setText("intro-text2",t.introText2);
-
     setText("features-title",t.featuresTitle);
     setText("features-description",t.featuresDescription);
 
@@ -588,49 +646,140 @@ function translatePage(language){
     setText("subscription-title",t.subscriptionTitle);
     setText("subscription-text1",t.subscriptionText1);
     setText("subscription-text2",t.subscriptionText2);
-
     setText("warning-title",t.warningTitle);
     setText("warning-text",t.warningText);
-
     setText("start-title",t.startTitle);
     setText("start-text",t.startText);
     setText("courses-button",t.coursesButton);
-
     setText("footer-slogan",t.footerSlogan);
     setText("footer-copyright",t.footerCopyright);
 
-    currentLanguage.textContent = t.name;
-    languageSearch.placeholder = t.search;
+    currentLanguage.textContent=t.name;
+    languageSearch.placeholder=t.search;
 
     renderLanguages(languageSearch.value);
 }
 
-/* Отображение списка языков */
-function renderLanguages(filter=""){
-    languageList.innerHTML = "";
+/* Автоматический перевод для новых языков */
+const originalTexts=new Map();
+const translationCache=new Map();
 
-    const query = filter.trim().toLowerCase();
-
-    const filtered = languages.filter(([name,code])=>{
-        return name.toLowerCase().includes(query) ||
-               code.toLowerCase().includes(query);
+function rememberOriginalTexts(){
+    document.querySelectorAll("body *").forEach(element=>{
+        if(element.children.length===0 && element.textContent.trim()){
+            originalTexts.set(element,element.textContent);
+        }
     });
+}
+
+async function translateText(text,targetLanguage){
+    const cacheKey=targetLanguage+"|"+text;
+
+    if(translationCache.has(cacheKey)){
+        return translationCache.get(cacheKey);
+    }
+
+    const url="https://translate.googleapis.com/translate_a/single?client=gtx&sl=uk&tl="+
+        encodeURIComponent(targetLanguage)+"&dt=t&q="+encodeURIComponent(text);
+
+    const response=await fetch(url);
+
+    if(!response.ok){
+        throw new Error("Translation request failed");
+    }
+
+    const data=await response.json();
+    const translated=data[0].map(part=>part[0]).join("");
+
+    translationCache.set(cacheKey,translated);
+    return translated;
+}
+
+async function translateAutomatically(language){
+    const token=++translationRun;
+    currentLang=language;
+
+    document.documentElement.lang=language;
+    document.documentElement.dir=
+        language==="ar"||language==="ar-EG"?"rtl":"ltr";
+
+    const languageInfo=languages.find(item=>item[3]===language);
+    currentLanguage.textContent=languageInfo?languageInfo[1]:language;
+
+    languageSearch.placeholder="Search language...";
+    renderLanguages(languageSearch.value);
+
+    const elements=Array.from(originalTexts.entries());
+
+    for(let i=0;i<elements.length;i++){
+        if(token!==translationRun) return;
+
+        const [element,original]=elements[i];
+
+        if(!element.isConnected) continue;
+
+        try{
+            const translated=await translateText(original,language);
+            if(token!==translationRun) return;
+            element.textContent=translated;
+        }catch(error){
+            console.warn("Не удалось перевести текст:",original);
+        }
+    }
+
+    if(token!==translationRun) return;
+
+    const metaDescription=document.querySelector('meta[name="description"]');
+    if(metaDescription){
+        try{
+            metaDescription.content=await translateText(
+                "Lessons+ — розширене навчання програмуванню на LessonsCode.",
+                language
+            );
+        }catch(error){}
+    }
+
+    currentLanguage.textContent=languageInfo?languageInfo[1]:language;
+}
+
+let translationRun=0;
+
+/* Переключение языка */
+function translatePage(language){
+    if(translations[language]){
+        translationRun++;
+        applyTranslation(translations[language],language);
+    }else{
+        translateAutomatically(language);
+    }
+}
+
+/* Список языков */
+function renderLanguages(filter=""){
+    languageList.innerHTML="";
+
+    const query=filter.trim().toLowerCase();
+
+    const filtered=languages.filter(item=>
+        item.join(" ").toLowerCase().includes(query)
+    );
 
     if(filtered.length===0){
-        const empty = document.createElement("div");
-        empty.className = "language-empty";
-        empty.textContent = translations[currentLang].empty;
+        const empty=document.createElement("div");
+        empty.className="language-empty";
+        empty.textContent=translations[currentLang]?.empty||"Language not found";
         languageList.appendChild(empty);
         return;
     }
 
-    filtered.forEach(([name,code])=>{
-        const available = supportedLanguages.includes(code);
+    filtered.forEach(item=>{
+        const [ukName,nativeName,ruName,code]=item;
+        const available=supportedLanguages.includes(code);
 
-        const button = document.createElement("button");
-        button.type = "button";
-        button.className = "language-option";
-        button.disabled = !available;
+        const button=document.createElement("button");
+        button.type="button";
+        button.className="language-option";
+        button.disabled=!available;
         button.setAttribute("role","option");
         button.setAttribute("aria-selected",String(code===currentLang));
 
@@ -638,20 +787,20 @@ function renderLanguages(filter=""){
             button.classList.add("selected");
         }
 
-        const label = document.createElement("span");
-        label.textContent = name;
+        const label=document.createElement("span");
+        label.textContent=nativeName;
         button.appendChild(label);
 
         if(!available){
-            const status = document.createElement("span");
-            status.className = "language-status";
-            status.textContent = translations[currentLang].soon;
+            const status=document.createElement("span");
+            status.className="language-status";
+            status.textContent=translations[currentLang]?.soon||"Soon";
             button.appendChild(status);
         }else{
             button.addEventListener("click",()=>{
                 saveLanguage(code);
                 translatePage(code);
-                languageSearch.value = "";
+                languageSearch.value="";
                 closeLanguagePicker();
             });
         }
@@ -660,7 +809,7 @@ function renderLanguages(filter=""){
     });
 }
 
-/* Открытие и закрытие */
+/* Открытие и закрытие меню */
 function openLanguagePicker(){
     languagePicker.classList.add("open");
     languageButton.setAttribute("aria-expanded","true");
@@ -698,11 +847,11 @@ document.addEventListener("keydown",event=>{
 });
 
 /* Запуск */
-currentLang = getSavedLanguage();
+rememberOriginalTexts();
+currentLang=getSavedLanguage();
 translatePage(currentLang);
 
 </script>
 
 </body>
 </html>
-```
