@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="uk" dir="ltr">
 <head>
@@ -8,315 +7,226 @@
 <meta name="theme-color" content="#10152b">
 <title>Уроки CSS — LessonsCode</title>
 <link rel="stylesheet" href="style.css">
-
 <style>
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-
+/* Стили страницы */
 body {
     margin: 0;
-    background: #f4f6fc;
-    color: #202944;
     font-family: Arial, sans-serif;
-    line-height: 1.6;
+    background: #f5f7ff;
+    color: #202944;
 }
-
 header {
-    background: #10152b;
-    padding: 18px 7%;
     display: flex;
-    justify-content: space-between;
     align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 16px 5%;
+    background: #10152b;
+    color: white;
     flex-wrap: wrap;
-    gap: 15px;
 }
-
 .logo {
     color: white;
-    font-size: 25px;
+    font-size: 24px;
     font-weight: bold;
     text-decoration: none;
 }
-
 .header-right {
     display: flex;
     align-items: center;
-    justify-content: flex-end;
-    gap: 15px;
+    gap: 20px;
     flex-wrap: wrap;
 }
-
 header nav {
     display: flex;
-    gap: 18px;
+    gap: 16px;
     flex-wrap: wrap;
-    align-items: center;
 }
-
 header nav a {
-    color: #dce2ff;
+    color: white;
     text-decoration: none;
-    font-weight: bold;
 }
-
-header nav a:hover { color: #a99aff; }
-
+header nav a:hover {
+    color: #8da9ff;
+}
 .language-picker {
     position: relative;
-    margin-left: 15px;
-    flex-shrink: 0;
-    z-index: 1000;
 }
-
 .language-button {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 9px 12px;
-    border: 1px solid rgba(255,255,255,0.25);
-    border-radius: 10px;
-    background: rgba(255,255,255,0.13);
+    border: 1px solid #6474a5;
+    border-radius: 8px;
+    background: #202944;
     color: white;
-    font-size: 14px;
+    padding: 10px 14px;
     cursor: pointer;
 }
-
-.language-button:hover {
-    background: rgba(255,255,255,0.22);
-}
-
-.language-arrow {
-    font-size: 11px;
-    transition: transform 0.2s;
-}
-
-.language-picker.open .language-arrow {
-    transform: rotate(180deg);
-}
-
 .language-dropdown {
     display: none;
     position: absolute;
-    top: calc(100% + 10px);
+    top: calc(100% + 8px);
     right: 0;
-    width: 260px;
-    max-height: 360px;
-    padding: 12px;
-    border: 1px solid #e5eaff;
-    border-radius: 14px;
-    background: #f8faff;
-    box-shadow: 0 12px 35px rgba(30,50,100,0.14);
+    width: 220px;
+    max-height: 300px;
+    overflow-y: auto;
+    padding: 10px;
+    border-radius: 10px;
+    background: white;
+    color: #202944;
+    box-shadow: 0 8px 25px rgba(0,0,0,.2);
+    z-index: 100;
 }
-
 .language-picker.open .language-dropdown {
     display: block;
 }
-
 .language-search {
+    box-sizing: border-box;
     width: 100%;
-    padding: 10px 12px;
-    border: 1px solid #dce2f0;
-    border-radius: 9px;
-    outline: none;
+    padding: 10px;
+    margin-bottom: 8px;
+    border: 1px solid #ccd3e5;
+    border-radius: 6px;
+}
+.language-option {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    text-align: left;
+    border: 0;
+    border-radius: 6px;
     background: white;
     color: #202944;
-    font-size: 14px;
-    margin-bottom: 10px;
-}
-
-.language-search:focus {
-    border-color: #6474e8;
-}
-
-.language-list {
-    max-height: 270px;
-    overflow-y: auto;
-}
-
-.language-option {
-    width: 100%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 9px 10px;
-    border: none;
-    border-radius: 8px;
-    background: transparent;
-    color: #303b5c;
-    text-align: left;
-    font-size: 14px;
     cursor: pointer;
 }
-
-.language-option:hover:not(:disabled) {
-    background: #e9ecff;
-}
-
+.language-option:hover,
 .language-option.selected {
-    background: #e3e7ff;
-    color: #5145b5;
-    font-weight: bold;
+    background: #e8edff;
 }
-
-.language-option:disabled {
-    color: #a0a7b8;
-    cursor: not-allowed;
-}
-
-.language-status {
-    font-size: 11px;
-    color: #929bb0;
-    margin-left: 8px;
-    white-space: nowrap;
-}
-
 .language-empty {
     padding: 12px;
-    text-align: center;
-    color: #8992a8;
-    font-size: 13px;
+    color: #667085;
 }
-
 .hero {
-    padding: 45px 20px;
+    padding: 55px 20px;
     text-align: center;
     color: white;
-    background: linear-gradient(120deg, #18264d, #5742a8);
+    background: linear-gradient(135deg, #172554, #3157bd, #6941c6);
 }
-
 .hero h1 {
-    margin: 0 0 10px;
-    font-size: 38px;
+    margin: 0 0 12px;
+    font-size: clamp(30px, 5vw, 46px);
 }
-
-.hero p { color: #e1e5ff; }
-
+.hero p {
+    margin: 0;
+    font-size: 18px;
+}
 .lesson-navigation {
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    background: rgba(255,255,255,0.97);
-    padding: 15px 20px;
-    box-shadow: 0 5px 18px rgba(30,40,80,0.09);
-    border-bottom: 1px solid #e5e9f3;
-}
-
-.navigation-title {
-    text-align: center;
-    font-weight: bold;
-    margin-bottom: 12px;
-    color: #303b5c;
-}
-
-.lesson-menu {
-    display: grid;
-    grid-template-columns: repeat(10, minmax(0, 1fr));
-    gap: 9px;
     max-width: 1100px;
-    margin: auto;
-    padding: 4px 2px;
+    margin: 25px auto;
+    padding: 18px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px rgba(0,0,0,.06);
 }
-
-.lesson-menu a {
+.navigation-title {
+    margin-bottom: 12px;
+    font-weight: bold;
+}
+.lesson-menu {
     display: flex;
-    justify-content: center;
-    align-items: center;
-    min-width: 0;
-    padding: 9px 5px;
-    border-radius: 10px;
-    background: #eef0fa;
-    color: #46516b;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.lesson-menu a {
+    padding: 9px 12px;
+    border-radius: 7px;
+    background: #edf1ff;
+    color: #263c80;
     text-decoration: none;
     font-size: 14px;
-    font-weight: bold;
-    transition: 0.2s;
 }
-
-.lesson-menu a:hover {
-    background: #dedaff;
-    color: #5543b5;
-}
-
+.lesson-menu a:hover,
 .lesson-menu a.active {
-    background: linear-gradient(120deg, #5267e8, #8254d6);
     color: white;
+    background: #3157bd;
 }
-
 .lessons-container {
-    width: min(900px, 90%);
-    margin: 40px auto;
+    max-width: 1100px;
+    margin: 25px auto;
+    padding: 0 18px;
 }
-
 .lesson {
-    scroll-margin-top: 150px;
-    background: white;
-    padding: 28px;
-    margin-bottom: 25px;
-    border-radius: 17px;
-    border: 1px solid #e7eaf3;
-    box-shadow: 0 7px 25px rgba(30,40,80,0.06);
-}
-
-.lesson h2 {
-    color: #5145b5;
-    margin-top: 0;
-    font-size: 24px;
-}
-
-.lesson p { color: #65708a; }
-
-pre {
-    background: #151b31;
-    color: #dce5ff;
-    padding: 20px;
+    margin-bottom: 22px;
+    padding: 25px;
     border-radius: 12px;
-    overflow-x: auto;
-    text-align: left;
-    font-size: 15px;
-    direction: ltr;
+    background: white;
+    box-shadow: 0 3px 15px rgba(0,0,0,.06);
+    scroll-margin-top: 25px;
 }
-
+.lesson h2 {
+    margin-top: 0;
+    color: #24449b;
+}
+.lesson p {
+    line-height: 1.7;
+}
+.lesson pre {
+    overflow-x: auto;
+    padding: 18px;
+    border-radius: 9px;
+    background: #10152b;
+    color: #b9d5ff;
+    line-height: 1.6;
+    font-size: 14px;
+}
 .back-link {
     display: block;
     width: fit-content;
-    margin: 35px auto 50px;
-    padding: 12px 22px;
-    background: linear-gradient(120deg, #5267e8, #8254d6);
-    color: white;
+    margin: 30px auto;
+    color: #3157bd;
     text-decoration: none;
-    border-radius: 10px;
     font-weight: bold;
 }
-
 footer {
-    background: #10152b;
-    color: #bfc7e8;
-    text-align: center;
     padding: 22px;
+    text-align: center;
+    background: #10152b;
+    color: white;
 }
-
-@media (max-width: 850px) {
-    header { justify-content: center; }
-    .header-right { justify-content: center; }
-    header nav { justify-content: center; }
+html[dir="rtl"] header,
+html[dir="rtl"] .header-right {
+    direction: rtl;
 }
-
-@media (max-width: 600px) {
-    header nav { gap: 12px; }
-    .hero h1 { font-size: 30px; }
-    .lesson { padding: 20px; }
-    .lesson h2 { font-size: 21px; }
-    .lesson-menu { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-    .language-picker { margin-left: 0; }
+html[dir="rtl"] .language-dropdown {
+    right: auto;
+    left: 0;
+}
+html[dir="rtl"] .language-option {
+    text-align: right;
+}
+@media (max-width: 700px) {
+    header {
+        align-items: flex-start;
+    }
+    .header-right {
+        width: 100%;
+        align-items: flex-start;
+    }
+    header nav {
+        width: 100%;
+    }
+    .lesson-navigation {
+        margin: 15px 10px;
+    }
+    .lesson {
+        padding: 18px;
+    }
 }
 </style>
 </head>
-
 <body>
 
 <header>
     <a href="index.html" class="logo">LessonsCode</a>
-
     <div class="header-right">
         <nav>
             <a href="index.html" data-i18n="home">Головна</a>
@@ -325,21 +235,18 @@ footer {
             <a href="login.html" data-i18n="account">Акаунт</a>
             <a href="lessons-plus.html">Lessons+</a>
         </nav>
-
         <div class="language-picker" id="language-picker">
             <button class="language-button" id="language-button"
-                    type="button" aria-expanded="false">
+                    type="button" aria-expanded="false"
+                    aria-controls="language-dropdown">
                 <span id="current-language">Українська</span>
-                <span class="language-arrow">▼</span>
+                <span aria-hidden="true">▼</span>
             </button>
-
             <div class="language-dropdown" id="language-dropdown">
-                <input type="search"
-                       class="language-search"
-                       id="language-search"
-                       placeholder="Пошук мови..."
-                       autocomplete="off">
-                <div class="language-list" id="language-list"></div>
+                <input type="search" class="language-search" id="language-search"
+                       placeholder="Пошук мови..." autocomplete="off"
+                       aria-label="Пошук мови">
+                <div id="language-list"></div>
             </div>
         </div>
     </div>
@@ -351,23 +258,21 @@ footer {
 </section>
 
 <div class="lesson-navigation">
-    <div class="navigation-title" id="navigation-title">
-        Обери потрібний урок
-    </div>
-    <nav class="lesson-menu" id="lesson-menu"></nav>
+    <div class="navigation-title" id="navigation-title">Обери потрібний урок</div>
+    <nav class="lesson-menu" id="lesson-menu" aria-label="Навігація уроками"></nav>
 </div>
 
 <main class="lessons-container" id="lessons-container"></main>
 
-<a href="index.html" class="back-link" id="back-link">
-    ← Повернутися на головну
-</a>
+<a href="index.html" class="back-link" id="back-link">← Повернутися на головну</a>
 
 <footer>
     <p id="footer-text">© 2026 LessonsCode. Навчайся програмувати!</p>
 </footer>
 
 <script>
+"use strict";
+
 const translations = {
     uk: {
         name: "Українська",
@@ -377,7 +282,7 @@ const translations = {
         navigation: "Обери потрібний урок", lesson: "Урок",
         back: "← Повернутися на головну",
         footer: "© 2026 LessonsCode. Навчайся програмувати!",
-        search: "Пошук мови...", soon: "Скоро", empty: "Мову не знайдено",
+        search: "Пошук мови...", empty: "Мову не знайдено",
         lessons: [
             ["Що таке CSS?", "CSS — це мова стилів, яка допомагає змінювати зовнішній вигляд сайтів."],
             ["Колір тексту", "Властивість color змінює колір тексту."],
@@ -401,7 +306,6 @@ const translations = {
             ["Підсумковий проєкт", "Створи власну картку профілю, використовуючи кольори, відступи, рамки та тіні."]
         ]
     },
-
     ru: {
         name: "Русский",
         home: "Главная", courses: "Курсы", tasks: "Задания",
@@ -410,7 +314,7 @@ const translations = {
         navigation: "Выбери нужный урок", lesson: "Урок",
         back: "← Вернуться на главную",
         footer: "© 2026 LessonsCode. Учись программировать!",
-        search: "Поиск языка...", soon: "Скоро", empty: "Язык не найден",
+        search: "Поиск языка...", empty: "Язык не найден",
         lessons: [
             ["Что такое CSS?", "CSS — это язык стилей, который помогает изменять внешний вид сайтов."],
             ["Цвет текста", "Свойство color изменяет цвет текста."],
@@ -425,16 +329,15 @@ const translations = {
             ["Ширина и высота", "Свойства width и height устанавливают размеры элемента."],
             ["Классы CSS", "Классы позволяют применять стили к выбранным HTML-элементам."],
             ["Идентификаторы ID", "Селектор ID начинается с символа # и выбирает элемент по его идентификатору."],
-            ["Псевдокласс hover", "Псевдокласс :hover изменяет стиль элемента, когда курсор наведён на него."],
+            ["Псевдокласс hover", "Псевдокласс :hover меняет стиль элемента, когда курсор находится над ним."],
             ["Flexbox", "Flexbox помогает размещать элементы в строку или столбец."],
             ["CSS Grid", "Grid позволяет создавать сетки из строк и столбцов."],
             ["Позиционирование", "Свойство position управляет расположением элемента."],
-            ["Адаптивный дизайн", "Медиазапросы позволяют изменять дизайн в зависимости от ширины экрана."],
+            ["Адаптивный дизайн", "Медиазапросы позволяют менять дизайн в зависимости от ширины экрана."],
             ["Плавные переходы", "Свойство transition создаёт плавное изменение стилей."],
             ["Итоговый проект", "Создай собственную карточку профиля, используя цвета, отступы, рамки и тени."]
         ]
     },
-
     en: {
         name: "English",
         home: "Home", courses: "Courses", tasks: "Tasks",
@@ -443,15 +346,14 @@ const translations = {
         navigation: "Choose a lesson", lesson: "Lesson",
         back: "← Back to home",
         footer: "© 2026 LessonsCode. Learn to code!",
-        search: "Search language...", soon: "Coming soon",
-        empty: "Language not found",
+        search: "Search language...", empty: "Language not found",
         lessons: [
-            ["What is CSS?", "CSS is a style language that helps change the appearance of websites."],
+            ["What is CSS?", "CSS is a style language used to change the appearance of websites."],
             ["Text color", "The color property changes the color of text."],
             ["Background color", "The background-color property changes an element's background color."],
             ["Text size", "The font-size property sets the size of text."],
             ["Font family", "The font-family property lets you choose a font."],
-            ["Text alignment", "The text-align property aligns text left, right, or center."],
+            ["Text alignment", "The text-align property aligns text to the left, right, or center."],
             ["Spacing", "Margin creates outer spacing, while padding creates inner spacing."],
             ["Element borders", "The border property adds a border around an element."],
             ["Rounded corners", "The border-radius property rounds the corners of elements."],
@@ -459,183 +361,173 @@ const translations = {
             ["Width and height", "The width and height properties set an element's dimensions."],
             ["CSS classes", "Classes let you apply styles to selected HTML elements."],
             ["ID selectors", "An ID selector starts with # and selects an element by its ID."],
-            ["The hover pseudo-class", "The :hover pseudo-class changes an element's style when the cursor is over it."],
+            ["The hover pseudo-class", "The :hover pseudo-class changes an element's style when the pointer is over it."],
             ["Flexbox", "Flexbox helps arrange elements in a row or column."],
             ["CSS Grid", "Grid lets you create layouts with rows and columns."],
             ["Positioning", "The position property controls an element's placement."],
             ["Responsive design", "Media queries let you change the design depending on screen width."],
-            ["Smooth transitions", "The transition property creates smooth style changes."],
+            ["Smooth transitions", "The transition property creates smooth changes between styles."],
             ["Final project", "Create your own profile card using colors, spacing, borders, and shadows."]
         ]
     },
-
-    pt: {
-        name: "Português",
-        home: "Início", courses: "Cursos", tasks: "Tarefas",
-        account: "Conta", course: "Curso de CSS",
-        description: "20 aulas para aprender design de sites do zero.",
-        navigation: "Escolha uma aula", lesson: "Aula",
-        back: "← Voltar ao início",
-        footer: "© 2026 LessonsCode. Aprenda a programar!",
-        search: "Pesquisar idioma...", soon: "Em breve",
-        empty: "Idioma não encontrado",
+    pl: {
+        name: "Polski",
+        home: "Strona główna", courses: "Kursy", tasks: "Zadania",
+        account: "Konto", course: "Kurs CSS",
+        description: "20 lekcji, dzięki którym od podstaw poznasz projektowanie stron internetowych.",
+        navigation: "Wybierz lekcję", lesson: "Lekcja",
+        back: "← Wróć na stronę główną",
+        footer: "© 2026 LessonsCode. Ucz się programowania!",
+        search: "Szukaj języka...", empty: "Nie znaleziono języka",
         lessons: [
-            ["O que é CSS?", "CSS é uma linguagem de estilos que ajuda a alterar a aparência dos sites."],
-            ["Cor do texto", "A propriedade color altera a cor do texto."],
-            ["Cor de fundo", "A propriedade background-color altera a cor de fundo de um elemento."],
-            ["Tamanho do texto", "A propriedade font-size define o tamanho do texto."],
-            ["Fonte do texto", "A propriedade font-family permite escolher uma fonte."],
-            ["Alinhamento do texto", "A propriedade text-align alinha o texto à esquerda, à direita ou ao centro."],
-            ["Espaçamentos", "Margin cria um espaço externo e padding cria um espaço interno."],
-            ["Bordas dos elementos", "A propriedade border adiciona uma borda ao redor de um elemento."],
-            ["Cantos arredondados", "A propriedade border-radius arredonda os cantos dos elementos."],
-            ["Sombras", "A propriedade box-shadow cria uma sombra ao redor de um elemento."],
-            ["Largura e altura", "As propriedades width e height definem as dimensões de um elemento."],
-            ["Classes CSS", "As classes permitem aplicar estilos a elementos HTML selecionados."],
-            ["Identificadores ID", "O seletor ID começa com # e seleciona um elemento pelo seu identificador."],
-            ["Pseudoclasse hover", "A pseudoclasse :hover altera o estilo quando o cursor passa sobre o elemento."],
-            ["Flexbox", "Flexbox ajuda a organizar elementos em uma linha ou coluna."],
-            ["CSS Grid", "Grid permite criar layouts com linhas e colunas."],
-            ["Posicionamento", "A propriedade position controla a posição de um elemento."],
-            ["Design responsivo", "As media queries permitem alterar o design conforme a largura da tela."],
-            ["Transições suaves", "A propriedade transition cria mudanças suaves nos estilos."],
-            ["Projeto final", "Crie seu próprio cartão de perfil usando cores, espaçamentos, bordas e sombras."]
+            ["Czym jest CSS?", "CSS to język stylów, który pozwala zmieniać wygląd stron internetowych."],
+            ["Kolor tekstu", "Właściwość color zmienia kolor tekstu."],
+            ["Kolor tła", "Właściwość background-color zmienia kolor tła elementu."],
+            ["Rozmiar tekstu", "Właściwość font-size ustawia rozmiar tekstu."],
+            ["Krój pisma", "Właściwość font-family pozwala wybrać krój pisma."],
+            ["Wyrównanie tekstu", "Właściwość text-align wyrównuje tekst do lewej, prawej lub środka."],
+            ["Odstępy", "Margin tworzy odstęp zewnętrzny, a padding odstęp wewnętrzny."],
+            ["Obramowanie elementów", "Właściwość border dodaje obramowanie wokół elementu."],
+            ["Zaokrąglone rogi", "Właściwość border-radius zaokrągla rogi elementów."],
+            ["Cienie", "Właściwość box-shadow tworzy cień wokół elementu."],
+            ["Szerokość i wysokość", "Właściwości width i height określają wymiary elementu."],
+            ["Klasy CSS", "Klasy pozwalają stosować style do wybranych elementów HTML."],
+            ["Identyfikatory ID", "Selektor ID zaczyna się od # i wybiera element na podstawie jego identyfikatora."],
+            ["Pseudo-klasa hover", "Pseudo-klasa :hover zmienia styl elementu, gdy wskaźnik znajduje się nad nim."],
+            ["Flexbox", "Flexbox pomaga układać elementy w wierszu lub kolumnie."],
+            ["CSS Grid", "Grid pozwala tworzyć układy z wierszy i kolumn."],
+            ["Pozycjonowanie", "Właściwość position kontroluje położenie elementu."],
+            ["Responsywny design", "Media queries pozwalają zmieniać wygląd strony zależnie od szerokości ekranu."],
+            ["Płynne przejścia", "Właściwość transition tworzy płynne zmiany stylów."],
+            ["Projekt końcowy", "Stwórz własną kartę profilu, używając kolorów, odstępów, obramowań i cieni."]
         ]
     },
-
-    tr: {
-        name: "Türkçe",
-        home: "Ana Sayfa", courses: "Kurslar", tasks: "Görevler",
-        account: "Hesap", course: "CSS Kursu",
-        description: "Web sitesi tasarımını sıfırdan öğrenmek için 20 ders.",
-        navigation: "Bir ders seç", lesson: "Ders",
-        back: "← Ana sayfaya dön",
-        footer: "© 2026 LessonsCode. Kodlamayı öğren!",
-        search: "Dil ara...", soon: "Yakında",
-        empty: "Dil bulunamadı",
+    de: {
+        name: "Deutsch",
+        home: "Startseite", courses: "Kurse", tasks: "Aufgaben",
+        account: "Konto", course: "CSS-Kurs",
+        description: "20 Lektionen, um Webdesign von Grund auf zu lernen.",
+        navigation: "Wähle eine Lektion", lesson: "Lektion",
+        back: "← Zurück zur Startseite",
+        footer: "© 2026 LessonsCode. Lerne programmieren!",
+        search: "Sprache suchen...", empty: "Sprache nicht gefunden",
         lessons: [
-            ["CSS nedir?", "CSS, web sitelerinin görünümünü değiştirmeye yardımcı olan bir stil dilidir."],
-            ["Metin rengi", "color özelliği metnin rengini değiştirir."],
-            ["Arka plan rengi", "background-color özelliği bir öğenin arka plan rengini değiştirir."],
-            ["Metin boyutu", "font-size özelliği metnin boyutunu belirler."],
-            ["Yazı tipi", "font-family özelliği bir yazı tipi seçmenizi sağlar."],
-            ["Metin hizalama", "text-align özelliği metni sola, sağa veya ortaya hizalar."],
-            ["Boşluklar", "Margin dış boşluk, padding ise iç boşluk oluşturur."],
-            ["Öğe kenarlıkları", "border özelliği bir öğenin çevresine kenarlık ekler."],
-            ["Yuvarlatılmış köşeler", "border-radius özelliği öğelerin köşelerini yuvarlatır."],
-            ["Gölgeler", "box-shadow özelliği bir öğenin çevresinde gölge oluşturur."],
-            ["Genişlik ve yükseklik", "width ve height özellikleri bir öğenin boyutlarını belirler."],
-            ["CSS sınıfları", "Sınıflar, seçilen HTML öğelerine stil uygulamanızı sağlar."],
-            ["ID tanımlayıcıları", "ID seçicisi # ile başlar ve bir öğeyi kimliğine göre seçer."],
-            ["Hover sözde sınıfı", ":hover sözde sınıfı, imleç öğenin üzerine geldiğinde stilini değiştirir."],
-            ["Flexbox", "Flexbox öğeleri satır veya sütun halinde düzenlemeye yardımcı olur."],
-            ["CSS Grid", "Grid, satır ve sütunlardan oluşan düzenler oluşturmanızı sağlar."],
-            ["Konumlandırma", "position özelliği bir öğenin konumunu kontrol eder."],
-            ["Duyarlı tasarım", "Medya sorguları ekran genişliğine göre tasarımı değiştirmeyi sağlar."],
-            ["Yumuşak geçişler", "transition özelliği stillerde yumuşak değişiklikler oluşturur."],
-            ["Bitirme projesi", "Renkler, boşluklar, kenarlıklar ve gölgeler kullanarak kendi profil kartını oluştur."]
+            ["Was ist CSS?", "CSS ist eine Stylesheet-Sprache, mit der sich das Aussehen von Websites verändern lässt."],
+            ["Textfarbe", "Die Eigenschaft color ändert die Farbe des Textes."],
+            ["Hintergrundfarbe", "Die Eigenschaft background-color ändert die Hintergrundfarbe eines Elements."],
+            ["Textgröße", "Die Eigenschaft font-size legt die Textgröße fest."],
+            ["Schriftart", "Mit der Eigenschaft font-family kannst du eine Schriftart auswählen."],
+            ["Textausrichtung", "Die Eigenschaft text-align richtet Text links, rechts oder mittig aus."],
+            ["Abstände", "Margin erzeugt einen Außenabstand und padding einen Innenabstand."],
+            ["Elementrahmen", "Die Eigenschaft border fügt einen Rahmen um ein Element hinzu."],
+            ["Abgerundete Ecken", "Die Eigenschaft border-radius rundet die Ecken von Elementen ab."],
+            ["Schatten", "Die Eigenschaft box-shadow erzeugt einen Schatten um ein Element."],
+            ["Breite und Höhe", "Die Eigenschaften width und height legen die Größe eines Elements fest."],
+            ["CSS-Klassen", "Mit Klassen kannst du ausgewählte HTML-Elemente gestalten."],
+            ["ID-Selektoren", "Ein ID-Selektor beginnt mit # und wählt ein Element anhand seiner ID aus."],
+            ["Die Pseudoklasse hover", "Die Pseudoklasse :hover ändert den Stil eines Elements, wenn sich der Mauszeiger darüber befindet."],
+            ["Flexbox", "Flexbox hilft dabei, Elemente in einer Zeile oder Spalte anzuordnen."],
+            ["CSS Grid", "Mit Grid kannst du Layouts aus Zeilen und Spalten erstellen."],
+            ["Positionierung", "Die Eigenschaft position steuert die Position eines Elements."],
+            ["Responsives Design", "Media Queries passen das Design an die Bildschirmbreite an."],
+            ["Weiche Übergänge", "Die Eigenschaft transition erzeugt fließende Stiländerungen."],
+            ["Abschlussprojekt", "Erstelle eine eigene Profilkarte mit Farben, Abständen, Rahmen und Schatten."]
         ]
     },
-
-    it: {
-        name: "Italiano",
-        home: "Home", courses: "Corsi", tasks: "Esercizi",
-        account: "Account", course: "Corso CSS",
-        description: "20 lezioni per imparare il design dei siti web da zero.",
-        navigation: "Scegli una lezione", lesson: "Lezione",
-        back: "← Torna alla home",
-        footer: "© 2026 LessonsCode. Impara a programmare!",
-        search: "Cerca lingua...", soon: "Prossimamente",
-        empty: "Lingua non trovata",
+    fr: {
+        name: "Français",
+        home: "Accueil", courses: "Cours", tasks: "Exercices",
+        account: "Compte", course: "Cours de CSS",
+        description: "20 leçons pour apprendre la conception de sites web depuis le début.",
+        navigation: "Choisis une leçon", lesson: "Leçon",
+        back: "← Retour à l’accueil",
+        footer: "© 2026 LessonsCode. Apprends à programmer !",
+        search: "Rechercher une langue...", empty: "Langue introuvable",
         lessons: [
-            ["Che cos'è CSS?", "CSS è un linguaggio di stile che permette di modificare l'aspetto dei siti web."],
-            ["Colore del testo", "La proprietà color cambia il colore del testo."],
-            ["Colore dello sfondo", "La proprietà background-color cambia il colore dello sfondo di un elemento."],
-            ["Dimensione del testo", "La proprietà font-size imposta la dimensione del testo."],
-            ["Carattere del testo", "La proprietà font-family permette di scegliere un carattere."],
-            ["Allineamento del testo", "La proprietà text-align allinea il testo a sinistra, a destra o al centro."],
-            ["Spaziature", "Margin crea uno spazio esterno, mentre padding crea uno spazio interno."],
-            ["Bordi degli elementi", "La proprietà border aggiunge un bordo intorno a un elemento."],
-            ["Angoli arrotondati", "La proprietà border-radius arrotonda gli angoli degli elementi."],
-            ["Ombre", "La proprietà box-shadow crea un'ombra intorno a un elemento."],
-            ["Larghezza e altezza", "Le proprietà width e height impostano le dimensioni di un elemento."],
-            ["Classi CSS", "Le classi permettono di applicare stili agli elementi HTML selezionati."],
-            ["Identificatori ID", "Il selettore ID inizia con # e seleziona un elemento tramite il suo identificatore."],
-            ["Pseudoclasse hover", "La pseudoclasse :hover cambia lo stile quando il cursore passa sopra un elemento."],
-            ["Flexbox", "Flexbox aiuta a disporre gli elementi in una riga o in una colonna."],
-            ["CSS Grid", "Grid permette di creare layout con righe e colonne."],
-            ["Posizionamento", "La proprietà position controlla la posizione di un elemento."],
-            ["Design responsivo", "Le media query permettono di modificare il design in base alla larghezza dello schermo."],
-            ["Transizioni fluide", "La proprietà transition crea cambiamenti fluidi negli stili."],
-            ["Progetto finale", "Crea una tua scheda profilo usando colori, spaziature, bordi e ombre."]
+            ["Qu’est-ce que CSS ?", "CSS est un langage de styles qui permet de modifier l’apparence des sites web."],
+            ["Couleur du texte", "La propriété color modifie la couleur du texte."],
+            ["Couleur d’arrière-plan", "La propriété background-color modifie la couleur d’arrière-plan d’un élément."],
+            ["Taille du texte", "La propriété font-size définit la taille du texte."],
+            ["Police de caractères", "La propriété font-family permet de choisir une police."],
+            ["Alignement du texte", "La propriété text-align aligne le texte à gauche, à droite ou au centre."],
+            ["Espacements", "Margin crée un espace extérieur et padding crée un espace intérieur."],
+            ["Bordures des éléments", "La propriété border ajoute une bordure autour d’un élément."],
+            ["Coins arrondis", "La propriété border-radius arrondit les coins des éléments."],
+            ["Ombres", "La propriété box-shadow crée une ombre autour d’un élément."],
+            ["Largeur et hauteur", "Les propriétés width et height définissent les dimensions d’un élément."],
+            ["Classes CSS", "Les classes permettent d’appliquer des styles à des éléments HTML sélectionnés."],
+            ["Sélecteurs ID", "Un sélecteur ID commence par # et sélectionne un élément grâce à son identifiant."],
+            ["La pseudo-classe hover", "La pseudo-classe :hover modifie le style d’un élément lorsque le pointeur le survole."],
+            ["Flexbox", "Flexbox aide à organiser les éléments en ligne ou en colonne."],
+            ["CSS Grid", "Grid permet de créer des mises en page avec des lignes et des colonnes."],
+            ["Positionnement", "La propriété position contrôle l’emplacement d’un élément."],
+            ["Design adaptatif", "Les media queries permettent d’adapter le design à la largeur de l’écran."],
+            ["Transitions fluides", "La propriété transition crée des changements de style progressifs."],
+            ["Projet final", "Crée ta propre carte de profil avec des couleurs, des espacements, des bordures et des ombres."]
         ]
     },
-
-    zh: {
-        name: "简体中文",
-        home: "首页", courses: "课程", tasks: "练习",
-        account: "账户", course: "CSS 课程",
-        description: "通过 20 节课程从零开始学习网站设计。",
-        navigation: "选择一节课程", lesson: "第",
-        back: "← 返回首页",
-        footer: "© 2026 LessonsCode. 学习编程！",
-        search: "搜索语言...", soon: "即将推出",
-        empty: "未找到语言",
+    es: {
+        name: "Español",
+        home: "Inicio", courses: "Cursos", tasks: "Tareas",
+        account: "Cuenta", course: "Curso de CSS",
+        description: "20 lecciones para aprender diseño web desde cero.",
+        navigation: "Elige una lección", lesson: "Lección",
+        back: "← Volver al inicio",
+        footer: "© 2026 LessonsCode. ¡Aprende a programar!",
+        search: "Buscar idioma...", empty: "No se encontró el idioma",
         lessons: [
-            ["什么是 CSS？", "CSS 是一种样式语言，可以帮助改变网站的外观。"],
-            ["文字颜色", "color 属性用于更改文字颜色。"],
-            ["背景颜色", "background-color 属性用于更改元素的背景颜色。"],
-            ["文字大小", "font-size 属性用于设置文字大小。"],
-            ["字体", "font-family 属性允许你选择字体。"],
-            ["文字对齐", "text-align 属性可以将文字左对齐、右对齐或居中。"],
-            ["间距", "Margin 创建外部间距，padding 创建内部间距。"],
-            ["元素边框", "border 属性为元素添加边框。"],
-            ["圆角", "border-radius 属性可以将元素的角变成圆角。"],
-            ["阴影", "box-shadow 属性可以为元素创建阴影。"],
-            ["宽度和高度", "width 和 height 属性用于设置元素的尺寸。"],
-            ["CSS 类", "类可以将样式应用到选定的 HTML 元素。"],
-            ["ID 标识符", "ID 选择器以 # 开头，并通过标识符选择元素。"],
-            ["hover 伪类", "当鼠标悬停在元素上时，:hover 伪类会改变元素的样式。"],
-            ["Flexbox", "Flexbox 可以帮助元素按行或列排列。"],
-            ["CSS Grid", "Grid 可以创建由行和列组成的布局。"],
-            ["定位", "position 属性用于控制元素的位置。"],
-            ["响应式设计", "媒体查询可以根据屏幕宽度调整设计。"],
-            ["平滑过渡", "transition 属性可以创建平滑的样式变化。"],
-            ["最终项目", "使用颜色、间距、边框和阴影创建自己的个人资料卡片。"]
+            ["¿Qué es CSS?", "CSS es un lenguaje de estilos que permite cambiar la apariencia de los sitios web."],
+            ["Color del texto", "La propiedad color cambia el color del texto."],
+            ["Color de fondo", "La propiedad background-color cambia el color de fondo de un elemento."],
+            ["Tamaño del texto", "La propiedad font-size establece el tamaño del texto."],
+            ["Tipo de letra", "La propiedad font-family permite elegir una fuente."],
+            ["Alineación del texto", "La propiedad text-align alinea el texto a la izquierda, a la derecha o al centro."],
+            ["Espaciado", "Margin crea un espacio exterior y padding crea un espacio interior."],
+            ["Bordes de los elementos", "La propiedad border añade un borde alrededor de un elemento."],
+            ["Esquinas redondeadas", "La propiedad border-radius redondea las esquinas de los elementos."],
+            ["Sombras", "La propiedad box-shadow crea una sombra alrededor de un elemento."],
+            ["Ancho y alto", "Las propiedades width y height establecen las dimensiones de un elemento."],
+            ["Clases CSS", "Las clases permiten aplicar estilos a elementos HTML seleccionados."],
+            ["Selectores ID", "Un selector ID comienza con # y selecciona un elemento mediante su identificador."],
+            ["La pseudoclase hover", "La pseudoclase :hover cambia el estilo de un elemento cuando el cursor está sobre él."],
+            ["Flexbox", "Flexbox ayuda a organizar elementos en una fila o columna."],
+            ["CSS Grid", "Grid permite crear diseños con filas y columnas."],
+            ["Posicionamiento", "La propiedad position controla la ubicación de un elemento."],
+            ["Diseño adaptable", "Las media queries permiten cambiar el diseño según el ancho de la pantalla."],
+            ["Transiciones suaves", "La propiedad transition crea cambios de estilo graduales."],
+            ["Proyecto final", "Crea tu propia tarjeta de perfil usando colores, espacios, bordes y sombras."]
         ]
     },
-
-    hi: {
-        name: "हिन्दी",
-        home: "होम", courses: "कोर्स", tasks: "अभ्यास",
-        account: "खाता", course: "CSS कोर्स",
-        description: "शुरुआत से वेबसाइट डिज़ाइन सीखने के लिए 20 पाठ।",
-        navigation: "एक पाठ चुनें", lesson: "पाठ",
-        back: "← होम पर वापस जाएँ",
-        footer: "© 2026 LessonsCode. प्रोग्रामिंग सीखें!",
-        search: "भाषा खोजें...", soon: "जल्द आ रहा है",
-        empty: "भाषा नहीं मिली",
+    ar: {
+        name: "العربية",
+        home: "الرئيسية", courses: "الدورات", tasks: "المهام",
+        account: "الحساب", course: "دورة CSS",
+        description: "20 درسًا لتعلم تصميم مواقع الويب من الصفر.",
+        navigation: "اختر درسًا", lesson: "الدرس",
+        back: "← العودة إلى الصفحة الرئيسية",
+        footer: "© 2026 LessonsCode. تعلّم البرمجة!",
+        search: "ابحث عن لغة...", empty: "لم يتم العثور على اللغة",
         lessons: [
-            ["CSS क्या है?", "CSS एक स्टाइल भाषा है जो वेबसाइटों का रूप बदलने में मदद करती है।"],
-            ["टेक्स्ट का रंग", "color प्रॉपर्टी टेक्स्ट का रंग बदलती है।"],
-            ["बैकग्राउंड का रंग", "background-color प्रॉपर्टी किसी तत्व का बैकग्राउंड रंग बदलती है।"],
-            ["टेक्स्ट का आकार", "font-size प्रॉपर्टी टेक्स्ट का आकार तय करती है।"],
-            ["टेक्स्ट फ़ॉन्ट", "font-family प्रॉपर्टी आपको फ़ॉन्ट चुनने देती है।"],
-            ["टेक्स्ट संरेखण", "text-align प्रॉपर्टी टेक्स्ट को बाएँ, दाएँ या बीच में रखती है।"],
-            ["अंतराल", "Margin बाहरी अंतराल और padding आंतरिक अंतराल बनाता है।"],
-            ["तत्वों की सीमाएँ", "border प्रॉपर्टी किसी तत्व के चारों ओर बॉर्डर जोड़ती है।"],
-            ["गोल कोने", "border-radius प्रॉपर्टी तत्वों के कोनों को गोल करती है।"],
-            ["छायाएँ", "box-shadow प्रॉपर्टी किसी तत्व के चारों ओर छाया बनाती है।"],
-            ["चौड़ाई और ऊँचाई", "width और height प्रॉपर्टी किसी तत्व का आकार तय करती हैं।"],
-            ["CSS क्लास", "क्लास चुने हुए HTML तत्वों पर स्टाइल लागू करने देती हैं।"],
-            ["ID पहचानकर्ता", "ID चयनकर्ता # से शुरू होता है और पहचानकर्ता के आधार पर तत्व चुनता है।"],
-            ["Hover छद्म-वर्ग", ":hover छद्म-वर्ग कर्सर तत्व पर आने पर उसकी शैली बदलता है।"],
-            ["Flexbox", "Flexbox तत्वों को पंक्ति या स्तंभ में व्यवस्थित करने में मदद करता है।"],
-            ["CSS Grid", "Grid पंक्तियों और स्तंभों के साथ लेआउट बनाने देता है।"],
-            ["स्थिति निर्धारण", "position प्रॉपर्टी किसी तत्व की स्थिति नियंत्रित करती है।"],
-            ["उत्तरदायी डिज़ाइन", "Media queries स्क्रीन की चौड़ाई के अनुसार डिज़ाइन बदलने देती हैं।"],
-            ["स्मूथ ट्रांज़िशन", "transition प्रॉपर्टी स्टाइल में सहज बदलाव बनाती है।"],
-            ["अंतिम प्रोजेक्ट", "रंगों, अंतराल, बॉर्डर और छायाओं का उपयोग करके अपना प्रोफ़ाइल कार्ड बनाएँ।"]
+            ["ما هي CSS؟", "CSS هي لغة تنسيق تساعد على تغيير مظهر مواقع الويب."],
+            ["لون النص", "تغيّر الخاصية color لون النص."],
+            ["لون الخلفية", "تغيّر الخاصية background-color لون خلفية العنصر."],
+            ["حجم النص", "تحدد الخاصية font-size حجم النص."],
+            ["نوع الخط", "تتيح الخاصية font-family اختيار نوع الخط."],
+            ["محاذاة النص", "تحاذي الخاصية text-align النص إلى اليسار أو اليمين أو الوسط."],
+            ["المسافات", "تنشئ margin مسافة خارجية، بينما تنشئ padding مسافة داخلية."],
+            ["حدود العناصر", "تضيف الخاصية border إطارًا حول العنصر."],
+            ["الزوايا المستديرة", "تجعل الخاصية border-radius زوايا العناصر مستديرة."],
+            ["الظلال", "تنشئ الخاصية box-shadow ظلًا حول العنصر."],
+            ["العرض والارتفاع", "تحدد الخاصيتان width وheight أبعاد العنصر."],
+            ["أصناف CSS", "تتيح الأصناف تطبيق التنسيقات على عناصر HTML محددة."],
+            ["محددات ID", "يبدأ محدد ID بالرمز # ويختار عنصرًا باستخدام معرّفه."],
+            ["الفئة الوهمية hover", "تغيّر الفئة :hover تنسيق العنصر عندما يكون المؤشر فوقه."],
+            ["Flexbox", "يساعد Flexbox على ترتيب العناصر في صف أو عمود."],
+            ["CSS Grid", "تتيح Grid إنشاء تخطيطات باستخدام الصفوف والأعمدة."],
+            ["تحديد الموضع", "تتحكم الخاصية position في موضع العنصر."],
+            ["التصميم المتجاوب", "تتيح استعلامات الوسائط تغيير التصميم وفقًا لعرض الشاشة."],
+            ["الانتقالات السلسة", "تنشئ الخاصية transition تغييرات سلسة في التنسيقات."],
+            ["المشروع النهائي", "أنشئ بطاقة ملف شخصي باستخدام الألوان والمسافات والحدود والظلال."]
         ]
     }
 };
@@ -682,8 +574,7 @@ p {
     border-radius: 15px;
 }`,
 `.card {
-    box-shadow: 0 5px 15px
-        rgba(0, 0, 0, 0.2);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
 }`,
 `.box {
     width: 300px;
@@ -736,120 +627,9 @@ button:hover {
     padding: 25px;
     margin: 20px auto;
     border-radius: 15px;
-    box-shadow: 0 5px 20px
-        rgba(0, 0, 0, 0.15);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
 }`
 ];
-
-const languages = [
-    ["Англійська", "English", "Английский", "en"],
-    ["Арабська", "Arabic", "Арабский", "ar"],
-    ["Бенгальська", "Bengali", "Бенгальский", "bn"],
-    ["Болгарська", "Bulgarian", "Болгарский", "bg"],
-    ["Боснійська", "Bosnian", "Боснийский", "bs"],
-    ["В'єтнамська", "Vietnamese", "Вьетнамский", "vi"],
-    ["Вірменська", "Armenian", "Армянский", "hy"],
-    ["Грецька", "Greek", "Греческий", "el"],
-    ["Грузинська", "Georgian", "Грузинский", "ka"],
-    ["Данська", "Danish", "Датский", "da"],
-    ["Естонська", "Estonian", "Эстонский", "et"],
-    ["Іврит", "Hebrew", "Иврит", "he"],
-    ["Індонезійська", "Indonesian", "Индонезийский", "id"],
-    ["Ісландська", "Icelandic", "Исландский", "is"],
-    ["Іспанська", "Spanish", "Испанский", "es"],
-    ["Італійська", "Italian", "Итальянский", "it"],
-    ["Казахська", "Kazakh", "Казахский", "kk"],
-    ["Каталанська", "Catalan", "Каталанский", "ca"],
-    ["Китайська (спрощена)", "Chinese (Simplified)", "Китайский (упрощённый)", "zh"],
-    ["Корейська", "Korean", "Корейский", "ko"],
-    ["Латвійська", "Latvian", "Латышский", "lv"],
-    ["Литовська", "Lithuanian", "Литовский", "lt"],
-    ["Македонська", "Macedonian", "Македонский", "mk"],
-    ["Малайська", "Malay", "Малайский", "ms"],
-    ["Мальтійська", "Maltese", "Мальтийский", "mt"],
-    ["Нідерландська", "Dutch", "Нидерландский", "nl"],
-    ["Німецька", "German", "Немецкий", "de"],
-    ["Норвезька", "Norwegian", "Норвежский", "no"],
-    ["Перська", "Persian", "Персидский", "fa"],
-    ["Польська", "Polish", "Польский", "pl"],
-    ["Португальська", "Portuguese", "Португальский", "pt"],
-    ["Румунська", "Romanian", "Румынский", "ro"],
-    ["Російська", "Russian", "Русский", "ru"],
-    ["Сербська", "Serbian", "Сербский", "sr"],
-    ["Словацька", "Slovak", "Словацкий", "sk"],
-    ["Словенська", "Slovenian", "Словенский", "sl"],
-    ["Тайська", "Thai", "Тайский", "th"],
-    ["Турецька", "Turkish", "Турецкий", "tr"],
-    ["Угорська", "Hungarian", "Венгерский", "hu"],
-    ["Українська", "Ukrainian", "Украинский", "uk"],
-    ["Фінська", "Finnish", "Финский", "fi"],
-    ["Французька", "French", "Французский", "fr"],
-    ["Хінді", "Hindi", "Хинди", "hi"],
-    ["Хорватська", "Croatian", "Хорватский", "hr"],
-    ["Чеська", "Czech", "Чешский", "cs"],
-    ["Шведська", "Swedish", "Шведский", "sv"],
-    ["Японська", "Japanese", "Японский", "ja"],
-    ["Африкаанс", "Afrikaans", "Африкаанс", "af"],
-    ["Албанська", "Albanian", "Албанский", "sq"],
-    ["Амхарська", "Amharic", "Амхарский", "am"],
-    ["Азербайджанська", "Azerbaijani", "Азербайджанский", "az"],
-    ["Баскська", "Basque", "Баскский", "eu"],
-    ["Білоруська", "Belarusian", "Белорусский", "be"],
-    ["Бірманська", "Burmese", "Бирманский", "my"],
-    ["Валлійська", "Welsh", "Валлийский", "cy"],
-    ["Галісійська", "Galician", "Галисийский", "gl"],
-    ["Гаїтянська креольська", "Haitian Creole", "Гаитянский креольский", "ht"],
-    ["Гавайська", "Hawaiian", "Гавайский", "haw"],
-    ["Гуджараті", "Gujarati", "Гуджарати", "gu"],
-    ["Непальська", "Nepali", "Непальский", "ne"],
-    ["Зулу", "Zulu", "Зулусский", "zu"],
-    ["Ігбо", "Igbo", "Игбо", "ig"],
-    ["Йоруба", "Yoruba", "Йоруба", "yo"],
-    ["Каннада", "Kannada", "Каннада", "kn"],
-    ["Киргизька", "Kyrgyz", "Киргизский", "ky"],
-    ["Кхмерська", "Khmer", "Кхмерский", "km"],
-    ["Курдська", "Kurdish", "Курдский", "ku"],
-    ["Лаоська", "Lao", "Лаосский", "lo"],
-    ["Люксембурзька", "Luxembourgish", "Люксембургский", "lb"],
-    ["Малаялам", "Malayalam", "Малаялам", "ml"],
-    ["Маорі", "Maori", "Маори", "mi"],
-    ["Маратхі", "Marathi", "Маратхи", "mr"],
-    ["Монгольська", "Mongolian", "Монгольский", "mn"],
-    ["Одія", "Odia", "Одия", "or"],
-    ["Панджабі", "Punjabi", "Панджаби", "pa"],
-    ["Пушту", "Pashto", "Пушту", "ps"],
-    ["Самоанська", "Samoan", "Самоанский", "sm"],
-    ["Санскрит", "Sanskrit", "Санскрит", "sa"],
-    ["Сингальська", "Sinhala", "Сингальский", "si"],
-    ["Сомалійська", "Somali", "Сомалийский", "so"],
-    ["Сунданська", "Sundanese", "Сунданский", "su"],
-    ["Таджицька", "Tajik", "Таджикский", "tg"],
-    ["Тамільська", "Tamil", "Тамильский", "ta"],
-    ["Телугу", "Telugu", "Телугу", "te"],
-    ["Тибетська", "Tibetan", "Тибетский", "bo"],
-    ["Тигринья", "Tigrinya", "Тигринья", "ti"],
-    ["Узбецька", "Uzbek", "Узбекский", "uz"],
-    ["Урду", "Urdu", "Урду", "ur"],
-    ["Фарерська", "Faroese", "Фарерский", "fo"],
-    ["Фіджійська", "Fijian", "Фиджийский", "fj"],
-    ["Філіппінська", "Filipino", "Филиппинский", "fil"],
-    ["Хауса", "Hausa", "Хауса", "ha"],
-    ["Черокі", "Cherokee", "Чероки", "chr"],
-    ["Шона", "Shona", "Шона", "sn"],
-    ["Есперанто", "Esperanto", "Эсперанто", "eo"],
-    ["Яванська", "Javanese", "Яванский", "jv"],
-    ["Кечуа", "Quechua", "Кечуа", "qu"],
-    ["Латинська", "Latin", "Латынь", "la"],
-    ["Малагасійська", "Malagasy", "Малагасийский", "mg"],
-    ["Північна саамська", "Northern Sami", "Северносаамский", "se"],
-    ["Татарська", "Tatar", "Татарский", "tt"],
-    ["Уйгурська", "Uyghur", "Уйгурский", "ug"],
-    ["Фризька", "Frisian", "Фризский", "fy"],
-    ["Чеченська", "Chechen", "Чеченский", "ce"],
-    ["Шотландська гельська", "Scottish Gaelic", "Шотландский гэльский", "gd"]
-];
-
-const supportedLanguages = ["uk", "ru", "en", "pt", "tr", "it", "zh", "hi"];
 
 const languagePicker = document.getElementById("language-picker");
 const languageButton = document.getElementById("language-button");
@@ -859,25 +639,26 @@ const languageList = document.getElementById("language-list");
 const lessonMenu = document.getElementById("lesson-menu");
 const lessonsContainer = document.getElementById("lessons-container");
 
-let observer = null;
+const languageCodes = Object.keys(translations);
+let activeObserver = null;
 
 function getSavedLanguage() {
-    const saved = localStorage.getItem("lessonsCodeLanguage");
-    return supportedLanguages.includes(saved) ? saved : "uk";
+    try {
+        const saved = localStorage.getItem("lessonsCodeLanguage");
+        return languageCodes.includes(saved) ? saved : "uk";
+    } catch (error) {
+        return "uk";
+    }
 }
 
 function renderLanguages(filter = "") {
-    languageList.innerHTML = "";
+    languageList.replaceChildren();
+    const query = filter.trim().toLocaleLowerCase();
 
-    const query = filter.trim().toLowerCase();
-
-    const sortedLanguages = [...languages].sort((a, b) =>
-        a[0].localeCompare(b[0], "uk")
-    );
-
-    const filtered = sortedLanguages.filter(language =>
-        language.join(" ").toLowerCase().includes(query)
-    );
+    const filtered = languageCodes.filter(code => {
+        const language = translations[code];
+        return (language.name + " " + code).toLocaleLowerCase().includes(query);
+    });
 
     if (filtered.length === 0) {
         const empty = document.createElement("div");
@@ -887,46 +668,21 @@ function renderLanguages(filter = "") {
         return;
     }
 
-    filtered.forEach(language => {
-        const [ukName, enName, ruName, code] = language;
-        const supported = supportedLanguages.includes(code);
-
+    filtered.forEach(code => {
         const button = document.createElement("button");
         button.type = "button";
         button.className = "language-option";
+        button.textContent = translations[code].name;
 
         if (code === getSavedLanguage()) {
             button.classList.add("selected");
+            button.setAttribute("aria-current", "true");
         }
 
-        button.disabled = !supported;
-
-        const label = document.createElement("span");
-        label.textContent =
-            code === "uk" ? ukName :
-            code === "ru" ? ruName :
-            code === "en" ? enName :
-            code === "pt" ? "Português" :
-            code === "tr" ? "Türkçe" :
-            code === "it" ? "Italiano" :
-            code === "zh" ? "简体中文" :
-            code === "hi" ? "हिन्दी" : ukName;
-
-        button.appendChild(label);
-
-        if (!supported) {
-            const status = document.createElement("span");
-            status.className = "language-status";
-            status.textContent = translations[getSavedLanguage()].soon;
-            button.appendChild(status);
-        }
-
-        if (supported) {
-            button.addEventListener("click", () => {
-                changeLanguage(code);
-                closeLanguagePicker();
-            });
-        }
+        button.addEventListener("click", () => {
+            changeLanguage(code);
+            closeLanguagePicker();
+        });
 
         languageList.appendChild(button);
     });
@@ -961,21 +717,31 @@ document.addEventListener("click", event => {
     }
 });
 
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+        closeLanguagePicker();
+    }
+});
+
 function setActiveLesson(id) {
     document.querySelectorAll(".lesson-menu a").forEach(link => {
-        link.classList.toggle(
-            "active",
-            link.getAttribute("href") === "#" + id
-        );
+        link.classList.toggle("active", link.getAttribute("href") === "#" + id);
     });
 }
 
 function setupLessonNavigation() {
-    if (observer) observer.disconnect();
+    if (activeObserver) {
+        activeObserver.disconnect();
+        activeObserver = null;
+    }
 
-    const lessons = document.querySelectorAll(".lesson");
+    const lessonSections = document.querySelectorAll(".lesson");
 
-    observer = new IntersectionObserver(entries => {
+    if (!("IntersectionObserver" in window)) {
+        return;
+    }
+
+    activeObserver = new IntersectionObserver(entries => {
         const visibleLessons = entries
             .filter(entry => entry.isIntersecting)
             .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
@@ -988,33 +754,36 @@ function setupLessonNavigation() {
         threshold: [0, 0.2, 0.5, 0.8]
     });
 
-    lessons.forEach(lesson => observer.observe(lesson));
+    lessonSections.forEach(section => activeObserver.observe(section));
+}
+
+function getPageTitle(language) {
+    const titles = {
+        uk: "Уроки CSS — LessonsCode",
+        ru: "Уроки CSS — LessonsCode",
+        en: "CSS Lessons — LessonsCode",
+        pl: "Lekcje CSS — LessonsCode",
+        de: "CSS-Lektionen — LessonsCode",
+        fr: "Leçons CSS — LessonsCode",
+        es: "Lecciones de CSS — LessonsCode",
+        ar: "دروس CSS — LessonsCode"
+    };
+    return titles[language] || titles.uk;
 }
 
 function translatePage(language) {
-    const t = translations[language];
+    const selected = translations[language] ? language : "uk";
+    const t = translations[selected];
 
-    document.documentElement.lang = language;
-    document.documentElement.dir = "ltr";
-    document.title = language === "en"
-        ? "CSS Lessons — LessonsCode"
-        : language === "pt"
-        ? "Aulas de CSS — LessonsCode"
-        : language === "tr"
-        ? "CSS Dersleri — LessonsCode"
-        : language === "it"
-        ? "Lezioni CSS — LessonsCode"
-        : language === "zh"
-        ? "CSS 课程 — LessonsCode"
-        : language === "hi"
-        ? "CSS पाठ — LessonsCode"
-        : language === "ru"
-        ? "Уроки CSS — LessonsCode"
-        : "Уроки CSS — LessonsCode";
+    document.documentElement.lang = selected;
+    document.documentElement.dir = selected === "ar" ? "rtl" : "ltr";
+    document.title = getPageTitle(selected);
 
     document.querySelectorAll("[data-i18n]").forEach(element => {
         const key = element.dataset.i18n;
-        if (t[key]) element.textContent = t[key];
+        if (Object.prototype.hasOwnProperty.call(t, key)) {
+            element.textContent = t[key];
+        }
     });
 
     document.getElementById("course-title").textContent = t.course;
@@ -1026,8 +795,8 @@ function translatePage(language) {
     languageSearch.placeholder = t.search;
     currentLanguage.textContent = t.name;
 
-    lessonMenu.innerHTML = "";
-    lessonsContainer.innerHTML = "";
+    lessonMenu.replaceChildren();
+    lessonsContainer.replaceChildren();
 
     t.lessons.forEach((lesson, index) => {
         const number = index + 1;
@@ -1035,14 +804,8 @@ function translatePage(language) {
 
         const link = document.createElement("a");
         link.href = "#" + id;
-        link.textContent = t.lesson === "第"
-            ? "第" + number + "课"
-            : t.lesson + " " + number;
-
-        link.addEventListener("click", () => {
-            setActiveLesson(id);
-        });
-
+        link.textContent = t.lesson + " " + number;
+        link.addEventListener("click", () => setActiveLesson(id));
         lessonMenu.appendChild(link);
 
         const section = document.createElement("section");
@@ -1050,9 +813,7 @@ function translatePage(language) {
         section.id = id;
 
         const heading = document.createElement("h2");
-        heading.textContent = t.lesson === "第"
-            ? "第" + number + "课：" + lesson[0]
-            : t.lesson + " " + number + ". " + lesson[0];
+        heading.textContent = t.lesson + " " + number + ". " + lesson[0];
 
         const description = document.createElement("p");
         description.textContent = lesson[1];
@@ -1060,18 +821,17 @@ function translatePage(language) {
         const code = document.createElement("pre");
         code.textContent = examples[index];
 
-        section.appendChild(heading);
-        section.appendChild(description);
-        section.appendChild(code);
-
+        section.append(heading, description, code);
         lessonsContainer.appendChild(section);
     });
 
     setupLessonNavigation();
 
-    if (window.location.hash &&
-        document.querySelector(window.location.hash)) {
-        setActiveLesson(window.location.hash.substring(1));
+    const hash = window.location.hash;
+    const target = hash ? document.getElementById(decodeURIComponent(hash.slice(1))) : null;
+
+    if (target && target.classList.contains("lesson")) {
+        setActiveLesson(target.id);
     } else {
         setActiveLesson("lesson1");
     }
@@ -1080,15 +840,21 @@ function translatePage(language) {
 }
 
 function changeLanguage(language) {
-    if (!supportedLanguages.includes(language)) return;
+    if (!Object.prototype.hasOwnProperty.call(translations, language)) {
+        return;
+    }
 
-    localStorage.setItem("lessonsCodeLanguage", language);
+    try {
+        localStorage.setItem("lessonsCodeLanguage", language);
+    } catch (error) {
+        // Страница продолжит работать, даже если браузер запретил localStorage.
+    }
+
     languageSearch.value = "";
     translatePage(language);
 }
 
-const selectedLanguage = getSavedLanguage();
-translatePage(selectedLanguage);
+translatePage(getSavedLanguage());
 </script>
 
 </body>
