@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="uk" dir="ltr">
 <head>
@@ -29,9 +30,8 @@ header nav a:hover{color:#a99aff}
 .language-search:focus{border-color:#6474e8}
 .language-list{max-height:270px;overflow-y:auto}
 .language-option{width:100%;display:flex;justify-content:space-between;align-items:center;padding:9px 10px;border:0;border-radius:8px;background:transparent;color:#303b5c;text-align:left;font-size:14px;cursor:pointer}
-.language-option:hover:not(:disabled){background:#e9ecff}
+.language-option:hover{background:#e9ecff}
 .language-option.selected{background:#e3e7ff;color:#5145b5;font-weight:bold}
-.language-status{font-size:11px;color:#929bb0;margin-left:8px;white-space:nowrap}
 .language-empty{padding:12px;text-align:center;color:#8992a8;font-size:13px}
 .hero{padding:45px 20px;text-align:center;color:white;background:linear-gradient(120deg,#18264d,#5742a8)}
 .hero h1{margin:0 0 10px;font-size:38px}
@@ -53,7 +53,6 @@ footer{background:#10152b;color:#bfc7e8;text-align:center;padding:22px}
 [dir="rtl"] header nav,[dir="rtl"] .header-right{direction:rtl}
 [dir="rtl"] .language-dropdown{right:auto;left:0}
 [dir="rtl"] .language-option{text-align:right}
-[dir="rtl"] .language-status{margin-left:0;margin-right:8px}
 [dir="rtl"] .lesson-menu a{direction:ltr}
 @media(max-width:850px){header{justify-content:center}.header-right,header nav{justify-content:center}}
 @media(max-width:600px){header nav{gap:12px}.hero h1{font-size:30px}.lesson{padding:20px}.lesson h2{font-size:21px}.lesson-menu{grid-template-columns:repeat(5,minmax(0,1fr))}}
@@ -100,12 +99,6 @@ footer{background:#10152b;color:#bfc7e8;text-align:center;padding:22px}
 
 <script>
 "use strict";
-
-const supportedLanguages=[
-"uk","ru","en","pl","de","fr","es","ar","pt-BR","tr",
-"en-CA","ar-EG","fi",
-"af","sq","am","az","eu","be","bn","bs","bg","my"
-];
 
 const languages=[
 ["Англійська","English","Английский","en"],
@@ -217,6 +210,19 @@ const languages=[
 ["Шотландська гельська","Gàidhlig","Шотландский гэльский","gd"]
 ];
 
+/* Усі мови зі списку доступні для вибору */
+const supportedLanguages=languages.map(item=>item[3]);
+
+/* Регіональні варіанти переводяться через базовий код мови */
+const translationCodes={
+"pt-BR":"pt",
+"en-CA":"en",
+"ar-EG":"ar"
+};
+
+const languageNames={};
+languages.forEach(item=>languageNames[item[3]]=item[1]);
+
 const baseTitles=[
 "Що таке JavaScript?","Перше повідомлення","Змінні","Типи даних",
 "Математичні операції","Умови if та else","Оператори порівняння",
@@ -281,9 +287,6 @@ tr:{name:"Türkçe",home:"Ana sayfa",courses:"Kurslar",tasks:"Görevler",account
 "ar-EG":{name:"العربية (مصر)",home:"الرئيسية",courses:"الكورسات",tasks:"التدريبات",account:"الحساب",course:"كورس JavaScript",description:"20 درس لتعلم JavaScript من البداية.",navigation:"اختار درس",lesson:"الدرس",back:"الرجوع للصفحة الرئيسية ←",footer:"© 2026 LessonsCode. اتعلم البرمجة!",search:"ابحث عن لغة...",soon:"قريبًا",empty:"اللغة مش موجودة"},
 fi:{name:"Suomi",home:"Etusivu",courses:"Kurssit",tasks:"Tehtävät",account:"Tili",course:"JavaScript-kurssi",description:"20 oppituntia JavaScriptin opiskeluun alusta alkaen.",navigation:"Valitse oppitunti",lesson:"Oppitunti",back:"← Takaisin etusivulle",footer:"© 2026 LessonsCode. Opi ohjelmoimaan!",search:"Hae kieltä...",soon:"Tulossa pian",empty:"Kieltä ei löytynyt"}
 };
-
-const languageNames={};
-languages.forEach(item=>languageNames[item[3]]=item[1]);
 
 const sampleWords={
 uk:["Привіт, JavaScript!","Привіт!","Олексій","Олена","Повнолітній","Неповнолітній","Умови виконано","Привіт, ","Яблуко","Банан","Груша","Кнопку натиснуто!","Новий заголовок","Привіт!","Ласкаво просимо!","Минуло 2 секунди","Повідомлення повторюється","Натисни мене"],
@@ -419,18 +422,31 @@ async function translateText(text,language){
 if(!text)return text;
 if(language==="uk")return text;
 
-const key=language+"|"+text;
-if(translationCache.has(key))return translationCache.get(key);
+const targetLanguage=translationCodes[language]||language;
+const key=targetLanguage+"|"+text;
+
+if(translationCache.has(key)){
+return translationCache.get(key);
+}
 
 try{
-const url="https://translate.googleapis.com/translate_a/single?client=gtx&sl=uk&tl="+encodeURIComponent(language)+"&dt=t&q="+encodeURIComponent(text);
+const url="https://translate.googleapis.com/translate_a/single?client=gtx&sl=uk&tl="+encodeURIComponent(targetLanguage)+"&dt=t&q="+encodeURIComponent(text);
 const response=await fetch(url);
-if(!response.ok)throw new Error("Translation request failed");
+
+if(!response.ok){
+throw new Error("Translation request failed");
+}
+
 const data=await response.json();
 const translated=data[0].map(part=>part[0]).join("");
-if(!translated)throw new Error("Empty translation");
+
+if(!translated){
+throw new Error("Empty translation");
+}
+
 translationCache.set(key,translated);
 return translated;
+
 }catch(error){
 console.warn("Translation unavailable:",language,error);
 return text;
@@ -439,28 +455,41 @@ return text;
 
 async function translateList(list,language){
 const result=[];
+
 for(let i=0;i<list.length;i+=4){
 const batch=list.slice(i,i+4);
-const translated=await Promise.all(batch.map(item=>translateText(item,language)));
+const translated=await Promise.all(
+batch.map(item=>translateText(item,language))
+);
 result.push(...translated);
 }
+
 return result;
 }
 
 async function getTranslations(language){
 if(manual[language]){
-return {...manual[language],titles:baseTitles,descriptions:baseDescriptions};
+return{
+...manual[language],
+titles:baseTitles,
+descriptions:baseDescriptions
+};
 }
 
 const translatedUI=await translateList(Object.values(baseUI),language);
 const uiKeys=Object.keys(baseUI);
 const ui={};
-uiKeys.forEach((key,index)=>ui[key]=translatedUI[index]);
+
+uiKeys.forEach((key,index)=>{
+ui[key]=translatedUI[index];
+});
+
 ui.name=languageNames[language]||language;
 
 const titles=await translateList(baseTitles,language);
 const descriptions=await translateList(baseDescriptions,language);
-return {...ui,titles,descriptions};
+
+return{...ui,titles,descriptions};
 }
 
 const picker=document.getElementById("language-picker");
@@ -479,12 +508,13 @@ try{
 const saved=localStorage.getItem("lessonsCodeLanguage");
 return supportedLanguages.includes(saved)?saved:"uk";
 }catch(error){
-return "uk";
+return"uk";
 }
 }
 
 function renderLanguages(filter=""){
 languageList.replaceChildren();
+
 const query=filter.trim().toLowerCase();
 
 const filtered=[...languages]
@@ -501,30 +531,23 @@ return;
 
 filtered.forEach(item=>{
 const [ukName,nativeName,ruName,code]=item;
-const supported=supportedLanguages.includes(code);
 
 const button=document.createElement("button");
 button.type="button";
 button.className="language-option";
-button.disabled=!supported;
 
-if(code===getSavedLanguage())button.classList.add("selected");
+if(code===getSavedLanguage()){
+button.classList.add("selected");
+}
 
 const label=document.createElement("span");
 label.textContent=nativeName;
 button.appendChild(label);
 
-if(!supported){
-const status=document.createElement("span");
-status.className="language-status";
-status.textContent="Скоро";
-button.appendChild(status);
-}else{
 button.addEventListener("click",()=>{
 changeLanguage(code);
 closeLanguagePicker();
 });
-}
 
 languageList.appendChild(button);
 });
@@ -542,7 +565,9 @@ languageButton.setAttribute("aria-expanded","false");
 }
 
 languageButton.addEventListener("click",()=>{
-picker.classList.contains("open")?closeLanguagePicker():openLanguagePicker();
+picker.classList.contains("open")
+?closeLanguagePicker()
+:openLanguagePicker();
 });
 
 languageSearch.addEventListener("input",()=>{
@@ -550,34 +575,51 @@ renderLanguages(languageSearch.value);
 });
 
 document.addEventListener("click",event=>{
-if(!picker.contains(event.target))closeLanguagePicker();
+if(!picker.contains(event.target)){
+closeLanguagePicker();
+}
 });
 
 document.addEventListener("keydown",event=>{
-if(event.key==="Escape")closeLanguagePicker();
+if(event.key==="Escape"){
+closeLanguagePicker();
+}
 });
 
 function setActiveLesson(id){
 document.querySelectorAll(".lesson-menu a").forEach(link=>{
-link.classList.toggle("active",link.getAttribute("href")==="#"+id);
+link.classList.toggle(
+"active",
+link.getAttribute("href")==="#"+id
+);
 });
 }
 
 function setupLessonNavigation(){
-if(observer)observer.disconnect();
-if(!("IntersectionObserver" in window))return;
+if(observer){
+observer.disconnect();
+}
+
+if(!("IntersectionObserver" in window)){
+return;
+}
 
 observer=new IntersectionObserver(entries=>{
-const visible=entries.filter(entry=>entry.isIntersecting)
+const visible=entries
+.filter(entry=>entry.isIntersecting)
 .sort((a,b)=>b.intersectionRatio-a.intersectionRatio);
 
-if(visible.length)setActiveLesson(visible[0].target.id);
+if(visible.length){
+setActiveLesson(visible[0].target.id);
+}
 },{
 rootMargin:"-150px 0px -55% 0px",
 threshold:[0,.2,.5,.8]
 });
 
-document.querySelectorAll(".lesson").forEach(lesson=>observer.observe(lesson));
+document.querySelectorAll(".lesson").forEach(lesson=>{
+observer.observe(lesson);
+});
 }
 
 function renderLessons(t,language){
@@ -593,7 +635,11 @@ const id="lesson"+number;
 const link=document.createElement("a");
 link.href="#"+id;
 link.textContent=t.lesson+" "+number;
-link.addEventListener("click",()=>setActiveLesson(id));
+
+link.addEventListener("click",()=>{
+setActiveLesson(id);
+});
+
 lessonMenu.appendChild(link);
 
 const section=document.createElement("section");
@@ -617,13 +663,20 @@ setupLessonNavigation();
 
 if(window.location.hash){
 let targetId="";
+
 try{
 targetId=decodeURIComponent(window.location.hash.substring(1));
 }catch(error){
 targetId="";
 }
+
 const target=document.getElementById(targetId);
-setActiveLesson(target&&target.classList.contains("lesson")?targetId:"lesson1");
+
+setActiveLesson(
+target&&target.classList.contains("lesson")
+?targetId
+:"lesson1"
+);
 }else{
 setActiveLesson("lesson1");
 }
@@ -633,12 +686,18 @@ async function translatePage(language){
 const currentRender=++renderNumber;
 
 document.documentElement.lang=language;
-document.documentElement.dir=(language==="ar"||language==="ar-EG")?"rtl":"ltr";
+document.documentElement.dir=
+["ar","ar-EG","he","fa","ur","ps","ug"].includes(language)
+?"rtl"
+:"ltr";
 
 currentLanguage.textContent=languageNames[language]||language;
 
 const t=await getTranslations(language);
-if(currentRender!==renderNumber)return;
+
+if(currentRender!==renderNumber){
+return;
+}
 
 const pageTitles={
 uk:"Уроки JavaScript — LessonsCode",
@@ -660,7 +719,10 @@ document.title=pageTitles[language]||"JavaScript — LessonsCode";
 
 document.querySelectorAll("[data-i18n]").forEach(element=>{
 const key=element.dataset.i18n;
-if(t[key])element.textContent=t[key];
+
+if(t[key]){
+element.textContent=t[key];
+}
 });
 
 document.getElementById("course-title").textContent=t.course;
@@ -670,7 +732,10 @@ document.getElementById("back-link").textContent=t.back;
 document.getElementById("footer-text").textContent=t.footer;
 
 const descriptionMeta=document.querySelector('meta[name="description"]');
-if(descriptionMeta)descriptionMeta.content=t.description;
+
+if(descriptionMeta){
+descriptionMeta.content=t.description;
+}
 
 languageSearch.placeholder=t.search;
 
@@ -679,7 +744,9 @@ renderLanguages(languageSearch.value);
 }
 
 function changeLanguage(language){
-if(!supportedLanguages.includes(language))return;
+if(!supportedLanguages.includes(language)){
+return;
+}
 
 try{
 localStorage.setItem("lessonsCodeLanguage",language);
@@ -692,6 +759,7 @@ translatePage(language);
 }
 
 translatePage(getSavedLanguage());
+renderLanguages();
 </script>
 </body>
 </html>
