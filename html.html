@@ -90,154 +90,193 @@ header nav{justify-content:center;gap:12px}
 
 <div class="lesson-navigation">
 <div class="navigation-title" id="navigation-title">Обери потрібний урок</div>
-<nav class="lesson-menu" id="lesson-menu" aria-label="Навігація уроками"></nav>
+<nav class="lesson-menu" id="lesson-menu"></nav>
 </div>
 
-<main class="lessons-container" id="lessons-container">
-<p>Завантаження уроків...</p>
-</main>
-
+<main class="lessons-container" id="lessons-container"></main>
 <a href="index.html" class="back-link" id="back-home">← Повернутися на головну</a>
 <footer><p id="footer-text">© 2026 LessonsCode. Навчайся програмувати!</p></footer>
 
 <script>
 "use strict";
 
-const STORAGE_KEY = "lessonsCodeLanguage";
+const STORAGE_KEY="lessonsCodeLanguage";
 
-const languages = [
-{code:"uk",name:"Українська"},
-{code:"ru",name:"Русский"},
-{code:"en",name:"English"},
-{code:"pl",name:"Polski"},
-{code:"de",name:"Deutsch"},
-{code:"fr",name:"Français"},
-{code:"es",name:"Español"},
-{code:"ar",name:"العربية"},
-{code:"pt-BR",name:"Português (Brasil)"},
-{code:"tr",name:"Türkçe"},
-{code:"en-CA",name:"English (Canada)"},
-{code:"ar-EG",name:"العربية (مصر)"},
-{code:"fi",name:"Suomi"}
+const languages=[
+["uk","Українська"],["ru","Русский"],["en","English"],
+["pl","Polski"],["de","Deutsch"],["fr","Français"],
+["es","Español"],["ar","العربية"],["pt-BR","Português (Brasil)"],
+["tr","Türkçe"],["en-CA","English (Canada)"],
+["ar-EG","العربية (مصر)"],["fi","Suomi"]
 ];
 
-const translations = {
+const ui={
+uk:["Головна","Курси","Завдання","Акаунт","Курс HTML","20 уроків для вивчення створення вебсторінок з нуля.","Обери потрібний урок","Урок","Приклад коду","← Повернутися на головну","© 2026 LessonsCode. Навчайся програмувати!","Пошук мови...","Мову не знайдено"],
+ru:["Главная","Курсы","Задания","Аккаунт","Курс HTML","20 уроков по созданию веб-страниц с нуля.","Выбери нужный урок","Урок","Пример кода","← Вернуться на главную","© 2026 LessonsCode. Учись программировать!","Поиск языка...","Язык не найден"],
+en:["Home","Courses","Tasks","Account","HTML Course","20 lessons on creating web pages from scratch.","Choose a lesson","Lesson","Code example","← Back to home","© 2026 LessonsCode. Learn programming!","Search languages...","Language not found"],
+"en-CA":["Home","Courses","Tasks","Account","HTML Course","20 lessons on creating web pages from scratch.","Choose a lesson","Lesson","Code example","← Back to home","© 2026 LessonsCode. Learn programming!","Search languages...","Language not found"],
+pl:["Strona główna","Kursy","Zadania","Konto","Kurs HTML","20 lekcji tworzenia stron od podstaw.","Wybierz lekcję","Lekcja","Przykład kodu","← Wróć na stronę główną","© 2026 LessonsCode. Ucz się programowania!","Szukaj języka...","Nie znaleziono języka"],
+de:["Startseite","Kurse","Aufgaben","Konto","HTML-Kurs","20 Lektionen zum Erstellen von Webseiten.","Wähle eine Lektion","Lektion","Codebeispiel","← Zurück zur Startseite","© 2026 LessonsCode. Lerne programmieren!","Sprache suchen...","Sprache nicht gefunden"],
+fr:["Accueil","Cours","Exercices","Compte","Cours HTML","20 leçons pour créer des pages web.","Choisissez une leçon","Leçon","Exemple de code","← Retour à l'accueil","© 2026 LessonsCode. Apprenez la programmation !","Rechercher une langue...","Langue introuvable"],
+es:["Inicio","Cursos","Tareas","Cuenta","Curso HTML","20 lecciones para crear páginas web.","Elige una lección","Lección","Ejemplo de código","← Volver al inicio","© 2026 LessonsCode. ¡Aprende programación!","Buscar idioma...","Idioma no encontrado"],
+ar:["الرئيسية","الدورات","المهام","الحساب","دورة HTML","20 درسًا لتعلم إنشاء صفحات الويب.","اختر درسًا","الدرس","مثال على الكود","العودة إلى الصفحة الرئيسية","© 2026 LessonsCode. تعلم البرمجة!","ابحث عن لغة...","لم يتم العثور على اللغة"],
+"ar-EG":["الرئيسية","الكورسات","المهام","الحساب","كورس HTML","20 درس عشان تتعلم تعمل صفحات ويب.","اختار درس","الدرس","مثال للكود","← ارجع للصفحة الرئيسية","© 2026 LessonsCode. اتعلم البرمجة!","ابحث عن لغة...","اللغة مش موجودة"],
+"pt-BR":["Início","Cursos","Tarefas","Conta","Curso HTML","20 aulas para criar páginas da web.","Escolha uma aula","Aula","Exemplo de código","← Voltar ao início","© 2026 LessonsCode. Aprenda programação!","Pesquisar idioma...","Idioma não encontrado"],
+tr:["Ana sayfa","Kurslar","Görevler","Hesap","HTML Kursu","Web sayfaları oluşturmak için 20 ders.","Bir ders seç","Ders","Kod örneği","← Ana sayfaya dön","© 2026 LessonsCode. Programlama öğren!","Dil ara...","Dil bulunamadı"],
+fi:["Etusivu","Kurssit","Tehtävät","Tili","HTML-kurssi","20 oppituntia verkkosivujen luomiseen.","Valitse oppitunti","Oppitunti","Koodiesimerkki","← Takaisin etusivulle","© 2026 LessonsCode. Opiskele ohjelmointia!","Hae kieltä...","Kieltä ei löytynyt"]
+};
+
+const titles={
+uk:["Що таке HTML?","Перший заголовок","Абзаци та текст","Посилання","Зображення","Списки","Форматування тексту","Кнопки","Контейнери div","Структура сторінки","Таблиці","Форми","Поля введення","Випадаючі списки","Коментарі","Атрибути HTML","Підключення CSS","Підключення JavaScript","Повна структура HTML","Підсумковий проєкт"],
+ru:["Что такое HTML?","Первый заголовок","Абзацы и текст","Ссылки","Изображения","Списки","Форматирование текста","Кнопки","Контейнеры div","Структура страницы","Таблицы","Формы","Поля ввода","Выпадающие списки","Комментарии","Атрибуты HTML","Подключение CSS","Подключение JavaScript","Полная структура HTML","Итоговый проект"],
+en:["What is HTML?","First heading","Paragraphs and text","Links","Images","Lists","Text formatting","Buttons","div containers","Page structure","Tables","Forms","Input fields","Dropdown lists","Comments","HTML attributes","Connecting CSS","Connecting JavaScript","Complete HTML structure","Final project"]
+};
+
+/*
+Each language has its own example words.
+HTML tags and attributes remain unchanged.
+*/
+const words={
 uk:{
-home:"Головна",courses:"Курси",tasks:"Завдання",account:"Акаунт",
-course:"Курс HTML",description:"20 уроків для вивчення створення вебсторінок з нуля.",
-choose:"Обери потрібний урок",lesson:"Урок",example:"Приклад коду",
-back:"← Повернутися на головну",footer:"© 2026 LessonsCode. Навчайся програмувати!",
-search:"Пошук мови...",notFound:"Мову не знайдено"
+site:"Мій перший сайт",heading:"Головний заголовок",heading2:"Другий заголовок",heading3:"Третій заголовок",
+paragraph:"Це перший абзац.",paragraph2:"Це ще один абзац.",link:"Відкрити сайт",
+alt:"Опис зображення",fruit:"Яблуко",fruit2:"Банан",step1:"Перший крок",step2:"Другий крок",
+important:"Важливий текст",emphasis:"Виділений текст",button:"Натисни мене",block:"Мій блок",
+blockText:"Текст усередині блоку.",header:"Шапка сайту",nav:"Навігація",main:"Основний вміст",
+footer:"Нижня частина сайту",name:"Ім'я",age:"Вік",submit:"Надіслати",placeholder:"Введи ім'я",
+email:"Електронна пошта",password:"Пароль",country1:"Україна",country2:"Польща",country3:"Канада",
+comment:"Це коментар",hint:"Підказка",hello:"Привіт!",learning:"Я вивчаю HTML!",linkText:"Моє посилання"
 },
 ru:{
-home:"Главная",courses:"Курсы",tasks:"Задания",account:"Аккаунт",
-course:"Курс HTML",description:"20 уроков по созданию веб-страниц с нуля.",
-choose:"Выбери нужный урок",lesson:"Урок",example:"Пример кода",
-back:"← Вернуться на главную",footer:"© 2026 LessonsCode. Учись программировать!",
-search:"Поиск языка...",notFound:"Язык не найден"
+site:"Мой первый сайт",heading:"Главный заголовок",heading2:"Второй заголовок",heading3:"Третий заголовок",
+paragraph:"Это первый абзац.",paragraph2:"Это ещё один абзац.",link:"Открыть сайт",
+alt:"Описание изображения",fruit:"Яблоко",fruit2:"Банан",step1:"Первый шаг",step2:"Второй шаг",
+important:"Важный текст",emphasis:"Выделенный текст",button:"Нажми меня",block:"Мой блок",
+blockText:"Текст внутри блока.",header:"Шапка сайта",nav:"Навигация",main:"Основное содержимое",
+footer:"Нижняя часть сайта",name:"Имя",age:"Возраст",submit:"Отправить",placeholder:"Введи имя",
+email:"Электронная почта",password:"Пароль",country1:"Украина",country2:"Польша",country3:"Канада",
+comment:"Это комментарий",hint:"Подсказка",hello:"Привет!",learning:"Я изучаю HTML!",linkText:"Моя ссылка"
 },
 en:{
-home:"Home",courses:"Courses",tasks:"Tasks",account:"Account",
-course:"HTML Course",description:"20 lessons on creating web pages from scratch.",
-choose:"Choose a lesson",lesson:"Lesson",example:"Code example",
-back:"← Back to home",footer:"© 2026 LessonsCode. Learn programming!",
-search:"Search languages...",notFound:"Language not found"
+site:"My first website",heading:"Main heading",heading2:"Second heading",heading3:"Third heading",
+paragraph:"This is the first paragraph.",paragraph2:"This is another paragraph.",link:"Open website",
+alt:"Image description",fruit:"Apple",fruit2:"Banana",step1:"First step",step2:"Second step",
+important:"Important text",emphasis:"Emphasised text",button:"Click me",block:"My block",
+blockText:"Text inside the block.",header:"Website header",nav:"Navigation",main:"Main content",
+footer:"Website footer",name:"Name",age:"Age",submit:"Submit",placeholder:"Enter your name",
+email:"Email address",password:"Password",country1:"United States",country2:"Canada",country3:"United Kingdom",
+comment:"This is a comment",hint:"Hint",hello:"Hello!",learning:"I am learning HTML!",linkText:"My link"
 },
 "en-CA":{
-home:"Home",courses:"Courses",tasks:"Tasks",account:"Account",
-course:"HTML Course",description:"20 lessons on creating web pages from scratch.",
-choose:"Choose a lesson",lesson:"Lesson",example:"Code example",
-back:"← Back to home",footer:"© 2026 LessonsCode. Learn programming!",
-search:"Search languages...",notFound:"Language not found"
+site:"My first website",heading:"Main heading",heading2:"Second heading",heading3:"Third heading",
+paragraph:"This is the first paragraph.",paragraph2:"This is another paragraph.",link:"Open website",
+alt:"Image description",fruit:"Apple",fruit2:"Banana",step1:"First step",step2:"Second step",
+important:"Important text",emphasis:"Emphasised text",button:"Click me",block:"My block",
+blockText:"Text inside the block.",header:"Website header",nav:"Navigation",main:"Main content",
+footer:"Website footer",name:"Name",age:"Age",submit:"Submit",placeholder:"Enter your name",
+email:"Email address",password:"Password",country1:"Canada",country2:"United States",country3:"United Kingdom",
+comment:"This is a comment",hint:"Hint",hello:"Hello!",learning:"I am learning HTML!",linkText:"My link"
 },
 pl:{
-home:"Strona główna",courses:"Kursy",tasks:"Zadania",account:"Konto",
-course:"Kurs HTML",description:"20 lekcji tworzenia stron internetowych od podstaw.",
-choose:"Wybierz lekcję",lesson:"Lekcja",example:"Przykład kodu",
-back:"← Wróć na stronę główną",footer:"© 2026 LessonsCode. Ucz się programowania!",
-search:"Szukaj języka...",notFound:"Nie znaleziono języka"
+site:"Moja pierwsza strona",heading:"Główny nagłówek",heading2:"Drugi nagłówek",heading3:"Trzeci nagłówek",
+paragraph:"To jest pierwszy akapit.",paragraph2:"To jest kolejny akapit.",link:"Otwórz stronę",
+alt:"Opis obrazu",fruit:"Jabłko",fruit2:"Banan",step1:"Pierwszy krok",step2:"Drugi krok",
+important:"Ważny tekst",emphasis:"Wyróżniony tekst",button:"Kliknij mnie",block:"Mój blok",
+blockText:"Tekst wewnątrz bloku.",header:"Nagłówek strony",nav:"Nawigacja",main:"Główna treść",
+footer:"Stopka strony",name:"Imię",age:"Wiek",submit:"Wyślij",placeholder:"Wpisz imię",
+email:"Adres e-mail",password:"Hasło",country1:"Polska",country2:"Ukraina",country3:"Kanada",
+comment:"To jest komentarz",hint:"Wskazówka",hello:"Cześć!",learning:"Uczę się HTML!",linkText:"Mój link"
 },
 de:{
-home:"Startseite",courses:"Kurse",tasks:"Aufgaben",account:"Konto",
-course:"HTML-Kurs",description:"20 Lektionen zum Erstellen von Webseiten von Grund auf.",
-choose:"Wähle eine Lektion",lesson:"Lektion",example:"Codebeispiel",
-back:"← Zurück zur Startseite",footer:"© 2026 LessonsCode. Lerne programmieren!",
-search:"Sprache suchen...",notFound:"Sprache nicht gefunden"
+site:"Meine erste Webseite",heading:"Hauptüberschrift",heading2:"Zweite Überschrift",heading3:"Dritte Überschrift",
+paragraph:"Dies ist der erste Absatz.",paragraph2:"Dies ist ein weiterer Absatz.",link:"Webseite öffnen",
+alt:"Bildbeschreibung",fruit:"Apfel",fruit2:"Banane",step1:"Erster Schritt",step2:"Zweiter Schritt",
+important:"Wichtiger Text",emphasis:"Hervorgehobener Text",button:"Klick mich",block:"Mein Block",
+blockText:"Text innerhalb des Blocks.",header:"Webseitenkopf",nav:"Navigation",main:"Hauptinhalt",
+footer:"Fußbereich",name:"Name",age:"Alter",submit:"Senden",placeholder:"Namen eingeben",
+email:"E-Mail-Adresse",password:"Passwort",country1:"Deutschland",country2:"Österreich",country3:"Schweiz",
+comment:"Dies ist ein Kommentar",hint:"Hinweis",hello:"Hallo!",learning:"Ich lerne HTML!",linkText:"Mein Link"
 },
 fr:{
-home:"Accueil",courses:"Cours",tasks:"Exercices",account:"Compte",
-course:"Cours HTML",description:"20 leçons pour créer des pages web depuis zéro.",
-choose:"Choisissez une leçon",lesson:"Leçon",example:"Exemple de code",
-back:"← Retour à l'accueil",footer:"© 2026 LessonsCode. Apprenez la programmation !",
-search:"Rechercher une langue...",notFound:"Langue introuvable"
+site:"Mon premier site web",heading:"Titre principal",heading2:"Deuxième titre",heading3:"Troisième titre",
+paragraph:"Ceci est le premier paragraphe.",paragraph2:"Voici un autre paragraphe.",link:"Ouvrir le site",
+alt:"Description de l'image",fruit:"Pomme",fruit2:"Banane",step1:"Première étape",step2:"Deuxième étape",
+important:"Texte important",emphasis:"Texte mis en valeur",button:"Cliquez ici",block:"Mon bloc",
+blockText:"Texte à l'intérieur du bloc.",header:"En-tête du site",nav:"Navigation",main:"Contenu principal",
+footer:"Pied de page",name:"Nom",age:"Âge",submit:"Envoyer",placeholder:"Entrez votre nom",
+email:"Adresse e-mail",password:"Mot de passe",country1:"France",country2:"Belgique",country3:"Canada",
+comment:"Ceci est un commentaire",hint:"Conseil",hello:"Bonjour !",learning:"J'apprends HTML !",linkText:"Mon lien"
 },
 es:{
-home:"Inicio",courses:"Cursos",tasks:"Tareas",account:"Cuenta",
-course:"Curso de HTML",description:"20 lecciones para crear páginas web desde cero.",
-choose:"Elige una lección",lesson:"Lección",example:"Ejemplo de código",
-back:"← Volver al inicio",footer:"© 2026 LessonsCode. ¡Aprende programación!",
-search:"Buscar idioma...",notFound:"Idioma no encontrado"
+site:"Mi primer sitio web",heading:"Encabezado principal",heading2:"Segundo encabezado",heading3:"Tercer encabezado",
+paragraph:"Este es el primer párrafo.",paragraph2:"Este es otro párrafo.",link:"Abrir sitio web",
+alt:"Descripción de la imagen",fruit:"Manzana",fruit2:"Plátano",step1:"Primer paso",step2:"Segundo paso",
+important:"Texto importante",emphasis:"Texto destacado",button:"Haz clic aquí",block:"Mi bloque",
+blockText:"Texto dentro del bloque.",header:"Cabecera del sitio",nav:"Navegación",main:"Contenido principal",
+footer:"Pie de página",name:"Nombre",age:"Edad",submit:"Enviar",placeholder:"Escribe tu nombre",
+email:"Correo electrónico",password:"Contraseña",country1:"España",country2:"México",country3:"Argentina",
+comment:"Esto es un comentario",hint:"Consejo",hello:"¡Hola!",learning:"¡Estoy aprendiendo HTML!",linkText:"Mi enlace"
 },
 ar:{
-home:"الرئيسية",courses:"الدورات",tasks:"المهام",account:"الحساب",
-course:"دورة HTML",description:"20 درسًا لتعلم إنشاء صفحات الويب من الصفر.",
-choose:"اختر درسًا",lesson:"الدرس",example:"مثال على الكود",
-back:"العودة إلى الصفحة الرئيسية",footer:"© 2026 LessonsCode. تعلم البرمجة!",
-search:"ابحث عن لغة...",notFound:"لم يتم العثور على اللغة"
+site:"موقعي الأول",heading:"العنوان الرئيسي",heading2:"العنوان الثاني",heading3:"العنوان الثالث",
+paragraph:"هذه هي الفقرة الأولى.",paragraph2:"هذه فقرة أخرى.",link:"افتح الموقع",
+alt:"وصف الصورة",fruit:"تفاحة",fruit2:"موز",step1:"الخطوة الأولى",step2:"الخطوة الثانية",
+important:"نص مهم",emphasis:"نص مميز",button:"اضغط هنا",block:"كتلتي",
+blockText:"نص داخل الكتلة.",header:"رأس الموقع",nav:"التنقل",main:"المحتوى الرئيسي",
+footer:"تذييل الموقع",name:"الاسم",age:"العمر",submit:"إرسال",placeholder:"أدخل اسمك",
+email:"البريد الإلكتروني",password:"كلمة المرور",country1:"مصر",country2:"السعودية",country3:"الإمارات",
+comment:"هذا تعليق",hint:"تلميح",hello:"مرحبًا!",learning:"أنا أتعلم HTML!",linkText:"الرابط الخاص بي"
 },
 "ar-EG":{
-home:"الرئيسية",courses:"الكورسات",tasks:"المهام",account:"الحساب",
-course:"كورس HTML",description:"20 درس عشان تتعلم تعمل صفحات ويب من الصفر.",
-choose:"اختار درس",lesson:"الدرس",example:"مثال للكود",
-back:"← ارجع للصفحة الرئيسية",footer:"© 2026 LessonsCode. اتعلم البرمجة!",
-search:"ابحث عن لغة...",notFound:"اللغة مش موجودة"
+site:"موقعي الأول",heading:"العنوان الرئيسي",heading2:"العنوان التاني",heading3:"العنوان التالت",
+paragraph:"دي أول فقرة.",paragraph2:"دي فقرة تانية.",link:"افتح الموقع",
+alt:"وصف الصورة",fruit:"تفاحة",fruit2:"موز",step1:"أول خطوة",step2:"تاني خطوة",
+important:"نص مهم",emphasis:"نص مميز",button:"اضغط هنا",block:"البلوك بتاعي",
+blockText:"نص جوه البلوك.",header:"رأس الموقع",nav:"التنقل",main:"المحتوى الرئيسي",
+footer:"تذييل الموقع",name:"الاسم",age:"العمر",submit:"إرسال",placeholder:"اكتب اسمك",
+email:"البريد الإلكتروني",password:"كلمة المرور",country1:"مصر",country2:"السعودية",country3:"الإمارات",
+comment:"ده تعليق",hint:"معلومة",hello:"أهلاً!",learning:"أنا بتعلم HTML!",linkText:"الرابط بتاعي"
 },
 "pt-BR":{
-home:"Início",courses:"Cursos",tasks:"Tarefas",account:"Conta",
-course:"Curso de HTML",description:"20 aulas para aprender a criar páginas da web do zero.",
-choose:"Escolha uma aula",lesson:"Aula",example:"Exemplo de código",
-back:"← Voltar ao início",footer:"© 2026 LessonsCode. Aprenda programação!",
-search:"Pesquisar idioma...",notFound:"Idioma não encontrado"
+site:"Meu primeiro site",heading:"Título principal",heading2:"Segundo título",heading3:"Terceiro título",
+paragraph:"Este é o primeiro parágrafo.",paragraph2:"Este é outro parágrafo.",link:"Abrir site",
+alt:"Descrição da imagem",fruit:"Maçã",fruit2:"Banana",step1:"Primeira etapa",step2:"Segunda etapa",
+important:"Texto importante",emphasis:"Texto destacado",button:"Clique aqui",block:"Meu bloco",
+blockText:"Texto dentro do bloco.",header:"Cabeçalho do site",nav:"Navegação",main:"Conteúdo principal",
+footer:"Rodapé do site",name:"Nome",age:"Idade",submit:"Enviar",placeholder:"Digite seu nome",
+email:"E-mail",password:"Senha",country1:"Brasil",country2:"Portugal",country3:"Canadá",
+comment:"Isto é um comentário",hint:"Dica",hello:"Olá!",learning:"Estou aprendendo HTML!",linkText:"Meu link"
 },
 tr:{
-home:"Ana sayfa",courses:"Kurslar",tasks:"Görevler",account:"Hesap",
-course:"HTML Kursu",description:"Sıfırdan web sayfaları oluşturmayı öğrenmek için 20 ders.",
-choose:"Bir ders seç",lesson:"Ders",example:"Kod örneği",
-back:"← Ana sayfaya dön",footer:"© 2026 LessonsCode. Programlama öğren!",
-search:"Dil ara...",notFound:"Dil bulunamadı"
+site:"İlk web sitem",heading:"Ana başlık",heading2:"İkinci başlık",heading3:"Üçüncü başlık",
+paragraph:"Bu ilk paragraftır.",paragraph2:"Bu başka bir paragraftır.",link:"Siteyi aç",
+alt:"Görsel açıklaması",fruit:"Elma",fruit2:"Muz",step1:"İlk adım",step2:"İkinci adım",
+important:"Önemli metin",emphasis:"Vurgulanan metin",button:"Bana tıkla",block:"Bloğum",
+blockText:"Blok içindeki metin.",header:"Site başlığı",nav:"Gezinme",main:"Ana içerik",
+footer:"Sayfa altbilgisi",name:"İsim",age:"Yaş",submit:"Gönder",placeholder:"Adınızı yazın",
+email:"E-posta adresi",password:"Şifre",country1:"Türkiye",country2:"Almanya",country3:"Kanada",
+comment:"Bu bir yorumdur",hint:"İpucu",hello:"Merhaba!",learning:"HTML öğreniyorum!",linkText:"Bağlantım"
 },
 fi:{
-home:"Etusivu",courses:"Kurssit",tasks:"Tehtävät",account:"Tili",
-course:"HTML-kurssi",description:"20 oppituntia verkkosivujen luomiseen alusta alkaen.",
-choose:"Valitse oppitunti",lesson:"Oppitunti",example:"Koodiesimerkki",
-back:"← Takaisin etusivulle",footer:"© 2026 LessonsCode. Opiskele ohjelmointia!",
-search:"Hae kieltä...",notFound:"Kieltä ei löytynyt"
+site:"Ensimmäinen verkkosivuni",heading:"Pääotsikko",heading2:"Toinen otsikko",heading3:"Kolmas otsikko",
+paragraph:"Tämä on ensimmäinen kappale.",paragraph2:"Tämä on toinen kappale.",link:"Avaa verkkosivu",
+alt:"Kuvan kuvaus",fruit:"Omena",fruit2:"Banaani",step1:"Ensimmäinen vaihe",step2:"Toinen vaihe",
+important:"Tärkeä teksti",emphasis:"Korostettu teksti",button:"Klikkaa minua",block:"Oma lohkoni",
+blockText:"Teksti lohkon sisällä.",header:"Sivuston ylätunniste",nav:"Navigointi",main:"Pääsisältö",
+footer:"Alatunniste",name:"Nimi",age:"Ikä",submit:"Lähetä",placeholder:"Kirjoita nimesi",
+email:"Sähköpostiosoite",password:"Salasana",country1:"Suomi",country2:"Ruotsi",country3:"Kanada",
+comment:"Tämä on kommentti",hint:"Vihje",hello:"Hei!",learning:"Opiskelen HTML:ää!",linkText:"Linkkini"
 }
 };
 
-const titles = {
-uk:["Що таке HTML?","Перший заголовок","Абзаци та текст","Посилання","Зображення","Списки","Форматування тексту","Кнопки","Контейнери div","Структура сторінки","Таблиці","Форми","Поля введення","Випадаючі списки","Коментарі","Атрибути HTML","Підключення CSS","Підключення JavaScript","Повна структура HTML","Підсумковий проєкт"],
-ru:["Что такое HTML?","Первый заголовок","Абзацы и текст","Ссылки","Изображения","Списки","Форматирование текста","Кнопки","Контейнеры div","Структура страницы","Таблицы","Формы","Поля ввода","Выпадающие списки","Комментарии","Атрибуты HTML","Подключение CSS","Подключение JavaScript","Полная структура HTML","Итоговый проект"],
-en:["What is HTML?","First heading","Paragraphs and text","Links","Images","Lists","Text formatting","Buttons","div containers","Page structure","Tables","Forms","Input fields","Dropdown lists","Comments","HTML attributes","Connecting CSS","Connecting JavaScript","Complete HTML structure","Final project"],
-pl:["Czym jest HTML?","Pierwszy nagłówek","Akapity i tekst","Linki","Obrazy","Listy","Formatowanie tekstu","Przyciski","Kontenery div","Struktura strony","Tabele","Formularze","Pola wprowadzania","Listy rozwijane","Komentarze","Atrybuty HTML","Podłączanie CSS","Podłączanie JavaScript","Pełna struktura HTML","Projekt końcowy"],
-de:["Was ist HTML?","Erste Überschrift","Absätze und Text","Links","Bilder","Listen","Textformatierung","Schaltflächen","div-Container","Seitenstruktur","Tabellen","Formulare","Eingabefelder","Auswahllisten","Kommentare","HTML-Attribute","CSS einbinden","JavaScript einbinden","Vollständige HTML-Struktur","Abschlussprojekt"],
-fr:["Qu'est-ce que HTML ?","Premier titre","Paragraphes et texte","Liens","Images","Listes","Mise en forme du texte","Boutons","Conteneurs div","Structure de la page","Tableaux","Formulaires","Champs de saisie","Listes déroulantes","Commentaires","Attributs HTML","Ajouter CSS","Ajouter JavaScript","Structure HTML complète","Projet final"],
-es:["¿Qué es HTML?","Primer encabezado","Párrafos y texto","Enlaces","Imágenes","Listas","Formato de texto","Botones","Contenedores div","Estructura de página","Tablas","Formularios","Campos de entrada","Listas desplegables","Comentarios","Atributos HTML","Conectar CSS","Conectar JavaScript","Estructura HTML completa","Proyecto final"],
-ar:["ما هي HTML؟","العنوان الأول","الفقرات والنص","الروابط","الصور","القوائم","تنسيق النص","الأزرار","حاويات div","بنية الصفحة","الجداول","النماذج","حقول الإدخال","القوائم المنسدلة","التعليقات","خصائص HTML","إضافة CSS","إضافة JavaScript","بنية HTML الكاملة","المشروع النهائي"],
-"ar-EG":["يعني إيه HTML؟","أول عنوان","الفقرات والنص","الروابط","الصور","القوائم","تنسيق النص","الأزرار","حاويات div","تركيب الصفحة","الجداول","النماذج","خانات الإدخال","القوائم المنسدلة","التعليقات","خصائص HTML","إضافة CSS","إضافة JavaScript","تركيب HTML بالكامل","المشروع النهائي"],
-"pt-BR":["O que é HTML?","Primeiro título","Parágrafos e texto","Links","Imagens","Listas","Formatação de texto","Botões","Contêineres div","Estrutura da página","Tabelas","Formulários","Campos de entrada","Listas suspensas","Comentários","Atributos HTML","Adicionando CSS","Adicionando JavaScript","Estrutura HTML completa","Projeto final"],
-tr:["HTML nedir?","İlk başlık","Paragraflar ve metin","Bağlantılar","Görseller","Listeler","Metin biçimlendirme","Düğmeler","div kapsayıcıları","Sayfa yapısı","Tablolar","Formlar","Giriş alanları","Açılır listeler","Yorumlar","HTML özellikleri","CSS ekleme","JavaScript ekleme","Tam HTML yapısı","Bitirme projesi"],
-fi:["Mikä HTML on?","Ensimmäinen otsikko","Kappaleet ja teksti","Linkit","Kuvat","Listat","Tekstin muotoilu","Painikkeet","div-säiliöt","Sivun rakenne","Taulukot","Lomakkeet","Syöttökentät","Pudotusvalikot","Kommentit","HTML-attribuutit","CSS:n lisääminen","JavaScriptin lisääminen","Täydellinen HTML-rakenne","Loppuprojekti"]
-};
-
-const descriptions = {
+const descriptions={
 uk:[
 "HTML — це мова розмітки, яка створює структуру вебсторінок.",
-"Тег h1 створює головний заголовок сторінки. Існують заголовки від h1 до h6.",
+"Тег h1 створює головний заголовок. Існують заголовки від h1 до h6.",
 "Тег p створює абзац тексту.",
 "Тег a створює посилання. Атрибут href задає адресу.",
 "Тег img додає зображення. Атрибути src та alt задають шлях і опис.",
-"Теги ul та ol створюють списки. Пункти списку записуються в li.",
+"Теги ul та ol створюють списки. Пункти записуються в li.",
 "Теги strong та em допомагають виділяти текст.",
 "Тег button створює кнопку.",
 "Тег div об'єднує елементи в один блок.",
@@ -246,31 +285,31 @@ uk:[
 "Тег form об'єднує поля форми.",
 "Тег input створює поле введення. Його тип задає атрибут type.",
 "Теги select та option створюють список вибору.",
-"Коментарі допомагають залишати нотатки в коді. Вони не відображаються на сторінці.",
+"Коментарі допомагають залишати нотатки в коді.",
 "Атрибути задають додаткові властивості HTML-елементів.",
-"CSS відповідає за оформлення сторінки. Його можна підключити через link.",
+"CSS відповідає за оформлення сторінки. Його підключають через link.",
 "JavaScript додає інтерактивність. Файл підключають через script.",
 "HTML-документ містить DOCTYPE, head та body.",
 "Створи сторінку з заголовком, текстом, посиланням, зображенням і списком."
 ],
 ru:[
 "HTML — это язык разметки, который создаёт структуру веб-страниц.",
-"Тег h1 создаёт главный заголовок. Существуют заголовки от h1 до h6.",
+"Тег h1 создаёт главный заголовок. Есть заголовки от h1 до h6.",
 "Тег p создаёт абзац текста.",
 "Тег a создаёт ссылку. Атрибут href задаёт адрес.",
 "Тег img добавляет изображение. Атрибуты src и alt задают путь и описание.",
-"Теги ul и ol создают списки. Элементы списка записываются в li.",
+"Теги ul и ol создают списки. Элементы записываются в li.",
 "Теги strong и em помогают выделять текст.",
 "Тег button создаёт кнопку.",
 "Тег div объединяет элементы в один блок.",
 "Теги header, nav, main, section и footer организуют страницу.",
 "Тег table создаёт таблицу. tr — строка, th — заголовок, td — ячейка.",
 "Тег form объединяет поля формы.",
-"Тег input создаёт поле ввода. Его тип задаёт атрибут type.",
+"Тег input создаёт поле ввода. Тип задаёт атрибут type.",
 "Теги select и option создают список выбора.",
-"Комментарии помогают оставлять заметки в коде. Они не отображаются на странице.",
+"Комментарии помогают оставлять заметки в коде.",
 "Атрибуты задают дополнительные свойства HTML-элементов.",
-"CSS отвечает за оформление страницы. Его можно подключить через link.",
+"CSS отвечает за оформление страницы. Его подключают через link.",
 "JavaScript добавляет интерактивность. Файл подключают через script.",
 "HTML-документ содержит DOCTYPE, head и body.",
 "Создай страницу с заголовком, текстом, ссылкой, изображением и списком."
@@ -290,7 +329,7 @@ en:[
 "The form tag groups form fields.",
 "The input tag creates an input field. Its type is set with the type attribute.",
 "The select and option tags create a selection list.",
-"Comments let you leave notes in code. They are not displayed on the page.",
+"Comments let you leave notes in code.",
 "Attributes define extra properties of HTML elements.",
 "CSS controls the appearance of a page. It can be connected using link.",
 "JavaScript adds interactivity. A file is connected using script.",
@@ -299,246 +338,233 @@ en:[
 ]
 };
 
-const examples = [
-`<h1>My first website</h1>`,
-`<h1>Main heading</h1>\n<h2>Second heading</h2>`,
-`<p>This is a paragraph.</p>\n<p>This is another paragraph.</p>`,
-`<a href="https://example.com">Open website</a>`,
-`<img src="photo.jpg" alt="Image description">`,
-`<ul>\n  <li>Apple</li>\n  <li>Banana</li>\n</ul>\n\n<ol>\n  <li>First step</li>\n  <li>Second step</li>\n</ol>`,
-`<strong>Important text</strong>\n<em>Emphasised text</em>`,
-`<button type="button">Click me</button>`,
-`<div>\n  <h2>My block</h2>\n  <p>Text inside the block.</p>\n</div>`,
-`<header>Website header</header>\n<nav>Navigation</nav>\n<main>Main content</main>\n<footer>Website footer</footer>`,
-`<table>\n  <tr><th>Name</th><th>Age</th></tr>\n  <tr><td>Alex</td><td>13</td></tr>\n</table>`,
-`<form action="/send" method="post">\n  <input type="text" name="name">\n  <button type="submit">Submit</button>\n</form>`,
-`<input type="text" placeholder="Name">\n<input type="email" placeholder="Email">\n<input type="password" placeholder="Password">`,
-`<select>\n  <option>Ukraine</option>\n  <option>Poland</option>\n  <option>Canada</option>\n</select>`,
-`<!-- This is a comment -->\n<p>Hello!</p>`,
-`<p id="intro" class="text" title="Hint">\n  This is a paragraph.\n</p>`,
+function getWords(code){
+return words[code]||words.en;
+}
+
+function makeExamples(code){
+const w=getWords(code);
+return [
+`<h1>${w.site}</h1>`,
+`<h1>${w.heading}</h1>\n<h2>${w.heading2}</h2>\n<h3>${w.heading3}</h3>`,
+`<p>${w.paragraph}</p>\n<p>${w.paragraph2}</p>`,
+`<a href="https://example.com">${w.link}</a>`,
+`<img src="photo.jpg" alt="${w.alt}">`,
+`<ul>\n  <li>${w.fruit}</li>\n  <li>${w.fruit2}</li>\n</ul>\n\n<ol>\n  <li>${w.step1}</li>\n  <li>${w.step2}</li>\n</ol>`,
+`<strong>${w.important}</strong>\n<em>${w.emphasis}</em>`,
+`<button type="button">${w.button}</button>`,
+`<div>\n  <h2>${w.block}</h2>\n  <p>${w.blockText}</p>\n</div>`,
+`<header>${w.header}</header>\n<nav>${w.nav}</nav>\n<main>${w.main}</main>\n<footer>${w.footer}</footer>`,
+`<table>\n  <tr><th>${w.name}</th><th>${w.age}</th></tr>\n  <tr><td>${w.name}</td><td>13</td></tr>\n</table>`,
+`<form action="/send" method="post">\n  <input type="text" name="name" placeholder="${w.placeholder}">\n  <button type="submit">${w.submit}</button>\n</form>`,
+`<input type="text" placeholder="${w.placeholder}">\n<input type="email" placeholder="${w.email}">\n<input type="password" placeholder="${w.password}">`,
+`<select>\n  <option>${w.country1}</option>\n  <option>${w.country2}</option>\n  <option>${w.country3}</option>\n</select>`,
+`<!-- ${w.comment} -->\n<p>${w.paragraph}</p>`,
+`<p id="intro" class="text" title="${w.hint}">\n  ${w.paragraph}\n</p>`,
 `<head>\n  <link rel="stylesheet" href="style.css">\n</head>`,
 `<script src="script.js" defer><\/script>`,
-`<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="UTF-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1.0">\n  <title>My website</title>\n</head>\n<body>\n  <h1>Hello!</h1>\n</body>\n</html>`,
-`<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="UTF-8">\n  <title>My website</title>\n</head>\n<body>\n  <header><h1>My website</h1></header>\n  <main>\n    <p>I am learning HTML!</p>\n    <a href="https://example.com">My link</a>\n    <ul><li>Apple</li><li>Banana</li></ul>\n  </main>\n</body>\n</html>`
+`<!DOCTYPE html>\n<html lang="${code==="pt-BR"?"pt-BR":code==="ar-EG"?"ar":code}">\n<head>\n  <meta charset="UTF-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1.0">\n  <title>${w.site}</title>\n</head>\n<body>\n  <h1>${w.hello}</h1>\n</body>\n</html>`,
+`<!DOCTYPE html>\n<html lang="${code==="pt-BR"?"pt-BR":code==="ar-EG"?"ar":code}">\n<head>\n  <meta charset="UTF-8">\n  <title>${w.site}</title>\n</head>\n<body>\n  <header><h1>${w.site}</h1></header>\n  <main>\n    <p>${w.learning}</p>\n    <a href="https://example.com">${w.linkText}</a>\n    <ul><li>${w.fruit}</li><li>${w.fruit2}</li></ul>\n  </main>\n</body>\n</html>`
 ];
-
-const languageButton = document.getElementById("language-button");
-const languageDropdown = document.getElementById("language-dropdown");
-const languageSearch = document.getElementById("language-search");
-const languageList = document.getElementById("language-list");
-
-let currentCode = "uk";
-
-try {
-  const saved = localStorage.getItem(STORAGE_KEY);
-  if (languages.some(item => item.code === saved)) currentCode = saved;
-} catch (error) {
-  console.warn("Could not read saved language.");
 }
 
-function getTitles(code) {
-  return titles[code] || titles.en;
+let selectedLanguage="uk";
+
+try{
+const saved=localStorage.getItem(STORAGE_KEY);
+if(languages.some(item=>item[0]===saved))selectedLanguage=saved;
+}catch(error){
+console.warn("Could not load language preference.");
 }
 
-function getDescriptions(code) {
-  if (descriptions[code]) return descriptions[code];
-  return descriptions.en;
+const languageButton=document.getElementById("language-button");
+const languageDropdown=document.getElementById("language-dropdown");
+const languageSearch=document.getElementById("language-search");
+const languageList=document.getElementById("language-list");
+
+function renderLessons(){
+const text=ui[selectedLanguage]||ui.en;
+const lessonTitles=titles[selectedLanguage]||titles.en;
+const lessonDescriptions=descriptions[selectedLanguage]||descriptions.en;
+const examples=makeExamples(selectedLanguage);
+
+const menu=document.getElementById("lesson-menu");
+const container=document.getElementById("lessons-container");
+
+menu.replaceChildren();
+container.replaceChildren();
+
+for(let i=0;i<20;i++){
+const number=i+1;
+
+const link=document.createElement("a");
+link.href="#lesson"+number;
+link.textContent=number;
+link.setAttribute("aria-label",text[7]+" "+number);
+menu.appendChild(link);
+
+const section=document.createElement("section");
+section.className="lesson";
+section.id="lesson"+number;
+
+const heading=document.createElement("h2");
+heading.textContent=text[7]+" "+number+". "+lessonTitles[i];
+
+const description=document.createElement("p");
+description.textContent=lessonDescriptions[i]||lessonDescriptions[0];
+
+const exampleTitle=document.createElement("div");
+exampleTitle.className="example-title";
+exampleTitle.textContent=text[8];
+
+const code=document.createElement("pre");
+code.textContent=examples[i];
+
+section.append(heading,description,exampleTitle,code);
+container.appendChild(section);
 }
 
-function renderLessons() {
-  const text = translations[currentCode] || translations.en;
-  const lessonTitles = getTitles(currentCode);
-  const lessonDescriptions = getDescriptions(currentCode);
-
-  const menu = document.getElementById("lesson-menu");
-  const container = document.getElementById("lessons-container");
-
-  menu.replaceChildren();
-  container.replaceChildren();
-
-  for (let index = 0; index < 20; index++) {
-    const number = index + 1;
-
-    const link = document.createElement("a");
-    link.href = "#lesson" + number;
-    link.textContent = number;
-    link.setAttribute("aria-label", text.lesson + " " + number);
-    menu.appendChild(link);
-
-    const section = document.createElement("section");
-    section.className = "lesson";
-    section.id = "lesson" + number;
-
-    const heading = document.createElement("h2");
-    heading.textContent = text.lesson + " " + number + ". " + lessonTitles[index];
-
-    const description = document.createElement("p");
-    description.textContent = lessonDescriptions[index] || lessonDescriptions[0];
-
-    const exampleTitle = document.createElement("div");
-    exampleTitle.className = "example-title";
-    exampleTitle.textContent = text.example;
-
-    const code = document.createElement("pre");
-    code.textContent = examples[index];
-
-    section.append(heading, description, exampleTitle, code);
-    container.appendChild(section);
-  }
-
-  setupLessonNavigation();
+setupLessonNavigation();
 }
 
-function translatePage(code) {
-  currentCode = code;
-  const text = translations[code] || translations.en;
-  const isArabic = code === "ar" || code === "ar-EG";
+function translatePage(code){
+selectedLanguage=code;
+const text=ui[code]||ui.en;
+const isArabic=code==="ar"||code==="ar-EG";
 
-  document.documentElement.lang = code;
-  document.documentElement.dir = isArabic ? "rtl" : "ltr";
+document.documentElement.lang=code;
+document.documentElement.dir=isArabic?"rtl":"ltr";
+document.title=text[4]+" — LessonsCode";
+document.querySelector('meta[name="description"]').content=text[5];
 
-  document.title = text.course + " — LessonsCode";
-  document.querySelector('meta[name="description"]').content = text.description;
-
-  document.querySelectorAll("[data-i18n]").forEach(element => {
-    const key = element.dataset.i18n;
-    if (text[key]) element.textContent = text[key];
-  });
-
-  document.getElementById("course-title").textContent = text.course;
-  document.getElementById("course-description").textContent = text.description;
-  document.getElementById("navigation-title").textContent = text.choose;
-  document.getElementById("back-home").textContent = text.back;
-  document.getElementById("footer-text").textContent = text.footer;
-  languageSearch.placeholder = text.search;
-
-  renderLessons();
-  updateLanguageButton();
-}
-
-function updateLanguageButton() {
-  const language = languages.find(item => item.code === currentCode);
-  document.getElementById("current-language").textContent =
-    language ? language.name : "Українська";
-}
-
-function renderLanguages(query = "") {
-  languageList.replaceChildren();
-
-  const filtered = languages.filter(item =>
-    item.name.toLowerCase().includes(query.toLowerCase()) ||
-    item.code.toLowerCase().includes(query.toLowerCase())
-  );
-
-  if (!filtered.length) {
-    const empty = document.createElement("div");
-    empty.className = "language-option";
-    empty.textContent = (translations[currentCode] || translations.en).notFound;
-    languageList.appendChild(empty);
-    return;
-  }
-
-  filtered.forEach(item => {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "language-option";
-    button.textContent = item.name;
-
-    if (item.code === currentCode) button.classList.add("selected");
-
-    button.addEventListener("click", () => {
-      currentCode = item.code;
-
-      try {
-        localStorage.setItem(STORAGE_KEY, currentCode);
-      } catch (error) {
-        console.warn("Could not save language.");
-      }
-
-      translatePage(currentCode);
-      closeLanguageMenu();
-      languageSearch.value = "";
-      renderLanguages();
-    });
-
-    languageList.appendChild(button);
-  });
-}
-
-function closeLanguageMenu() {
-  languageDropdown.classList.remove("open");
-  languageButton.setAttribute("aria-expanded", "false");
-}
-
-languageButton.addEventListener("click", () => {
-  const opened = languageDropdown.classList.toggle("open");
-  languageButton.setAttribute("aria-expanded", String(opened));
-
-  if (opened) {
-    renderLanguages(languageSearch.value);
-    languageSearch.focus();
-  }
+const keys=["home","courses","tasks","account"];
+document.querySelectorAll("[data-i18n]").forEach(element=>{
+const index=keys.indexOf(element.dataset.i18n);
+if(index!==-1)element.textContent=text[index];
 });
 
-languageSearch.addEventListener("input", () => {
-  renderLanguages(languageSearch.value);
-});
+document.getElementById("course-title").textContent=text[4];
+document.getElementById("course-description").textContent=text[5];
+document.getElementById("navigation-title").textContent=text[6];
+document.getElementById("back-home").textContent=text[9];
+document.getElementById("footer-text").textContent=text[10];
+languageSearch.placeholder=text[11];
 
-document.addEventListener("click", event => {
-  if (!event.target.closest(".language-picker")) closeLanguageMenu();
-});
+const language=languages.find(item=>item[0]===code);
+document.getElementById("current-language").textContent=language?language[1]:"Українська";
 
-document.addEventListener("keydown", event => {
-  if (event.key === "Escape") closeLanguageMenu();
-});
-
-let observer = null;
-
-function setupLessonNavigation() {
-  const links = document.querySelectorAll(".lesson-menu a");
-  const lessons = document.querySelectorAll(".lesson");
-
-  if (observer) observer.disconnect();
-
-  function setActive(id) {
-    links.forEach(link => {
-      const active = link.getAttribute("href") === "#" + id;
-      link.classList.toggle("active", active);
-
-      if (active) link.setAttribute("aria-current", "location");
-      else link.removeAttribute("aria-current");
-    });
-  }
-
-  links.forEach(link => {
-    link.addEventListener("click", () => {
-      setActive(link.getAttribute("href").substring(1));
-    });
-  });
-
-  if ("IntersectionObserver" in window) {
-    observer = new IntersectionObserver(entries => {
-      const visible = entries
-        .filter(entry => entry.isIntersecting)
-        .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-
-      if (visible.length) setActive(visible[0].target.id);
-    }, {
-      rootMargin: "-150px 0px -55% 0px",
-      threshold: [0, 0.2, 0.5, 0.8]
-    });
-
-    lessons.forEach(lesson => observer.observe(lesson));
-  }
-
-  const targetId = location.hash.substring(1);
-  const target = document.getElementById(targetId);
-
-  setActive(target ? target.id : "lesson1");
+renderLessons();
 }
 
-updateLanguageButton();
-translatePage(currentCode);
+function renderLanguages(query=""){
+languageList.replaceChildren();
+
+const filtered=languages.filter(item=>
+item[1].toLowerCase().includes(query.toLowerCase())||
+item[0].toLowerCase().includes(query.toLowerCase())
+);
+
+if(!filtered.length){
+const empty=document.createElement("div");
+empty.className="language-option";
+empty.textContent=(ui[selectedLanguage]||ui.en)[12];
+languageList.appendChild(empty);
+return;
+}
+
+filtered.forEach(item=>{
+const button=document.createElement("button");
+button.type="button";
+button.className="language-option";
+button.textContent=item[1];
+
+if(item[0]===selectedLanguage)button.classList.add("selected");
+
+button.addEventListener("click",()=>{
+try{
+localStorage.setItem(STORAGE_KEY,item[0]);
+}catch(error){
+console.warn("Could not save language preference.");
+}
+translatePage(item[0]);
+closeLanguageMenu();
+languageSearch.value="";
+renderLanguages();
+});
+
+languageList.appendChild(button);
+});
+}
+
+function closeLanguageMenu(){
+languageDropdown.classList.remove("open");
+languageButton.setAttribute("aria-expanded","false");
+}
+
+languageButton.addEventListener("click",()=>{
+const opened=languageDropdown.classList.toggle("open");
+languageButton.setAttribute("aria-expanded",String(opened));
+if(opened){
+renderLanguages(languageSearch.value);
+languageSearch.focus();
+}
+});
+
+languageSearch.addEventListener("input",()=>{
+renderLanguages(languageSearch.value);
+});
+
+document.addEventListener("click",event=>{
+if(!event.target.closest(".language-picker"))closeLanguageMenu();
+});
+
+document.addEventListener("keydown",event=>{
+if(event.key==="Escape")closeLanguageMenu();
+});
+
+let observer=null;
+
+function setupLessonNavigation(){
+const links=document.querySelectorAll(".lesson-menu a");
+const lessons=document.querySelectorAll(".lesson");
+
+if(observer)observer.disconnect();
+
+function setActive(id){
+links.forEach(link=>{
+const active=link.getAttribute("href")==="#"+id;
+link.classList.toggle("active",active);
+if(active)link.setAttribute("aria-current","location");
+else link.removeAttribute("aria-current");
+});
+}
+
+links.forEach(link=>{
+link.addEventListener("click",()=>{
+setActive(link.getAttribute("href").substring(1));
+});
+});
+
+if("IntersectionObserver" in window){
+observer=new IntersectionObserver(entries=>{
+const visible=entries
+.filter(entry=>entry.isIntersecting)
+.sort((a,b)=>b.intersectionRatio-a.intersectionRatio);
+
+if(visible.length)setActive(visible[0].target.id);
+},{
+rootMargin:"-150px 0px -55% 0px",
+threshold:[0,.2,.5,.8]
+});
+
+lessons.forEach(lesson=>observer.observe(lesson));
+}
+
+const target=document.getElementById(location.hash.substring(1));
+setActive(target?target.id:"lesson1");
+}
+
+translatePage(selectedLanguage);
 renderLanguages();
 </script>
 </body>
