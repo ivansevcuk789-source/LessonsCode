@@ -659,7 +659,7 @@ aria-label="Повернутися нагору">↑</button>
 
 const STORAGE_KEY = "lessonsCodeLanguage";
 
-/* Усі мови у списку */
+/* Усі мови, які є в перемикачі */
 const languages = [
 ["af","Afrikaans"],
 ["sq","Shqip"],
@@ -770,103 +770,43 @@ const languages = [
 ];
 
 /*
-  23 активні мовні варіанти:
-  попередні 13 + 10 нових.
+  Усі мови зі списку тепер доступні для вибору.
+  Для перекладу використовується автоматичний сервіс.
 */
-const supported = [
-    "uk",
-    "ru",
-    "en",
-    "pl",
-    "de",
-    "fr",
-    "es",
-    "ar",
-    "pt-BR",
-    "tr",
-    "en-CA",
-    "ar-EG",
-    "fi",
-    "sv",
-    "no",
-    "de-AT",
-    "de-CH",
-    "ro",
-    "ro-MD",
-    "be",
-    "hr",
-    "da",
-    "nl"
-];
+const supported = languages.map(([code]) => code);
 
-/* Назви мов у перемикачі */
-const languageNames = {
-    uk: "Українська",
-    ru: "Русский",
-    en: "English",
-    pl: "Polski",
-    de: "Deutsch",
-    fr: "Français",
-    es: "Español",
-    ar: "العربية",
-    "pt-BR": "Português (Brasil)",
-    tr: "Türkçe",
-    "en-CA": "English (Canada)",
-    "ar-EG": "العربية (مصر)",
-    fi: "Suomi",
-    sv: "Svenska",
-    no: "Norsk",
-    "de-AT": "Deutsch (Österreich)",
-    "de-CH": "Deutsch (Schweiz)",
-    ro: "Română",
-    "ro-MD": "Română (Moldova)",
-    be: "Беларуская",
-    hr: "Hrvatski",
-    da: "Dansk",
-    nl: "Nederlands"
-};
+/* Назви мов для перемикача */
+const languageNames = Object.fromEntries(languages);
 
-/*
-  Регіональні варіанти використовують базову мову:
-  en-CA -> en
-  pt-BR -> pt
-  ar-EG -> ar
-  de-AT -> de
-  de-CH -> de
-  ro-MD -> ro
-*/
+/* Регіональні варіанти */
 const translationTargets = {
-    uk: "uk",
-    ru: "ru",
-    en: "en",
-    pl: "pl",
-    de: "de",
-    fr: "fr",
-    es: "es",
-    ar: "ar",
-    "pt-BR": "pt",
-    tr: "tr",
     "en-CA": "en",
+    "pt-BR": "pt",
     "ar-EG": "ar",
-    fi: "fi",
-    sv: "sv",
-    no: "no",
     "de-AT": "de",
     "de-CH": "de",
-    ro: "ro",
     "ro-MD": "ro",
-    be: "be",
-    hr: "hr",
-    da: "da",
-    nl: "nl"
+    "zh": "zh-CN",
+    "tl": "fil"
 };
+
+/* Мови з напрямком справа наліво */
+const rtlLanguages = [
+    "ar",
+    "ar-EG",
+    "he",
+    "fa",
+    "ur",
+    "ps",
+    "sd",
+    "yi"
+];
 
 /* Службові повідомлення */
 const messages = {
     uk: {
         search: "Пошук мови...",
         notFound: "Мову не знайдено",
-        coming: "скоро",
         menu: "Відкрити меню",
         top: "Повернутися нагору",
         title: "LessonsCode — Уроки програмування з нуля"
@@ -875,7 +815,6 @@ const messages = {
     ru: {
         search: "Поиск языка...",
         notFound: "Язык не найден",
-        coming: "скоро",
         menu: "Открыть меню",
         top: "Вернуться наверх",
         title: "LessonsCode — Уроки программирования с нуля"
@@ -884,7 +823,6 @@ const messages = {
     en: {
         search: "Search languages...",
         notFound: "Language not found",
-        coming: "coming soon",
         menu: "Open menu",
         top: "Back to top",
         title: "LessonsCode — Learn Programming"
@@ -893,7 +831,6 @@ const messages = {
     pl: {
         search: "Szukaj języka...",
         notFound: "Nie znaleziono języka",
-        coming: "wkrótce",
         menu: "Otwórz menu",
         top: "Wróć na górę",
         title: "LessonsCode — Nauka programowania"
@@ -902,7 +839,6 @@ const messages = {
     de: {
         search: "Sprache suchen...",
         notFound: "Sprache nicht gefunden",
-        coming: "demnächst",
         menu: "Menü öffnen",
         top: "Nach oben",
         title: "LessonsCode — Programmieren lernen"
@@ -911,7 +847,6 @@ const messages = {
     fr: {
         search: "Rechercher une langue...",
         notFound: "Langue introuvable",
-        coming: "bientôt",
         menu: "Ouvrir le menu",
         top: "Retour en haut",
         title: "LessonsCode — Apprendre la programmation"
@@ -920,7 +855,6 @@ const messages = {
     es: {
         search: "Buscar idioma...",
         notFound: "No se encontró el idioma",
-        coming: "próximamente",
         menu: "Abrir menú",
         top: "Volver arriba",
         title: "LessonsCode — Aprende programación"
@@ -929,7 +863,6 @@ const messages = {
     ar: {
         search: "ابحث عن لغة...",
         notFound: "لم يتم العثور على اللغة",
-        coming: "قريبًا",
         menu: "افتح القائمة",
         top: "العودة إلى الأعلى",
         title: "LessonsCode — تعلم البرمجة"
@@ -938,7 +871,6 @@ const messages = {
     tr: {
         search: "Dil ara...",
         notFound: "Dil bulunamadı",
-        coming: "yakında",
         menu: "Menüyü aç",
         top: "Yukarı dön",
         title: "LessonsCode — Programlama Öğren"
@@ -947,14 +879,12 @@ const messages = {
     fi: {
         search: "Hae kieltä...",
         notFound: "Kieltä ei löytynyt",
-        coming: "tulossa pian",
         menu: "Avaa valikko",
         top: "Takaisin ylös",
         title: "LessonsCode — Opi ohjelmointia"
     }
 };
 
-/* Отримання базової мови для повідомлень */
 function getMessageLanguage(language) {
     if (language === "en-CA") return "en";
     if (language === "pt-BR") return "en";
@@ -1170,13 +1100,9 @@ function renderLanguages(searchText = "") {
 
         option.type = "button";
         option.className = "language-option";
+        option.textContent = name;
 
         const enabled = supported.includes(code);
-
-        option.textContent = enabled
-            ? name
-            : name + " — " + getMessages(selectedLanguage).coming;
-
         option.disabled = !enabled;
 
         if (code === selectedLanguage) {
@@ -1216,7 +1142,7 @@ async function applyLanguage(language) {
     document.documentElement.lang = language;
 
     document.documentElement.dir =
-        language === "ar" || language === "ar-EG"
+        rtlLanguages.includes(language)
             ? "rtl"
             : "ltr";
 
