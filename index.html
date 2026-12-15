@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="uk" dir="ltr">
 <head>
@@ -660,7 +659,7 @@ aria-label="Повернутися нагору">↑</button>
 
 const STORAGE_KEY = "lessonsCodeLanguage";
 
-/* Усі доступні мови у списку */
+/* Усі мови у списку */
 const languages = [
 ["af","Afrikaans"],
 ["sq","Shqip"],
@@ -690,6 +689,8 @@ const languages = [
 ["gl","Galego"],
 ["ka","ქართული"],
 ["de","Deutsch"],
+["de-AT","Deutsch (Österreich)"],
+["de-CH","Deutsch (Schweiz)"],
 ["el","Ελληνικά"],
 ["gu","ગુજરાતી"],
 ["ht","Kreyòl ayisyen"],
@@ -734,6 +735,7 @@ const languages = [
 ["pt-BR","Português (Brasil)"],
 ["pa","ਪੰਜਾਬੀ"],
 ["ro","Română"],
+["ro-MD","Română (Moldova)"],
 ["ru","Русский"],
 ["sm","Gagana Samoa"],
 ["gd","Gàidhlig"],
@@ -768,8 +770,8 @@ const languages = [
 ];
 
 /*
-  13 активних мов:
-  8 початкових + 5 нових.
+  23 активні мовні варіанти:
+  попередні 13 + 10 нових.
 */
 const supported = [
     "uk",
@@ -784,7 +786,17 @@ const supported = [
     "tr",
     "en-CA",
     "ar-EG",
-    "fi"
+    "fi",
+    "sv",
+    "no",
+    "de-AT",
+    "de-CH",
+    "ro",
+    "ro-MD",
+    "be",
+    "hr",
+    "da",
+    "nl"
 ];
 
 /* Назви мов у перемикачі */
@@ -801,17 +813,27 @@ const languageNames = {
     tr: "Türkçe",
     "en-CA": "English (Canada)",
     "ar-EG": "العربية (مصر)",
-    fi: "Suomi"
+    fi: "Suomi",
+    sv: "Svenska",
+    no: "Norsk",
+    "de-AT": "Deutsch (Österreich)",
+    "de-CH": "Deutsch (Schweiz)",
+    ro: "Română",
+    "ro-MD": "Română (Moldova)",
+    be: "Беларуская",
+    hr: "Hrvatski",
+    da: "Dansk",
+    nl: "Nederlands"
 };
 
 /*
-  Для регіональних варіантів використовуємо
-  базову мову перекладу:
+  Регіональні варіанти використовують базову мову:
   en-CA -> en
   pt-BR -> pt
   ar-EG -> ar
-
-  Мова сторінки при цьому зберігає регіональний код.
+  de-AT -> de
+  de-CH -> de
+  ro-MD -> ro
 */
 const translationTargets = {
     uk: "uk",
@@ -826,10 +848,20 @@ const translationTargets = {
     tr: "tr",
     "en-CA": "en",
     "ar-EG": "ar",
-    fi: "fi"
+    fi: "fi",
+    sv: "sv",
+    no: "no",
+    "de-AT": "de",
+    "de-CH": "de",
+    ro: "ro",
+    "ro-MD": "ro",
+    be: "be",
+    hr: "hr",
+    da: "da",
+    nl: "nl"
 };
 
-/* Тексти інтерфейсу */
+/* Службові повідомлення */
 const messages = {
     uk: {
         search: "Пошук мови...",
@@ -922,19 +954,21 @@ const messages = {
     }
 };
 
-/* Отримання базової мови для службових повідомлень */
+/* Отримання базової мови для повідомлень */
 function getMessageLanguage(language) {
     if (language === "en-CA") return "en";
     if (language === "pt-BR") return "en";
     if (language === "ar-EG") return "ar";
+    if (language === "de-AT") return "de";
+    if (language === "de-CH") return "de";
+    if (language === "ro-MD") return "en";
 
     return language;
 }
 
 function getMessages(language) {
     const baseLanguage = getMessageLanguage(language);
-
-    return messages[baseLanguage] || messages.uk;
+    return messages[baseLanguage] || messages.en;
 }
 
 /* Елементи сторінки */
@@ -955,7 +989,7 @@ const descriptionMeta = document.querySelector(
 let selectedLanguage = "uk";
 let translationRequest = 0;
 
-/* Безпечне читання з localStorage */
+/* Читання з localStorage */
 function getSavedLanguage() {
     try {
         const saved = localStorage.getItem(STORAGE_KEY);
@@ -970,7 +1004,7 @@ function getSavedLanguage() {
     return "uk";
 }
 
-/* Безпечне збереження мови */
+/* Збереження мови */
 function saveLanguage(language) {
     try {
         localStorage.setItem(STORAGE_KEY, language);
@@ -981,11 +1015,7 @@ function saveLanguage(language) {
 
 selectedLanguage = getSavedLanguage();
 
-/*
-  Зберігаємо початковий текст кожного елемента.
-  Це дозволяє повертатися до української мови
-  без втрати оригінального вмісту.
-*/
+/* Збереження початкових текстів */
 const translatableElements = [
     ...document.querySelectorAll("[data-i18n]")
 ];
@@ -1053,7 +1083,6 @@ async function translateText(text, targetLanguage) {
 /* Переклад усієї сторінки */
 async function translatePage(language) {
     const requestId = ++translationRequest;
-
     const elements = translatableElements;
 
     if (language === "uk") {
@@ -1078,8 +1107,8 @@ async function translatePage(language) {
     const translatedTexts = new Map();
 
     /*
-      Перекладаємо групами, щоб не надсилати
-      надто багато запитів одночасно.
+      Перекладаємо невеликими групами,
+      щоб не надсилати всі запити одночасно.
     */
     for (let i = 0; i < uniqueTexts.length; i += 6) {
         if (requestId !== translationRequest) {
@@ -1099,7 +1128,6 @@ async function translatePage(language) {
         });
     }
 
-    /* Не застосовуємо застарілий переклад */
     if (requestId !== translationRequest) {
         return;
     }
@@ -1181,7 +1209,6 @@ async function applyLanguage(language) {
     }
 
     selectedLanguage = language;
-
     saveLanguage(language);
 
     const currentMessages = getMessages(language);
@@ -1234,7 +1261,7 @@ menuToggle.addEventListener("click", () => {
     menuToggle.textContent = isOpen ? "✕" : "☰";
 });
 
-/* Закриття мобільного меню після переходу */
+/* Закриття меню після переходу */
 mainNav.querySelectorAll("a").forEach(link => {
     link.addEventListener("click", () => {
         mainNav.classList.remove("open");
@@ -1317,4 +1344,3 @@ applyLanguage(selectedLanguage);
 
 </body>
 </html>
-```
