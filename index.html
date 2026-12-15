@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="uk" dir="ltr">
 <head>
@@ -660,115 +660,284 @@ aria-label="Повернутися нагору">↑</button>
 
 const STORAGE_KEY = "lessonsCodeLanguage";
 
+/* Усі доступні мови у списку */
 const languages = [
-["af","Afrikaans"],["sq","Shqip"],["am","አማርኛ"],["ar","العربية"],
-["hy","Հայերեն"],["az","Azərbaycan"],["eu","Euskara"],["be","Беларуская"],
-["bn","বাংলা"],["bs","Bosanski"],["bg","Български"],["my","မြန်မာ"],
-["ca","Català"],["zh","简体中文"],["hr","Hrvatski"],["cs","Čeština"],
-["da","Dansk"],["nl","Nederlands"],["en","English"],["et","Eesti"],
-["tl","Filipino"],["fi","Suomi"],["fr","Français"],["gl","Galego"],
-["ka","ქართული"],["de","Deutsch"],["el","Ελληνικά"],["gu","ગુજરાતી"],
-["ht","Kreyòl ayisyen"],["ha","Hausa"],["he","עברית"],["hi","हिन्दी"],
-["hu","Magyar"],["is","Íslenska"],["ig","Igbo"],["id","Bahasa Indonesia"],
-["ga","Gaeilge"],["it","Italiano"],["ja","日本語"],["jv","Basa Jawa"],
-["kn","ಕನ್ನಡ"],["kk","Қазақша"],["km","ខ្មែរ"],["ko","한국어"],
-["ku","Kurdî"],["ky","Кыргызча"],["lo","ລາວ"],["la","Latina"],
-["lv","Latviešu"],["lt","Lietuvių"],["lb","Lëtzebuergesch"],
-["mk","Македонски"],["mg","Malagasy"],["ms","Bahasa Melayu"],
-["ml","മലയാളം"],["mt","Malti"],["mi","Māori"],["mr","मराठी"],
-["mn","Монгол"],["ne","नेपाली"],["no","Norsk"],["ny","Chichewa"],
-["or","ଓଡ଼ିଆ"],["ps","پښتو"],["fa","فارسی"],["pl","Polski"],
-["pt","Português"],["pa","ਪੰਜਾਬੀ"],["ro","Română"],["ru","Русский"],
-["sm","Gagana Samoa"],["gd","Gàidhlig"],["sr","Српски"],["st","Sesotho"],
-["sn","Shona"],["sd","سنڌي"],["si","සිංහල"],["sk","Slovenčina"],
-["sl","Slovenščina"],["so","Soomaali"],["es","Español"],["su","Basa Sunda"],
-["sw","Kiswahili"],["sv","Svenska"],["tg","Тоҷикӣ"],["ta","தமிழ்"],
-["tt","Татарча"],["te","తెలుగు"],["th","ไทย"],["tr","Türkçe"],
-["tk","Türkmençe"],["uk","Українська"],["ur","اردو"],["uz","O‘zbekcha"],
-["vi","Tiếng Việt"],["cy","Cymraeg"],["xh","isiXhosa"],["yi","ייִדיש"],
-["yo","Yorùbá"],["zu","isiZulu"]
+["af","Afrikaans"],
+["sq","Shqip"],
+["am","አማርኛ"],
+["ar","العربية"],
+["ar-EG","العربية (مصر)"],
+["hy","Հայերեն"],
+["az","Azərbaycan"],
+["eu","Euskara"],
+["be","Беларуская"],
+["bn","বাংলা"],
+["bs","Bosanski"],
+["bg","Български"],
+["my","မြန်မာ"],
+["ca","Català"],
+["zh","简体中文"],
+["hr","Hrvatski"],
+["cs","Čeština"],
+["da","Dansk"],
+["nl","Nederlands"],
+["en","English"],
+["en-CA","English (Canada)"],
+["et","Eesti"],
+["tl","Filipino"],
+["fi","Suomi"],
+["fr","Français"],
+["gl","Galego"],
+["ka","ქართული"],
+["de","Deutsch"],
+["el","Ελληνικά"],
+["gu","ગુજરાતી"],
+["ht","Kreyòl ayisyen"],
+["ha","Hausa"],
+["he","עברית"],
+["hi","हिन्दी"],
+["hu","Magyar"],
+["is","Íslenska"],
+["ig","Igbo"],
+["id","Bahasa Indonesia"],
+["ga","Gaeilge"],
+["it","Italiano"],
+["ja","日本語"],
+["jv","Basa Jawa"],
+["kn","ಕನ್ನಡ"],
+["kk","Қазақша"],
+["km","ខ្មែរ"],
+["ko","한국어"],
+["ku","Kurdî"],
+["ky","Кыргызча"],
+["lo","ລາວ"],
+["la","Latina"],
+["lv","Latviešu"],
+["lt","Lietuvių"],
+["lb","Lëtzebuergesch"],
+["mk","Македонски"],
+["mg","Malagasy"],
+["ms","Bahasa Melayu"],
+["ml","മലയാളം"],
+["mt","Malti"],
+["mi","Māori"],
+["mr","मराठी"],
+["mn","Монгол"],
+["ne","नेपाली"],
+["no","Norsk"],
+["ny","Chichewa"],
+["or","ଓଡ଼ିଆ"],
+["ps","پښتو"],
+["fa","فارسی"],
+["pl","Polski"],
+["pt","Português"],
+["pt-BR","Português (Brasil)"],
+["pa","ਪੰਜਾਬੀ"],
+["ro","Română"],
+["ru","Русский"],
+["sm","Gagana Samoa"],
+["gd","Gàidhlig"],
+["sr","Српски"],
+["st","Sesotho"],
+["sn","Shona"],
+["sd","سنڌي"],
+["si","සිංහල"],
+["sk","Slovenčina"],
+["sl","Slovenščina"],
+["so","Soomaali"],
+["es","Español"],
+["su","Basa Sunda"],
+["sw","Kiswahili"],
+["sv","Svenska"],
+["tg","Тоҷикӣ"],
+["ta","தமிழ்"],
+["tt","Татарча"],
+["te","తెలుగు"],
+["th","ไทย"],
+["tr","Türkçe"],
+["tk","Türkmençe"],
+["uk","Українська"],
+["ur","اردو"],
+["uz","O‘zbekcha"],
+["vi","Tiếng Việt"],
+["cy","Cymraeg"],
+["xh","isiXhosa"],
+["yi","ייִדיש"],
+["yo","Yorùbá"],
+["zu","isiZulu"]
 ];
 
-const supported = ["uk","ru","en","pl","de","fr","es","ar"];
+/*
+  13 активних мов:
+  8 початкових + 5 нових.
+*/
+const supported = [
+    "uk",
+    "ru",
+    "en",
+    "pl",
+    "de",
+    "fr",
+    "es",
+    "ar",
+    "pt-BR",
+    "tr",
+    "en-CA",
+    "ar-EG",
+    "fi"
+];
 
+/* Назви мов у перемикачі */
 const languageNames = {
-uk:"Українська",
-ru:"Русский",
-en:"English",
-pl:"Polski",
-de:"Deutsch",
-fr:"Français",
-es:"Español",
-ar:"العربية"
+    uk: "Українська",
+    ru: "Русский",
+    en: "English",
+    pl: "Polski",
+    de: "Deutsch",
+    fr: "Français",
+    es: "Español",
+    ar: "العربية",
+    "pt-BR": "Português (Brasil)",
+    tr: "Türkçe",
+    "en-CA": "English (Canada)",
+    "ar-EG": "العربية (مصر)",
+    fi: "Suomi"
 };
 
+/*
+  Для регіональних варіантів використовуємо
+  базову мову перекладу:
+  en-CA -> en
+  pt-BR -> pt
+  ar-EG -> ar
+
+  Мова сторінки при цьому зберігає регіональний код.
+*/
+const translationTargets = {
+    uk: "uk",
+    ru: "ru",
+    en: "en",
+    pl: "pl",
+    de: "de",
+    fr: "fr",
+    es: "es",
+    ar: "ar",
+    "pt-BR": "pt",
+    tr: "tr",
+    "en-CA": "en",
+    "ar-EG": "ar",
+    fi: "fi"
+};
+
+/* Тексти інтерфейсу */
 const messages = {
-uk:{
-search:"Пошук мови...",
-notFound:"Мову не знайдено",
-coming:"скоро",
-menu:"Відкрити меню",
-top:"Повернутися нагору",
-title:"LessonsCode — Уроки програмування з нуля"
-},
-ru:{
-search:"Поиск языка...",
-notFound:"Язык не найден",
-coming:"скоро",
-menu:"Открыть меню",
-top:"Вернуться наверх",
-title:"LessonsCode — Уроки программирования с нуля"
-},
-en:{
-search:"Search languages...",
-notFound:"Language not found",
-coming:"coming soon",
-menu:"Open menu",
-top:"Back to top",
-title:"LessonsCode — Learn Programming"
-},
-pl:{
-search:"Szukaj języka...",
-notFound:"Nie znaleziono języka",
-coming:"wkrótce",
-menu:"Otwórz menu",
-top:"Wróć na górę",
-title:"LessonsCode — Nauka programowania"
-},
-de:{
-search:"Sprache suchen...",
-notFound:"Sprache nicht gefunden",
-coming:"demnächst",
-menu:"Menü öffnen",
-top:"Nach oben",
-title:"LessonsCode — Programmieren lernen"
-},
-fr:{
-search:"Rechercher une langue...",
-notFound:"Langue introuvable",
-coming:"bientôt",
-menu:"Ouvrir le menu",
-top:"Retour en haut",
-title:"LessonsCode — Apprendre la programmation"
-},
-es:{
-search:"Buscar idioma...",
-notFound:"No se encontró el idioma",
-coming:"próximamente",
-menu:"Abrir menú",
-top:"Volver arriba",
-title:"LessonsCode — Aprende programación"
-},
-ar:{
-search:"ابحث عن لغة...",
-notFound:"لم يتم العثور على اللغة",
-coming:"قريبًا",
-menu:"افتح القائمة",
-top:"العودة إلى الأعلى",
-title:"LessonsCode — تعلم البرمجة"
-}
+    uk: {
+        search: "Пошук мови...",
+        notFound: "Мову не знайдено",
+        coming: "скоро",
+        menu: "Відкрити меню",
+        top: "Повернутися нагору",
+        title: "LessonsCode — Уроки програмування з нуля"
+    },
+
+    ru: {
+        search: "Поиск языка...",
+        notFound: "Язык не найден",
+        coming: "скоро",
+        menu: "Открыть меню",
+        top: "Вернуться наверх",
+        title: "LessonsCode — Уроки программирования с нуля"
+    },
+
+    en: {
+        search: "Search languages...",
+        notFound: "Language not found",
+        coming: "coming soon",
+        menu: "Open menu",
+        top: "Back to top",
+        title: "LessonsCode — Learn Programming"
+    },
+
+    pl: {
+        search: "Szukaj języka...",
+        notFound: "Nie znaleziono języka",
+        coming: "wkrótce",
+        menu: "Otwórz menu",
+        top: "Wróć na górę",
+        title: "LessonsCode — Nauka programowania"
+    },
+
+    de: {
+        search: "Sprache suchen...",
+        notFound: "Sprache nicht gefunden",
+        coming: "demnächst",
+        menu: "Menü öffnen",
+        top: "Nach oben",
+        title: "LessonsCode — Programmieren lernen"
+    },
+
+    fr: {
+        search: "Rechercher une langue...",
+        notFound: "Langue introuvable",
+        coming: "bientôt",
+        menu: "Ouvrir le menu",
+        top: "Retour en haut",
+        title: "LessonsCode — Apprendre la programmation"
+    },
+
+    es: {
+        search: "Buscar idioma...",
+        notFound: "No se encontró el idioma",
+        coming: "próximamente",
+        menu: "Abrir menú",
+        top: "Volver arriba",
+        title: "LessonsCode — Aprende programación"
+    },
+
+    ar: {
+        search: "ابحث عن لغة...",
+        notFound: "لم يتم العثور على اللغة",
+        coming: "قريبًا",
+        menu: "افتح القائمة",
+        top: "العودة إلى الأعلى",
+        title: "LessonsCode — تعلم البرمجة"
+    },
+
+    tr: {
+        search: "Dil ara...",
+        notFound: "Dil bulunamadı",
+        coming: "yakında",
+        menu: "Menüyü aç",
+        top: "Yukarı dön",
+        title: "LessonsCode — Programlama Öğren"
+    },
+
+    fi: {
+        search: "Hae kieltä...",
+        notFound: "Kieltä ei löytynyt",
+        coming: "tulossa pian",
+        menu: "Avaa valikko",
+        top: "Takaisin ylös",
+        title: "LessonsCode — Opi ohjelmointia"
+    }
 };
 
+/* Отримання базової мови для службових повідомлень */
+function getMessageLanguage(language) {
+    if (language === "en-CA") return "en";
+    if (language === "pt-BR") return "en";
+    if (language === "ar-EG") return "ar";
+
+    return language;
+}
+
+function getMessages(language) {
+    const baseLanguage = getMessageLanguage(language);
+
+    return messages[baseLanguage] || messages.uk;
+}
+
+/* Елементи сторінки */
 const languageButton = document.getElementById("language-button");
 const languageDropdown = document.getElementById("language-dropdown");
 const languageSearch = document.getElementById("language-search");
@@ -779,15 +948,44 @@ const menuToggle = document.getElementById("menu-toggle");
 const mainNav = document.getElementById("main-nav");
 const topButton = document.getElementById("top-button");
 
-let selectedLanguage = localStorage.getItem(STORAGE_KEY) || "uk";
+const descriptionMeta = document.querySelector(
+    'meta[name="description"]'
+);
+
+let selectedLanguage = "uk";
 let translationRequest = 0;
 
-if (!supported.includes(selectedLanguage)) {
-    selectedLanguage = "uk";
+/* Безпечне читання з localStorage */
+function getSavedLanguage() {
+    try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+
+        if (saved && supported.includes(saved)) {
+            return saved;
+        }
+    } catch (error) {
+        console.warn("Не вдалося прочитати налаштування мови:", error);
+    }
+
+    return "uk";
 }
 
-const translationCache = new Map();
+/* Безпечне збереження мови */
+function saveLanguage(language) {
+    try {
+        localStorage.setItem(STORAGE_KEY, language);
+    } catch (error) {
+        console.warn("Не вдалося зберегти мову:", error);
+    }
+}
 
+selectedLanguage = getSavedLanguage();
+
+/*
+  Зберігаємо початковий текст кожного елемента.
+  Це дозволяє повертатися до української мови
+  без втрати оригінального вмісту.
+*/
 const translatableElements = [
     ...document.querySelectorAll("[data-i18n]")
 ];
@@ -800,6 +998,10 @@ function getOriginalText(element) {
     return element.dataset.originalText || "";
 }
 
+/* Кеш перекладів */
+const translationCache = new Map();
+
+/* Переклад одного тексту */
 async function translateText(text, targetLanguage) {
     if (targetLanguage === "uk") {
         return text;
@@ -848,6 +1050,7 @@ async function translateText(text, targetLanguage) {
     }
 }
 
+/* Переклад усієї сторінки */
 async function translatePage(language) {
     const requestId = ++translationRequest;
 
@@ -861,19 +1064,34 @@ async function translatePage(language) {
         return;
     }
 
+    const targetLanguage =
+        translationTargets[language] || language;
+
     const uniqueTexts = [
-        ...new Set(elements.map(getOriginalText).filter(Boolean))
+        ...new Set(
+            elements
+                .map(getOriginalText)
+                .filter(Boolean)
+        )
     ];
 
     const translatedTexts = new Map();
 
-    for (let i = 0; i < uniqueTexts.length; i += 4) {
-        if (requestId !== translationRequest) return;
+    /*
+      Перекладаємо групами, щоб не надсилати
+      надто багато запитів одночасно.
+    */
+    for (let i = 0; i < uniqueTexts.length; i += 6) {
+        if (requestId !== translationRequest) {
+            return;
+        }
 
-        const batch = uniqueTexts.slice(i, i + 4);
+        const batch = uniqueTexts.slice(i, i + 6);
 
         const results = await Promise.all(
-            batch.map(text => translateText(text, language))
+            batch.map(text =>
+                translateText(text, targetLanguage)
+            )
         );
 
         batch.forEach((text, index) => {
@@ -881,14 +1099,20 @@ async function translatePage(language) {
         });
     }
 
-    if (requestId !== translationRequest) return;
+    /* Не застосовуємо застарілий переклад */
+    if (requestId !== translationRequest) {
+        return;
+    }
 
     elements.forEach(element => {
         const original = getOriginalText(element);
-        element.textContent = translatedTexts.get(original) || original;
+
+        element.textContent =
+            translatedTexts.get(original) || original;
     });
 }
 
+/* Відображення списку мов */
 function renderLanguages(searchText = "") {
     languageList.innerHTML = "";
 
@@ -897,13 +1121,18 @@ function renderLanguages(searchText = "") {
         .toLowerCase();
 
     const filtered = languages.filter(([code, name]) => {
-        return name.toLowerCase().includes(normalizedSearch);
+        return (
+            name.toLowerCase().includes(normalizedSearch) ||
+            code.toLowerCase().includes(normalizedSearch)
+        );
     });
 
     if (filtered.length === 0) {
         const empty = document.createElement("div");
+
         empty.className = "language-empty";
-        empty.textContent = messages[selectedLanguage].notFound;
+        empty.textContent = getMessages(selectedLanguage).notFound;
+
         languageList.appendChild(empty);
         return;
     }
@@ -918,7 +1147,7 @@ function renderLanguages(searchText = "") {
 
         option.textContent = enabled
             ? name
-            : name + " — " + messages[selectedLanguage].coming;
+            : name + " — " + getMessages(selectedLanguage).coming;
 
         option.disabled = !enabled;
 
@@ -945,39 +1174,55 @@ function renderLanguages(searchText = "") {
     });
 }
 
+/* Зміна мови */
 async function applyLanguage(language) {
-    if (!supported.includes(language)) return;
+    if (!supported.includes(language)) {
+        return;
+    }
 
     selectedLanguage = language;
 
-    localStorage.setItem(STORAGE_KEY, language);
+    saveLanguage(language);
+
+    const currentMessages = getMessages(language);
 
     document.documentElement.lang = language;
 
     document.documentElement.dir =
-        language === "ar" ? "rtl" : "ltr";
+        language === "ar" || language === "ar-EG"
+            ? "rtl"
+            : "ltr";
 
-    currentLanguage.textContent = languageNames[language];
+    currentLanguage.textContent =
+        languageNames[language] || language;
 
-    languageSearch.placeholder = messages[language].search;
+    languageSearch.placeholder = currentMessages.search;
 
     menuToggle.setAttribute(
         "aria-label",
-        messages[language].menu
+        currentMessages.menu
     );
 
     topButton.setAttribute(
         "aria-label",
-        messages[language].top
+        currentMessages.top
     );
 
-    document.title = messages[language].title;
+    document.title = currentMessages.title;
+
+    if (descriptionMeta) {
+        descriptionMeta.content =
+            language === "uk"
+                ? "Вивчай програмування з нуля на LessonsCode! Уроки Python, HTML, CSS та JavaScript для початківців, приклади коду й практичні завдання."
+                : currentMessages.title + " — Python, HTML, CSS та JavaScript.";
+    }
 
     renderLanguages(languageSearch.value);
 
     await translatePage(language);
 }
 
+/* Мобільне меню */
 menuToggle.addEventListener("click", () => {
     const isOpen = mainNav.classList.toggle("open");
 
@@ -989,6 +1234,7 @@ menuToggle.addEventListener("click", () => {
     menuToggle.textContent = isOpen ? "✕" : "☰";
 });
 
+/* Закриття мобільного меню після переходу */
 mainNav.querySelectorAll("a").forEach(link => {
     link.addEventListener("click", () => {
         mainNav.classList.remove("open");
@@ -1002,6 +1248,7 @@ mainNav.querySelectorAll("a").forEach(link => {
     });
 });
 
+/* Відкриття перемикача мов */
 languageButton.addEventListener("click", () => {
     const isOpen = languageDropdown.classList.toggle("open");
 
@@ -1016,10 +1263,12 @@ languageButton.addEventListener("click", () => {
     }
 });
 
+/* Пошук мов */
 languageSearch.addEventListener("input", () => {
     renderLanguages(languageSearch.value);
 });
 
+/* Закриття списку при натисканні поза ним */
 document.addEventListener("click", event => {
     if (!event.target.closest(".language-picker")) {
         languageDropdown.classList.remove("open");
@@ -1031,6 +1280,7 @@ document.addEventListener("click", event => {
     }
 });
 
+/* Кнопка повернення нагору */
 topButton.addEventListener("click", () => {
     window.scrollTo({
         top: 0,
@@ -1038,6 +1288,7 @@ topButton.addEventListener("click", () => {
     });
 });
 
+/* Закриття меню клавішею Escape */
 document.addEventListener("keydown", event => {
     if (event.key === "Escape") {
         languageDropdown.classList.remove("open");
@@ -1058,9 +1309,12 @@ document.addEventListener("keydown", event => {
     }
 });
 
+/* Початкове завантаження */
 renderLanguages();
 applyLanguage(selectedLanguage);
+
 </script>
 
 </body>
 </html>
+```
