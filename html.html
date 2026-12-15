@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="uk" dir="ltr">
 <head>
@@ -18,7 +18,6 @@ header{background:#10152b;padding:16px 5%;display:flex;justify-content:space-bet
 header nav{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
 header nav a{color:#dce2ff;text-decoration:none;font-weight:bold}
 header nav a:hover{color:#a99aff}
-
 .language-picker{position:relative;z-index:1000}
 .language-button{display:flex;align-items:center;gap:8px;padding:9px 13px;border:1px solid #68708d;border-radius:10px;background:#252d4b;color:white;font:inherit;cursor:pointer}
 .language-button:hover{background:#343e62}
@@ -31,39 +30,30 @@ header nav a:hover{color:#a99aff}
 .language-option.selected{background:#e2eaff;color:#4055d6;font-weight:bold}
 .language-option:disabled{color:#9aa4b7;cursor:not-allowed}
 .language-empty{padding:12px;text-align:center;color:#737f96}
-
 .hero{padding:45px 20px;text-align:center;color:white;background:linear-gradient(120deg,#18264d,#5742a8)}
 .hero h1{margin:0 0 10px;font-size:38px}
 .hero p{margin:0;color:#e1e5ff}
-
 .lesson-navigation{position:sticky;top:0;z-index:100;background:#fffffffa;padding:14px 20px;box-shadow:0 5px 18px #1e285014;border-bottom:1px solid #e5e9f3}
 .navigation-title{text-align:center;font-weight:bold;margin-bottom:10px;color:#303b5c}
 .lesson-menu{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:8px;max-width:1100px;margin:auto;padding:3px}
 .lesson-menu a{display:flex;justify-content:center;align-items:center;min-width:0;padding:8px 4px;border-radius:9px;background:#eef0fa;color:#46516b;text-decoration:none;font-size:13px;font-weight:bold;transition:.2s}
 .lesson-menu a:hover{background:#dedaff;color:#5543b5}
 .lesson-menu a.active{background:linear-gradient(120deg,#5267e8,#8254d6);color:white}
-
 .lessons-container{width:min(900px,92%);margin:35px auto}
 .lesson{scroll-margin-top:155px;background:white;padding:28px;margin-bottom:24px;border-radius:16px;border:1px solid #e7eaf3;box-shadow:0 7px 25px #1e28500f}
 .lesson h2{color:#5145b5;margin:0 0 12px;font-size:23px}
 .lesson p{color:#65708a}
 .lesson .example-title{margin:18px 0 8px;font-weight:bold;color:#35415e}
 pre{background:#151b31;color:#dce5ff;padding:19px;border-radius:12px;overflow-x:auto;text-align:left;font-size:14px;white-space:pre;direction:ltr}
-.lesson-number{display:inline-block;margin-right:7px;color:#8290d9}
-
 .back-link{display:block;width:fit-content;margin:35px auto 50px;padding:12px 22px;background:linear-gradient(120deg,#5267e8,#8254d6);color:white;text-decoration:none;border-radius:10px;font-weight:bold}
 footer{background:#10152b;color:#bfc7e8;text-align:center;padding:22px}
 [dir="rtl"] body{text-align:right}
 [dir="rtl"] header nav{direction:rtl}
 [dir="rtl"] .language-dropdown{right:auto;left:0}
 [dir="rtl"] .language-option{text-align:right}
-[dir="rtl"] .lesson h2{direction:rtl}
-[dir="rtl"] .lesson p{direction:rtl}
+[dir="rtl"] .lesson h2,[dir="rtl"] .lesson p{direction:rtl}
 [dir="rtl"] .back-link{direction:rtl}
-
-@media(max-width:850px){
-.lesson-menu{grid-template-columns:repeat(5,minmax(0,1fr))}
-}
+@media(max-width:850px){.lesson-menu{grid-template-columns:repeat(5,minmax(0,1fr))}}
 @media(max-width:650px){
 header{justify-content:center}
 header nav{justify-content:center;gap:12px}
@@ -80,12 +70,10 @@ header nav{font-size:14px}
 }
 </style>
 </head>
-
 <body>
 
 <header>
 <a href="index.html" class="logo">LessonsCode</a>
-
 <nav>
 <a href="index.html" data-i18n="home">Головна</a>
 <a href="index.html#courses" data-i18n="courses">Курси</a>
@@ -93,17 +81,12 @@ header nav{font-size:14px}
 <a href="login.html" data-i18n="account">Акаунт</a>
 <a href="lessons-plus.html">Lessons+</a>
 </nav>
-
 <div class="language-picker">
-<button class="language-button" id="language-button" type="button"
-aria-expanded="false" aria-controls="language-dropdown">
-<span id="current-language">Українська</span>
-<span aria-hidden="true">▼</span>
+<button class="language-button" id="language-button" type="button" aria-expanded="false" aria-controls="language-dropdown">
+<span id="current-language">Українська</span><span aria-hidden="true">▼</span>
 </button>
-
 <div class="language-dropdown" id="language-dropdown">
-<input type="search" class="language-search" id="language-search"
-placeholder="Пошук мови..." autocomplete="off">
+<input type="search" class="language-search" id="language-search" placeholder="Пошук мови..." autocomplete="off">
 <div class="language-list" id="language-list"></div>
 </div>
 </div>
@@ -120,58 +103,80 @@ placeholder="Пошук мови..." autocomplete="off">
 </div>
 
 <main class="lessons-container" id="lessons-container"></main>
-
 <a href="index.html" class="back-link" id="back-home">← Повернутися на головну</a>
-
-<footer>
-<p id="footer-text">© 2026 LessonsCode. Навчайся програмувати!</p>
-</footer>
+<footer><p id="footer-text">© 2026 LessonsCode. Навчайся програмувати!</p></footer>
 
 <script>
-const LANGUAGE_STORAGE_KEY = "lessonsCodeLanguage";
+"use strict";
 
-const languages = [
+const LANGUAGE_STORAGE_KEY="lessonsCodeLanguage";
+
+const languages=[
 ["af","Afrikaans"],["sq","Shqip"],["am","አማርኛ"],["ar","العربية"],
 ["hy","Հայերեն"],["az","Azərbaycan"],["eu","Euskara"],["be","Беларуская"],
 ["bn","বাংলা"],["bs","Bosanski"],["bg","Български"],["my","မြန်မာ"],
 ["ca","Català"],["zh","中文"],["hr","Hrvatski"],["cs","Čeština"],
-["da","Dansk"],["nl","Nederlands"],["en","English"],["et","Eesti"],
-["tl","Filipino"],["fi","Suomi"],["fr","Français"],["gl","Galego"],
-["ka","ქართული"],["de","Deutsch"],["el","Ελληνικά"],["gu","ગુજરાતી"],
-["ht","Kreyòl ayisyen"],["ha","Hausa"],["he","עברית"],["hi","हिन्दी"],
-["hu","Magyar"],["is","Íslenska"],["ig","Igbo"],["id","Bahasa Indonesia"],
-["ga","Gaeilge"],["it","Italiano"],["ja","日本語"],["jv","Basa Jawa"],
-["kn","ಕನ್ನಡ"],["kk","Қазақша"],["km","ខ្មែរ"],["ko","한국어"],
-["ku","Kurdî"],["ky","Кыргызча"],["lo","ລາວ"],["la","Latina"],
-["lv","Latviešu"],["lt","Lietuvių"],["lb","Lëtzebuergesch"],
-["mk","Македонски"],["mg","Malagasy"],["ms","Bahasa Melayu"],
-["ml","മലയാളം"],["mt","Malti"],["mi","Māori"],["mr","मराठी"],
-["mn","Монгол"],["ne","नेपाली"],["no","Norsk"],["ny","Chichewa"],
-["or","ଓଡ଼ିଆ"],["ps","پښتو"],["fa","فارسی"],["pl","Polski"],
-["pt","Português"],["pa","ਪੰਜਾਬੀ"],["ro","Română"],["ru","Русский"],
-["sm","Gagana Samoa"],["gd","Gàidhlig"],["sr","Српски"],["st","Sesotho"],
-["sn","Shona"],["sd","سنڌي"],["si","සිංහල"],["sk","Slovenčina"],
-["sl","Slovenščina"],["so","Soomaali"],["es","Español"],["su","Basa Sunda"],
-["sw","Kiswahili"],["sv","Svenska"],["tg","Тоҷикӣ"],["ta","தமிழ்"],
-["tt","Татарча"],["te","తెలుగు"],["th","ไทย"],["tr","Türkçe"],
-["tk","Türkmençe"],["uk","Українська"],["ur","اردو"],["uz","O‘zbekcha"],
-["vi","Tiếng Việt"],["cy","Cymraeg"],["xh","isiXhosa"],["yi","ייִדיש"],
-["yo","Yorùbá"],["zu","isiZulu"]
+["da","Dansk"],["nl","Nederlands"],["en","English"],["en-CA","English (Canada)"],
+["et","Eesti"],["tl","Filipino"],["fi","Suomi"],["fr","Français"],
+["gl","Galego"],["ka","ქართული"],["de","Deutsch"],["el","Ελληνικά"],
+["gu","ગુજરાતી"],["ht","Kreyòl ayisyen"],["ha","Hausa"],["he","עברית"],
+["hi","हिन्दी"],["hu","Magyar"],["is","Íslenska"],["ig","Igbo"],
+["id","Bahasa Indonesia"],["ga","Gaeilge"],["it","Italiano"],["ja","日本語"],
+["jv","Basa Jawa"],["kn","ಕನ್ನಡ"],["kk","Қазақша"],["km","ខ្មែរ"],
+["ko","한국어"],["ku","Kurdî"],["ky","Кыргызча"],["lo","ລາວ"],
+["la","Latina"],["lv","Latviešu"],["lt","Lietuvių"],["lb","Lëtzebuergesch"],
+["mk","Македонски"],["mg","Malagasy"],["ms","Bahasa Melayu"],["ml","മലയാളം"],
+["mt","Malti"],["mi","Māori"],["mr","मराठी"],["mn","Монгол"],
+["ne","नेपाली"],["no","Norsk"],["ny","Chichewa"],["or","ଓଡ଼ିଆ"],
+["ps","پښتو"],["fa","فارسی"],["pl","Polski"],["pt","Português"],
+["pt-BR","Português (Brasil)"],["pa","ਪੰਜਾਬੀ"],["ro","Română"],
+["ru","Русский"],["sm","Gagana Samoa"],["gd","Gàidhlig"],["sr","Српски"],
+["st","Sesotho"],["sn","Shona"],["sd","سنڌي"],["si","සිංහල"],
+["sk","Slovenčina"],["sl","Slovenščina"],["so","Soomaali"],["es","Español"],
+["su","Basa Sunda"],["sw","Kiswahili"],["sv","Svenska"],["tg","Тоҷикӣ"],
+["ta","தமிழ்"],["tt","Татарча"],["te","తెలుగు"],["th","ไทย"],
+["tr","Türkçe"],["tk","Türkmençe"],["uk","Українська"],["ur","اردو"],
+["uz","O‘zbekcha"],["vi","Tiếng Việt"],["cy","Cymraeg"],["xh","isiXhosa"],
+["yi","ייִדיש"],["yo","Yorùbá"],["zu","isiZulu"],["ar-EG","العربية (مصر)"]
 ];
 
-const supportedLanguages = ["uk","ru","en","pl","de","fr","es","ar"];
+const supportedLanguages=["uk","ru","en","pl","de","fr","es","ar","pt-BR","tr","en-CA","ar-EG","fi"];
 
-const lessonData = {
-uk:{
-home:"Головна",courses:"Курси",tasks:"Завдання",account:"Акаунт",
-course:"Курс HTML",description:"20 уроків для вивчення створення вебсторінок з нуля.",
-choose:"Обери потрібний урок",lesson:"Урок",back:"← Повернутися на головну",
-footer:"© 2026 LessonsCode. Навчайся програмувати!",
-search:"Пошук мови...",coming:"— скоро",notFound:"Мову не знайдено",
-example:"Приклад коду",
-titles:["Що таке HTML?","Перший заголовок","Абзаци та текст","Посилання","Зображення","Списки","Форматування тексту","Кнопки","Контейнери div","Структура сторінки","Таблиці","Форми","Поля введення","Випадаючі списки","Коментарі","Атрибути HTML","Підключення CSS","Підключення JavaScript","Повна структура HTML","Підсумковий проєкт"],
-descriptions:[
-"HTML — це мова розмітки, яка створює структуру вебсторінок. Браузер читає HTML і показує його елементи користувачу.",
+const lessonTitles={
+uk:["Що таке HTML?","Перший заголовок","Абзаци та текст","Посилання","Зображення","Списки","Форматування тексту","Кнопки","Контейнери div","Структура сторінки","Таблиці","Форми","Поля введення","Випадаючі списки","Коментарі","Атрибути HTML","Підключення CSS","Підключення JavaScript","Повна структура HTML","Підсумковий проєкт"],
+ru:["Что такое HTML?","Первый заголовок","Абзацы и текст","Ссылки","Изображения","Списки","Форматирование текста","Кнопки","Контейнеры div","Структура страницы","Таблицы","Формы","Поля ввода","Выпадающие списки","Комментарии","Атрибуты HTML","Подключение CSS","Подключение JavaScript","Полная структура HTML","Итоговый проект"],
+en:["What is HTML?","First heading","Paragraphs and text","Links","Images","Lists","Text formatting","Buttons","div containers","Page structure","Tables","Forms","Input fields","Dropdown lists","Comments","HTML attributes","Connecting CSS","Connecting JavaScript","Complete HTML structure","Final project"],
+"en-CA":["What is HTML?","First heading","Paragraphs and text","Links","Images","Lists","Text formatting","Buttons","div containers","Page structure","Tables","Forms","Input fields","Dropdown lists","Comments","HTML attributes","Adding CSS","Adding JavaScript","Complete HTML structure","Final project"],
+pl:["Czym jest HTML?","Pierwszy nagłówek","Akapity i tekst","Linki","Obrazy","Listy","Formatowanie tekstu","Przyciski","Kontenery div","Struktura strony","Tabele","Formularze","Pola wprowadzania","Listy rozwijane","Komentarze","Atrybuty HTML","Podłączanie CSS","Podłączanie JavaScript","Pełna struktura HTML","Projekt końcowy"],
+de:["Was ist HTML?","Erste Überschrift","Absätze und Text","Links","Bilder","Listen","Textformatierung","Schaltflächen","div-Container","Seitenstruktur","Tabellen","Formulare","Eingabefelder","Auswahllisten","Kommentare","HTML-Attribute","CSS einbinden","JavaScript einbinden","Vollständige HTML-Struktur","Abschlussprojekt"],
+fr:["Qu'est-ce que HTML ?","Premier titre","Paragraphes et texte","Liens","Images","Listes","Mise en forme du texte","Boutons","Conteneurs div","Structure de la page","Tableaux","Formulaires","Champs de saisie","Listes déroulantes","Commentaires","Attributs HTML","Ajouter CSS","Ajouter JavaScript","Structure HTML complète","Projet final"],
+es:["¿Qué es HTML?","Primer encabezado","Párrafos y texto","Enlaces","Imágenes","Listas","Formato de texto","Botones","Contenedores div","Estructura de página","Tablas","Formularios","Campos de entrada","Listas desplegables","Comentarios","Atributos HTML","Conectar CSS","Conectar JavaScript","Estructura HTML completa","Proyecto final"],
+ar:["ما هي HTML؟","العنوان الأول","الفقرات والنص","الروابط","الصور","القوائم","تنسيق النص","الأزرار","حاويات div","بنية الصفحة","الجداول","النماذج","حقول الإدخال","القوائم المنسدلة","التعليقات","خصائص HTML","إضافة CSS","إضافة JavaScript","بنية HTML الكاملة","المشروع النهائي"],
+"ar-EG":["يعني إيه HTML؟","أول عنوان","الفقرات والنص","الروابط","الصور","القوائم","تنسيق النص","الأزرار","حاويات div","تركيب الصفحة","الجداول","النماذج","خانات الإدخال","القوائم المنسدلة","التعليقات","خصائص HTML","إضافة CSS","إضافة JavaScript","تركيب HTML بالكامل","المشروع النهائي"],
+"pt-BR":["O que é HTML?","Primeiro título","Parágrafos e texto","Links","Imagens","Listas","Formatação de texto","Botões","Contêineres div","Estrutura da página","Tabelas","Formulários","Campos de entrada","Listas suspensas","Comentários","Atributos HTML","Adicionando CSS","Adicionando JavaScript","Estrutura HTML completa","Projeto final"],
+tr:["HTML nedir?","İlk başlık","Paragraflar ve metin","Bağlantılar","Görseller","Listeler","Metin biçimlendirme","Düğmeler","div kapsayıcıları","Sayfa yapısı","Tablolar","Formlar","Giriş alanları","Açılır listeler","Yorumlar","HTML özellikleri","CSS ekleme","JavaScript ekleme","Tam HTML yapısı","Bitirme projesi"],
+fi:["Mikä HTML on?","Ensimmäinen otsikko","Kappaleet ja teksti","Linkit","Kuvat","Listat","Tekstin muotoilu","Painikkeet","div-säiliöt","Sivun rakenne","Taulukot","Lomakkeet","Syöttökentät","Pudotusvalikot","Kommentit","HTML-attribuutit","CSS:n lisääminen","JavaScriptin lisääminen","Täydellinen HTML-rakenne","Loppuprojekti"]
+};
+
+const ui={
+uk:["Головна","Курси","Завдання","Акаунт","Курс HTML","20 уроків для вивчення створення вебсторінок з нуля.","Обери потрібний урок","Урок","← Повернутися на головну","© 2026 LessonsCode. Навчайся програмувати!","Пошук мови...","— скоро","Мову не знайдено","Приклад коду","Урок HTML"],
+ru:["Главная","Курсы","Задания","Аккаунт","Курс HTML","20 уроков по созданию веб-страниц с нуля.","Выбери нужный урок","Урок","← Вернуться на главную","© 2026 LessonsCode. Учись программировать!","Поиск языка...","— скоро","Язык не найден","Пример кода","Уроки HTML"],
+en:["Home","Courses","Tasks","Account","HTML Course","20 lessons on creating web pages from scratch.","Choose a lesson","Lesson","← Back to home","© 2026 LessonsCode. Learn programming!","Search languages...","— coming soon","Language not found","Code example","HTML Lessons"],
+"en-CA":["Home","Courses","Tasks","Account","HTML Course","20 lessons on creating web pages from scratch.","Choose a lesson","Lesson","← Back to home","© 2026 LessonsCode. Learn programming!","Search languages...","— coming soon","Language not found","Code example","HTML Lessons"],
+pl:["Strona główna","Kursy","Zadania","Konto","Kurs HTML","20 lekcji tworzenia stron internetowych od podstaw.","Wybierz lekcję","Lekcja","← Wróć na stronę główną","© 2026 LessonsCode. Ucz się programowania!","Szukaj języka...","— wkrótce","Nie znaleziono języka","Przykład kodu","Lekcje HTML"],
+de:["Startseite","Kurse","Aufgaben","Konto","HTML-Kurs","20 Lektionen zum Erstellen von Webseiten von Grund auf.","Wähle eine Lektion","Lektion","← Zurück zur Startseite","© 2026 LessonsCode. Lerne programmieren!","Sprache suchen...","— demnächst","Sprache nicht gefunden","Codebeispiel","HTML-Lektionen"],
+fr:["Accueil","Cours","Exercices","Compte","Cours HTML","20 leçons pour créer des pages web depuis zéro.","Choisissez une leçon","Leçon","← Retour à l'accueil","© 2026 LessonsCode. Apprenez la programmation !","Rechercher une langue...","— bientôt","Langue introuvable","Exemple de code","Leçons HTML"],
+es:["Inicio","Cursos","Tareas","Cuenta","Curso de HTML","20 lecciones para crear páginas web desde cero.","Elige una lección","Lección","← Volver al inicio","© 2026 LessonsCode. ¡Aprende programación!","Buscar idioma...","— próximamente","Idioma no encontrado","Ejemplo de código","Lecciones HTML"],
+ar:["الرئيسية","الدورات","المهام","الحساب","دورة HTML","20 درسًا لتعلم إنشاء صفحات الويب من الصفر.","اختر درسًا","الدرس","العودة إلى الصفحة الرئيسية","© 2026 LessonsCode. تعلم البرمجة!","ابحث عن لغة...","— قريبًا","لم يتم العثور على اللغة","مثال على الكود","دروس HTML"],
+"ar-EG":["الرئيسية","الكورسات","المهام","الحساب","كورس HTML","20 درس عشان تتعلم تعمل صفحات ويب من الصفر.","اختار درس","الدرس","← ارجع للصفحة الرئيسية","© 2026 LessonsCode. اتعلم البرمجة!","ابحث عن لغة...","— قريبًا","اللغة مش موجودة","مثال للكود","دروس HTML"],
+"pt-BR":["Início","Cursos","Tarefas","Conta","Curso de HTML","20 aulas para aprender a criar páginas da web do zero.","Escolha uma aula","Aula","← Voltar ao início","© 2026 LessonsCode. Aprenda programação!","Pesquisar idioma...","— em breve","Idioma não encontrado","Exemplo de código","Aulas de HTML"],
+tr:["Ana sayfa","Kurslar","Görevler","Hesap","HTML Kursu","Sıfırdan web sayfaları oluşturmayı öğrenmek için 20 ders.","Bir ders seç","Ders","← Ana sayfaya dön","© 2026 LessonsCode. Programlama öğren!","Dil ara...","— yakında","Dil bulunamadı","Kod örneği","HTML Dersleri"],
+fi:["Etusivu","Kurssit","Tehtävät","Tili","HTML-kurssi","20 oppituntia verkkosivujen luomiseen alusta alkaen.","Valitse oppitunti","Oppitunti","← Takaisin etusivulle","© 2026 LessonsCode. Opiskele ohjelmointia!","Hae kieltä...","— tulossa pian","Kieltä ei löytynyt","Koodiesimerkki","HTML-oppitunnit"]
+};
+
+const descriptions={
+uk:[
+"HTML — це мова розмітки, яка створює структуру вебсторінок. Браузер читає HTML і показує його елементи.",
 "Тег h1 створює головний заголовок. Заголовки від h1 до h6 мають різний рівень важливості.",
 "Тег p створює абзац. Браузер автоматично додає відступи навколо абзаців.",
 "Тег a створює посилання. Атрибут href вказує адресу, куди воно веде.",
@@ -192,39 +197,7 @@ descriptions:[
 "Документ починається з DOCTYPE, містить head із налаштуваннями та body із вмістом сторінки.",
 "Створи власну сторінку з заголовком, абзацами, посиланням, зображенням і списком."
 ],
-examples:[
-`<h1>Мій перший сайт</h1>`,
-`<h1>Головний заголовок</h1>\n<h2>Другий заголовок</h2>\n<h3>Третій заголовок</h3>`,
-`<p>Це перший абзац.</p>\n<p>Це другий абзац.</p>`,
-`<a href="https://example.com">Відкрити сайт</a>`,
-`<img src="photo.jpg" alt="Опис зображення">`,
-`<ul>\n  <li>Яблуко</li>\n  <li>Банан</li>\n</ul>\n\n<ol>\n  <li>Перший крок</li>\n  <li>Другий крок</li>\n</ol>`,
-`<strong>Важливий текст</strong>\n<em>Текст із наголосом</em>`,
-`<button type="button">Натисни мене</button>`,
-`<div>\n  <h2>Мій блок</h2>\n  <p>Текст усередині блоку.</p>\n</div>`,
-`<header>Шапка сайту</header>\n<nav>Навігація</nav>\n<main>Основний вміст</main>\n<footer>Підвал сайту</footer>`,
-`<table>\n  <tr><th>Ім'я</th><th>Вік</th></tr>\n  <tr><td>Олена</td><td>13</td></tr>\n</table>`,
-`<form action="/send" method="post">\n  <input type="text" name="name">\n  <button type="submit">Надіслати</button>\n</form>`,
-`<input type="text" placeholder="Ім'я">\n<input type="email" placeholder="Email">\n<input type="password" placeholder="Пароль">\n<input type="number">`,
-`<select>\n  <option>Україна</option>\n  <option>Польща</option>\n  <option>Німеччина</option>\n</select>`,
-`<!-- Це коментар -->\n<p>Цей текст видно на сторінці.</p>`,
-`<p id="intro" class="text" title="Підказка">\n  Мій текст\n</p>`,
-`<head>\n  <link rel="stylesheet" href="style.css">\n</head>`,
-`<script src="script.js" defer><\/script>`,
-`<!DOCTYPE html>\n<html lang="uk">\n<head>\n  <meta charset="UTF-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1.0">\n  <title>Мій сайт</title>\n</head>\n<body>\n  <h1>Привіт!</h1>\n</body>\n</html>`,
-`<!DOCTYPE html>\n<html lang="uk">\n<head>\n  <meta charset="UTF-8">\n  <title>Мій сайт</title>\n</head>\n<body>\n  <header><h1>Мій сайт</h1></header>\n  <main>\n    <p>Я вивчаю HTML!</p>\n    <a href="https://example.com">Посилання</a>\n    <ul><li>Перший пункт</li><li>Другий пункт</li></ul>\n  </main>\n</body>\n</html>`
-]
-},
-
-ru:{
-home:"Главная",courses:"Курсы",tasks:"Задания",account:"Аккаунт",
-course:"Курс HTML",description:"20 уроков по созданию веб-страниц с нуля.",
-choose:"Выбери нужный урок",lesson:"Урок",back:"← Вернуться на главную",
-footer:"© 2026 LessonsCode. Учись программировать!",
-search:"Поиск языка...",coming:"— скоро",notFound:"Язык не найден",
-example:"Пример кода",
-titles:["Что такое HTML?","Первый заголовок","Абзацы и текст","Ссылки","Изображения","Списки","Форматирование текста","Кнопки","Контейнеры div","Структура страницы","Таблицы","Формы","Поля ввода","Выпадающие списки","Комментарии","Атрибуты HTML","Подключение CSS","Подключение JavaScript","Полная структура HTML","Итоговый проект"],
-descriptions:[
+ru:[
 "HTML — это язык разметки, который создаёт структуру веб-страниц. Браузер читает HTML и отображает его элементы.",
 "Тег h1 создаёт главный заголовок. Заголовки от h1 до h6 имеют разный уровень важности.",
 "Тег p создаёт абзац. Браузер автоматически добавляет отступы вокруг абзацев.",
@@ -246,39 +219,7 @@ descriptions:[
 "Документ начинается с DOCTYPE, содержит head с настройками и body с содержимым страницы.",
 "Создай собственную страницу с заголовком, абзацами, ссылкой, изображением и списком."
 ],
-examples:[
-`<h1>Мой первый сайт</h1>`,
-`<h1>Главный заголовок</h1>\n<h2>Второй заголовок</h2>\n<h3>Третий заголовок</h3>`,
-`<p>Это первый абзац.</p>\n<p>Это второй абзац.</p>`,
-`<a href="https://example.com">Открыть сайт</a>`,
-`<img src="photo.jpg" alt="Описание изображения">`,
-`<ul>\n  <li>Яблоко</li>\n  <li>Банан</li>\n</ul>\n\n<ol>\n  <li>Первый шаг</li>\n  <li>Второй шаг</li>\n</ol>`,
-`<strong>Важный текст</strong>\n<em>Текст с акцентом</em>`,
-`<button type="button">Нажми меня</button>`,
-`<div>\n  <h2>Мой блок</h2>\n  <p>Текст внутри блока.</p>\n</div>`,
-`<header>Шапка сайта</header>\n<nav>Навигация</nav>\n<main>Основное содержимое</main>\n<footer>Подвал сайта</footer>`,
-`<table>\n  <tr><th>Имя</th><th>Возраст</th></tr>\n  <tr><td>Ольга</td><td>13</td></tr>\n</table>`,
-`<form action="/send" method="post">\n  <input type="text" name="name">\n  <button type="submit">Отправить</button>\n</form>`,
-`<input type="text" placeholder="Имя">\n<input type="email" placeholder="Email">\n<input type="password" placeholder="Пароль">\n<input type="number">`,
-`<select>\n  <option>Украина</option>\n  <option>Польша</option>\n  <option>Германия</option>\n</select>`,
-`<!-- Это комментарий -->\n<p>Этот текст виден на странице.</p>`,
-`<p id="intro" class="text" title="Подсказка">\n  Мой текст\n</p>`,
-`<head>\n  <link rel="stylesheet" href="style.css">\n</head>`,
-`<script src="script.js" defer><\/script>`,
-`<!DOCTYPE html>\n<html lang="ru">\n<head>\n  <meta charset="UTF-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1.0">\n  <title>Мой сайт</title>\n</head>\n<body>\n  <h1>Привет!</h1>\n</body>\n</html>`,
-`<!DOCTYPE html>\n<html lang="ru">\n<head>\n  <meta charset="UTF-8">\n  <title>Мой сайт</title>\n</head>\n<body>\n  <header><h1>Мой сайт</h1></header>\n  <main>\n    <p>Я изучаю HTML!</p>\n    <a href="https://example.com">Ссылка</a>\n    <ul><li>Первый пункт</li><li>Второй пункт</li></ul>\n  </main>\n</body>\n</html>`
-]
-},
-
-en:{
-home:"Home",courses:"Courses",tasks:"Tasks",account:"Account",
-course:"HTML Course",description:"20 lessons on creating web pages from scratch.",
-choose:"Choose a lesson",lesson:"Lesson",back:"← Back to home",
-footer:"© 2026 LessonsCode. Learn programming!",
-search:"Search languages...",coming:"— coming soon",notFound:"Language not found",
-example:"Code example",
-titles:["What is HTML?","First heading","Paragraphs and text","Links","Images","Lists","Text formatting","Buttons","div containers","Page structure","Tables","Forms","Input fields","Dropdown lists","Comments","HTML attributes","Connecting CSS","Connecting JavaScript","Complete HTML structure","Final project"],
-descriptions:[
+en:[
 "HTML is a markup language that creates the structure of web pages. Browsers read HTML and display its elements.",
 "The h1 tag creates the main heading. Headings from h1 to h6 have different levels of importance.",
 "The p tag creates a paragraph. Browsers automatically add spacing around paragraphs.",
@@ -299,301 +240,103 @@ descriptions:[
 "JavaScript adds interactivity. An external file is connected using the script tag.",
 "A document starts with DOCTYPE, contains head for settings and body for page content.",
 "Create your own page with a heading, paragraphs, a link, an image and a list."
-],
-examples:[
-`<h1>My first website</h1>`,
-`<h1>Main heading</h1>\n<h2>Second heading</h2>\n<h3>Third heading</h3>`,
-`<p>This is the first paragraph.</p>\n<p>This is the second paragraph.</p>`,
-`<a href="https://example.com">Open website</a>`,
-`<img src="photo.jpg" alt="Image description">`,
-`<ul>\n  <li>Apple</li>\n  <li>Banana</li>\n</ul>\n\n<ol>\n  <li>First step</li>\n  <li>Second step</li>\n</ol>`,
-`<strong>Important text</strong>\n<em>Emphasized text</em>`,
-`<button type="button">Click me</button>`,
-`<div>\n  <h2>My block</h2>\n  <p>Text inside the block.</p>\n</div>`,
-`<header>Website header</header>\n<nav>Navigation</nav>\n<main>Main content</main>\n<footer>Website footer</footer>`,
-`<table>\n  <tr><th>Name</th><th>Age</th></tr>\n  <tr><td>Alex</td><td>13</td></tr>\n</table>`,
-`<form action="/send" method="post">\n  <input type="text" name="name">\n  <button type="submit">Submit</button>\n</form>`,
-`<input type="text" placeholder="Name">\n<input type="email" placeholder="Email">\n<input type="password" placeholder="Password">\n<input type="number">`,
-`<select>\n  <option>Ukraine</option>\n  <option>Poland</option>\n  <option>Germany</option>\n</select>`,
-`<!-- This is a comment -->\n<p>This text is visible on the page.</p>`,
-`<p id="intro" class="text" title="Hint">\n  My text\n</p>`,
-`<head>\n  <link rel="stylesheet" href="style.css">\n</head>`,
-`<script src="script.js" defer><\/script>`,
-`<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="UTF-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1.0">\n  <title>My website</title>\n</head>\n<body>\n  <h1>Hello!</h1>\n</body>\n</html>`,
-`<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="UTF-8">\n  <title>My website</title>\n</head>\n<body>\n  <header><h1>My website</h1></header>\n  <main>\n    <p>I am learning HTML!</p>\n    <a href="https://example.com">Link</a>\n    <ul><li>First item</li><li>Second item</li></ul>\n  </main>\n</body>\n</html>`
 ]
-},
-
-pl:{
-home:"Strona główna",courses:"Kursy",tasks:"Zadania",account:"Konto",
-course:"Kurs HTML",description:"20 lekcji tworzenia stron internetowych od podstaw.",
-choose:"Wybierz lekcję",lesson:"Lekcja",back:"← Wróć na stronę główną",
-footer:"© 2026 LessonsCode. Ucz się programowania!",
-search:"Szukaj języka...",coming:"— wkrótce",notFound:"Nie znaleziono języka",
-example:"Przykład kodu",
-titles:["Czym jest HTML?","Pierwszy nagłówek","Akapity i tekst","Linki","Obrazy","Listy","Formatowanie tekstu","Przyciski","Kontenery div","Struktura strony","Tabele","Formularze","Pola wprowadzania","Listy rozwijane","Komentarze","Atrybuty HTML","Podłączanie CSS","Podłączanie JavaScript","Pełna struktura HTML","Projekt końcowy"],
-descriptions:[
-"HTML to język znaczników, który tworzy strukturę stron internetowych.",
-"Tag h1 tworzy główny nagłówek. Nagłówki od h1 do h6 mają różne poziomy ważności.",
-"Tag p tworzy akapit tekstu.",
-"Tag a tworzy link. Atrybut href określa jego adres.",
-"Tag img dodaje obraz. Atrybut src określa plik, a alt opisuje obraz.",
-"Tag ul tworzy listę nieuporządkowaną, a ol uporządkowaną. Każdy element używa li.",
-"Tag strong oznacza ważny tekst, a em dodaje wyróżnienie.",
-"Tag button tworzy przycisk. JavaScript może dodać mu działanie.",
-"Tag div łączy elementy w jeden blok.",
-"Tagi header, nav, main, section i footer organizują części strony.",
-"Tag table tworzy tabelę. tr to wiersz, th to komórka nagłówka, a td to zwykła komórka.",
-"Tag form grupuje pola formularza.",
-"Tag input tworzy pole wprowadzania. Jego typ określa atrybut type.",
-"Tagi select i option tworzą listę wyboru.",
-"Komentarze są zapisywane między specjalnymi symbolami i nie są wyświetlane.",
-"Atrybuty dodają elementom właściwości, takie jak id, class, href i title.",
-"CSS odpowiada za wygląd strony. Arkusz stylów podłącza się za pomocą link.",
-"JavaScript dodaje interaktywność. Zewnętrzny plik podłącza się za pomocą script.",
-"Dokument zaczyna się od DOCTYPE, zawiera head z ustawieniami i body z treścią.",
-"Utwórz własną stronę z nagłówkiem, akapitami, linkiem, obrazem i listą."
-],
-examples:[
-`<h1>Moja pierwsza strona</h1>`,
-`<h1>Główny nagłówek</h1>\n<h2>Drugi nagłówek</h2>\n<h3>Trzeci nagłówek</h3>`,
-`<p>To pierwszy akapit.</p>\n<p>To drugi akapit.</p>`,
-`<a href="https://example.com">Otwórz stronę</a>`,
-`<img src="photo.jpg" alt="Opis obrazu">`,
-`<ul>\n  <li>Jabłko</li>\n  <li>Banan</li>\n</ul>\n\n<ol>\n  <li>Pierwszy krok</li>\n  <li>Drugi krok</li>\n</ol>`,
-`<strong>Ważny tekst</strong>\n<em>Wyróżniony tekst</em>`,
-`<button type="button">Kliknij mnie</button>`,
-`<div>\n  <h2>Mój blok</h2>\n  <p>Tekst wewnątrz bloku.</p>\n</div>`,
-`<header>Nagłówek strony</header>\n<nav>Nawigacja</nav>\n<main>Główna treść</main>\n<footer>Stopka strony</footer>`,
-`<table>\n  <tr><th>Imię</th><th>Wiek</th></tr>\n  <tr><td>Anna</td><td>13</td></tr>\n</table>`,
-`<form action="/send" method="post">\n  <input type="text" name="name">\n  <button type="submit">Wyślij</button>\n</form>`,
-`<input type="text" placeholder="Imię">\n<input type="email" placeholder="Email">\n<input type="password" placeholder="Hasło">\n<input type="number">`,
-`<select>\n  <option>Ukraina</option>\n  <option>Polska</option>\n  <option>Niemcy</option>\n</select>`,
-`<!-- To jest komentarz -->\n<p>Ten tekst jest widoczny na stronie.</p>`,
-`<p id="intro" class="text" title="Podpowiedź">\n  Mój tekst\n</p>`,
-`<head>\n  <link rel="stylesheet" href="style.css">\n</head>`,
-`<script src="script.js" defer><\/script>`,
-`<!DOCTYPE html>\n<html lang="pl">\n<head>\n  <meta charset="UTF-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1.0">\n  <title>Moja strona</title>\n</head>\n<body>\n  <h1>Cześć!</h1>\n</body>\n</html>`,
-`<!DOCTYPE html>\n<html lang="pl">\n<head>\n  <meta charset="UTF-8">\n  <title>Moja strona</title>\n</head>\n<body>\n  <header><h1>Moja strona</h1></header>\n  <main>\n    <p>Uczę się HTML!</p>\n    <a href="https://example.com">Link</a>\n    <ul><li>Pierwszy punkt</li><li>Drugi punkt</li></ul>\n  </main>\n</body>\n</html>`
-]
-},
-
-de:{
-home:"Startseite",courses:"Kurse",tasks:"Aufgaben",account:"Konto",
-course:"HTML-Kurs",description:"20 Lektionen zum Erstellen von Webseiten von Grund auf.",
-choose:"Wähle eine Lektion",lesson:"Lektion",back:"← Zurück zur Startseite",
-footer:"© 2026 LessonsCode. Lerne programmieren!",
-search:"Sprache suchen...",coming:"— demnächst",notFound:"Sprache nicht gefunden",
-example:"Codebeispiel",
-titles:["Was ist HTML?","Erste Überschrift","Absätze und Text","Links","Bilder","Listen","Textformatierung","Schaltflächen","div-Container","Seitenstruktur","Tabellen","Formulare","Eingabefelder","Auswahllisten","Kommentare","HTML-Attribute","CSS einbinden","JavaScript einbinden","Vollständige HTML-Struktur","Abschlussprojekt"],
-descriptions:[
-"HTML ist eine Auszeichnungssprache, die die Struktur von Webseiten erstellt.",
-"Das h1-Tag erstellt die Hauptüberschrift. Überschriften von h1 bis h6 haben unterschiedliche Ebenen.",
-"Das p-Tag erstellt einen Textabsatz.",
-"Das a-Tag erstellt einen Link. Das href-Attribut gibt die Zieladresse an.",
-"Das img-Tag fügt ein Bild hinzu. src gibt den Dateipfad an und alt beschreibt das Bild.",
-"ul erstellt eine ungeordnete Liste und ol eine geordnete Liste. Jeder Eintrag verwendet li.",
-"strong kennzeichnet wichtigen Text und em hebt Text hervor.",
-"Das button-Tag erstellt eine Schaltfläche. JavaScript kann ihr eine Funktion geben.",
-"Das div-Tag gruppiert mehrere Elemente in einem Block.",
-"header, nav, main, section und footer strukturieren die Bereiche einer Webseite.",
-"table erstellt eine Tabelle. tr ist eine Zeile, th eine Kopfzelle und td eine normale Zelle.",
-"form gruppiert Formularfelder.",
-"input erstellt ein Eingabefeld. Der Typ wird mit dem Attribut type festgelegt.",
-"select und option erstellen eine Auswahlliste.",
-"Kommentare stehen zwischen speziellen Zeichen und werden nicht auf der Seite angezeigt.",
-"Attribute ergänzen Elemente um Eigenschaften wie id, class, href und title.",
-"CSS gestaltet das Aussehen der Seite. Ein Stylesheet wird mit link eingebunden.",
-"JavaScript fügt Interaktivität hinzu. Eine externe Datei wird mit script eingebunden.",
-"Ein Dokument beginnt mit DOCTYPE, enthält head für Einstellungen und body für den Inhalt.",
-"Erstelle eine eigene Seite mit Überschrift, Absätzen, Link, Bild und Liste."
-],
-examples:[
-`<h1>Meine erste Webseite</h1>`,
-`<h1>Hauptüberschrift</h1>\n<h2>Zweite Überschrift</h2>\n<h3>Dritte Überschrift</h3>`,
-`<p>Dies ist der erste Absatz.</p>\n<p>Dies ist der zweite Absatz.</p>`,
-`<a href="https://example.com">Webseite öffnen</a>`,
-`<img src="photo.jpg" alt="Bildbeschreibung">`,
-`<ul>\n  <li>Apfel</li>\n  <li>Banane</li>\n</ul>\n\n<ol>\n  <li>Erster Schritt</li>\n  <li>Zweiter Schritt</li>\n</ol>`,
-`<strong>Wichtiger Text</strong>\n<em>Hervorgehobener Text</em>`,
-`<button type="button">Klick mich</button>`,
-`<div>\n  <h2>Mein Block</h2>\n  <p>Text im Block.</p>\n</div>`,
-`<header>Webseitenkopf</header>\n<nav>Navigation</nav>\n<main>Hauptinhalt</main>\n<footer>Fußbereich</footer>`,
-`<table>\n  <tr><th>Name</th><th>Alter</th></tr>\n  <tr><td>Anna</td><td>13</td></tr>\n</table>`,
-`<form action="/send" method="post">\n  <input type="text" name="name">\n  <button type="submit">Senden</button>\n</form>`,
-`<input type="text" placeholder="Name">\n<input type="email" placeholder="E-Mail">\n<input type="password" placeholder="Passwort">\n<input type="number">`,
-`<select>\n  <option>Ukraine</option>\n  <option>Polen</option>\n  <option>Deutschland</option>\n</select>`,
-`<!-- Dies ist ein Kommentar -->\n<p>Dieser Text ist auf der Seite sichtbar.</p>`,
-`<p id="intro" class="text" title="Hinweis">\n  Mein Text\n</p>`,
-`<head>\n  <link rel="stylesheet" href="style.css">\n</head>`,
-`<script src="script.js" defer><\/script>`,
-`<!DOCTYPE html>\n<html lang="de">\n<head>\n  <meta charset="UTF-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1.0">\n  <title>Meine Webseite</title>\n</head>\n<body>\n  <h1>Hallo!</h1>\n</body>\n</html>`,
-`<!DOCTYPE html>\n<html lang="de">\n<head>\n  <meta charset="UTF-8">\n  <title>Meine Webseite</title>\n</head>\n<body>\n  <header><h1>Meine Webseite</h1></header>\n  <main>\n    <p>Ich lerne HTML!</p>\n    <a href="https://example.com">Link</a>\n    <ul><li>Erster Punkt</li><li>Zweiter Punkt</li></ul>\n  </main>\n</body>\n</html>`
-]
-},
-
-fr:{
-home:"Accueil",courses:"Cours",tasks:"Exercices",account:"Compte",
-course:"Cours HTML",description:"20 leçons pour créer des pages web depuis zéro.",
-choose:"Choisissez une leçon",lesson:"Leçon",back:"← Retour à l'accueil",
-footer:"© 2026 LessonsCode. Apprenez la programmation !",
-search:"Rechercher une langue...",coming:"— bientôt",notFound:"Langue introuvable",
-example:"Exemple de code",
-titles:["Qu'est-ce que HTML ?","Premier titre","Paragraphes et texte","Liens","Images","Listes","Mise en forme du texte","Boutons","Conteneurs div","Structure de la page","Tableaux","Formulaires","Champs de saisie","Listes déroulantes","Commentaires","Attributs HTML","Ajouter CSS","Ajouter JavaScript","Structure HTML complète","Projet final"],
-descriptions:[
-"HTML est un langage de balisage qui crée la structure des pages web.",
-"La balise h1 crée le titre principal. Les titres de h1 à h6 ont différents niveaux.",
-"La balise p crée un paragraphe de texte.",
-"La balise a crée un lien. L'attribut href indique sa destination.",
-"La balise img ajoute une image. src indique le fichier et alt décrit l'image.",
-"ul crée une liste non ordonnée et ol une liste ordonnée. Chaque élément utilise li.",
-"strong indique un texte important et em met un texte en valeur.",
-"La balise button crée un bouton. JavaScript peut lui ajouter une action.",
-"La balise div regroupe plusieurs éléments dans un bloc.",
-"header, nav, main, section et footer organisent les parties d'une page.",
-"table crée un tableau. tr est une ligne, th une cellule d'en-tête et td une cellule normale.",
-"form regroupe les champs d'un formulaire.",
-"input crée un champ de saisie. Son type est défini par l'attribut type.",
-"select et option créent une liste de sélection.",
-"Les commentaires sont écrits entre des symboles spéciaux et ne sont pas affichés.",
-"Les attributs ajoutent des propriétés comme id, class, href et title.",
-"CSS contrôle l'apparence de la page. Une feuille de style est liée avec link.",
-"JavaScript ajoute de l'interactivité. Un fichier externe est lié avec script.",
-"Un document commence par DOCTYPE, contient head pour les paramètres et body pour le contenu.",
-"Créez votre propre page avec un titre, des paragraphes, un lien, une image et une liste."
-],
-examples:[
-`<h1>Mon premier site web</h1>`,
-`<h1>Titre principal</h1>\n<h2>Deuxième titre</h2>\n<h3>Troisième titre</h3>`,
-`<p>Ceci est le premier paragraphe.</p>\n<p>Ceci est le deuxième paragraphe.</p>`,
-`<a href="https://example.com">Ouvrir le site</a>`,
-`<img src="photo.jpg" alt="Description de l'image">`,
-`<ul>\n  <li>Pomme</li>\n  <li>Banane</li>\n</ul>\n\n<ol>\n  <li>Première étape</li>\n  <li>Deuxième étape</li>\n</ol>`,
-`<strong>Texte important</strong>\n<em>Texte mis en valeur</em>`,
-`<button type="button">Cliquez ici</button>`,
-`<div>\n  <h2>Mon bloc</h2>\n  <p>Texte dans le bloc.</p>\n</div>`,
-`<header>En-tête du site</header>\n<nav>Navigation</nav>\n<main>Contenu principal</main>\n<footer>Pied de page</footer>`,
-`<table>\n  <tr><th>Nom</th><th>Âge</th></tr>\n  <tr><td>Anna</td><td>13</td></tr>\n</table>`,
-`<form action="/send" method="post">\n  <input type="text" name="name">\n  <button type="submit">Envoyer</button>\n</form>`,
-`<input type="text" placeholder="Nom">\n<input type="email" placeholder="Email">\n<input type="password" placeholder="Mot de passe">\n<input type="number">`,
-`<select>\n  <option>Ukraine</option>\n  <option>Pologne</option>\n  <option>Allemagne</option>\n</select>`,
-`<!-- Ceci est un commentaire -->\n<p>Ce texte est visible sur le site.</p>`,
-`<p id="intro" class="text" title="Conseil">\n  Mon texte\n</p>`,
-`<head>\n  <link rel="stylesheet" href="style.css">\n</head>`,
-`<script src="script.js" defer><\/script>`,
-`<!DOCTYPE html>\n<html lang="fr">\n<head>\n  <meta charset="UTF-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1.0">\n  <title>Mon site</title>\n</head>\n<body>\n  <h1>Bonjour !</h1>\n</body>\n</html>`,
-`<!DOCTYPE html>\n<html lang="fr">\n<head>\n  <meta charset="UTF-8">\n  <title>Mon site</title>\n</head>\n<body>\n  <header><h1>Mon site</h1></header>\n  <main>\n    <p>J'apprends HTML !</p>\n    <a href="https://example.com">Lien</a>\n    <ul><li>Premier élément</li><li>Deuxième élément</li></ul>\n  </main>\n</body>\n</html>`
-]
-},
-
-es:{
-home:"Inicio",courses:"Cursos",tasks:"Tareas",account:"Cuenta",
-course:"Curso de HTML",description:"20 lecciones para crear páginas web desde cero.",
-choose:"Elige una lección",lesson:"Lección",back:"← Volver al inicio",
-footer:"© 2026 LessonsCode. ¡Aprende programación!",
-search:"Buscar idioma...",coming:"— próximamente",notFound:"Idioma no encontrado",
-example:"Ejemplo de código",
-titles:["¿Qué es HTML?","Primer encabezado","Párrafos y texto","Enlaces","Imágenes","Listas","Formato de texto","Botones","Contenedores div","Estructura de página","Tablas","Formularios","Campos de entrada","Listas desplegables","Comentarios","Atributos HTML","Conectar CSS","Conectar JavaScript","Estructura HTML completa","Proyecto final"],
-descriptions:[
-"HTML es un lenguaje de marcado que crea la estructura de las páginas web.",
-"La etiqueta h1 crea el encabezado principal. Los encabezados de h1 a h6 tienen distintos niveles.",
-"La etiqueta p crea un párrafo de texto.",
-"La etiqueta a crea un enlace. El atributo href indica su destino.",
-"La etiqueta img añade una imagen. src indica el archivo y alt describe la imagen.",
-"ul crea una lista desordenada y ol una lista ordenada. Cada elemento utiliza li.",
-"strong marca texto importante y em añade énfasis.",
-"La etiqueta button crea un botón. JavaScript puede añadirle una acción.",
-"La etiqueta div agrupa varios elementos en un bloque.",
-"header, nav, main, section y footer organizan las partes de una página.",
-"table crea una tabla. tr es una fila, th una celda de encabezado y td una celda normal.",
-"form agrupa los campos de un formulario.",
-"input crea un campo de entrada. Su tipo se define con el atributo type.",
-"select y option crean una lista de selección.",
-"Los comentarios se escriben entre símbolos especiales y no aparecen en la página.",
-"Los atributos añaden propiedades como id, class, href y title.",
-"CSS controla el aspecto de la página. Una hoja de estilos se conecta con link.",
-"JavaScript añade interactividad. Un archivo externo se conecta con script.",
-"Un documento comienza con DOCTYPE, contiene head para la configuración y body para el contenido.",
-"Crea tu propia página con un encabezado, párrafos, un enlace, una imagen y una lista."
-],
-examples:[
-`<h1>Mi primer sitio web</h1>`,
-`<h1>Encabezado principal</h1>\n<h2>Segundo encabezado</h2>\n<h3>Tercer encabezado</h3>`,
-`<p>Este es el primer párrafo.</p>\n<p>Este es el segundo párrafo.</p>`,
-`<a href="https://example.com">Abrir sitio web</a>`,
-`<img src="photo.jpg" alt="Descripción de la imagen">`,
-`<ul>\n  <li>Manzana</li>\n  <li>Plátano</li>\n</ul>\n\n<ol>\n  <li>Primer paso</li>\n  <li>Segundo paso</li>\n</ol>`,
-`<strong>Texto importante</strong>\n<em>Texto destacado</em>`,
-`<button type="button">Haz clic</button>`,
-`<div>\n  <h2>Mi bloque</h2>\n  <p>Texto dentro del bloque.</p>\n</div>`,
-`<header>Cabecera del sitio</header>\n<nav>Navegación</nav>\n<main>Contenido principal</main>\n<footer>Pie de página</footer>`,
-`<table>\n  <tr><th>Nombre</th><th>Edad</th></tr>\n  <tr><td>Anna</td><td>13</td></tr>\n</table>`,
-`<form action="/send" method="post">\n  <input type="text" name="name">\n  <button type="submit">Enviar</button>\n</form>`,
-`<input type="text" placeholder="Nombre">\n<input type="email" placeholder="Email">\n<input type="password" placeholder="Contraseña">\n<input type="number">`,
-`<select>\n  <option>Ucrania</option>\n  <option>Polonia</option>\n  <option>Alemania</option>\n</select>`,
-`<!-- Esto es un comentario -->\n<p>Este texto aparece en la página.</p>`,
-`<p id="intro" class="text" title="Consejo">\n  Mi texto\n</p>`,
-`<head>\n  <link rel="stylesheet" href="style.css">\n</head>`,
-`<script src="script.js" defer><\/script>`,
-`<!DOCTYPE html>\n<html lang="es">\n<head>\n  <meta charset="UTF-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1.0">\n  <title>Mi sitio web</title>\n</head>\n<body>\n  <h1>¡Hola!</h1>\n</body>\n</html>`,
-`<!DOCTYPE html>\n<html lang="es">\n<head>\n  <meta charset="UTF-8">\n  <title>Mi sitio web</title>\n</head>\n<body>\n  <header><h1>Mi sitio web</h1></header>\n  <main>\n    <p>¡Estoy aprendiendo HTML!</p>\n    <a href="https://example.com">Enlace</a>\n    <ul><li>Primer elemento</li><li>Segundo elemento</li></ul>\n  </main>\n</body>\n</html>`
-]
-},
-
-ar:{
-home:"الرئيسية",courses:"الدورات",tasks:"المهام",account:"الحساب",
-course:"دورة HTML",description:"20 درسًا لتعلم إنشاء صفحات الويب من الصفر.",
-choose:"اختر درسًا",lesson:"الدرس",back:"العودة إلى الصفحة الرئيسية",
-footer:"© 2026 LessonsCode. تعلم البرمجة!",
-search:"ابحث عن لغة...",coming:"— قريبًا",notFound:"لم يتم العثور على اللغة",
-example:"مثال على الكود",
-titles:["ما هي HTML؟","العنوان الأول","الفقرات والنص","الروابط","الصور","القوائم","تنسيق النص","الأزرار","حاويات div","بنية الصفحة","الجداول","النماذج","حقول الإدخال","القوائم المنسدلة","التعليقات","خصائص HTML","إضافة CSS","إضافة JavaScript","بنية HTML الكاملة","المشروع النهائي"],
-descriptions:[
-"HTML هي لغة ترميز تُستخدم لإنشاء بنية صفحات الويب.",
-"ينشئ الوسم h1 العنوان الرئيسي. تتدرج العناوين من h1 إلى h6.",
-"ينشئ الوسم p فقرة نصية.",
-"ينشئ الوسم a رابطًا. تحدد الخاصية href عنوان الرابط.",
-"يضيف الوسم img صورة. تحدد src مسار الملف وتصف alt الصورة.",
-"ينشئ ul قائمة غير مرتبة، وينشئ ol قائمة مرتبة. يستخدم كل عنصر الوسم li.",
-"يشير strong إلى النص المهم، ويضيف em تأكيدًا للنص.",
-"ينشئ الوسم button زرًا. يمكن استخدام JavaScript لإضافة وظيفة إليه.",
-"يجمع الوسم div عدة عناصر داخل كتلة واحدة.",
-"تنظم الوسوم header وnav وmain وsection وfooter أجزاء الصفحة.",
-"ينشئ table جدولًا. يمثل tr صفًا وth خلية عنوان وtd خلية عادية.",
-"يجمع form حقول النموذج.",
-"ينشئ input حقل إدخال. تحدد الخاصية type نوع الحقل.",
-"تنشئ select وoption قائمة للاختيار.",
-"تُكتب التعليقات بين رموز خاصة ولا تظهر على الصفحة.",
-"تضيف الخصائص معلومات إضافية مثل id وclass وhref وtitle.",
-"تتحكم CSS في مظهر الصفحة. يتم ربط ملف الأنماط باستخدام link.",
-"تضيف JavaScript التفاعلية. يتم ربط ملف خارجي باستخدام script.",
-"تبدأ الوثيقة بـ DOCTYPE، ويحتوي head على الإعدادات وbody على محتوى الصفحة.",
-"أنشئ صفحة خاصة بك تحتوي على عنوان وفقرات ورابط وصورة وقائمة."
-],
-examples:[
-`<h1>موقعي الأول</h1>`,
-`<h1>العنوان الرئيسي</h1>\n<h2>العنوان الثاني</h2>\n<h3>العنوان الثالث</h3>`,
-`<p>هذه هي الفقرة الأولى.</p>\n<p>هذه هي الفقرة الثانية.</p>`,
-`<a href="https://example.com">افتح الموقع</a>`,
-`<img src="photo.jpg" alt="وصف الصورة">`,
-`<ul>\n  <li>تفاحة</li>\n  <li>موز</li>\n</ul>\n\n<ol>\n  <li>الخطوة الأولى</li>\n  <li>الخطوة الثانية</li>\n</ol>`,
-`<strong>نص مهم</strong>\n<em>نص مؤكد</em>`,
-`<button type="button">اضغط هنا</button>`,
-`<div>\n  <h2>كتلتي</h2>\n  <p>نص داخل الكتلة.</p>\n</div>`,
-`<header>رأس الموقع</header>\n<nav>التنقل</nav>\n<main>المحتوى الرئيسي</main>\n<footer>تذييل الموقع</footer>`,
-`<table>\n  <tr><th>الاسم</th><th>العمر</th></tr>\n  <tr><td>أحمد</td><td>13</td></tr>\n</table>`,
-`<form action="/send" method="post">\n  <input type="text" name="name">\n  <button type="submit">إرسال</button>\n</form>`,
-`<input type="text" placeholder="الاسم">\n<input type="email" placeholder="البريد الإلكتروني">\n<input type="password" placeholder="كلمة المرور">\n<input type="number">`,
-`<select>\n  <option>أوكرانيا</option>\n  <option>بولندا</option>\n  <option>ألمانيا</option>\n</select>`,
-`<!-- هذا تعليق -->\n<p>هذا النص ظاهر على الصفحة.</p>`,
-`<p id="intro" class="text" title="تلميح">\n  نصي\n</p>`,
-`<head>\n  <link rel="stylesheet" href="style.css">\n</head>`,
-`<script src="script.js" defer><\/script>`,
-`<!DOCTYPE html>\n<html lang="ar" dir="rtl">\n<head>\n  <meta charset="UTF-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1.0">\n  <title>موقعي</title>\n</head>\n<body>\n  <h1>مرحبًا!</h1>\n</body>\n</html>`,
-`<!DOCTYPE html>\n<html lang="ar" dir="rtl">\n<head>\n  <meta charset="UTF-8">\n  <title>موقعي</title>\n</head>\n<body>\n  <header><h1>موقعي</h1></header>\n  <main>\n    <p>أنا أتعلم HTML!</p>\n    <a href="https://example.com">رابط</a>\n    <ul><li>العنصر الأول</li><li>العنصر الثاني</li></ul>\n  </main>\n</body>\n</html>`
-]
-}
 };
+
+const genericDescriptions={
+pl:["HTML to język znaczników tworzący strukturę stron internetowych.","Tag h1 tworzy główny nagłówek.","Tag p tworzy akapit tekstu.","Tag a tworzy link. href określa jego adres.","Tag img dodaje obraz. src wskazuje plik, a alt opisuje obraz.","ul tworzy listę nieuporządkowaną, a ol uporządkowaną. Elementy używają li.","strong oznacza ważny tekst, a em dodaje wyróżnienie.","button tworzy przycisk. JavaScript może dodać mu działanie.","div łączy elementy w jeden blok.","header, nav, main, section i footer organizują części strony.","table tworzy tabelę. tr to wiersz, th to nagłówek, a td to komórka.","form grupuje pola formularza.","input tworzy pole wprowadzania. Typ określa atrybut type.","select i option tworzą listę wyboru.","Komentarze nie są wyświetlane na stronie.","Atrybuty dodają właściwości, takie jak id, class, href i title.","CSS odpowiada za wygląd strony. Arkusz podłącza się przez link.","JavaScript dodaje interaktywność. Plik podłącza się przez script.","Dokument zawiera DOCTYPE, head z ustawieniami i body z treścią.","Utwórz stronę z nagłówkiem, akapitami, linkiem, obrazem i listą."],
+de:["HTML ist eine Auszeichnungssprache, die die Struktur von Webseiten erstellt.","Das h1-Tag erstellt die Hauptüberschrift.","Das p-Tag erstellt einen Textabsatz.","Das a-Tag erstellt einen Link. href gibt die Zieladresse an.","Das img-Tag fügt ein Bild hinzu. src gibt die Datei an und alt beschreibt das Bild.","ul erstellt eine ungeordnete Liste und ol eine geordnete Liste. Einträge verwenden li.","strong kennzeichnet wichtigen Text und em hebt Text hervor.","button erstellt eine Schaltfläche. JavaScript kann ihr eine Funktion geben.","div gruppiert Elemente in einem Block.","header, nav, main, section und footer strukturieren die Seite.","table erstellt eine Tabelle. tr ist eine Zeile, th eine Kopfzelle und td eine Zelle.","form gruppiert Formularfelder.","input erstellt ein Eingabefeld. type bestimmt den Eingabetyp.","select und option erstellen eine Auswahlliste.","Kommentare werden nicht auf der Seite angezeigt.","Attribute ergänzen Elemente um Eigenschaften wie id, class, href und title.","CSS gestaltet die Seite. Ein Stylesheet wird mit link eingebunden.","JavaScript fügt Interaktivität hinzu. Eine externe Datei wird mit script eingebunden.","Ein Dokument enthält DOCTYPE, head für Einstellungen und body für Inhalte.","Erstelle eine Seite mit Überschrift, Absätzen, Link, Bild und Liste."],
+fr:["HTML est un langage de balisage qui crée la structure des pages web.","La balise h1 crée le titre principal.","La balise p crée un paragraphe.","La balise a crée un lien. href indique sa destination.","La balise img ajoute une image. src indique le fichier et alt décrit l'image.","ul crée une liste non ordonnée et ol une liste ordonnée. Chaque élément utilise li.","strong indique un texte important et em met un texte en valeur.","button crée un bouton. JavaScript peut lui ajouter une action.","div regroupe plusieurs éléments dans un bloc.","header, nav, main, section et footer organisent les parties d'une page.","table crée un tableau. tr est une ligne, th une cellule d'en-tête et td une cellule.","form regroupe les champs d'un formulaire.","input crée un champ de saisie. type définit son type.","select et option créent une liste de sélection.","Les commentaires ne sont pas affichés sur la page.","Les attributs ajoutent des propriétés comme id, class, href et title.","CSS contrôle l'apparence de la page. Une feuille de style est liée avec link.","JavaScript ajoute de l'interactivité. Un fichier externe est lié avec script.","Un document contient DOCTYPE, head pour les paramètres et body pour le contenu.","Créez une page avec un titre, des paragraphes, un lien, une image et une liste."],
+es:["HTML es un lenguaje de marcado que crea la estructura de las páginas web.","La etiqueta h1 crea el encabezado principal.","La etiqueta p crea un párrafo.","La etiqueta a crea un enlace. href indica su destino.","La etiqueta img añade una imagen. src indica el archivo y alt la describe.","ul crea una lista desordenada y ol una lista ordenada. Cada elemento utiliza li.","strong marca texto importante y em añade énfasis.","button crea un botón. JavaScript puede añadirle una acción.","div agrupa elementos en un bloque.","header, nav, main, section y footer organizan las partes de una página.","table crea una tabla. tr es una fila, th una celda de encabezado y td una celda normal.","form agrupa los campos de un formulario.","input crea un campo de entrada. type define su tipo.","select y option crean una lista de selección.","Los comentarios no aparecen en la página.","Los atributos añaden propiedades como id, class, href y title.","CSS controla el aspecto de la página. La hoja de estilos se conecta con link.","JavaScript añade interactividad. Un archivo externo se conecta con script.","Un documento contiene DOCTYPE, head para la configuración y body para el contenido.","Crea una página con un encabezado, párrafos, un enlace, una imagen y una lista."],
+ar:["HTML هي لغة ترميز تُستخدم لإنشاء بنية صفحات الويب.","ينشئ الوسم h1 العنوان الرئيسي.","ينشئ الوسم p فقرة نصية.","ينشئ الوسم a رابطًا. تحدد href عنوان الرابط.","يضيف img صورة. تحدد src مسار الملف وتصف alt الصورة.","ينشئ ul قائمة غير مرتبة وol قائمة مرتبة. يستخدم كل عنصر الوسم li.","يشير strong إلى النص المهم، ويضيف em تأكيدًا للنص.","ينشئ button زرًا. يمكن استخدام JavaScript لإضافة وظيفة إليه.","يجمع div عدة عناصر داخل كتلة واحدة.","تنظم header وnav وmain وsection وfooter أجزاء الصفحة.","ينشئ table جدولًا. يمثل tr صفًا وth خلية عنوان وtd خلية عادية.","يجمع form حقول النموذج.","ينشئ input حقل إدخال. تحدد type نوع الحقل.","تنشئ select وoption قائمة للاختيار.","التعليقات لا تظهر على الصفحة.","تضيف الخصائص معلومات مثل id وclass وhref وtitle.","تتحكم CSS في مظهر الصفحة ويتم ربطها باستخدام link.","تضيف JavaScript التفاعلية ويتم ربط ملفها باستخدام script.","تحتوي الوثيقة على DOCTYPE وhead للإعدادات وbody للمحتوى.","أنشئ صفحة تحتوي على عنوان وفقرات ورابط وصورة وقائمة."],
+"pt-BR":["HTML é uma linguagem de marcação que cria a estrutura das páginas da web.","A tag h1 cria o título principal.","A tag p cria um parágrafo.","A tag a cria um link. href informa o destino.","A tag img adiciona uma imagem. src indica o arquivo e alt descreve a imagem.","ul cria uma lista sem numeração e ol cria uma lista numerada. Cada item usa li.","strong marca um texto importante e em adiciona ênfase.","button cria um botão. JavaScript pode adicionar uma ação.","div agrupa elementos em um bloco.","header, nav, main, section e footer organizam as partes da página.","table cria uma tabela. tr é uma linha, th é um cabeçalho e td é uma célula.","form agrupa os campos de um formulário.","input cria um campo de entrada. type define o tipo.","select e option criam uma lista de opções.","Comentários não aparecem na página.","Atributos adicionam propriedades como id, class, href e title.","CSS controla a aparência da página. A folha de estilo é conectada com link.","JavaScript adiciona interatividade. Um arquivo externo é conectado com script.","O documento contém DOCTYPE, head para configurações e body para conteúdo.","Crie uma página com título, parágrafos, link, imagem e lista."],
+tr:["HTML, web sayfalarının yapısını oluşturan bir işaretleme dilidir.","h1 etiketi ana başlığı oluşturur.","p etiketi bir paragraf oluşturur.","a etiketi bağlantı oluşturur. href hedef adresi belirtir.","img etiketi görsel ekler. src dosyayı, alt ise açıklamayı belirtir.","ul sırasız, ol sıralı liste oluşturur. Her öğe li kullanır.","strong önemli metni, em ise vurgulu metni belirtir.","button düğme oluşturur. JavaScript ile işlev eklenebilir.","div öğeleri tek bir blokta gruplar.","header, nav, main, section ve footer sayfanın bölümlerini düzenler.","table tablo oluşturur. tr satır, th başlık hücresi, td normal hücredir.","form form alanlarını gruplar.","input giriş alanı oluşturur. type türü belirler.","select ve option seçim listesi oluşturur.","Yorumlar sayfada görüntülenmez.","Öznitelikler id, class, href ve title gibi özellikler ekler.","CSS sayfanın görünümünü düzenler. Stil dosyası link ile bağlanır.","JavaScript etkileşim ekler. Harici dosya script ile bağlanır.","Belge DOCTYPE, ayarlar için head ve içerik için body içerir.","Başlık, paragraflar, bağlantı, görsel ve liste içeren bir sayfa oluştur."],
+fi:["HTML on merkintäkieli, joka määrittää verkkosivujen rakenteen.","h1-tunniste luo pääotsikon.","p-tunniste luo tekstikappaleen.","a-tunniste luo linkin. href määrittää kohdeosoitteen.","img-tunniste lisää kuvan. src määrittää tiedoston ja alt kuvan kuvauksen.","ul luo järjestämättömän listan ja ol järjestetyn listan. Jokainen kohta käyttää li-tunnistetta.","strong merkitsee tärkeän tekstin ja em korostaa tekstiä.","button luo painikkeen. JavaScript voi lisätä siihen toiminnon.","div ryhmittelee elementit yhdeksi lohkoksi.","header, nav, main, section ja footer järjestävät sivun osat.","table luo taulukon. tr on rivi, th otsikkosolu ja td tavallinen solu.","form ryhmittelee lomakkeen kentät.","input luo syöttökentän. type määrittää sen tyypin.","select ja option luovat valintalistan.","Kommentit eivät näy verkkosivulla.","Attribuutit lisäävät ominaisuuksia, kuten id, class, href ja title.","CSS määrittää sivun ulkoasun. Tyylitiedosto liitetään link-tunnisteella.","JavaScript lisää vuorovaikutteisuutta. Ulkoinen tiedosto liitetään script-tunnisteella.","Dokumentti sisältää DOCTYPE-, asetuksia sisältävän head- ja sisältöä sisältävän body-osan.","Luo sivu, jossa on otsikko, kappaleita, linkki, kuva ja lista."]
+};
+
+const samples={
+uk:["Мій перший сайт","Головний заголовок","Це перший абзац.","Відкрити сайт","Опис зображення","Яблуко","Важливий текст","Натисни мене","Мій блок","Шапка сайту","Ім'я","Надіслати","Ім'я","Україна","Це коментар","Підказка","Привіт!","Мій сайт","Я вивчаю HTML!","Посилання"],
+ru:["Мой первый сайт","Главный заголовок","Это первый абзац.","Открыть сайт","Описание изображения","Яблоко","Важный текст","Нажми меня","Мой блок","Шапка сайта","Имя","Отправить","Имя","Украина","Это комментарий","Подсказка","Привет!","Мой сайт","Я изучаю HTML!","Ссылка"],
+en:["My first website","Main heading","This is the first paragraph.","Open website","Image description","Apple","Important text","Click me","My block","Website header","Name","Submit","Name","Canada","This is a comment","Hint","Hello!","My website","I am learning HTML!","Link"],
+"en-CA":["My first website","Main heading","This is the first paragraph.","Open website","Image description","Apple","Important text","Click me","My block","Website header","Name","Submit","Name","Canada","This is a comment","Hint","Hello!","My website","I am learning HTML!","Link"],
+pl:["Moja pierwsza strona","Główny nagłówek","To pierwszy akapit.","Otwórz stronę","Opis obrazu","Jabłko","Ważny tekst","Kliknij mnie","Mój blok","Nagłówek strony","Imię","Wyślij","Imię","Polska","To jest komentarz","Podpowiedź","Cześć!","Moja strona","Uczę się HTML!","Link"],
+de:["Meine erste Webseite","Hauptüberschrift","Dies ist der erste Absatz.","Webseite öffnen","Bildbeschreibung","Apfel","Wichtiger Text","Klick mich","Mein Block","Webseitenkopf","Name","Senden","Name","Deutschland","Dies ist ein Kommentar","Hinweis","Hallo!","Meine Webseite","Ich lerne HTML!","Link"],
+fr:["Mon premier site web","Titre principal","Ceci est le premier paragraphe.","Ouvrir le site","Description de l'image","Pomme","Texte important","Cliquez ici","Mon bloc","En-tête du site","Nom","Envoyer","Nom","Canada","Ceci est un commentaire","Conseil","Bonjour !","Mon site","J'apprends HTML !","Lien"],
+es:["Mi primer sitio web","Encabezado principal","Este es el primer párrafo.","Abrir sitio web","Descripción de la imagen","Manzana","Texto importante","Haz clic","Mi bloque","Cabecera del sitio","Nombre","Enviar","Nombre","España","Esto es un comentario","Consejo","¡Hola!","Mi sitio web","¡Estoy aprendiendo HTML!","Enlace"],
+ar:["موقعي الأول","العنوان الرئيسي","هذه هي الفقرة الأولى.","افتح الموقع","وصف الصورة","تفاحة","نص مهم","اضغط هنا","كتلتي","رأس الموقع","الاسم","إرسال","الاسم","أوكرانيا","هذا تعليق","تلميح","مرحبًا!","موقعي","أنا أتعلم HTML!","رابط"],
+"ar-EG":["موقعي الأول","العنوان الرئيسي","دي أول فقرة.","افتح الموقع","وصف الصورة","تفاحة","نص مهم","اضغط هنا","البلوك بتاعي","رأس الموقع","الاسم","إرسال","الاسم","مصر","ده تعليق","معلومة","أهلاً!","موقعي","أنا بتعلم HTML!","رابط"],
+"pt-BR":["Meu primeiro site","Título principal","Este é o primeiro parágrafo.","Abrir site","Descrição da imagem","Maçã","Texto importante","Clique aqui","Meu bloco","Cabeçalho do site","Nome","Enviar","Nome","Brasil","Isto é um comentário","Dica","Olá!","Meu site","Estou aprendendo HTML!","Link"],
+tr:["İlk web sitem","Ana başlık","Bu ilk paragraftır.","Siteyi aç","Görsel açıklaması","Elma","Önemli metin","Bana tıkla","Bloğum","Site başlığı","İsim","Gönder","İsim","Türkiye","Bu bir yorumdur","İpucu","Merhaba!","Web sitem","HTML öğreniyorum!","Bağlantı"],
+fi:["Ensimmäinen verkkosivuni","Pääotsikko","Tämä on ensimmäinen kappale.","Avaa verkkosivu","Kuvan kuvaus","Omena","Tärkeä teksti","Klikkaa minua","Oma lohkoni","Sivuston ylätunniste","Nimi","Lähetä","Nimi","Suomi","Tämä on kommentti","Vihje","Hei!","Verkkosivuni","Opiskelen HTML:ää!","Linkki"]
+};
+
+const genericSamples={
+pl:["Pierwszy krok","Drugi krok","Drugi nagłówek","Trzeci nagłówek","Tekst w bloku","Nawigacja","Główna treść","Stopka strony","Wiek","Hasło","Drugi element"],
+de:["Erster Schritt","Zweiter Schritt","Zweite Überschrift","Dritte Überschrift","Text im Block","Navigation","Hauptinhalt","Fußbereich","Alter","Passwort","Zweiter Eintrag"],
+fr:["Première étape","Deuxième étape","Deuxième titre","Troisième titre","Texte dans le bloc","Navigation","Contenu principal","Pied de page","Âge","Mot de passe","Deuxième élément"],
+es:["Primer paso","Segundo paso","Segundo encabezado","Tercer encabezado","Texto dentro del bloque","Navegación","Contenido principal","Pie de página","Edad","Contraseña","Segundo elemento"],
+ar:["الخطوة الأولى","الخطوة الثانية","العنوان الثاني","العنوان الثالث","نص داخل الكتلة","التنقل","المحتوى الرئيسي","تذييل الموقع","العمر","كلمة المرور","العنصر الثاني"],
+"ar-EG":["أول خطوة","تاني خطوة","العنوان التاني","العنوان التالت","نص جوه البلوك","التنقل","المحتوى الرئيسي","تذييل الموقع","العمر","كلمة المرور","العنصر التاني"],
+"pt-BR":["Primeira etapa","Segunda etapa","Segundo título","Terceiro título","Texto dentro do bloco","Navegação","Conteúdo principal","Rodapé do site","Idade","Senha","Segundo item"],
+tr:["İlk adım","İkinci adım","İkinci başlık","Üçüncü başlık","Blok içindeki metin","Gezinme","Ana içerik","Sayfa altbilgisi","Yaş","Şifre","İkinci öğe"],
+fi:["Ensimmäinen vaihe","Toinen vaihe","Toinen otsikko","Kolmas otsikko","Teksti lohkon sisällä","Navigointi","Pääsisältö","Alatunniste","Ikä","Salasana","Toinen kohta"],
+"en-CA":["First step","Second step","Second heading","Third heading","Text inside the block","Navigation","Main content","Website footer","Age","Password","Second item"]
+};
+
+function getSamples(code){
+const base=samples[code]||samples.en;
+const extra=genericSamples[code]||genericSamples.en||genericSamples.en;
+return {
+site:base[0],heading:base[1],paragraph:base[2],link:base[3],image:base[4],
+fruit:base[5],important:base[6],button:base[7],block:base[8],header:base[9],
+name:base[10],submit:base[11],placeholder:base[12],country:base[13],
+comment:base[14],hint:base[15],hello:base[16],mySite:base[17],
+learning:base[18],linkText:base[19],
+step1:extra[0]||"First step",step2:extra[1]||"Second step",
+heading2:extra[2]||"Second heading",heading3:extra[3]||"Third heading",
+blockText:extra[4]||"Text inside the block",nav:extra[5]||"Navigation",
+main:extra[6]||"Main content",footer:extra[7]||"Footer",
+age:extra[8]||"Age",password:extra[9]||"Password",fruit2:extra[10]||"Banana"
+};
+}
+
+function makeExamples(code){
+const s=getSamples(code);
+const htmlLang=code==="pt-BR"?"pt-BR":code==="en-CA"?"en-CA":code==="ar-EG"?"ar":code;
+const dir=(code==="ar"||code==="ar-EG")?' dir="rtl"':"";
+return [
+`<h1>${s.site}</h1>`,
+`<h1>${s.heading}</h1>\n<h2>${s.heading2}</h2>\n<h3>${s.heading3}</h3>`,
+`<p>${s.paragraph}</p>\n<p>${s.paragraph}</p>`,
+`<a href="https://example.com">${s.link}</a>`,
+`<img src="photo.jpg" alt="${s.image}">`,
+`<ul>\n  <li>${s.fruit}</li>\n  <li>${s.fruit2}</li>\n</ul>\n\n<ol>\n  <li>${s.step1}</li>\n  <li>${s.step2}</li>\n</ol>`,
+`<strong>${s.important}</strong>\n<em>${s.important}</em>`,
+`<button type="button">${s.button}</button>`,
+`<div>\n  <h2>${s.block}</h2>\n  <p>${s.blockText}</p>\n</div>`,
+`<header>${s.header}</header>\n<nav>${s.nav}</nav>\n<main>${s.main}</main>\n<footer>${s.footer}</footer>`,
+`<table>\n  <tr><th>${s.name}</th><th>${s.age}</th></tr>\n  <tr><td>Alex</td><td>13</td></tr>\n</table>`,
+`<form action="/send" method="post">\n  <input type="text" name="name">\n  <button type="submit">${s.submit}</button>\n</form>`,
+`<input type="text" placeholder="${s.placeholder}">\n<input type="email" placeholder="Email">\n<input type="password" placeholder="${s.password}">\n<input type="number">`,
+`<select>\n  <option>${s.country}</option>\n  <option>${s.country}</option>\n  <option>${s.country}</option>\n</select>`,
+`<!-- ${s.comment} -->\n<p>${s.paragraph}</p>`,
+`<p id="intro" class="text" title="${s.hint}">\n  ${s.paragraph}\n</p>`,
+`<head>\n  <link rel="stylesheet" href="style.css">\n</head>`,
+`<script src="script.js" defer><\/script>`,
+`<!DOCTYPE html>\n<html lang="${htmlLang}"${dir}>\n<head>\n  <meta charset="UTF-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1.0">\n  <title>${s.mySite}</title>\n</head>\n<body>\n  <h1>${s.hello}</h1>\n</body>\n</html>`,
+`<!DOCTYPE html>\n<html lang="${htmlLang}"${dir}>\n<head>\n  <meta charset="UTF-8">\n  <title>${s.mySite}</title>\n</head>\n<body>\n  <header><h1>${s.mySite}</h1></header>\n  <main>\n    <p>${s.learning}</p>\n    <a href="https://example.com">${s.linkText}</a>\n    <ul><li>${s.fruit}</li><li>${s.fruit2}</li></ul>\n  </main>\n</body>\n</html>`
+];
+}
+
+function getDescriptions(code){
+if(descriptions[code])return descriptions[code];
+if(genericDescriptions[code])return genericDescriptions[code];
+return descriptions.en;
+}
+
+function getLessonTitles(code){
+return lessonTitles[code]||lessonTitles.en;
+}
 
 const languageButton=document.getElementById("language-button");
 const languageDropdown=document.getElementById("language-dropdown");
@@ -601,54 +344,52 @@ const languageSearch=document.getElementById("language-search");
 const languageList=document.getElementById("language-list");
 const currentLanguage=document.getElementById("current-language");
 
-let selectedLanguage=localStorage.getItem(LANGUAGE_STORAGE_KEY)||"uk";
-
-if(!supportedLanguages.includes(selectedLanguage)){
-selectedLanguage="uk";
-localStorage.setItem(LANGUAGE_STORAGE_KEY,"uk");
+let selectedLanguage="uk";
+try{
+const saved=localStorage.getItem(LANGUAGE_STORAGE_KEY);
+if(saved&&supportedLanguages.includes(saved))selectedLanguage=saved;
+}catch(error){
+console.warn("Language preference could not be loaded.");
 }
 
 const sortedLanguages=[...languages].sort((a,b)=>a[1].localeCompare(b[1]));
 
 function translatePage(language){
-const data=lessonData[language]||lessonData.uk;
-const isArabic=language==="ar";
+const selected=ui[language]||ui.en;
+const isArabic=language==="ar"||language==="ar-EG";
+const titles=getLessonTitles(language);
+const lessonDescriptions=getDescriptions(language);
+const examples=makeExamples(language);
 
 document.documentElement.lang=language;
 document.documentElement.dir=isArabic?"rtl":"ltr";
-document.title=language==="en"?"HTML Lessons — LessonsCode":
-language==="ru"?"Уроки HTML — LessonsCode":
-language==="pl"?"Lekcje HTML — LessonsCode":
-language==="de"?"HTML-Lektionen — LessonsCode":
-language==="fr"?"Leçons HTML — LessonsCode":
-language==="es"?"Lecciones HTML — LessonsCode":
-language==="ar"?"دروس HTML — LessonsCode":"Уроки HTML — LessonsCode";
+document.title=selected[14]+" — LessonsCode";
+document.querySelector('meta[name="description"]').content=selected[5];
 
+const keys=["home","courses","tasks","account"];
 document.querySelectorAll("[data-i18n]").forEach(element=>{
-const key=element.dataset.i18n;
-if(data[key])element.textContent=data[key];
+const index=keys.indexOf(element.dataset.i18n);
+if(index!==-1)element.textContent=selected[index];
 });
 
-document.getElementById("course-title").textContent=data.course;
-document.getElementById("course-description").textContent=data.description;
-document.getElementById("navigation-title").textContent=data.choose;
-document.getElementById("back-home").textContent=data.back;
-document.getElementById("footer-text").textContent=data.footer;
-languageSearch.placeholder=data.search;
+document.getElementById("course-title").textContent=selected[4];
+document.getElementById("course-description").textContent=selected[5];
+document.getElementById("navigation-title").textContent=selected[6];
+document.getElementById("back-home").textContent=selected[8];
+document.getElementById("footer-text").textContent=selected[9];
+languageSearch.placeholder=selected[10];
 
 const menu=document.getElementById("lesson-menu");
 const container=document.getElementById("lessons-container");
-
 menu.replaceChildren();
 container.replaceChildren();
 
-data.titles.forEach((title,index)=>{
+titles.forEach((title,index)=>{
 const number=index+1;
-
 const link=document.createElement("a");
 link.href="#lesson"+number;
 link.textContent=number;
-link.setAttribute("aria-label",data.lesson+" "+number);
+link.setAttribute("aria-label",selected[7]+" "+number);
 menu.appendChild(link);
 
 const section=document.createElement("section");
@@ -656,17 +397,17 @@ section.className="lesson";
 section.id="lesson"+number;
 
 const heading=document.createElement("h2");
-heading.textContent=data.lesson+" "+number+". "+title;
+heading.textContent=selected[7]+" "+number+". "+title;
 
 const description=document.createElement("p");
-description.textContent=data.descriptions[index];
+description.textContent=lessonDescriptions[index]||lessonDescriptions[0];
 
 const exampleTitle=document.createElement("div");
 exampleTitle.className="example-title";
-exampleTitle.textContent=data.example;
+exampleTitle.textContent=selected[13];
 
 const code=document.createElement("pre");
-code.textContent=data.examples[index];
+code.textContent=examples[index];
 
 section.append(heading,description,exampleTitle,code);
 container.appendChild(section);
@@ -682,7 +423,6 @@ currentLanguage.textContent=item?item[1]:"Українська";
 
 function renderLanguages(searchText=""){
 languageList.replaceChildren();
-
 const filtered=sortedLanguages.filter(item=>
 item[1].toLowerCase().includes(searchText.toLowerCase())
 );
@@ -690,19 +430,17 @@ item[1].toLowerCase().includes(searchText.toLowerCase())
 if(!filtered.length){
 const empty=document.createElement("div");
 empty.className="language-empty";
-empty.textContent=lessonData[selectedLanguage].notFound;
+empty.textContent=(ui[selectedLanguage]||ui.en)[12];
 languageList.appendChild(empty);
 return;
 }
 
-filtered.forEach(item=>{
-const [code,name]=item;
+filtered.forEach(([code,name])=>{
 const supported=supportedLanguages.includes(code);
-
 const option=document.createElement("button");
 option.type="button";
 option.className="language-option";
-option.textContent=supported?name:name+" "+lessonData[selectedLanguage].coming;
+option.textContent=supported?name:name+" "+(ui[selectedLanguage]||ui.en)[11];
 
 if(code===selectedLanguage)option.classList.add("selected");
 
@@ -711,19 +449,17 @@ option.disabled=true;
 }else{
 option.addEventListener("click",()=>{
 selectedLanguage=code;
-localStorage.setItem(LANGUAGE_STORAGE_KEY,code);
-
+try{localStorage.setItem(LANGUAGE_STORAGE_KEY,code)}catch(error){
+console.warn("Language preference could not be saved.");
+}
 updateCurrentLanguage();
 translatePage(code);
-
-languageDropdown.classList.remove("open");
-languageButton.setAttribute("aria-expanded","false");
+closeLanguageMenu();
 languageSearch.value="";
 renderLanguages();
 languageButton.focus();
 });
 }
-
 languageList.appendChild(option);
 });
 }
@@ -736,7 +472,6 @@ languageButton.setAttribute("aria-expanded","false");
 languageButton.addEventListener("click",()=>{
 const isOpen=languageDropdown.classList.toggle("open");
 languageButton.setAttribute("aria-expanded",String(isOpen));
-
 if(isOpen){
 renderLanguages(languageSearch.value);
 languageSearch.focus();
@@ -748,9 +483,7 @@ renderLanguages(languageSearch.value);
 });
 
 document.addEventListener("click",event=>{
-if(!event.target.closest(".language-picker")){
-closeLanguageMenu();
-}
+if(!event.target.closest(".language-picker"))closeLanguageMenu();
 });
 
 document.addEventListener("keydown",event=>{
@@ -765,14 +498,14 @@ let lessonObserver=null;
 function setupLessonNavigation(){
 const links=document.querySelectorAll(".lesson-menu a");
 const lessons=document.querySelectorAll(".lesson");
-
 if(lessonObserver)lessonObserver.disconnect();
 
 function setActiveLesson(id){
 links.forEach(link=>{
 const active=link.getAttribute("href")==="#"+id;
 link.classList.toggle("active",active);
-link.setAttribute("aria-current",active?"location":"false");
+if(active)link.setAttribute("aria-current","location");
+else link.removeAttribute("aria-current");
 });
 }
 
@@ -784,18 +517,13 @@ setActiveLesson(link.getAttribute("href").substring(1));
 
 if("IntersectionObserver" in window){
 lessonObserver=new IntersectionObserver(entries=>{
-const visible=entries
-.filter(entry=>entry.isIntersecting)
+const visible=entries.filter(entry=>entry.isIntersecting)
 .sort((a,b)=>b.intersectionRatio-a.intersectionRatio);
-
-if(visible.length){
-setActiveLesson(visible[0].target.id);
-}
+if(visible.length)setActiveLesson(visible[0].target.id);
 },{
 rootMargin:"-150px 0px -55% 0px",
 threshold:[0,.2,.5,.8]
 });
-
 lessons.forEach(lesson=>lessonObserver.observe(lesson));
 }
 
@@ -808,6 +536,6 @@ updateCurrentLanguage();
 translatePage(selectedLanguage);
 renderLanguages();
 </script>
-
 </body>
 </html>
+```
