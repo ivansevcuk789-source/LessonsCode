@@ -1,6 +1,7 @@
 
+```html
 <!DOCTYPE html>
-<html lang="uk">
+<html lang="uk" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -61,6 +62,10 @@ header nav{justify-content:center;gap:14px}
 .language-button{padding:8px;font-size:12px}
 .language-dropdown{width:min(260px,85vw)}
 }
+[dir="rtl"] header nav{direction:rtl}
+[dir="rtl"] .language-dropdown{right:auto;left:0}
+[dir="rtl"] .language-option{text-align:right}
+[dir="rtl"] .language-picker{margin-left:0;margin-right:15px}
 </style>
 </head>
 
@@ -166,6 +171,7 @@ testDescription:"Пройди тест з Python та перевір, наскі
 testButton:"Почати тест",
 footer:"© 2026 LessonsCode. Навчайся програмувати!"
 },
+
 ru:{
 home:"Главная",courses:"Курсы",about:"О нас",tasks:"Задания",account:"Аккаунт",
 heroTitle:"Практические задания",
@@ -186,6 +192,7 @@ testDescription:"Пройди тест по Python и проверь, наско
 testButton:"Начать тест",
 footer:"© 2026 LessonsCode. Учись программировать!"
 },
+
 en:{
 home:"Home",courses:"Courses",about:"About",tasks:"Tasks",account:"Account",
 heroTitle:"Practical Tasks",
@@ -205,6 +212,216 @@ testTitle:"Ready to test your knowledge?",
 testDescription:"Take the Python test and check how well you have learned the material.",
 testButton:"Start the test",
 footer:"© 2026 LessonsCode. Learn programming!"
+},
+
+"en-CA":{
+home:"Home",courses:"Courses",about:"About",tasks:"Tasks",account:"Account",
+heroTitle:"Practice Tasks",
+heroDescription:"Put your knowledge into practice! Complete tasks, build your skills, and learn programming step by step.",
+sectionTitle:"Choose a learning path",
+sectionDescription:"Start with simple tasks and gradually move on to more challenging ones.",
+beginner:"Beginner level",
+pythonDescription:"Create a program that asks for a user's name and greets them using print().",
+pythonButton:"Learn Python",
+htmlDescription:"Create a simple web page with the heading “My Website” and a paragraph of text.",
+htmlButton:"Learn HTML",
+cssDescription:"Change the heading colour to blue, add a background, and adjust the text size.",
+cssButton:"Learn CSS",
+jsDescription:"Create a message using alert() and try adding a button to the page.",
+jsButton:"Learn JavaScript",
+testTitle:"Ready to test your knowledge?",
+testDescription:"Take the Python test and see how well you have learned the material.",
+testButton:"Start the test",
+footer:"© 2026 LessonsCode. Learn to code!"
+},
+
+pl:{
+home:"Strona główna",courses:"Kursy",about:"O nas",tasks:"Zadania",account:"Konto",
+heroTitle:"Zadania praktyczne",
+heroDescription:"Sprawdź swoją wiedzę w praktyce! Wykonuj zadania, rozwijaj umiejętności i ucz się programowania krok po kroku.",
+sectionTitle:"Wybierz ścieżkę nauki",
+sectionDescription:"Zacznij od prostych zadań i stopniowo przechodź do trudniejszych.",
+beginner:"Poziom początkujący",
+pythonDescription:"Utwórz program, który pyta o imię użytkownika i wita go za pomocą print().",
+pythonButton:"Ucz się Python",
+htmlDescription:"Utwórz prostą stronę internetową z nagłówkiem „Moja strona” i akapitem tekstu.",
+htmlButton:"Ucz się HTML",
+cssDescription:"Zmień kolor nagłówka na niebieski, dodaj tło i ustaw rozmiar tekstu.",
+cssButton:"Ucz się CSS",
+jsDescription:"Utwórz komunikat za pomocą alert() i spróbuj dodać przycisk do strony.",
+jsButton:"Ucz się JavaScript",
+testTitle:"Gotowy, aby sprawdzić swoją wiedzę?",
+testDescription:"Rozwiąż test z Python i sprawdź, jak dobrze opanowałeś materiał.",
+testButton:"Rozpocznij test",
+footer:"© 2026 LessonsCode. Ucz się programowania!"
+},
+
+de:{
+home:"Startseite",courses:"Kurse",about:"Über uns",tasks:"Aufgaben",account:"Konto",
+heroTitle:"Praktische Aufgaben",
+heroDescription:"Teste dein Wissen in der Praxis! Löse Aufgaben, entwickle deine Fähigkeiten und lerne Schritt für Schritt programmieren.",
+sectionTitle:"Wähle deinen Lernbereich",
+sectionDescription:"Beginne mit einfachen Aufgaben und gehe nach und nach zu schwierigeren über.",
+beginner:"Anfängerniveau",
+pythonDescription:"Erstelle ein Programm, das nach dem Namen fragt und den Benutzer mit print() begrüßt.",
+pythonButton:"Python lernen",
+htmlDescription:"Erstelle eine einfache Webseite mit der Überschrift „Meine Webseite“ und einem Textabsatz.",
+htmlButton:"HTML lernen",
+cssDescription:"Ändere die Überschriftenfarbe zu Blau, füge einen Hintergrund hinzu und passe die Textgröße an.",
+cssButton:"CSS lernen",
+jsDescription:"Erstelle eine Nachricht mit alert() und füge der Seite eine Schaltfläche hinzu.",
+jsButton:"JavaScript lernen",
+testTitle:"Bereit, dein Wissen zu testen?",
+testDescription:"Mache den Python-Test und überprüfe, wie gut du den Stoff verstanden hast.",
+testButton:"Test starten",
+footer:"© 2026 LessonsCode. Programmieren lernen!"
+},
+
+fr:{
+home:"Accueil",courses:"Cours",about:"À propos",tasks:"Exercices",account:"Compte",
+heroTitle:"Exercices pratiques",
+heroDescription:"Mets tes connaissances en pratique ! Réalise des exercices, développe tes compétences et apprends à programmer étape par étape.",
+sectionTitle:"Choisis un parcours d'apprentissage",
+sectionDescription:"Commence par des exercices simples et passe progressivement à des exercices plus difficiles.",
+beginner:"Niveau débutant",
+pythonDescription:"Crée un programme qui demande le nom de l'utilisateur et le salue avec print().",
+pythonButton:"Apprendre Python",
+htmlDescription:"Crée une page web simple avec le titre « Mon site » et un paragraphe de texte.",
+htmlButton:"Apprendre HTML",
+cssDescription:"Change la couleur du titre en bleu, ajoute un arrière-plan et règle la taille du texte.",
+cssButton:"Apprendre CSS",
+jsDescription:"Crée un message avec alert() et essaie d'ajouter un bouton à la page.",
+jsButton:"Apprendre JavaScript",
+testTitle:"Prêt à tester tes connaissances ?",
+testDescription:"Passe le test Python et vérifie si tu as bien compris le contenu.",
+testButton:"Commencer le test",
+footer:"© 2026 LessonsCode. Apprends à programmer !"
+},
+
+es:{
+home:"Inicio",courses:"Cursos",about:"Sobre nosotros",tasks:"Tareas",account:"Cuenta",
+heroTitle:"Tareas prácticas",
+heroDescription:"¡Pon a prueba tus conocimientos! Completa tareas, desarrolla tus habilidades y aprende programación paso a paso.",
+sectionTitle:"Elige una ruta de aprendizaje",
+sectionDescription:"Empieza con tareas sencillas y avanza poco a poco hacia otras más difíciles.",
+beginner:"Nivel principiante",
+pythonDescription:"Crea un programa que solicite el nombre del usuario y lo salude mediante print().",
+pythonButton:"Aprender Python",
+htmlDescription:"Crea una página web sencilla con el título «Mi sitio web» y un párrafo de texto.",
+htmlButton:"Aprender HTML",
+cssDescription:"Cambia el color del título a azul, añade un fondo y ajusta el tamaño del texto.",
+cssButton:"Aprender CSS",
+jsDescription:"Crea un mensaje con alert() e intenta añadir un botón a la página.",
+jsButton:"Aprender JavaScript",
+testTitle:"¿Listo para comprobar tus conocimientos?",
+testDescription:"Haz el test de Python y comprueba cuánto has aprendido.",
+testButton:"Empezar el test",
+footer:"© 2026 LessonsCode. ¡Aprende a programar!"
+},
+
+ar:{
+home:"الرئيسية",courses:"الدورات",about:"معلومات عنا",tasks:"المهام",account:"الحساب",
+heroTitle:"المهام التطبيقية",
+heroDescription:"اختبر معرفتك عمليًا! أنجز المهام وطوّر مهاراتك وتعلّم البرمجة خطوة بخطوة.",
+sectionTitle:"اختر مسار التعلم",
+sectionDescription:"ابدأ بالمهام البسيطة وانتقل تدريجيًا إلى المهام الأكثر صعوبة.",
+beginner:"مستوى مبتدئ",
+pythonDescription:"أنشئ برنامجًا يطلب اسم المستخدم ويرحب به باستخدام print().",
+pythonButton:"تعلّم Python",
+htmlDescription:"أنشئ صفحة ويب بسيطة تحتوي على عنوان «موقعي» وفقرة نصية.",
+htmlButton:"تعلّم HTML",
+cssDescription:"غيّر لون العنوان إلى الأزرق وأضف خلفية واضبط حجم النص.",
+cssButton:"تعلّم CSS",
+jsDescription:"أنشئ رسالة باستخدام alert() وحاول إضافة زر إلى الصفحة.",
+jsButton:"تعلّم JavaScript",
+testTitle:"هل أنت مستعد لاختبار معرفتك؟",
+testDescription:"أجرِ اختبار Python وتحقق من مدى فهمك للمادة.",
+testButton:"ابدأ الاختبار",
+footer:"© 2026 LessonsCode. تعلّم البرمجة!"
+},
+
+"ar-EG":{
+home:"الرئيسية",courses:"الكورسات",about:"عن الموقع",tasks:"التدريبات",account:"الحساب",
+heroTitle:"تدريبات عملية",
+heroDescription:"اختبر معلوماتك عمليًا! حل التدريبات وطوّر مهاراتك واتعلم البرمجة خطوة بخطوة.",
+sectionTitle:"اختار مجال التعلّم",
+sectionDescription:"ابدأ بتدريبات بسيطة وبعد كده انتقل للتدريبات الأصعب تدريجيًا.",
+beginner:"مستوى مبتدئ",
+pythonDescription:"اعمل برنامج يطلب اسم المستخدم ويرحب بيه باستخدام print().",
+pythonButton:"اتعلم Python",
+htmlDescription:"اعمل صفحة ويب بسيطة فيها عنوان «موقعي» وفقرة نصية.",
+htmlButton:"اتعلم HTML",
+cssDescription:"غيّر لون العنوان للأزرق، وضيف خلفية واضبط حجم الخط.",
+cssButton:"اتعلم CSS",
+jsDescription:"اعمل رسالة باستخدام alert() وجرب تضيف زر للصفحة.",
+jsButton:"اتعلم JavaScript",
+testTitle:"جاهز تختبر معلوماتك؟",
+testDescription:"حل اختبار Python وشوف مدى فهمك للدروس.",
+testButton:"ابدأ الاختبار",
+footer:"© 2026 LessonsCode. اتعلم البرمجة!"
+},
+
+"pt-BR":{
+home:"Início",courses:"Cursos",about:"Sobre nós",tasks:"Exercícios",account:"Conta",
+heroTitle:"Exercícios práticos",
+heroDescription:"Coloque seus conhecimentos em prática! Resolva exercícios, desenvolva suas habilidades e aprenda programação passo a passo.",
+sectionTitle:"Escolha uma área de aprendizado",
+sectionDescription:"Comece com exercícios simples e avance gradualmente para os mais difíceis.",
+beginner:"Nível iniciante",
+pythonDescription:"Crie um programa que peça o nome do usuário e dê boas-vindas usando print().",
+pythonButton:"Aprender Python",
+htmlDescription:"Crie uma página simples com o título “Meu site” e um parágrafo de texto.",
+htmlButton:"Aprender HTML",
+cssDescription:"Mude a cor do título para azul, adicione um fundo e ajuste o tamanho do texto.",
+cssButton:"Aprender CSS",
+jsDescription:"Crie uma mensagem usando alert() e tente adicionar um botão à página.",
+jsButton:"Aprender JavaScript",
+testTitle:"Pronto para testar seus conhecimentos?",
+testDescription:"Faça o teste de Python e confira o quanto você aprendeu.",
+testButton:"Começar o teste",
+footer:"© 2026 LessonsCode. Aprenda a programar!"
+},
+
+tr:{
+home:"Ana Sayfa",courses:"Kurslar",about:"Hakkımızda",tasks:"Görevler",account:"Hesap",
+heroTitle:"Uygulamalı Görevler",
+heroDescription:"Bilgini uygulamada test et! Görevleri tamamla, becerilerini geliştir ve adım adım programlama öğren.",
+sectionTitle:"Bir öğrenme alanı seç",
+sectionDescription:"Basit görevlerle başla ve zamanla daha zor görevlere geç.",
+beginner:"Başlangıç seviyesi",
+pythonDescription:"Kullanıcının adını soran ve print() ile onu selamlayan bir program oluştur.",
+pythonButton:"Python öğren",
+htmlDescription:"“Web sitem” başlıklı ve bir metin paragrafı içeren basit bir web sayfası oluştur.",
+htmlButton:"HTML öğren",
+cssDescription:"Başlığın rengini mavi yap, arka plan ekle ve metin boyutunu ayarla.",
+cssButton:"CSS öğren",
+jsDescription:"alert() kullanarak bir mesaj oluştur ve sayfaya bir düğme eklemeyi dene.",
+jsButton:"JavaScript öğren",
+testTitle:"Bilgini test etmeye hazır mısın?",
+testDescription:"Python testini çöz ve konuyu ne kadar iyi öğrendiğini kontrol et.",
+testButton:"Teste başla",
+footer:"© 2026 LessonsCode. Programlama öğren!"
+},
+
+fi:{
+home:"Etusivu",courses:"Kurssit",about:"Tietoa meistä",tasks:"Tehtävät",account:"Tili",
+heroTitle:"Käytännön tehtävät",
+heroDescription:"Testaa osaamistasi käytännössä! Tee tehtäviä, kehitä taitojasi ja opi ohjelmointia vaihe vaiheelta.",
+sectionTitle:"Valitse oppimispolku",
+sectionDescription:"Aloita helpoista tehtävistä ja siirry vähitellen haastavampiin.",
+beginner:"Aloittelijan taso",
+pythonDescription:"Luo ohjelma, joka kysyy käyttäjän nimeä ja tervehtii häntä print()-komennolla.",
+pythonButton:"Opiskele Pythonia",
+htmlDescription:"Luo yksinkertainen verkkosivu, jossa on otsikko ”Oma sivustoni” ja tekstikappale.",
+htmlButton:"Opiskele HTML:ää",
+cssDescription:"Vaihda otsikon väriksi sininen, lisää tausta ja säädä tekstin kokoa.",
+cssButton:"Opiskele CSS:ää",
+jsDescription:"Luo viesti alert()-komennolla ja kokeile lisätä sivulle painike.",
+jsButton:"Opiskele JavaScriptiä",
+testTitle:"Oletko valmis testaamaan osaamistasi?",
+testDescription:"Tee Python-testi ja tarkista, kuinka hyvin olet oppinut asiat.",
+testButton:"Aloita testi",
+footer:"© 2026 LessonsCode. Opi ohjelmoimaan!"
 }
 };
 
@@ -213,20 +430,20 @@ const languages=[
 ["hy","Հայերեն"],["az","Azərbaycan"],["eu","Euskara"],["be","Беларуская"],
 ["bn","বাংলা"],["bs","Bosanski"],["bg","Български"],["my","မြန်မာ"],
 ["ca","Català"],["zh","中文"],["hr","Hrvatski"],["cs","Čeština"],
-["da","Dansk"],["nl","Nederlands"],["en","English"],["et","Eesti"],
-["tl","Filipino"],["fi","Suomi"],["fr","Français"],["gl","Galego"],
-["ka","ქართული"],["de","Deutsch"],["el","Ελληνικά"],["gu","ગુજરાતી"],
-["ht","Kreyòl ayisyen"],["ha","Hausa"],["he","עברית"],["hi","हिन्दी"],
-["hu","Magyar"],["is","Íslenska"],["ig","Igbo"],["id","Bahasa Indonesia"],
-["ga","Gaeilge"],["it","Italiano"],["ja","日本語"],["jv","Basa Jawa"],
-["kn","ಕನ್ನಡ"],["kk","Қазақша"],["km","ខ្មែរ"],["ko","한국어"],
-["ku","Kurdî"],["ky","Кыргызча"],["lo","ລາວ"],["la","Latina"],
-["lv","Latviešu"],["lt","Lietuvių"],["lb","Lëtzebuergesch"],
-["mk","Македонски"],["mg","Malagasy"],["ms","Bahasa Melayu"],
-["ml","മലയാളം"],["mt","Malti"],["mi","Māori"],["mr","मराठी"],
-["mn","Монгол"],["ne","नेपाली"],["no","Norsk"],["ny","Chichewa"],
-["or","ଓଡ଼ିଆ"],["ps","پښتو"],["fa","فارسی"],["pl","Polski"],
-["pt","Português"],["pa","ਪੰਜਾਬੀ"],["ro","Română"],["ru","Русский"],
+["da","Dansk"],["nl","Nederlands"],["en","English"],["en-CA","English (Canada)"],
+["et","Eesti"],["tl","Filipino"],["fi","Suomi"],["fr","Français"],
+["gl","Galego"],["ka","ქართული"],["de","Deutsch"],["el","Ελληνικά"],
+["gu","ગુજરાતી"],["ht","Kreyòl ayisyen"],["ha","Hausa"],["he","עברית"],
+["hi","हिन्दी"],["hu","Magyar"],["is","Íslenska"],["ig","Igbo"],
+["id","Bahasa Indonesia"],["ga","Gaeilge"],["it","Italiano"],["ja","日本語"],
+["jv","Basa Jawa"],["kn","ಕನ್ನಡ"],["kk","Қазақша"],["km","ខ្មែរ"],
+["ko","한국어"],["ku","Kurdî"],["ky","Кыргызча"],["lo","ລາວ"],
+["la","Latina"],["lv","Latviešu"],["lt","Lietuvių"],["lb","Lëtzebuergesch"],
+["mk","Македонски"],["mg","Malagasy"],["ms","Bahasa Melayu"],["ml","മലയാളം"],
+["mt","Malti"],["mi","Māori"],["mr","मराठी"],["mn","Монгол"],
+["ne","नेपाली"],["no","Norsk"],["ny","Chichewa"],["or","ଓଡ଼ିଆ"],
+["ps","پښتو"],["fa","فارسی"],["pl","Polski"],["pt","Português"],
+["pt-BR","Português (Brasil)"],["pa","ਪੰਜਾਬੀ"],["ro","Română"],["ru","Русский"],
 ["sm","Gagana Samoa"],["gd","Gàidhlig"],["sr","Српски"],["st","Sesotho"],
 ["sn","Shona"],["sd","سنڌي"],["si","සිංහල"],["sk","Slovenčina"],
 ["sl","Slovenščina"],["so","Soomaali"],["es","Español"],["su","Basa Sunda"],
@@ -237,7 +454,10 @@ const languages=[
 ["yo","Yorùbá"],["zu","isiZulu"]
 ];
 
-const supportedLanguages=["uk","ru","en"];
+const supportedLanguages=[
+"uk","ru","en","pl","de","fr","es","ar","pt-BR","tr","en-CA","ar-EG","fi"
+];
+
 const LANGUAGE_STORAGE_KEY="lessonsCodeLanguage";
 
 const languageButton=document.getElementById("language-button");
@@ -246,10 +466,33 @@ const languageSearch=document.getElementById("language-search");
 const languageList=document.getElementById("language-list");
 const currentLanguage=document.getElementById("current-language");
 
-let selectedLanguage=localStorage.getItem(LANGUAGE_STORAGE_KEY)||"uk";
+const interfaceText={
+uk:{search:"Пошук мови...",empty:"Мову не знайдено",soon:"скоро"},
+ru:{search:"Поиск языка...",empty:"Язык не найден",soon:"скоро"},
+en:{search:"Search languages...",empty:"Language not found",soon:"coming soon"},
+"en-CA":{search:"Search languages...",empty:"Language not found",soon:"coming soon"},
+pl:{search:"Szukaj języka...",empty:"Nie znaleziono języka",soon:"wkrótce"},
+de:{search:"Sprache suchen...",empty:"Sprache nicht gefunden",soon:"demnächst"},
+fr:{search:"Rechercher une langue...",empty:"Langue introuvable",soon:"bientôt"},
+es:{search:"Buscar idioma...",empty:"Idioma no encontrado",soon:"próximamente"},
+ar:{search:"ابحث عن لغة...",empty:"لم يتم العثور على اللغة",soon:"قريبًا"},
+"ar-EG":{search:"دور على لغة...",empty:"اللغة مش موجودة",soon:"قريبًا"},
+"pt-BR":{search:"Pesquisar idioma...",empty:"Idioma não encontrado",soon:"em breve"},
+tr:{search:"Dil ara...",empty:"Dil bulunamadı",soon:"yakında"},
+fi:{search:"Hae kieltä...",empty:"Kieltä ei löytynyt",soon:"tulossa"}
+};
 
-if(!supportedLanguages.includes(selectedLanguage)){
-selectedLanguage="uk";
+const rtlLanguages=["ar","ar-EG","he","fa","ur","ps","sd","yi"];
+
+let selectedLanguage="uk";
+
+try{
+const savedLanguage=localStorage.getItem(LANGUAGE_STORAGE_KEY);
+if(savedLanguage&&supportedLanguages.includes(savedLanguage)){
+selectedLanguage=savedLanguage;
+}
+}catch(error){
+console.warn("Language storage is unavailable.");
 }
 
 const sortedLanguages=[...languages].sort((a,b)=>a[1].localeCompare(b[1]));
@@ -265,27 +508,46 @@ element.textContent=dictionary[key];
 });
 
 document.documentElement.lang=language;
+document.documentElement.dir=rtlLanguages.includes(language)?"rtl":"ltr";
 
 const titles={
 uk:"Практичні завдання — LessonsCode",
 ru:"Практические задания — LessonsCode",
-en:"Practical Tasks — LessonsCode"
+en:"Practical Tasks — LessonsCode",
+"en-CA":"Practice Tasks — LessonsCode",
+pl:"Zadania praktyczne — LessonsCode",
+de:"Praktische Aufgaben — LessonsCode",
+fr:"Exercices pratiques — LessonsCode",
+es:"Tareas prácticas — LessonsCode",
+ar:"المهام التطبيقية — LessonsCode",
+"ar-EG":"تدريبات عملية — LessonsCode",
+"pt-BR":"Exercícios práticos — LessonsCode",
+tr:"Uygulamalı Görevler — LessonsCode",
+fi:"Käytännön tehtävät — LessonsCode"
 };
 
 const descriptions={
 uk:"Практичні завдання з Python, HTML, CSS та JavaScript на LessonsCode.",
 ru:"Практические задания по Python, HTML, CSS и JavaScript на LessonsCode.",
-en:"Practical tasks in Python, HTML, CSS and JavaScript on LessonsCode."
+en:"Practical tasks in Python, HTML, CSS and JavaScript on LessonsCode.",
+"en-CA":"Practice tasks in Python, HTML, CSS and JavaScript on LessonsCode.",
+pl:"Praktyczne zadania z Python, HTML, CSS i JavaScript na LessonsCode.",
+de:"Praktische Aufgaben zu Python, HTML, CSS und JavaScript auf LessonsCode.",
+fr:"Exercices pratiques en Python, HTML, CSS et JavaScript sur LessonsCode.",
+es:"Tareas prácticas de Python, HTML, CSS y JavaScript en LessonsCode.",
+ar:"مهام عملية في Python وHTML وCSS وJavaScript على LessonsCode.",
+"ar-EG":"تدريبات عملية في Python وHTML وCSS وJavaScript على LessonsCode.",
+"pt-BR":"Exercícios práticos de Python, HTML, CSS e JavaScript no LessonsCode.",
+tr:"LessonsCode üzerinde Python, HTML, CSS ve JavaScript uygulama görevleri.",
+fi:"Python-, HTML-, CSS- ja JavaScript-harjoituksia LessonsCode-sivustolla."
 };
 
-document.title=titles[language];
-document.querySelector('meta[name="description"]').content=descriptions[language];
+document.title=titles[language]||titles.uk;
+document.querySelector('meta[name="description"]').content=descriptions[language]||descriptions.uk;
 
-languageSearch.placeholder={
-uk:"Пошук мови...",
-ru:"Поиск языка...",
-en:"Search languages..."
-}[language];
+const ui=interfaceText[language]||interfaceText.uk;
+languageSearch.placeholder=ui.search;
+languageSearch.setAttribute("aria-label",ui.search);
 }
 
 function updateCurrentLanguage(){
@@ -296,18 +558,19 @@ currentLanguage.textContent=selected?selected[1]:"Українська";
 function renderLanguages(searchText=""){
 languageList.replaceChildren();
 
+const normalizedSearch=searchText.trim().toLocaleLowerCase();
+
 const filtered=sortedLanguages.filter(item=>
-item[1].toLowerCase().includes(searchText.trim().toLowerCase())
+item[1].toLocaleLowerCase().includes(normalizedSearch)||
+item[0].toLowerCase().includes(normalizedSearch)
 );
+
+const ui=interfaceText[selectedLanguage]||interfaceText.uk;
 
 if(!filtered.length){
 const empty=document.createElement("div");
 empty.className="language-empty";
-empty.textContent={
-uk:"Мову не знайдено",
-ru:"Язык не найден",
-en:"Language not found"
-}[selectedLanguage];
+empty.textContent=ui.empty;
 languageList.appendChild(empty);
 return;
 }
@@ -321,14 +584,11 @@ const supported=supportedLanguages.includes(item[0]);
 
 option.textContent=supported
 ?item[1]
-:item[1]+" — "+({
-uk:"скоро",
-ru:"скоро",
-en:"coming soon"
-}[selectedLanguage]);
+:item[1]+" — "+ui.soon;
 
 if(item[0]===selectedLanguage){
 option.classList.add("selected");
+option.setAttribute("aria-current","true");
 }
 
 option.disabled=!supported;
@@ -336,7 +596,12 @@ option.disabled=!supported;
 if(supported){
 option.addEventListener("click",()=>{
 selectedLanguage=item[0];
+
+try{
 localStorage.setItem(LANGUAGE_STORAGE_KEY,selectedLanguage);
+}catch(error){
+console.warn("Could not save selected language.");
+}
 
 updateCurrentLanguage();
 translatePage(selectedLanguage);
@@ -388,3 +653,4 @@ renderLanguages();
 
 </body>
 </html>
+```
