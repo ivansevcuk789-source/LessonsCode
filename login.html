@@ -140,15 +140,8 @@
             box-shadow: 0 5px 20px rgba(0,0,0,0.1);
         }
 
-        .auth-container h1 {
-            color: #172554;
-            margin-top: 0;
-        }
-
-        .auth-container h2 {
-            color: #26365c;
-            margin-top: 15px;
-        }
+        .auth-container h1 { color: #172554; margin-top: 0; }
+        .auth-container h2 { color: #26365c; margin-top: 15px; }
 
         input:not(.language-search) {
             display: block;
@@ -188,7 +181,6 @@
 
         .secondary-button { background: #64748b !important; }
         .secondary-button:hover { background: #475569 !important; }
-
         .account-section { display: none; }
 
         .message {
@@ -231,9 +223,7 @@
             left: 0;
         }
 
-        html[dir="rtl"] .language-option {
-            text-align: right;
-        }
+        html[dir="rtl"] .language-option { text-align: right; }
 
         html[dir="rtl"] .language-status {
             margin-left: 0;
@@ -252,12 +242,9 @@
     </button>
 
     <div class="language-dropdown">
-        <input type="search"
-               class="language-search"
-               id="language-search"
-               placeholder="Пошук мови..."
+        <input type="search" class="language-search"
+               id="language-search" placeholder="Пошук мови..."
                autocomplete="off">
-
         <div class="language-list" id="language-list"></div>
     </div>
 </div>
@@ -267,7 +254,6 @@
     <h1 id="page-title">Мій акаунт — LessonsCode</h1>
 
     <section id="auth-section">
-
         <h2 id="register-title">Створити акаунт</h2>
 
         <form id="register-form">
@@ -301,13 +287,10 @@
 
             <button type="submit" id="login-button">Увійти</button>
         </form>
-
     </section>
 
     <section id="account-section" class="account-section">
-
         <h2 id="welcome-title">Вітаємо!</h2>
-
         <p id="account-name"></p>
         <p id="account-email"></p>
 
@@ -318,7 +301,6 @@
         <button id="logout-button" class="secondary-button">
             Вийти з акаунта
         </button>
-
     </section>
 
     <p id="message" class="message" role="status" aria-live="polite"></p>
@@ -326,7 +308,6 @@
     <a class="home-link" href="index.html" id="home-link">
         ← Повернутися на головну
     </a>
-
 </div>
 
 <script type="module">
@@ -340,26 +321,35 @@ const languages = [
     ["Українська", "uk"],
     ["Русский", "ru"],
     ["English", "en"],
+    ["Polski", "pl"],
+    ["Deutsch", "de"],
+    ["Français", "fr"],
+    ["Español", "es"],
     ["العربية", "ar"],
-    ["Azərbaycanca", "az"],
+    ["Português", "pt"],
+    ["Português (Brasil)", "pt-BR"],
+    ["Türkçe", "tr"],
+    ["English (Canada)", "en-CA"],
+    ["العربية (مصر)", "ar-EG"],
+    ["Suomi", "fi"],
     ["Afrikaans", "af"],
+    ["Shqip", "sq"],
     ["አማርኛ", "am"],
+    ["Azərbaycanca", "az"],
+    ["Euskara", "eu"],
     ["Беларуская", "be"],
-    ["Български", "bg"],
     ["বাংলা", "bn"],
     ["Bosanski", "bs"],
+    ["Български", "bg"],
+    ["မြန်မာ", "my"],
     ["Català", "ca"],
     ["Čeština", "cs"],
     ["Cymraeg", "cy"],
     ["Dansk", "da"],
-    ["Deutsch", "de"],
     ["Ελληνικά", "el"],
-    ["Español", "es"],
     ["Eesti", "et"],
     ["فارسی", "fa"],
-    ["Suomi", "fi"],
     ["Filipino", "fil"],
-    ["Français", "fr"],
     ["Gaeilge", "ga"],
     ["ગુજરાતી", "gu"],
     ["עברית", "he"],
@@ -385,25 +375,19 @@ const languages = [
     ["मराठी", "mr"],
     ["Bahasa Melayu", "ms"],
     ["Malti", "mt"],
-    ["မြန်မာ", "my"],
     ["Nederlands", "nl"],
     ["Norsk", "no"],
     ["नेपाली", "ne"],
-    ["Polski", "pl"],
     ["پښتو", "ps"],
-    ["Português", "pt"],
-    ["Português (Brasil)", "pt-BR"],
     ["Română", "ro"],
     ["Српски", "sr"],
     ["Slovenčina", "sk"],
     ["Slovenščina", "sl"],
-    ["Shqip", "sq"],
     ["Svenska", "sv"],
     ["Kiswahili", "sw"],
     ["தமிழ்", "ta"],
     ["తెలుగు", "te"],
     ["ไทย", "th"],
-    ["Türkçe", "tr"],
     ["Татарча", "tt"],
     ["اردو", "ur"],
     ["Oʻzbekcha", "uz"],
@@ -438,13 +422,20 @@ const languages = [
     ["Occitan", "oc"],
     ["Brezhoneg", "br"],
     ["Interlingua", "ia"],
-    ["Kreyòl ayisyen", "ht"],
-    ["English (Canada)", "en-CA"],
-    ["العربية (مصر)", "ar-EG"]
+    ["Kreyòl ayisyen", "ht"]
 ];
 
 /* =========================
-   ПЕРЕКЛАДИ
+   МОВИ З АВТОПЕРЕКЛАДОМ
+========================= */
+
+const autoLanguages = new Set([
+    "af", "sq", "am", "az", "eu",
+    "be", "bn", "bs", "bg", "my"
+]);
+
+/* =========================
+   РУЧНІ ПЕРЕКЛАДИ
 ========================= */
 
 const translations = {
@@ -485,7 +476,8 @@ const translations = {
         notSpecified: "Не вказано",
         search: "Пошук мови...",
         soon: "Скоро",
-        empty: "Мову не знайдено"
+        empty: "Мову не знайдено",
+        translating: "Переклад..."
     },
 
     ru: {
@@ -525,7 +517,8 @@ const translations = {
         notSpecified: "Не указано",
         search: "Поиск языка...",
         soon: "Скоро",
-        empty: "Язык не найден"
+        empty: "Язык не найден",
+        translating: "Перевод..."
     },
 
     en: {
@@ -565,7 +558,8 @@ const translations = {
         notSpecified: "Not specified",
         search: "Search languages...",
         soon: "Coming soon",
-        empty: "Language not found"
+        empty: "Language not found",
+        translating: "Translating..."
     },
 
     pl: {
@@ -605,7 +599,8 @@ const translations = {
         notSpecified: "Nie podano",
         search: "Szukaj języka...",
         soon: "Wkrótce",
-        empty: "Nie znaleziono języka"
+        empty: "Nie znaleziono języka",
+        translating: "Tłumaczenie..."
     },
 
     de: {
@@ -645,7 +640,8 @@ const translations = {
         notSpecified: "Nicht angegeben",
         search: "Sprache suchen...",
         soon: "Demnächst",
-        empty: "Sprache nicht gefunden"
+        empty: "Sprache nicht gefunden",
+        translating: "Übersetzung..."
     },
 
     fr: {
@@ -685,7 +681,8 @@ const translations = {
         notSpecified: "Non renseigné",
         search: "Rechercher une langue...",
         soon: "Bientôt",
-        empty: "Langue introuvable"
+        empty: "Langue introuvable",
+        translating: "Traduction..."
     },
 
     es: {
@@ -725,7 +722,8 @@ const translations = {
         notSpecified: "No especificado",
         search: "Buscar idioma...",
         soon: "Próximamente",
-        empty: "Idioma no encontrado"
+        empty: "Idioma no encontrado",
+        translating: "Traduciendo..."
     },
 
     ar: {
@@ -765,7 +763,8 @@ const translations = {
         notSpecified: "غير محدد",
         search: "ابحث عن لغة...",
         soon: "قريباً",
-        empty: "لم يتم العثور على اللغة"
+        empty: "لم يتم العثور على اللغة",
+        translating: "جارٍ الترجمة..."
     },
 
     "pt-BR": {
@@ -805,7 +804,8 @@ const translations = {
         notSpecified: "Não informado",
         search: "Pesquisar idioma...",
         soon: "Em breve",
-        empty: "Idioma não encontrado"
+        empty: "Idioma não encontrado",
+        translating: "Traduzindo..."
     },
 
     tr: {
@@ -845,7 +845,8 @@ const translations = {
         notSpecified: "Belirtilmedi",
         search: "Dil ara...",
         soon: "Yakında",
-        empty: "Dil bulunamadı"
+        empty: "Dil bulunamadı",
+        translating: "Çevriliyor..."
     },
 
     "en-CA": {
@@ -885,7 +886,8 @@ const translations = {
         notSpecified: "Not specified",
         search: "Search languages...",
         soon: "Coming soon",
-        empty: "Language not found"
+        empty: "Language not found",
+        translating: "Translating..."
     },
 
     "ar-EG": {
@@ -925,7 +927,8 @@ const translations = {
         notSpecified: "غير محدد",
         search: "ابحث عن لغة...",
         soon: "قريباً",
-        empty: "اللغة مش موجودة"
+        empty: "اللغة مش موجودة",
+        translating: "بنترجم..."
     },
 
     fi: {
@@ -965,9 +968,76 @@ const translations = {
         notSpecified: "Ei määritetty",
         search: "Etsi kieltä...",
         soon: "Tulossa pian",
-        empty: "Kieltä ei löytynyt"
+        empty: "Kieltä ei löytynyt",
+        translating: "Käännetään..."
     }
 };
+
+/* =========================
+   АВТОМАТИЧЕСКИЙ ПЕРЕВОД
+========================= */
+
+const translationCache = new Map();
+
+async function translateText(text, targetLanguage) {
+    const cacheKey = targetLanguage + "|" + text;
+
+    if (translationCache.has(cacheKey)) {
+        return translationCache.get(cacheKey);
+    }
+
+    const url = new URL(
+        "https://translate.googleapis.com/translate_a/single"
+    );
+
+    url.searchParams.set("client", "gtx");
+    url.searchParams.set("sl", "uk");
+    url.searchParams.set("tl", targetLanguage);
+    url.searchParams.set("dt", "t");
+    url.searchParams.set("q", text);
+
+    const response = await fetch(url.toString());
+
+    if (!response.ok) {
+        throw new Error("Translation service unavailable");
+    }
+
+    const data = await response.json();
+    const translated = data[0]
+        .map(part => part[0])
+        .filter(Boolean)
+        .join("");
+
+    if (!translated) {
+        throw new Error("Empty translation");
+    }
+
+    translationCache.set(cacheKey, translated);
+    return translated;
+}
+
+async function loadAutomaticLanguage(lang) {
+    if (translations[lang]) return;
+
+    translations[lang] = {};
+
+    const entries = Object.entries(translations.uk);
+    const batchSize = 5;
+
+    for (let i = 0; i < entries.length; i += batchSize) {
+        const batch = entries.slice(i, i + batchSize);
+
+        await Promise.all(batch.map(async ([key, original]) => {
+            try {
+                translations[lang][key] =
+                    await translateText(original, lang);
+            } catch (error) {
+                console.warn("Translation failed:", lang, key, error);
+                translations[lang][key] = original;
+            }
+        }));
+    }
+}
 
 /* =========================
    СТАН І ЕЛЕМЕНТИ
@@ -978,7 +1048,9 @@ const $ = id => document.getElementById(id);
 function getSavedLanguage() {
     try {
         const saved = localStorage.getItem("lessonsCodeLanguage");
-        return saved && translations[saved] ? saved : "uk";
+        return saved && (
+            translations[saved] || autoLanguages.has(saved)
+        ) ? saved : "uk";
     } catch {
         return "uk";
     }
@@ -997,6 +1069,7 @@ let currentUser = null;
 let currentMessageKey = "";
 let currentMessageError = false;
 let currentSubscriptionKey = "checking";
+let languageChangeId = 0;
 
 const languagePicker = $("language-picker");
 const languageButton = $("language-button");
@@ -1010,7 +1083,9 @@ const message = $("message");
 const subscriptionStatus = $("subscription-status");
 
 function t(key) {
-    return translations[currentLang][key] || translations.uk[key] || key;
+    return translations[currentLang]?.[key] ||
+           translations.uk[key] ||
+           key;
 }
 
 /* =========================
@@ -1040,7 +1115,9 @@ function renderLanguages(filter = "") {
         button.type = "button";
         button.className = "language-option";
 
-        const available = Boolean(translations[code]);
+        const available = Boolean(
+            translations[code] || autoLanguages.has(code)
+        );
 
         if (code === currentLang) {
             button.classList.add("selected");
@@ -1060,12 +1137,11 @@ function renderLanguages(filter = "") {
         }
 
         if (available) {
-            button.addEventListener("click", () => {
-                setLanguage(code);
+            button.addEventListener("click", async () => {
                 languagePicker.classList.remove("open");
                 languageButton.setAttribute("aria-expanded", "false");
                 languageSearch.value = "";
-                renderLanguages();
+                await setLanguage(code);
             });
         }
 
@@ -1131,15 +1207,42 @@ function updateAccountDetails() {
    ЗМІНА МОВИ
 ========================= */
 
-function setLanguage(lang) {
-    if (!translations[lang]) return;
+async function setLanguage(lang) {
+    if (!translations[lang] && !autoLanguages.has(lang)) return;
+
+    const changeId = ++languageChangeId;
 
     currentLang = lang;
     saveLanguage(lang);
 
+    currentLanguage.textContent =
+        languages.find(item => item[1] === lang)?.[0] || lang;
+
+    languageList.querySelectorAll(".language-option").forEach(button => {
+        button.classList.remove("selected");
+    });
+
+    languageButton.disabled = true;
+
+    if (autoLanguages.has(lang) && !translations[lang]) {
+        currentLanguage.textContent += "…";
+
+        try {
+            await loadAutomaticLanguage(lang);
+        } catch (error) {
+            console.error("Automatic translation error:", error);
+        }
+    }
+
+    if (changeId !== languageChangeId) return;
+
     document.documentElement.lang = lang;
 
-    const rtlLanguages = ["ar", "ar-EG", "fa", "he", "ur", "ps", "sd", "yi"];
+    const rtlLanguages = [
+        "ar", "ar-EG", "fa", "he", "ur",
+        "ps", "sd", "yi"
+    ];
+
     document.documentElement.dir =
         rtlLanguages.includes(lang) ? "rtl" : "ltr";
 
@@ -1159,8 +1262,8 @@ function setLanguage(lang) {
     $("login-email").placeholder = t("emailPlaceholder");
     $("login-password").placeholder = t("passwordPlaceholder");
 
-    const language = languages.find(item => item[1] === lang);
-    currentLanguage.textContent = language ? language[0] : "Українська";
+    currentLanguage.textContent =
+        languages.find(item => item[1] === lang)?.[0] || lang;
 
     languageSearch.placeholder = t("search");
 
@@ -1168,7 +1271,8 @@ function setLanguage(lang) {
 
     if (currentMessageKey) {
         message.textContent = t(currentMessageKey);
-        message.style.color = currentMessageError ? "#dc2626" : "#15803d";
+        message.style.color =
+            currentMessageError ? "#dc2626" : "#15803d";
     }
 
     if (currentSubscriptionKey) {
@@ -1176,6 +1280,7 @@ function setLanguage(lang) {
     }
 
     renderLanguages(languageSearch.value);
+    languageButton.disabled = false;
 }
 
 /* =========================
@@ -1188,7 +1293,7 @@ const firebaseConfig = {
     projectId: "lessonscode-79e10",
     storageBucket: "lessonscode-79e10.firebasestorage.app",
     messagingSenderId: "1065135280023",
-    appId: "1:5135280023:web:4e59be5a0666e93ed7fed2",
+    appId: "1:5135285280023:web:4e59be5a0666e93ed7fed2",
     measurementId: "G-GGVMXL5YNC"
 };
 
@@ -1309,7 +1414,6 @@ function setupForms(firebase) {
         }
 
         const button = $("register-button");
-
         setButtonLoading(button, true, "registerButton", "registering");
 
         try {
@@ -1433,12 +1537,11 @@ async function checkLessonsPlus(auth) {
    ЗАПУСК
 ========================= */
 
-setLanguage(currentLang);
 renderLanguages();
+setLanguage(currentLang);
 initializeFirebase();
 
 </script>
 
 </body>
 </html>
-```
