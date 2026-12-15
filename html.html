@@ -102,18 +102,117 @@ header nav{justify-content:center;gap:12px}
 
 const STORAGE_KEY="lessonsCodeLanguage";
 
+/* Усі доступні мови */
 const languages=[
-["uk","Українська"],["ru","Русский"],["en","English"],
-["pl","Polski"],["de","Deutsch"],["fr","Français"],
-["es","Español"],["ar","العربية"],["pt-BR","Português (Brasil)"],
-["tr","Türkçe"],["en-CA","English (Canada)"],
-["ar-EG","العربية (مصر)"],["fi","Suomi"],
-["af","Afrikaans"],["sq","Shqip"],["am","አማርኛ"],
-["az","Azərbaycanca"],["eu","Euskara"],["be","Беларуская"],
-["bn","বাংলা"],["bs","Bosanski"],["bg","Български"],
-["my","မြန်မာ"]
+["uk","Українська"],
+["ru","Русский"],
+["en","English"],
+["en-CA","English (Canada)"],
+["af","Afrikaans"],
+["sq","Shqip"],
+["am","አማርኛ"],
+["ar","العربية"],
+["ar-EG","العربية (مصر)"],
+["hy","Հայերեն"],
+["az","Azərbaycanca"],
+["eu","Euskara"],
+["be","Беларуская"],
+["bn","বাংলা"],
+["bs","Bosanski"],
+["bg","Български"],
+["my","မြန်မာ"],
+["ca","Català"],
+["zh","中文"],
+["hr","Hrvatski"],
+["cs","Čeština"],
+["da","Dansk"],
+["nl","Nederlands"],
+["et","Eesti"],
+["tl","Filipino"],
+["fi","Suomi"],
+["fr","Français"],
+["gl","Galego"],
+["ka","ქართული"],
+["de","Deutsch"],
+["de-AT","Deutsch (Österreich)"],
+["de-CH","Deutsch (Schweiz)"],
+["el","Ελληνικά"],
+["gu","ગુજરાતી"],
+["ht","Kreyòl ayisyen"],
+["ha","Hausa"],
+["he","עברית"],
+["hi","हिन्दी"],
+["hu","Magyar"],
+["is","Íslenska"],
+["ig","Igbo"],
+["id","Bahasa Indonesia"],
+["ga","Gaeilge"],
+["it","Italiano"],
+["ja","日本語"],
+["jv","Basa Jawa"],
+["kn","ಕನ್ನಡ"],
+["kk","Қазақша"],
+["km","ខ្មែរ"],
+["ko","한국어"],
+["ku","Kurdî"],
+["ky","Кыргызча"],
+["lo","ລາວ"],
+["la","Latina"],
+["lv","Latviešu"],
+["lt","Lietuvių"],
+["lb","Lëtzebuergesch"],
+["mk","Македонски"],
+["mg","Malagasy"],
+["ms","Bahasa Melayu"],
+["ml","മലയാളം"],
+["mt","Malti"],
+["mi","Māori"],
+["mr","मराठी"],
+["mn","Монгол"],
+["ne","नेपाली"],
+["no","Norsk"],
+["ny","Chichewa"],
+["or","ଓଡ଼ିଆ"],
+["ps","پښتو"],
+["fa","فارسی"],
+["pl","Polski"],
+["pt","Português"],
+["pt-BR","Português (Brasil)"],
+["pa","ਪੰਜਾਬੀ"],
+["ro","Română"],
+["ro-MD","Română (Moldova)"],
+["sm","Gagana Samoa"],
+["gd","Gàidhlig"],
+["sr","Српски"],
+["st","Sesotho"],
+["sn","chiShona"],
+["sd","سنڌي"],
+["si","සිංහල"],
+["sk","Slovenčina"],
+["sl","Slovenščina"],
+["so","Soomaali"],
+["es","Español"],
+["su","Basa Sunda"],
+["sw","Kiswahili"],
+["sv","Svenska"],
+["tg","Тоҷикӣ"],
+["ta","தமிழ்"],
+["tt","Татарча"],
+["te","తెలుగు"],
+["th","ไทย"],
+["tr","Türkçe"],
+["tk","Türkmençe"],
+["ur","اردو"],
+["uz","O‘zbek"],
+["vi","Tiếng Việt"],
+["cy","Cymraeg"],
+["xh","isiXhosa"],
+["yi","ייִדיש"],
+["yo","Yorùbá"],
+["zu","isiZulu"]
 ];
 
+/* Переводы интерфейса, подготовленные вручную */
 const ui={
 uk:["Головна","Курси","Завдання","Акаунт","Курс HTML","20 уроків для вивчення створення вебсторінок з нуля.","Обери потрібний урок","Урок","Приклад коду","← Повернутися на головну","© 2026 LessonsCode. Навчайся програмувати!","Пошук мови...","Мову не знайдено"],
 ru:["Главная","Курсы","Задания","Аккаунт","Курс HTML","20 уроков по созданию веб-страниц с нуля.","Выбери нужный урок","Урок","Пример кода","← Вернуться на главную","© 2026 LessonsCode. Учись программировать!","Поиск языка...","Язык не найден"],
@@ -148,22 +247,37 @@ ru:["HTML — это язык разметки, который создаёт с
 en:["HTML is a markup language that creates the structure of web pages.","The h1 tag creates the main heading. Headings range from h1 to h6.","The p tag creates a paragraph of text.","The a tag creates a link. The href attribute specifies its address.","The img tag adds an image. The src and alt attributes specify its path and description.","The ul and ol tags create lists. List items use the li tag.","The strong and em tags help emphasise text.","The button tag creates a button.","The div tag groups elements into one block.","The header, nav, main, section and footer tags organise a page.","The table tag creates a table. tr is a row, th a heading and td a cell.","The form tag groups form fields.","The input tag creates an input field. Its type is set with the type attribute.","The select and option tags create a selection list.","Comments let you leave notes in code.","Attributes define extra properties of HTML elements.","CSS controls the appearance of a page. It can be connected using link.","JavaScript adds interactivity. A file is connected using script.","An HTML document contains DOCTYPE, head and body.","Create a page with a heading, text, link, image and list."]
 };
 
-const translationCache=new Map();
+/* Языки с особым кодом перевода */
+const translationCodes={
+"pt-BR":"pt",
+"en-CA":"en",
+"ar-EG":"ar",
+"de-AT":"de",
+"de-CH":"de",
+"ro-MD":"ro"
+};
 
-const newLanguageCodes=["af","sq","am","az","eu","be","bn","bs","bg","my"];
+const rtlLanguages=["ar","ar-EG","he","fa","ur","ps","sd","yi"];
+const translationCache=new Map();
 
 async function translateText(text,target){
 if(!text||target==="en")return text;
-const key=target+"|"+text;
+
+const actualTarget=translationCodes[target]||target;
+const key=actualTarget+"|"+text;
+
 if(translationCache.has(key))return translationCache.get(key);
 
 try{
-const url="https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl="+encodeURIComponent(target)+"&dt=t&q="+encodeURIComponent(text);
+const url="https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl="+encodeURIComponent(actualTarget)+"&dt=t&q="+encodeURIComponent(text);
 const response=await fetch(url);
+
 if(!response.ok)throw new Error("Translation request failed");
+
 const data=await response.json();
 const result=data[0].map(part=>part[0]).join("");
 const translated=result||text;
+
 translationCache.set(key,translated);
 return translated;
 }catch(error){
@@ -174,21 +288,26 @@ return text;
 
 async function translateArray(values,target){
 const result=[];
+
 for(let i=0;i<values.length;i+=4){
 const batch=values.slice(i,i+4);
-const translated=await Promise.all(batch.map(value=>translateText(value,target)));
+const translated=await Promise.all(
+batch.map(value=>translateText(value,target))
+);
 result.push(...translated);
 }
+
 return result;
 }
 
+/* Автоматически переводим контент для языков без ручного перевода */
 async function getLanguageContent(code){
-if(!newLanguageCodes.includes(code)){
+if(code==="uk"||code==="ru"||code==="en"){
 return{
-ui:ui[code]||ui.en,
-titles:titles[code]||titles.en,
-descriptions:descriptions[code]||descriptions.en,
-words:words[code]||words.en
+ui:ui[code],
+titles:titles[code],
+descriptions:descriptions[code],
+words:words[code]
 };
 }
 
@@ -197,17 +316,23 @@ const baseTitles=titles.en;
 const baseDescriptions=descriptions.en;
 const baseWords=words.en;
 
-const translatedUI=await translateArray(baseUI,code);
-const translatedTitles=await translateArray(baseTitles,code);
-const translatedDescriptions=await translateArray(baseDescriptions,code);
+const translatedUI=ui[code]||await translateArray(baseUI,code);
+const translatedTitles=titles[code]||await translateArray(baseTitles,code);
+const translatedDescriptions=descriptions[code]||await translateArray(baseDescriptions,code);
 
+let translatedWords=words[code];
+
+if(!translatedWords){
 const wordKeys=Object.keys(baseWords);
-const wordValues=await translateArray(wordKeys.map(key=>baseWords[key]),code);
-const translatedWords={};
+const wordValues=await translateArray(
+wordKeys.map(key=>baseWords[key]),code
+);
 
+translatedWords={};
 wordKeys.forEach((key,index)=>{
 translatedWords[key]=wordValues[index];
 });
+}
 
 return{
 ui:translatedUI,
@@ -218,6 +343,8 @@ words:translatedWords
 }
 
 function makeExamples(w,code){
+const htmlLang=translationCodes[code]||code;
+
 return[
 `<h1>${w.site}</h1>`,
 `<h1>${w.heading}</h1>\n<h2>${w.heading2}</h2>\n<h3>${w.heading3}</h3>`,
@@ -237,8 +364,8 @@ return[
 `<p id="intro" class="text" title="${w.hint}">\n  ${w.paragraph}\n</p>`,
 `<head>\n  <link rel="stylesheet" href="style.css">\n</head>`,
 `<script src="script.js" defer><\/script>`,
-`<!DOCTYPE html>\n<html lang="${code==="pt-BR"?"pt-BR":code==="ar-EG"?"ar":code}">\n<head>\n  <meta charset="UTF-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1.0">\n  <title>${w.site}</title>\n</head>\n<body>\n  <h1>${w.hello}</h1>\n</body>\n</html>`,
-`<!DOCTYPE html>\n<html lang="${code==="pt-BR"?"pt-BR":code==="ar-EG"?"ar":code}">\n<head>\n  <meta charset="UTF-8">\n  <title>${w.site}</title>\n</head>\n<body>\n  <header><h1>${w.site}</h1></header>\n  <main>\n    <p>${w.learning}</p>\n    <a href="https://example.com">${w.linkText}</a>\n    <ul><li>${w.fruit}</li><li>${w.fruit2}</li></ul>\n  </main>\n</body>\n</html>`
+`<!DOCTYPE html>\n<html lang="${htmlLang}">\n<head>\n  <meta charset="UTF-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1.0">\n  <title>${w.site}</title>\n</head>\n<body>\n  <h1>${w.hello}</h1>\n</body>\n</html>`,
+`<!DOCTYPE html>\n<html lang="${htmlLang}">\n<head>\n  <meta charset="UTF-8">\n  <title>${w.site}</title>\n</head>\n<body>\n  <header><h1>${w.site}</h1></header>\n  <main>\n    <p>${w.learning}</p>\n    <a href="https://example.com">${w.linkText}</a>\n    <ul><li>${w.fruit}</li><li>${w.fruit2}</li></ul>\n  </main>\n</body>\n</html>`
 ];
 }
 
@@ -246,7 +373,9 @@ let selectedLanguage="uk";
 
 try{
 const saved=localStorage.getItem(STORAGE_KEY);
-if(languages.some(item=>item[0]===saved))selectedLanguage=saved;
+if(languages.some(item=>item[0]===saved)){
+selectedLanguage=saved;
+}
 }catch(error){
 console.warn("Could not load language preference.");
 }
@@ -311,12 +440,12 @@ setupLessonNavigation();
 async function translatePage(code){
 selectedLanguage=code;
 
-const isArabic=code==="ar"||code==="ar-EG";
-document.documentElement.lang=code;
-document.documentElement.dir=isArabic?"rtl":"ltr";
+document.documentElement.lang=translationCodes[code]||code;
+document.documentElement.dir=rtlLanguages.includes(code)?"rtl":"ltr";
 
 const language=languages.find(item=>item[0]===code);
-document.getElementById("current-language").textContent=language?language[1]:"Українська";
+document.getElementById("current-language").textContent=
+language?language[1]:"Українська";
 
 const content=await getLanguageContent(code);
 if(selectedLanguage!==code)return;
@@ -327,6 +456,7 @@ document.title=text[4]+" — LessonsCode";
 document.querySelector('meta[name="description"]').content=text[5];
 
 const keys=["home","courses","tasks","account"];
+
 document.querySelectorAll("[data-i18n]").forEach(element=>{
 const index=keys.indexOf(element.dataset.i18n);
 if(index!==-1)element.textContent=text[index];
@@ -364,7 +494,9 @@ button.type="button";
 button.className="language-option";
 button.textContent=item[1];
 
-if(item[0]===selectedLanguage)button.classList.add("selected");
+if(item[0]===selectedLanguage){
+button.classList.add("selected");
+}
 
 button.addEventListener("click",()=>{
 try{
@@ -372,6 +504,7 @@ localStorage.setItem(STORAGE_KEY,item[0]);
 }catch(error){
 console.warn("Could not save language preference.");
 }
+
 translatePage(item[0]);
 closeLanguageMenu();
 languageSearch.value="";
@@ -390,6 +523,7 @@ languageButton.setAttribute("aria-expanded","false");
 languageButton.addEventListener("click",()=>{
 const opened=languageDropdown.classList.toggle("open");
 languageButton.setAttribute("aria-expanded",String(opened));
+
 if(opened){
 renderLanguages(languageSearch.value);
 languageSearch.focus();
@@ -401,7 +535,9 @@ renderLanguages(languageSearch.value);
 });
 
 document.addEventListener("click",event=>{
-if(!event.target.closest(".language-picker"))closeLanguageMenu();
+if(!event.target.closest(".language-picker")){
+closeLanguageMenu();
+}
 });
 
 document.addEventListener("keydown",event=>{
@@ -420,8 +556,12 @@ function setActive(id){
 links.forEach(link=>{
 const active=link.getAttribute("href")==="#"+id;
 link.classList.toggle("active",active);
-if(active)link.setAttribute("aria-current","location");
-else link.removeAttribute("aria-current");
+
+if(active){
+link.setAttribute("aria-current","location");
+}else{
+link.removeAttribute("aria-current");
+}
 });
 }
 
@@ -437,7 +577,9 @@ const visible=entries
 .filter(entry=>entry.isIntersecting)
 .sort((a,b)=>b.intersectionRatio-a.intersectionRatio);
 
-if(visible.length)setActive(visible[0].target.id);
+if(visible.length){
+setActive(visible[0].target.id);
+}
 },{
 rootMargin:"-150px 0px -55% 0px",
 threshold:[0,.2,.5,.8]
