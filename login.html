@@ -2,12 +2,10 @@
 <!DOCTYPE html>
 <html lang="uk">
 <head>
-
-
-    
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#10152b">
+    <meta name="description" content="Створи акаунт LessonsCode, увійди та перевір доступ до Lessons+.">
     <title>Мій акаунт — LessonsCode</title>
     <link rel="stylesheet" href="style.css">
 
@@ -20,6 +18,7 @@
             font-family: Arial, sans-serif;
             background: linear-gradient(135deg, #eef4ff, #dce9ff);
             margin: 0;
+            min-height: 100vh;
             padding: 30px 15px;
             text-align: center;
         }
@@ -141,12 +140,23 @@
         }
 
         .auth-container {
-            max-width: 420px;
+            max-width: 440px;
+            width: 100%;
             margin: 30px auto;
             padding: 30px;
             background: white;
             border-radius: 16px;
             box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .auth-container h1 {
+            color: #172554;
+            margin-top: 0;
+        }
+
+        .auth-container h2 {
+            color: #26365c;
+            margin-top: 15px;
         }
 
         input:not(.language-search) {
@@ -157,6 +167,11 @@
             border: 1px solid #ccc;
             border-radius: 8px;
             font-size: 16px;
+        }
+
+        input:focus {
+            outline: 2px solid rgba(37,99,235,0.2);
+            border-color: #2563eb;
         }
 
         button:not(.language-button):not(.language-option) {
@@ -175,6 +190,11 @@
             background: #1d4ed8;
         }
 
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed !important;
+        }
+
         .secondary-button {
             background: #64748b !important;
         }
@@ -191,6 +211,7 @@
             margin-top: 15px;
             font-weight: bold;
             overflow-wrap: anywhere;
+            line-height: 1.5;
         }
 
         .home-link {
@@ -206,9 +227,21 @@
 
         .subscription-status {
             margin-top: 15px;
-            padding: 12px;
+            padding: 14px;
             border-radius: 8px;
             background: #eef4ff;
+            color: #26365c;
+            line-height: 1.5;
+        }
+
+        .loading {
+            color: #64748b;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid #e2e8f0;
+            margin: 25px 0;
         }
 
         @media (max-width: 500px) {
@@ -239,9 +272,9 @@
     </div>
 </div>
 
-<h1 id="page-title">Мій акаунт — LessonsCode</h1>
-
 <div class="auth-container">
+
+    <h1 id="page-title">Мій акаунт — LessonsCode</h1>
 
     <section id="auth-section">
 
@@ -252,6 +285,7 @@
                 type="text"
                 id="register-name"
                 placeholder="Ваше ім'я"
+                maxlength="60"
                 required
             >
 
@@ -267,6 +301,7 @@
                 id="register-password"
                 placeholder="Пароль (мінімум 6 символів)"
                 minlength="6"
+                autocomplete="new-password"
                 required
             >
 
@@ -284,6 +319,7 @@
                 type="email"
                 id="login-email"
                 placeholder="Електронна пошта"
+                autocomplete="email"
                 required
             >
 
@@ -291,6 +327,7 @@
                 type="password"
                 id="login-password"
                 placeholder="Пароль"
+                autocomplete="current-password"
                 required
             >
 
@@ -318,7 +355,7 @@
 
     </section>
 
-    <p id="message" class="message"></p>
+    <p id="message" class="message" role="status" aria-live="polite"></p>
 
     <a class="home-link" href="index.html" id="home-link">
         ← Повернутися на головну
@@ -327,6 +364,12 @@
 </div>
 
 <script>
+"use strict";
+
+/* =========================
+   LANGUAGES
+========================= */
+
 const languages = [
     ["Українська", "uk"],
     ["Русский", "ru"],
@@ -431,6 +474,10 @@ const languages = [
     ["Kreyòl ayisyen", "ht"]
 ];
 
+/* =========================
+   TRANSLATIONS
+========================= */
+
 const translations = {
     uk: {
         pageTitle: "Мій акаунт — LessonsCode",
@@ -440,19 +487,21 @@ const translations = {
         passwordPlaceholder: "Пароль",
         registerPasswordPlaceholder: "Пароль (мінімум 6 символів)",
         registerButton: "Зареєструватися",
+        registering: "Створення акаунта...",
         loginTitle: "Увійти в акаунт",
         loginButton: "Увійти",
+        loggingIn: "Вхід...",
         welcome: "Вітаємо!",
         nameLabel: "Ім'я",
         emailLabel: "Електронна пошта",
         logout: "Вийти з акаунта",
+        loggingOut: "Вихід...",
         home: "← Повернутися на головну",
         checking: "Перевірка підписки Lessons+...",
         needLogin: "Увійдіть в акаунт для перевірки підписки.",
         activated: "Lessons+ активовано!",
         notActivated: "Підписку Lessons+ ще не активовано.",
         checkFailed: "Не вдалося перевірити підписку. Спробуйте пізніше.",
-        serverError: "Помилка сервера",
         registerSuccess: "Акаунт успішно створено!",
         loginSuccess: "Ви успішно увійшли!",
         logoutSuccess: "Ви вийшли з акаунта.",
@@ -461,7 +510,9 @@ const translations = {
         weakPassword: "Пароль має містити щонайменше 6 символів.",
         invalidCredentials: "Неправильна електронна пошта або пароль.",
         networkError: "Помилка мережі. Перевірте підключення до інтернету.",
+        tooManyRequests: "Забагато спроб. Спробуйте пізніше.",
         generalError: "Сталася помилка. Спробуйте ще раз.",
+        firebaseError: "Не вдалося підключитися до системи акаунтів.",
         notSpecified: "Не вказано",
         search: "Пошук мови...",
         soon: "Скоро",
@@ -476,19 +527,21 @@ const translations = {
         passwordPlaceholder: "Пароль",
         registerPasswordPlaceholder: "Пароль (минимум 6 символов)",
         registerButton: "Зарегистрироваться",
+        registering: "Создание аккаунта...",
         loginTitle: "Войти в аккаунт",
         loginButton: "Войти",
+        loggingIn: "Вход...",
         welcome: "Добро пожаловать!",
         nameLabel: "Имя",
         emailLabel: "Электронная почта",
         logout: "Выйти из аккаунта",
+        loggingOut: "Выход...",
         home: "← Вернуться на главную",
         checking: "Проверка подписки Lessons+...",
         needLogin: "Войдите в аккаунт для проверки подписки.",
         activated: "Lessons+ активирован!",
         notActivated: "Подписка Lessons+ ещё не активирована.",
         checkFailed: "Не удалось проверить подписку. Попробуйте позже.",
-        serverError: "Ошибка сервера",
         registerSuccess: "Аккаунт успешно создан!",
         loginSuccess: "Вы успешно вошли!",
         logoutSuccess: "Вы вышли из аккаунта.",
@@ -497,7 +550,9 @@ const translations = {
         weakPassword: "Пароль должен содержать не менее 6 символов.",
         invalidCredentials: "Неправильная электронная почта или пароль.",
         networkError: "Ошибка сети. Проверьте подключение к интернету.",
+        tooManyRequests: "Слишком много попыток. Попробуйте позже.",
         generalError: "Произошла ошибка. Попробуйте ещё раз.",
+        firebaseError: "Не удалось подключиться к системе аккаунтов.",
         notSpecified: "Не указано",
         search: "Поиск языка...",
         soon: "Скоро",
@@ -512,19 +567,21 @@ const translations = {
         passwordPlaceholder: "Password",
         registerPasswordPlaceholder: "Password (at least 6 characters)",
         registerButton: "Register",
+        registering: "Creating account...",
         loginTitle: "Log in to your account",
         loginButton: "Log in",
+        loggingIn: "Logging in...",
         welcome: "Welcome!",
         nameLabel: "Name",
         emailLabel: "Email",
         logout: "Log out",
+        loggingOut: "Logging out...",
         home: "← Return to homepage",
         checking: "Checking Lessons+ subscription...",
         needLogin: "Log in to your account to check your subscription.",
         activated: "Lessons+ is activated!",
         notActivated: "Lessons+ subscription is not activated yet.",
         checkFailed: "Could not check the subscription. Please try again later.",
-        serverError: "Server error",
         registerSuccess: "Account created successfully!",
         loginSuccess: "You have successfully logged in!",
         logoutSuccess: "You have logged out.",
@@ -533,7 +590,9 @@ const translations = {
         weakPassword: "Password must contain at least 6 characters.",
         invalidCredentials: "Incorrect email address or password.",
         networkError: "Network error. Check your internet connection.",
+        tooManyRequests: "Too many attempts. Please try again later.",
         generalError: "An error occurred. Please try again.",
+        firebaseError: "Could not connect to the account system.",
         notSpecified: "Not specified",
         search: "Search language...",
         soon: "Coming soon",
@@ -541,30 +600,42 @@ const translations = {
     }
 };
 
+/* =========================
+   ELEMENTS AND STATE
+========================= */
+
+const $ = id => document.getElementById(id);
+
 let currentLang = localStorage.getItem("lessonsCodeLanguage") || "uk";
 
 if (!translations[currentLang]) {
     currentLang = "uk";
 }
 
-const languagePicker = document.getElementById("language-picker");
-const languageButton = document.getElementById("language-button");
-const currentLanguage = document.getElementById("current-language");
-const languageSearch = document.getElementById("language-search");
-const languageList = document.getElementById("language-list");
-
-const message = document.getElementById("message");
-const subscriptionStatus = document.getElementById("subscription-status");
-
+let currentUser = null;
 let currentMessageKey = "";
 let currentMessageError = false;
 let currentSubscriptionKey = "checking";
+let authReady = false;
 
-let currentUser = null;
+const languagePicker = $("language-picker");
+const languageButton = $("language-button");
+const currentLanguage = $("current-language");
+const languageSearch = $("language-search");
+const languageList = $("language-list");
+
+const authSection = $("auth-section");
+const accountSection = $("account-section");
+const message = $("message");
+const subscriptionStatus = $("subscription-status");
 
 function t(key) {
-    return translations[currentLang][key];
+    return translations[currentLang][key] || key;
 }
+
+/* =========================
+   LANGUAGE PICKER
+========================= */
 
 function renderLanguages(filter = "") {
     languageList.innerHTML = "";
@@ -586,7 +657,7 @@ function renderLanguages(filter = "") {
         button.type = "button";
         button.className = "language-option";
 
-        const available = ["uk", "ru", "en"].includes(code);
+        const available = Boolean(translations[code]);
 
         if (code === currentLang) {
             button.classList.add("selected");
@@ -621,76 +692,9 @@ function renderLanguages(filter = "") {
     });
 }
 
-function showMessage(key, isError = false) {
-    currentMessageKey = key;
-    currentMessageError = isError;
-
-    message.textContent = t(key);
-    message.style.color = isError ? "red" : "green";
-}
-
-function showSubscription(key) {
-    currentSubscriptionKey = key;
-    subscriptionStatus.textContent = t(key);
-}
-
-function updateAccountDetails() {
-    if (!currentUser) return;
-
-    document.getElementById("account-name").textContent =
-        t("nameLabel") + ": " + (currentUser.displayName || t("notSpecified"));
-
-    document.getElementById("account-email").textContent =
-        t("emailLabel") + ": " + currentUser.email;
-}
-
-function setLanguage(lang) {
-    if (!translations[lang]) return;
-
-    currentLang = lang;
-    localStorage.setItem("lessonsCodeLanguage", lang);
-
-    document.documentElement.lang = lang;
-
-    document.title = t("pageTitle");
-
-    document.getElementById("page-title").textContent = t("pageTitle");
-    document.getElementById("register-title").textContent = t("registerTitle");
-    document.getElementById("login-title").textContent = t("loginTitle");
-    document.getElementById("register-button").textContent = t("registerButton");
-    document.getElementById("login-button").textContent = t("loginButton");
-    document.getElementById("welcome-title").textContent = t("welcome");
-    document.getElementById("logout-button").textContent = t("logout");
-    document.getElementById("home-link").textContent = t("home");
-
-    document.getElementById("register-name").placeholder = t("namePlaceholder");
-    document.getElementById("register-email").placeholder = t("emailPlaceholder");
-    document.getElementById("register-password").placeholder = t("registerPasswordPlaceholder");
-    document.getElementById("login-email").placeholder = t("emailPlaceholder");
-    document.getElementById("login-password").placeholder = t("passwordPlaceholder");
-
-    currentLanguage.textContent =
-        lang === "uk" ? "Українська" :
-        lang === "ru" ? "Русский" : "English";
-
-    languageSearch.placeholder = t("search");
-
-    updateAccountDetails();
-
-    if (currentMessageKey) {
-        message.textContent = t(currentMessageKey);
-        message.style.color = currentMessageError ? "red" : "green";
-    }
-
-    if (currentSubscriptionKey) {
-        subscriptionStatus.textContent = t(currentSubscriptionKey);
-    }
-
-    renderLanguages(languageSearch.value);
-}
-
 languageButton.addEventListener("click", () => {
     const isOpen = languagePicker.classList.toggle("open");
+
     languageButton.setAttribute("aria-expanded", String(isOpen));
 
     if (isOpen) {
@@ -709,190 +713,387 @@ document.addEventListener("click", event => {
     }
 });
 
-/* Firebase — регистрация, вход и подписка */
+/* =========================
+   ACCOUNT DISPLAY
+========================= */
 
-import("https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js").then(async ({ initializeApp }) => {
+function showMessage(key, isError = false) {
+    currentMessageKey = key;
+    currentMessageError = isError;
 
+    message.textContent = t(key);
+    message.style.color = isError ? "#dc2626" : "#15803d";
+}
+
+function showSubscription(key) {
+    currentSubscriptionKey = key;
+    subscriptionStatus.textContent = t(key);
+}
+
+function updateAccountDetails() {
+    if (!currentUser) return;
+
+    $("account-name").textContent =
+        t("nameLabel") + ": " +
+        (currentUser.displayName || t("notSpecified"));
+
+    $("account-email").textContent =
+        t("emailLabel") + ": " +
+        (currentUser.email || t("notSpecified"));
+}
+
+/* =========================
+   CHANGE LANGUAGE
+========================= */
+
+function setLanguage(lang) {
+    if (!translations[lang]) return;
+
+    currentLang = lang;
+
+    localStorage.setItem("lessonsCodeLanguage", lang);
+
+    document.documentElement.lang = lang;
+
+    document.documentElement.dir =
+        lang === "ar" ? "rtl" : "ltr";
+
+    document.title = t("pageTitle");
+
+    $("page-title").textContent = t("pageTitle");
+    $("register-title").textContent = t("registerTitle");
+    $("login-title").textContent = t("loginTitle");
+    $("register-button").textContent = t("registerButton");
+    $("login-button").textContent = t("loginButton");
+    $("welcome-title").textContent = t("welcome");
+    $("logout-button").textContent = t("logout");
+    $("home-link").textContent = t("home");
+
+    $("register-name").placeholder = t("namePlaceholder");
+    $("register-email").placeholder = t("emailPlaceholder");
+    $("register-password").placeholder = t("registerPasswordPlaceholder");
+    $("login-email").placeholder = t("emailPlaceholder");
+    $("login-password").placeholder = t("passwordPlaceholder");
+
+    const language = languages.find(item => item[1] === lang);
+
+    currentLanguage.textContent = language
+        ? language[0]
+        : "Українська";
+
+    languageSearch.placeholder = t("search");
+
+    updateAccountDetails();
+
+    if (currentMessageKey) {
+        message.textContent = t(currentMessageKey);
+        message.style.color = currentMessageError
+            ? "#dc2626"
+            : "#15803d";
+    }
+
+    if (currentSubscriptionKey) {
+        subscriptionStatus.textContent = t(currentSubscriptionKey);
+    }
+
+    renderLanguages(languageSearch.value);
+}
+
+/* =========================
+   FIREBASE CONFIGURATION
+========================= */
+
+const firebaseConfig = {
+    apiKey: "AIzaSyCxN39uiSTnYNyGnY7AdjhxYTpVN92fMA4",
+    authDomain: "lessonscode-79e10.firebaseapp.com",
+    projectId: "lessonscode-79e10",
+    storageBucket: "lessonscode-79e10.firebasestorage.app",
+    messagingSenderId: "1065135280023",
+    appId: "1:5135280023:web:4e59be5a0666e93ed7fed2",
+    measurementId: "G-GGVMXL5YNC"
+};
+
+const WORKER_URL =
+    "https://lessonscode-api.ivansevcuk789.workers.dev";
+
+/* =========================
+   FIREBASE INITIALIZATION
+========================= */
+
+async function initializeFirebase() {
+    try {
+        const firebaseApp = await import(
+            "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js"
+        );
+
+        const firebaseAuth = await import(
+            "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js"
+        );
+
+        const app = firebaseApp.initializeApp(firebaseConfig);
+        const auth = firebaseAuth.getAuth(app);
+
+        const {
+            createUserWithEmailAndPassword,
+            signInWithEmailAndPassword,
+            updateProfile,
+            onAuthStateChanged,
+            signOut
+        } = firebaseAuth;
+
+        authReady = true;
+
+        setupForms({
+            auth,
+            createUserWithEmailAndPassword,
+            signInWithEmailAndPassword,
+            updateProfile,
+            signOut
+        });
+
+        onAuthStateChanged(auth, async user => {
+            currentUser = user;
+
+            if (user) {
+                authSection.style.display = "none";
+                accountSection.style.display = "block";
+
+                updateAccountDetails();
+
+                await checkLessonsPlus(auth);
+
+            } else {
+                authSection.style.display = "block";
+                accountSection.style.display = "none";
+
+                showSubscription("needLogin");
+            }
+        });
+
+    } catch (error) {
+        console.error("Firebase initialization error:", error);
+
+        authSection.style.display = "block";
+        accountSection.style.display = "none";
+
+        showMessage("firebaseError", true);
+    }
+}
+
+/* =========================
+   ERROR HANDLING
+========================= */
+
+function getErrorMessage(error) {
+    const errors = {
+        "auth/email-already-in-use": "emailUsed",
+        "auth/invalid-email": "invalidEmail",
+        "auth/weak-password": "weakPassword",
+        "auth/invalid-credential": "invalidCredentials",
+        "auth/user-not-found": "invalidCredentials",
+        "auth/wrong-password": "invalidCredentials",
+        "auth/network-request-failed": "networkError",
+        "auth/too-many-requests": "tooManyRequests"
+    };
+
+    return errors[error.code] || "generalError";
+}
+
+/* =========================
+   BUTTON LOADING
+========================= */
+
+function setButtonLoading(button, loading, normalText, loadingText) {
+    button.disabled = loading;
+    button.textContent = loading ? t(loadingText) : t(normalText);
+}
+
+/* =========================
+   REGISTRATION AND LOGIN
+========================= */
+
+function setupForms(firebase) {
     const {
-        getAuth,
+        auth,
         createUserWithEmailAndPassword,
         signInWithEmailAndPassword,
         updateProfile,
-        onAuthStateChanged,
         signOut
-    } = await import("https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js");
+    } = firebase;
 
-    const firebaseConfig = {
-        apiKey: "AIzaSyCxN39uiSTnYNyGnY7AdjhxYTpVN92fMA4",
-        authDomain: "lessonscode-79e10.firebaseapp.com",
-        projectId: "lessonscode-79e10",
-        storageBucket: "lessonscode-79e10.firebasestorage.app",
-        messagingSenderId: "1065135280023",
-        appId: "1:5135280023:web:4e59be5a0666e93ed7fed2",
-        measurementId: "G-GGVMXL5YNC"
-    };
+    $("register-form").addEventListener("submit", async event => {
+        event.preventDefault();
 
-    const WORKER_URL =
-        "https://lessonscode-api.ivansevcuk789.workers.dev";
+        const name = $("register-name").value.trim();
+        const email = $("register-email").value.trim();
+        const password = $("register-password").value;
 
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
+        if (!name) {
+            $("register-name").focus();
+            return;
+        }
 
-    const authSection = document.getElementById("auth-section");
-    const accountSection = document.getElementById("account-section");
+        if (password.length < 6) {
+            showMessage("weakPassword", true);
+            return;
+        }
 
-    function getErrorMessage(error) {
-        const errors = {
-            "auth/email-already-in-use": "emailUsed",
-            "auth/invalid-email": "invalidEmail",
-            "auth/weak-password": "weakPassword",
-            "auth/invalid-credential": "invalidCredentials",
-            "auth/network-request-failed": "networkError"
-        };
+        const button = $("register-button");
 
-        return errors[error.code] || "generalError";
-    }
-
-    async function getUserToken() {
-        const user = auth.currentUser;
-
-        if (!user) return null;
-
-        return await user.getIdToken();
-    }
-
-    async function checkLessonsPlus() {
-        showSubscription("checking");
+        setButtonLoading(
+            button,
+            true,
+            "registerButton",
+            "registering"
+        );
 
         try {
-            const token = await getUserToken();
-
-            if (!token) {
-                showSubscription("needLogin");
-                return;
-            }
-
-            const response = await fetch(
-                WORKER_URL + "/check-access",
-                {
-                    method: "GET",
-                    headers: {
-                        "Authorization": "Bearer " + token
-                    }
-                }
+            const result = await createUserWithEmailAndPassword(
+                auth,
+                email,
+                password
             );
 
-            if (!response.ok) {
-                throw new Error("Server error");
-            }
+            await updateProfile(result.user, {
+                displayName: name
+            });
 
-            const data = await response.json();
-
-            if (data.access === true) {
-                showSubscription("activated");
-            } else {
-                showSubscription("notActivated");
-            }
-
-        } catch (error) {
-            showSubscription("checkFailed");
-        }
-    }
-
-    document.getElementById("register-form")
-        .addEventListener("submit", async (event) => {
-            event.preventDefault();
-
-            const name = document
-                .getElementById("register-name")
-                .value.trim();
-
-            const email = document
-                .getElementById("register-email")
-                .value.trim();
-
-            const password = document
-                .getElementById("register-password")
-                .value;
-
-            try {
-                const result = await createUserWithEmailAndPassword(
-                    auth, email, password
-                );
-
-                await updateProfile(result.user, {
-                    displayName: name
-                });
-
-                currentUser = result.user;
-                updateAccountDetails();
-
-                showMessage("registerSuccess");
-
-            } catch (error) {
-                showMessage(getErrorMessage(error), true);
-            }
-        });
-
-    document.getElementById("login-form")
-        .addEventListener("submit", async (event) => {
-            event.preventDefault();
-
-            const email = document
-                .getElementById("login-email")
-                .value.trim();
-
-            const password = document
-                .getElementById("login-password")
-                .value;
-
-            try {
-                await signInWithEmailAndPassword(
-                    auth, email, password
-                );
-
-                showMessage("loginSuccess");
-
-            } catch (error) {
-                showMessage(getErrorMessage(error), true);
-            }
-        });
-
-    document.getElementById("logout-button")
-        .addEventListener("click", async () => {
-            try {
-                await signOut(auth);
-                showMessage("logoutSuccess");
-
-            } catch (error) {
-                showMessage(getErrorMessage(error), true);
-            }
-        });
-
-    onAuthStateChanged(auth, async (user) => {
-        currentUser = user;
-
-        if (user) {
-            authSection.style.display = "none";
-            accountSection.style.display = "block";
+            currentUser = result.user;
 
             updateAccountDetails();
 
-            await checkLessonsPlus();
+            showMessage("registerSuccess");
 
-        } else {
-            authSection.style.display = "block";
-            accountSection.style.display = "none";
+            $("register-form").reset();
 
-            showSubscription("needLogin");
+        } catch (error) {
+            console.error("Registration error:", error);
+            showMessage(getErrorMessage(error), true);
+
+        } finally {
+            setButtonLoading(
+                button,
+                false,
+                "registerButton",
+                "registering"
+            );
         }
     });
 
-}).catch(error => {
-    showMessage("generalError", true);
-});
+    $("login-form").addEventListener("submit", async event => {
+        event.preventDefault();
+
+        const email = $("login-email").value.trim();
+        const password = $("login-password").value;
+
+        const button = $("login-button");
+
+        setButtonLoading(
+            button,
+            true,
+            "loginButton",
+            "loggingIn"
+        );
+
+        try {
+            await signInWithEmailAndPassword(
+                auth,
+                email,
+                password
+            );
+
+            showMessage("loginSuccess");
+
+            $("login-form").reset();
+
+        } catch (error) {
+            console.error("Login error:", error);
+            showMessage(getErrorMessage(error), true);
+
+        } finally {
+            setButtonLoading(
+                button,
+                false,
+                "loginButton",
+                "loggingIn"
+            );
+        }
+    });
+
+    $("logout-button").addEventListener("click", async () => {
+        const button = $("logout-button");
+
+        button.disabled = true;
+        button.textContent = t("loggingOut");
+
+        try {
+            await signOut(auth);
+            showMessage("logoutSuccess");
+
+        } catch (error) {
+            console.error("Logout error:", error);
+            showMessage(getErrorMessage(error), true);
+
+        } finally {
+            button.disabled = false;
+            button.textContent = t("logout");
+        }
+    });
+}
+
+/* =========================
+   LESSONS+ ACCESS CHECK
+========================= */
+
+async function checkLessonsPlus(auth) {
+    showSubscription("checking");
+
+    try {
+        const user = auth.currentUser;
+
+        if (!user) {
+            showSubscription("needLogin");
+            return;
+        }
+
+        const token = await user.getIdToken();
+
+        const response = await fetch(
+            WORKER_URL + "/check-access",
+            {
+                method: "GET",
+                headers: {
+                    "Authorization": "Bearer " + token
+                },
+                cache: "no-store"
+            }
+        );
+
+        if (!response.ok) {
+            throw new Error("Subscription server returned an error.");
+        }
+
+        const data = await response.json();
+
+        if (data.access === true) {
+            showSubscription("activated");
+        } else {
+            showSubscription("notActivated");
+        }
+
+    } catch (error) {
+        console.error("Lessons+ access check error:", error);
+        showSubscription("checkFailed");
+    }
+}
+
+/* =========================
+   START
+========================= */
 
 setLanguage(currentLang);
+initializeFirebase();
+
 </script>
 
 </body>
