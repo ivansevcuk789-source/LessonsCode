@@ -1,21 +1,27 @@
+
 <!DOCTYPE html>
 <html lang="uk" dir="ltr">
 <head>
 <meta name="google-site-verification" content="YXVkISFe_WAs8Sa4-wnWMw6gpaMNUbKi8d4kgZahdEU">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>LessonsCode — Уроки програмування з нуля: Python, HTML, CSS, JavaScript</title>
+
 <meta name="description" content="Вивчай програмування з нуля на LessonsCode! Уроки Python, HTML, CSS та JavaScript для початківців, приклади коду й практичні завдання.">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#10172b">
+
 <link rel="canonical" href="https://ivansevcuk789-source.github.io/LessonsCode/">
 <link rel="stylesheet" href="style.css">
+
 <meta property="og:type" content="website">
 <meta property="og:title" content="LessonsCode — Навчайся програмувати з нуля">
 <meta property="og:description" content="Вивчай Python, HTML, CSS та JavaScript. Уроки програмування для початківців і практичні завдання.">
 <meta property="og:url" content="https://ivansevcuk789-source.github.io/LessonsCode/">
 <meta property="og:site_name" content="LessonsCode">
 <meta property="og:locale" content="uk_UA">
+
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="LessonsCode — Навчайся програмувати">
 <meta name="twitter:description" content="Уроки Python, HTML, CSS та JavaScript з нуля.">
@@ -93,6 +99,10 @@
     font-size: 14px;
 }
 
+.language-search:focus {
+    border-color: #8295ff;
+}
+
 .language-list {
     max-height: 280px;
     overflow-y: auto;
@@ -165,6 +175,39 @@
     line-height: 1.7;
 }
 
+html[dir="rtl"] {
+    direction: rtl;
+}
+
+html[dir="rtl"] body {
+    text-align: right;
+}
+
+html[dir="rtl"] .language-dropdown {
+    right: auto;
+    left: 0;
+}
+
+html[dir="rtl"] .language-option {
+    text-align: right;
+}
+
+html[dir="rtl"] .language-search {
+    text-align: right;
+}
+
+html[dir="rtl"] .hero-buttons,
+html[dir="rtl"] .footer-links {
+    flex-direction: row-reverse;
+}
+
+@media(max-width:850px) {
+    .language-picker {
+        margin-left: auto;
+        margin-right: 10px;
+    }
+}
+
 @media(max-width:600px) {
     .faq-item {
         padding: 18px;
@@ -172,13 +215,6 @@
 
     .faq-item h3 {
         font-size: 16px;
-    }
-}
-
-@media(max-width:850px) {
-    .language-picker {
-        margin-left: auto;
-        margin-right: 10px;
     }
 }
 
@@ -192,15 +228,6 @@
         width: min(260px,85vw);
     }
 }
-
-html[dir="rtl"] .language-option {
-    text-align: right;
-}
-
-html[dir="rtl"] .language-dropdown {
-    right: auto;
-    left: 0;
-}
 </style>
 </head>
 
@@ -211,9 +238,9 @@ html[dir="rtl"] .language-dropdown {
 
 <a href="index.html" class="logo">Lessons<span>Code</span></a>
 
-<button class="menu-toggle" id="menu-toggle" type="button"
-aria-label="Відкрити меню" aria-expanded="false"
-aria-controls="main-nav">☰</button>
+<button class="menu-toggle" id="menu-toggle"
+type="button" aria-label="Відкрити меню"
+aria-expanded="false" aria-controls="main-nav">☰</button>
 
 <nav id="main-nav">
 <a href="#home" data-i18n="home">Головна</a>
@@ -247,7 +274,10 @@ autocomplete="off">
 
 <section class="hero" id="home">
 <div class="hero-content">
-<span class="hero-label" data-i18n="heroLabel">ТВОЯ ПЛАТФОРМА ДЛЯ НАВЧАННЯ</span>
+
+<span class="hero-label" data-i18n="heroLabel">
+ТВОЯ ПЛАТФОРМА ДЛЯ НАВЧАННЯ
+</span>
 
 <h1>
 <span data-i18n="heroTitle">Створи своє майбутнє</span>
@@ -262,6 +292,7 @@ autocomplete="off">
 <a href="#courses" class="btn" data-i18n="start">Почати навчання →</a>
 <a href="tasks.html" class="btn btn-light" data-i18n="practical">Практичні завдання</a>
 </div>
+
 </div>
 </section>
 
@@ -397,6 +428,7 @@ autocomplete="off">
 <div class="container">
 
 <div class="about-header">
+
 <span class="section-tag" data-i18n="aboutTag">ПРО НАШУ ПЛАТФОРМУ</span>
 
 <h2 class="section-heading" data-i18n="aboutTitle">
@@ -406,13 +438,16 @@ autocomplete="off">
 <p class="about-description" data-i18n="aboutDescription">
 LessonsCode — це навчальна платформа для тих, хто хоче познайомитися з програмуванням, розвивати свої навички та навчитися створювати власні цифрові проєкти.
 </p>
+
 </div>
 
 <div class="about-intro">
 <span data-i18n="aboutIntro1">
 Ми прагнемо зробити навчання зрозумілим, послідовним і доступним для початківців. Саме тому матеріали на платформі побудовані від простих основ до складніших тем.
 </span>
+
 <br><br>
+
 <span data-i18n="aboutIntro2">
 Тут можна вивчати різні мови програмування, знайомитися з прикладами коду, виконувати завдання та поступово переходити від теорії до практики.
 </span>
@@ -481,11 +516,15 @@ LessonsCode — це навчальна платформа для тих, хто
 <span data-i18n="mission1">
 Ми хочемо, щоб знайомство з програмуванням було простішим і цікавішим. Наша мета — допомогти початківцям зробити перші кроки, розібратися з основами та отримати можливість застосовувати знання на практиці.
 </span>
+
 <br><br>
+
 <span data-i18n="mission2">
 Ми вважаємо, що навчання не повинно обмежуватися читанням теорії. Важливо пробувати, помилятися, виправляти помилки та створювати власні проєкти.
 </span>
+
 <br><br>
+
 <span data-i18n="mission3">
 LessonsCode буде розвиватися: ми плануємо додавати нові уроки, завдання, навчальні проєкти та корисні функції.
 </span>
@@ -614,8 +653,7 @@ LessonsCode буде розвиватися: ми плануємо додава�
 </footer>
 
 <button id="top-button" type="button"
-aria-label="Повернутися нагору"
-onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+aria-label="Повернутися нагору">↑</button>
 
 <script>
 "use strict";
@@ -635,41 +673,23 @@ const languages = [
 ["ga","Gaeilge"],["it","Italiano"],["ja","日本語"],["jv","Basa Jawa"],
 ["kn","ಕನ್ನಡ"],["kk","Қазақша"],["km","ខ្មែរ"],["ko","한국어"],
 ["ku","Kurdî"],["ky","Кыргызча"],["lo","ລາວ"],["la","Latina"],
-["lv","Latviešu"],["lt","Lietuvių"],["lb","Lëtzebuergesch"],["mk","Македонски"],
-["mg","Malagasy"],["ms","Bahasa Melayu"],["ml","മലയാളം"],["mt","Malti"],
-["mi","Māori"],["mr","मराठी"],["mn","Монгол"],["ne","नेपाली"],
-["no","Norsk"],["ny","Chichewa"],["or","ଓଡ଼ିଆ"],["ps","پښتو"],
-["fa","فارسی"],["pl","Polski"],["pt","Português"],["pa","ਪੰਜਾਬੀ"],
-["ro","Română"],["ru","Русский"],["sm","Gagana Samoa"],["gd","Gàidhlig"],
-["sr","Српски"],["st","Sesotho"],["sn","Shona"],["sd","سنڌي"],
-["si","සිංහල"],["sk","Slovenčina"],["sl","Slovenščina"],["so","Soomaali"],
-["es","Español"],["su","Basa Sunda"],["sw","Kiswahili"],["sv","Svenska"],
-["tg","Тоҷикӣ"],["ta","தமிழ்"],["tt","Татарча"],["te","తెలుగు"],
-["th","ไทย"],["tr","Türkçe"],["tk","Türkmençe"],["uk","Українська"],
-["ur","اردو"],["uz","O‘zbekcha"],["vi","Tiếng Việt"],["cy","Cymraeg"],
-["xh","isiXhosa"],["yi","ייִדיש"],["yo","Yorùbá"],["zu","isiZulu"]
+["lv","Latviešu"],["lt","Lietuvių"],["lb","Lëtzebuergesch"],
+["mk","Македонски"],["mg","Malagasy"],["ms","Bahasa Melayu"],
+["ml","മലയാളം"],["mt","Malti"],["mi","Māori"],["mr","मराठी"],
+["mn","Монгол"],["ne","नेपाली"],["no","Norsk"],["ny","Chichewa"],
+["or","ଓଡ଼ିଆ"],["ps","پښتو"],["fa","فارسی"],["pl","Polski"],
+["pt","Português"],["pa","ਪੰਜਾਬੀ"],["ro","Română"],["ru","Русский"],
+["sm","Gagana Samoa"],["gd","Gàidhlig"],["sr","Српски"],["st","Sesotho"],
+["sn","Shona"],["sd","سنڌي"],["si","සිංහල"],["sk","Slovenčina"],
+["sl","Slovenščina"],["so","Soomaali"],["es","Español"],["su","Basa Sunda"],
+["sw","Kiswahili"],["sv","Svenska"],["tg","Тоҷикӣ"],["ta","தமிழ்"],
+["tt","Татарча"],["te","తెలుగు"],["th","ไทย"],["tr","Türkçe"],
+["tk","Türkmençe"],["uk","Українська"],["ur","اردو"],["uz","O‘zbekcha"],
+["vi","Tiếng Việt"],["cy","Cymraeg"],["xh","isiXhosa"],["yi","ייִדיש"],
+["yo","Yorùbá"],["zu","isiZulu"]
 ];
 
-const supported = [
-"uk","ru","en","pl","de","fr","es","ar",
-"pt","tr","it","zh","hi"
-];
-
-const interfaceLabels = {
-uk:{menu:"Відкрити меню",top:"Повернутися нагору",title:"LessonsCode — Уроки програмування з нуля"},
-ru:{menu:"Открыть меню",top:"Вернуться наверх",title:"LessonsCode — Уроки программирования с нуля"},
-en:{menu:"Open menu",top:"Back to top",title:"LessonsCode — Learn Programming"},
-pl:{menu:"Otwórz menu",top:"Wróć na górę",title:"LessonsCode — Nauka programowania"},
-de:{menu:"Menü öffnen",top:"Nach oben",title:"LessonsCode — Programmieren lernen"},
-fr:{menu:"Ouvrir le menu",top:"Retour en haut",title:"LessonsCode — Apprendre la programmation"},
-es:{menu:"Abrir menú",top:"Volver arriba",title:"LessonsCode — Aprende programación"},
-ar:{menu:"افتح القائمة",top:"العودة إلى الأعلى",title:"LessonsCode — تعلم البرمجة"},
-pt:{menu:"Abrir menu",top:"Voltar ao topo",title:"LessonsCode — Aprenda programação"},
-tr:{menu:"Menüyü aç",top:"Yukarı dön",title:"LessonsCode — Programlama öğren"},
-it:{menu:"Apri il menu",top:"Torna in alto",title:"LessonsCode — Impara a programmare"},
-zh:{menu:"打开菜单",top:"返回顶部",title:"LessonsCode — 学习编程"},
-hi:{menu:"मेनू खोलें",top:"ऊपर जाएँ",title:"LessonsCode — प्रोग्रामिंग सीखें"}
-};
+const supported = ["uk","ru","en","pl","de","fr","es","ar"];
 
 const languageNames = {
 uk:"Українська",
@@ -679,28 +699,74 @@ pl:"Polski",
 de:"Deutsch",
 fr:"Français",
 es:"Español",
-ar:"العربية",
-pt:"Português",
-tr:"Türkçe",
-it:"Italiano",
-zh:"简体中文",
-hi:"हिन्दी"
+ar:"العربية"
 };
 
-const languageMessages = {
-uk:{search:"Пошук мови...",notFound:"Мову не знайдено",coming:"скоро"},
-ru:{search:"Поиск языка...",notFound:"Язык не найден",coming:"скоро"},
-en:{search:"Search languages...",notFound:"Language not found",coming:"coming soon"},
-pl:{search:"Szukaj języka...",notFound:"Nie znaleziono języka",coming:"wkrótce"},
-de:{search:"Sprache suchen...",notFound:"Sprache nicht gefunden",coming:"demnächst"},
-fr:{search:"Rechercher une langue...",notFound:"Langue introuvable",coming:"bientôt"},
-es:{search:"Buscar idioma...",notFound:"No se encontró el idioma",coming:"próximamente"},
-ar:{search:"ابحث عن لغة...",notFound:"لم يتم العثور على اللغة",coming:"قريبًا"},
-pt:{search:"Pesquisar idioma...",notFound:"Idioma não encontrado",coming:"em breve"},
-tr:{search:"Dil ara...",notFound:"Dil bulunamadı",coming:"yakında"},
-it:{search:"Cerca una lingua...",notFound:"Lingua non trovata",coming:"prossimamente"},
-zh:{search:"搜索语言...",notFound:"未找到语言",coming:"即将推出"},
-hi:{search:"भाषा खोजें...",notFound:"भाषा नहीं मिली",coming:"जल्द आ रहा है"}
+const messages = {
+uk:{
+search:"Пошук мови...",
+notFound:"Мову не знайдено",
+coming:"скоро",
+menu:"Відкрити меню",
+top:"Повернутися нагору",
+title:"LessonsCode — Уроки програмування з нуля"
+},
+ru:{
+search:"Поиск языка...",
+notFound:"Язык не найден",
+coming:"скоро",
+menu:"Открыть меню",
+top:"Вернуться наверх",
+title:"LessonsCode — Уроки программирования с нуля"
+},
+en:{
+search:"Search languages...",
+notFound:"Language not found",
+coming:"coming soon",
+menu:"Open menu",
+top:"Back to top",
+title:"LessonsCode — Learn Programming"
+},
+pl:{
+search:"Szukaj języka...",
+notFound:"Nie znaleziono języka",
+coming:"wkrótce",
+menu:"Otwórz menu",
+top:"Wróć na górę",
+title:"LessonsCode — Nauka programowania"
+},
+de:{
+search:"Sprache suchen...",
+notFound:"Sprache nicht gefunden",
+coming:"demnächst",
+menu:"Menü öffnen",
+top:"Nach oben",
+title:"LessonsCode — Programmieren lernen"
+},
+fr:{
+search:"Rechercher une langue...",
+notFound:"Langue introuvable",
+coming:"bientôt",
+menu:"Ouvrir le menu",
+top:"Retour en haut",
+title:"LessonsCode — Apprendre la programmation"
+},
+es:{
+search:"Buscar idioma...",
+notFound:"No se encontró el idioma",
+coming:"próximamente",
+menu:"Abrir menú",
+top:"Volver arriba",
+title:"LessonsCode — Aprende programación"
+},
+ar:{
+search:"ابحث عن لغة...",
+notFound:"لم يتم العثور على اللغة",
+coming:"قريبًا",
+menu:"افتح القائمة",
+top:"العودة إلى الأعلى",
+title:"LessonsCode — تعلم البرمجة"
+}
 };
 
 const languageButton = document.getElementById("language-button");
@@ -708,27 +774,31 @@ const languageDropdown = document.getElementById("language-dropdown");
 const languageSearch = document.getElementById("language-search");
 const languageList = document.getElementById("language-list");
 const currentLanguage = document.getElementById("current-language");
+
 const menuToggle = document.getElementById("menu-toggle");
 const mainNav = document.getElementById("main-nav");
 const topButton = document.getElementById("top-button");
 
 let selectedLanguage = localStorage.getItem(STORAGE_KEY) || "uk";
+let translationRequest = 0;
 
 if (!supported.includes(selectedLanguage)) {
     selectedLanguage = "uk";
 }
 
-const originalTexts = new Map();
+const translationCache = new Map();
 
-document.querySelectorAll("[data-i18n]").forEach(element => {
-    const key = element.dataset.i18n;
+const translatableElements = [
+    ...document.querySelectorAll("[data-i18n]")
+];
 
-    if (!originalTexts.has(key)) {
-        originalTexts.set(key, element.textContent.trim());
-    }
+translatableElements.forEach(element => {
+    element.dataset.originalText = element.textContent.trim();
 });
 
-const translatedCache = {};
+function getOriginalText(element) {
+    return element.dataset.originalText || "";
+}
 
 async function translateText(text, targetLanguage) {
     if (targetLanguage === "uk") {
@@ -737,8 +807,8 @@ async function translateText(text, targetLanguage) {
 
     const cacheKey = targetLanguage + "|" + text;
 
-    if (translatedCache[cacheKey]) {
-        return translatedCache[cacheKey];
+    if (translationCache.has(cacheKey)) {
+        return translationCache.get(cacheKey);
     }
 
     try {
@@ -755,22 +825,22 @@ async function translateText(text, targetLanguage) {
         const response = await fetch(url.toString());
 
         if (!response.ok) {
-            throw new Error("Translation service unavailable");
+            throw new Error("Translation service error");
         }
 
         const data = await response.json();
 
-        const result = data[0]
+        const translated = data[0]
             .map(part => part[0] || "")
             .join("");
 
-        if (!result) {
+        if (!translated) {
             throw new Error("Empty translation");
         }
 
-        translatedCache[cacheKey] = result;
+        translationCache.set(cacheKey, translated);
 
-        return result;
+        return translated;
 
     } catch (error) {
         console.warn("Translation error:", error);
@@ -778,107 +848,63 @@ async function translateText(text, targetLanguage) {
     }
 }
 
-async function translatePage(lang) {
-    const elements = [
-        ...document.querySelectorAll("[data-i18n]")
-    ];
+async function translatePage(language) {
+    const requestId = ++translationRequest;
 
-    for (const element of elements) {
-        const key = element.dataset.i18n;
-        const original = originalTexts.get(key);
+    const elements = translatableElements;
 
-        if (!original) continue;
+    if (language === "uk") {
+        elements.forEach(element => {
+            element.textContent = getOriginalText(element);
+        });
 
-        if (lang === "uk") {
-            element.textContent = original;
-        } else {
-            element.textContent = await translateText(original, lang);
-        }
+        return;
     }
 
-    const staticTexts = [
-        ...document.querySelectorAll(
-            ".courses-grid h3, .plus-content h2, .footer h2"
-        )
+    const uniqueTexts = [
+        ...new Set(elements.map(getOriginalText).filter(Boolean))
     ];
 
-    for (const element of staticTexts) {
-        if (!element.dataset.originalText) {
-            element.dataset.originalText = element.textContent.trim();
-        }
+    const translatedTexts = new Map();
 
-        const original = element.dataset.originalText;
+    for (let i = 0; i < uniqueTexts.length; i += 4) {
+        if (requestId !== translationRequest) return;
 
-        if (
-            original === "Python" ||
-            original === "HTML" ||
-            original === "CSS" ||
-            original === "JavaScript" ||
-            original.includes("LessonsCode") ||
-            original.includes("Lessons+")
-        ) {
-            continue;
-        }
+        const batch = uniqueTexts.slice(i, i + 4);
 
-        element.textContent = lang === "uk"
-            ? original
-            : await translateText(original, lang);
+        const results = await Promise.all(
+            batch.map(text => translateText(text, language))
+        );
+
+        batch.forEach((text, index) => {
+            translatedTexts.set(text, results[index]);
+        });
     }
-}
 
-async function applyLanguage(lang) {
-    if (!supported.includes(lang)) return;
+    if (requestId !== translationRequest) return;
 
-    selectedLanguage = lang;
-
-    localStorage.setItem(STORAGE_KEY, lang);
-
-    document.documentElement.lang = lang;
-
-    document.documentElement.dir =
-        lang === "ar" ? "rtl" : "ltr";
-
-    currentLanguage.textContent = languageNames[lang];
-
-    languageSearch.placeholder =
-        languageMessages[lang].search;
-
-    menuToggle.setAttribute(
-        "aria-label",
-        interfaceLabels[lang].menu
-    );
-
-    topButton.setAttribute(
-        "aria-label",
-        interfaceLabels[lang].top
-    );
-
-    document.title = interfaceLabels[lang].title;
-
-    renderLanguages(languageSearch.value);
-
-    await translatePage(lang);
+    elements.forEach(element => {
+        const original = getOriginalText(element);
+        element.textContent = translatedTexts.get(original) || original;
+    });
 }
 
 function renderLanguages(searchText = "") {
     languageList.innerHTML = "";
 
-    const normalizedSearch = searchText.toLowerCase();
+    const normalizedSearch = searchText
+        .trim()
+        .toLowerCase();
 
-    const filtered = languages.filter(item =>
-        item[1].toLowerCase().includes(normalizedSearch)
-    );
+    const filtered = languages.filter(([code, name]) => {
+        return name.toLowerCase().includes(normalizedSearch);
+    });
 
-    if (!filtered.length) {
+    if (filtered.length === 0) {
         const empty = document.createElement("div");
-
         empty.className = "language-empty";
-
-        empty.textContent =
-            languageMessages[selectedLanguage].notFound;
-
+        empty.textContent = messages[selectedLanguage].notFound;
         languageList.appendChild(empty);
-
         return;
     }
 
@@ -892,8 +918,7 @@ function renderLanguages(searchText = "") {
 
         option.textContent = enabled
             ? name
-            : name + " — " +
-              languageMessages[selectedLanguage].coming;
+            : name + " — " + messages[selectedLanguage].coming;
 
         option.disabled = !enabled;
 
@@ -901,36 +926,67 @@ function renderLanguages(searchText = "") {
             option.classList.add("selected");
         }
 
-        option.addEventListener("click", async () => {
-            if (!enabled) return;
+        if (enabled) {
+            option.addEventListener("click", async () => {
+                languageDropdown.classList.remove("open");
 
-            languageDropdown.classList.remove("open");
+                languageButton.setAttribute(
+                    "aria-expanded",
+                    "false"
+                );
 
-            languageButton.setAttribute(
-                "aria-expanded",
-                "false"
-            );
+                languageSearch.value = "";
 
-            languageSearch.value = "";
-
-            await applyLanguage(code);
-
-            renderLanguages();
-        });
+                await applyLanguage(code);
+            });
+        }
 
         languageList.appendChild(option);
     });
 }
 
+async function applyLanguage(language) {
+    if (!supported.includes(language)) return;
+
+    selectedLanguage = language;
+
+    localStorage.setItem(STORAGE_KEY, language);
+
+    document.documentElement.lang = language;
+
+    document.documentElement.dir =
+        language === "ar" ? "rtl" : "ltr";
+
+    currentLanguage.textContent = languageNames[language];
+
+    languageSearch.placeholder = messages[language].search;
+
+    menuToggle.setAttribute(
+        "aria-label",
+        messages[language].menu
+    );
+
+    topButton.setAttribute(
+        "aria-label",
+        messages[language].top
+    );
+
+    document.title = messages[language].title;
+
+    renderLanguages(languageSearch.value);
+
+    await translatePage(language);
+}
+
 menuToggle.addEventListener("click", () => {
-    const open = mainNav.classList.toggle("open");
+    const isOpen = mainNav.classList.toggle("open");
 
     menuToggle.setAttribute(
         "aria-expanded",
-        String(open)
+        String(isOpen)
     );
 
-    menuToggle.textContent = open ? "✕" : "☰";
+    menuToggle.textContent = isOpen ? "✕" : "☰";
 });
 
 mainNav.querySelectorAll("a").forEach(link => {
@@ -947,16 +1003,16 @@ mainNav.querySelectorAll("a").forEach(link => {
 });
 
 languageButton.addEventListener("click", () => {
-    const open = languageDropdown.classList.toggle("open");
+    const isOpen = languageDropdown.classList.toggle("open");
 
     languageButton.setAttribute(
         "aria-expanded",
-        String(open)
+        String(isOpen)
     );
 
-    if (open) {
-        languageSearch.focus();
+    if (isOpen) {
         renderLanguages(languageSearch.value);
+        languageSearch.focus();
     }
 });
 
@@ -975,9 +1031,35 @@ document.addEventListener("click", event => {
     }
 });
 
-applyLanguage(selectedLanguage);
+topButton.addEventListener("click", () => {
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+});
+
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+        languageDropdown.classList.remove("open");
+
+        languageButton.setAttribute(
+            "aria-expanded",
+            "false"
+        );
+
+        mainNav.classList.remove("open");
+
+        menuToggle.setAttribute(
+            "aria-expanded",
+            "false"
+        );
+
+        menuToggle.textContent = "☰";
+    }
+});
 
 renderLanguages();
+applyLanguage(selectedLanguage);
 </script>
 
 </body>
