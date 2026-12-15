@@ -571,3 +571,575 @@ renderLanguages();
 </body>
 </html>
 ```
+<!DOCTYPE html>
+<html lang="uk" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="20 уроків Python для початківців на LessonsCode.">
+<meta name="theme-color" content="#10152b">
+<title>Уроки Python — LessonsCode</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#f4f6fc;color:#202944;font-family:Arial,sans-serif;line-height:1.6}
+header{background:#10152b;padding:18px 7%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
+.logo{color:white;font-size:25px;font-weight:bold;text-decoration:none}
+header nav{display:flex;gap:18px;flex-wrap:wrap}
+header nav a{color:#dce2ff;text-decoration:none;font-weight:bold}
+header nav a:hover{color:#a99aff}
+.language-picker{position:relative;margin-left:15px;flex-shrink:0;z-index:1000}
+.language-button{display:flex;align-items:center;gap:7px;padding:9px 12px;border:1px solid rgba(255,255,255,.3);border-radius:10px;background:rgba(255,255,255,.13);color:white;font:inherit;cursor:pointer;white-space:nowrap}
+.language-button:hover{background:rgba(255,255,255,.22)}
+.language-arrow{font-size:11px}
+.language-dropdown{display:none;position:absolute;top:calc(100% + 10px);right:0;width:260px;max-height:360px;padding:12px;overflow:hidden;border:1px solid #e5eaff;border-radius:14px;background:#f8faff;color:#26334d;box-shadow:0 12px 35px rgba(30,50,100,.14)}
+.language-dropdown.open{display:block}
+.language-search{width:100%;padding:11px;margin-bottom:8px;border:1px solid #dce5f5;border-radius:9px;outline:none;background:white;color:#26334d;font-size:14px}
+.language-search:focus{border-color:#8295ff;box-shadow:0 0 0 3px rgba(130,149,255,.12)}
+.language-list{max-height:280px;overflow-y:auto}
+.language-option{display:flex;justify-content:space-between;align-items:center;width:100%;padding:10px;border:none;border-radius:8px;background:transparent;color:#34415c;text-align:left;font-size:14px;cursor:pointer}
+.language-option:hover:not(:disabled){background:#edf2ff;color:#4d5fe0}
+.language-option.selected{background:#e2eaff;color:#4055d6;font-weight:600}
+.language-option:disabled{color:#9aa4b7;cursor:not-allowed}
+.language-status{font-size:11px;color:#9aa4b7;margin-left:8px;white-space:nowrap}
+.language-empty{padding:12px;color:#737f96;font-size:13px;text-align:center}
+.hero{padding:45px 20px;text-align:center;color:white;background:linear-gradient(120deg,#18264d,#5742a8)}
+.hero h1{margin:0 0 10px;font-size:38px}
+.hero p{color:#e1e5ff;margin:0}
+.lesson-navigation{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.97);padding:15px 20px;box-shadow:0 5px 18px rgba(30,40,80,.09);border-bottom:1px solid #e5e9f3}
+.navigation-title{text-align:center;font-weight:bold;margin-bottom:12px;color:#303b5c}
+.lesson-menu{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:9px;max-width:1100px;margin:auto;padding:4px 2px}
+.lesson-menu a{display:flex;justify-content:center;align-items:center;min-width:0;padding:9px 5px;border-radius:10px;background:#eef0fa;color:#46516b;text-decoration:none;font-size:14px;font-weight:bold;transition:.2s}
+.lesson-menu a:hover{background:#dedaff;color:#5543b5}
+.lesson-menu a.active{background:linear-gradient(120deg,#5267e8,#8254d6);color:white}
+.lessons-container{width:min(900px,90%);margin:40px auto}
+.lesson{scroll-margin-top:150px;background:white;padding:28px;margin-bottom:25px;border-radius:17px;border:1px solid #e7eaf3;box-shadow:0 7px 25px rgba(30,40,80,.06)}
+.lesson h2{color:#5145b5;margin-top:0;font-size:24px}
+.lesson p{color:#65708a}
+pre{background:#151b31;color:#dce5ff;padding:20px;border-radius:12px;overflow-x:auto;text-align:left;font-size:15px;white-space:pre;direction:ltr}
+.back-link{display:block;width:fit-content;margin:35px auto 50px;padding:12px 22px;background:linear-gradient(120deg,#5267e8,#8254d6);color:white;text-decoration:none;border-radius:10px;font-weight:bold}
+footer{background:#10152b;color:#bfc7e8;text-align:center;padding:22px}
+html[dir="rtl"] body{text-align:right}
+html[dir="rtl"] header{direction:rtl}
+html[dir="rtl"] .lesson-menu{direction:rtl}
+html[dir="rtl"] .language-picker{margin-left:0;margin-right:15px}
+html[dir="rtl"] .language-dropdown{right:auto;left:0}
+html[dir="rtl"] .language-option{text-align:right}
+html[dir="rtl"] pre{text-align:left;direction:ltr}
+@media(max-width:850px){.language-picker{margin-left:auto;margin-right:10px}}
+@media(max-width:600px){
+header{justify-content:center}
+header nav{justify-content:center;gap:12px}
+.hero h1{font-size:30px}
+.lesson{padding:20px}
+.lesson h2{font-size:21px}
+.lesson-menu{grid-template-columns:repeat(5,minmax(0,1fr))}
+}
+@media(max-width:480px){
+.language-button{padding:8px;font-size:12px}
+.language-dropdown{width:min(260px,85vw)}
+}
+</style>
+</head>
+
+<body>
+<header>
+<a href="index.html" class="logo">LessonsCode</a>
+<nav>
+<a href="index.html" data-translate="home">Головна</a>
+<a href="index.html#courses" data-translate="courses">Курси</a>
+<a href="tasks.html" data-translate="tasks">Завдання</a>
+<a href="login.html" data-translate="account">Акаунт</a>
+<a href="lessons-plus.html" data-translate="lessonsPlus">Lessons+</a>
+</nav>
+<div class="language-picker">
+<button class="language-button" id="language-button" type="button" aria-expanded="false" aria-controls="language-dropdown">
+<span id="current-language">Українська</span><span class="language-arrow">▼</span>
+</button>
+<div class="language-dropdown" id="language-dropdown">
+<input type="search" class="language-search" id="language-search" placeholder="Пошук мови..." autocomplete="off">
+<div class="language-list" id="language-list"></div>
+</div>
+</div>
+</header>
+
+<section class="hero">
+<h1 id="course-title">Курс Python</h1>
+<p id="course-description">20 уроків для вивчення програмування з нуля.</p>
+</section>
+<div class="lesson-navigation">
+<div class="navigation-title" id="navigation-title">Обери потрібний урок</div>
+<nav class="lesson-menu" id="lesson-menu"></nav>
+</div>
+<main class="lessons-container" id="lessons-container"></main>
+<a href="index.html" class="back-link" id="back-home">← Повернутися на головну</a>
+<footer><p id="footer-text">© 2026 LessonsCode. Навчайся програмувати!</p></footer>
+
+<script>
+"use strict";
+
+const languages = [
+["Українська","uk"],["Русский","ru"],["English","en"],["Deutsch","de"],
+["Français","fr"],["Español","es"],["Polski","pl"],["العربية","ar"],
+["Português (Brasil)","pt-BR"],["Türkçe","tr"],["English (Canada)","en-CA"],
+["العربية (مصر)","ar-EG"],["Suomi","fi"],
+["Afrikaans","af"],["Shqip","sq"],["አማርኛ","am"],["Azərbaycan","az"],
+["Euskara","eu"],["Беларуская","be"],["বাংলা","bn"],["Bosanski","bs"],
+["Български","bg"],["မြန်မာ","my"],["Català","ca"],["中文","zh"],
+["Hrvatski","hr"],["Čeština","cs"],["Dansk","da"],["Nederlands","nl"],
+["Eesti","et"],["Filipino","tl"],["Galego","gl"],["Ελληνικά","el"],
+["ગુજરાતી","gu"],["Kreyòl ayisyen","ht"],["Hausa","ha"],["עברית","he"],
+["हिन्दी","hi"],["Magyar","hu"],["Íslenska","is"],["Igbo","ig"],
+["Bahasa Indonesia","id"],["Gaeilge","ga"],["Italiano","it"],["日本語","ja"],
+["Basa Jawa","jv"],["ಕನ್ನಡ","kn"],["Қазақша","kk"],["ខ្មែរ","km"],
+["한국어","ko"],["Kurdî","ku"],["Кыргызча","ky"],["ລາວ","lo"],
+["Latina","la"],["Latviešu","lv"],["Lietuvių","lt"],["Lëtzebuergesch","lb"],
+["Македонски","mk"],["Malagasy","mg"],["Bahasa Melayu","ms"],["മലയാളം","ml"],
+["Malti","mt"],["Māori","mi"],["मराठी","mr"],["Монгол","mn"],["नेपाली","ne"],
+["Norsk","no"],["Chichewa","ny"],["ଓଡ଼ିଆ","or"],["پښتو","ps"],["فارسی","fa"],
+["Português","pt"],["ਪੰਜਾਬੀ","pa"],["Română","ro"],["Gagana Samoa","sm"],
+["Gàidhlig","gd"],["Српски","sr"],["Sesotho","st"],["Shona","sn"],
+["سنڌي","sd"],["සිංහල","si"],["Slovenčina","sk"],["Slovenščina","sl"],
+["Soomaali","so"],["Basa Sunda","su"],["Kiswahili","sw"],["Svenska","sv"],
+["Тоҷикӣ","tg"],["தமிழ்","ta"],["Татарча","tt"],["తెలుగు","te"],["ไทย","th"],
+["Türkmençe","tk"],["اردو","ur"],["O‘zbekcha","uz"],["Tiếng Việt","vi"],
+["Cymraeg","cy"],["isiXhosa","xh"],["ייִדיש","yi"],["Yorùbá","yo"],["isiZulu","zu"]
+];
+
+const lessonData = {
+uk:{
+titles:["Що таке Python?","Змінні","Типи даних","Математичні операції","Введення даних","Умови if","Оператори порівняння","Цикл while","Цикл for","Списки","Функції","Параметри функцій","Рядки","Словники","Кортежі","Множини","Обробка помилок","Робота з файлами","Імпорт модулів","Підсумок"],
+descriptions:[
+"Python — це мова програмування, за допомогою якої можна створювати програми, сайти та ігри.","Змінні зберігають інформацію. Кожній змінній можна присвоїти певне значення.","Python має різні типи даних: рядки, числа та логічні значення.","У Python можна виконувати математичні обчислення за допомогою операторів.","Команда input() дозволяє отримати інформацію від користувача.","Умови дозволяють програмі приймати рішення залежно від заданих значень.","Оператори порівняння перевіряють, чи є одне значення більшим, меншим або рівним іншому.","Цикл while повторює код, поки умова залишається істинною.","Цикл for використовується для повторення дій певну кількість разів.","Список дозволяє зберігати декілька значень в одній змінній.","Функції дозволяють створювати власні команди та повторно використовувати код.","Параметри дозволяють передавати дані у функцію.","Рядки використовуються для зберігання та обробки тексту.","Словники зберігають дані у вигляді пар ключ і значення.","Кортеж схожий на список, але його елементи не можна змінювати.","Множини зберігають унікальні значення без повторень.","Конструкція try-except дозволяє обробляти помилки.","Python дозволяє записувати інформацію у файли та читати її.","Модулі додають програмам нові можливості та готові інструменти.","Тепер ти знаєш основи Python: змінні, умови, цикли, списки та функції."
+]},
+ru:{
+titles:["Что такое Python?","Переменные","Типы данных","Математические операции","Ввод данных","Условия if","Операторы сравнения","Цикл while","Цикл for","Списки","Функции","Параметры функций","Строки","Словари","Кортежи","Множества","Обработка ошибок","Работа с файлами","Импорт модулей","Итоги"],
+descriptions:[
+"Python — это язык программирования, с помощью которого можно создавать программы, сайты и игры.","Переменные хранят информацию. Каждой переменной можно присвоить определённое значение.","В Python есть разные типы данных: строки, числа и логические значения.","В Python можно выполнять математические вычисления с помощью операторов.","Команда input() позволяет получать информацию от пользователя.","Условия позволяют программе принимать решения в зависимости от заданных значений.","Операторы сравнения проверяют, больше, меньше или равно одно значение другому.","Цикл while повторяет код, пока условие остаётся истинным.","Цикл for используется для повторения действий определённое количество раз.","Список позволяет хранить несколько значений в одной переменной.","Функции позволяют создавать собственные команды и повторно использовать код.","Параметры позволяют передавать данные в функцию.","Строки используются для хранения и обработки текста.","Словари хранят данные в виде пар ключ и значение.","Кортеж похож на список, но его элементы нельзя изменять.","Множества хранят уникальные значения без повторений.","Конструкция try-except позволяет обрабатывать ошибки.","Python позволяет записывать информацию в файлы и читать её.","Модули добавляют программам новые возможности и готовые инструменты.","Теперь ты знаешь основы Python: переменные, условия, циклы, списки и функции."
+]},
+en:{
+titles:["What is Python?","Variables","Data types","Mathematical operations","User input","If statements","Comparison operators","While loop","For loop","Lists","Functions","Function parameters","Strings","Dictionaries","Tuples","Sets","Error handling","Working with files","Importing modules","Summary"],
+descriptions:[
+"Python is a programming language used to create programs, websites and games.","Variables store information. You can assign a value to each variable.","Python has different data types: strings, numbers and Boolean values.","You can perform mathematical calculations in Python using operators.","The input() command allows you to get information from the user.","Conditions allow a program to make decisions based on given values.","Comparison operators check whether one value is greater than, less than or equal to another.","A while loop repeats code while a condition remains true.","A for loop is used to repeat actions a specific number of times.","A list allows you to store multiple values in one variable.","Functions allow you to create reusable commands and organize code.","Parameters allow you to pass data to a function.","Strings are used to store and process text.","Dictionaries store data as key-value pairs.","A tuple is similar to a list, but its elements cannot be changed.","Sets store unique values without duplicates.","The try-except structure allows you to handle errors.","Python allows you to write information to files and read it.","Modules add new features and ready-made tools to programs.","You now know the basics of Python: variables, conditions, loops, lists and functions."
+]},
+de:{
+titles:["Was ist Python?","Variablen","Datentypen","Mathematische Operationen","Benutzereingaben","If-Bedingungen","Vergleichsoperatoren","While-Schleife","For-Schleife","Listen","Funktionen","Funktionsparameter","Zeichenketten","Wörterbücher","Tupel","Mengen","Fehlerbehandlung","Arbeiten mit Dateien","Module importieren","Zusammenfassung"],
+descriptions:[
+"Python ist eine Programmiersprache, mit der man Programme, Websites und Spiele erstellen kann.","Variablen speichern Informationen und können bestimmte Werte enthalten.","Python kennt verschiedene Datentypen: Zeichenketten, Zahlen und Wahrheitswerte.","Mit Operatoren kannst du mathematische Berechnungen durchführen.","Mit input() kannst du Informationen vom Benutzer erhalten.","Bedingungen ermöglichen es einem Programm, Entscheidungen zu treffen.","Vergleichsoperatoren prüfen, ob ein Wert größer, kleiner oder gleich einem anderen ist.","Eine while-Schleife wiederholt Code, solange eine Bedingung wahr ist.","Eine for-Schleife wiederholt Aktionen für eine bestimmte Anzahl von Durchläufen.","Eine Liste speichert mehrere Werte in einer Variablen.","Funktionen ermöglichen wiederverwendbaren und übersichtlichen Code.","Parameter übergeben Daten an eine Funktion.","Zeichenketten werden zum Speichern und Verarbeiten von Text verwendet.","Wörterbücher speichern Daten als Schlüssel-Wert-Paare.","Ein Tupel ähnelt einer Liste, seine Elemente können jedoch nicht geändert werden.","Mengen speichern eindeutige Werte ohne Wiederholungen.","Mit try-except kannst du Fehler behandeln.","Python kann Informationen in Dateien schreiben und daraus lesen.","Module erweitern Programme um zusätzliche Funktionen.","Du kennst jetzt die Grundlagen von Python: Variablen, Bedingungen, Schleifen, Listen und Funktionen."
+]},
+fr:{
+titles:["Qu'est-ce que Python ?","Variables","Types de données","Opérations mathématiques","Saisie des données","Conditions if","Opérateurs de comparaison","Boucle while","Boucle for","Listes","Fonctions","Paramètres des fonctions","Chaînes de caractères","Dictionnaires","Tuples","Ensembles","Gestion des erreurs","Fichiers","Importer des modules","Résumé"],
+descriptions:[
+"Python est un langage de programmation qui permet de créer des programmes, des sites web et des jeux.","Les variables stockent des informations et peuvent recevoir différentes valeurs.","Python possède plusieurs types de données : chaînes, nombres et valeurs booléennes.","Les opérateurs permettent d'effectuer des calculs mathématiques.","La commande input() permet de recevoir des informations de l'utilisateur.","Les conditions permettent à un programme de prendre des décisions.","Les opérateurs de comparaison vérifient si une valeur est supérieure, inférieure ou égale à une autre.","Une boucle while répète le code tant qu'une condition est vraie.","Une boucle for répète des actions un nombre déterminé de fois.","Une liste permet de stocker plusieurs valeurs dans une variable.","Les fonctions permettent de créer des commandes réutilisables.","Les paramètres permettent de transmettre des données à une fonction.","Les chaînes de caractères servent à stocker et traiter du texte.","Les dictionnaires stockent des données sous forme de paires clé-valeur.","Un tuple ressemble à une liste, mais ses éléments ne peuvent pas être modifiés.","Les ensembles stockent des valeurs uniques sans doublons.","La structure try-except permet de gérer les erreurs.","Python permet d'écrire des informations dans des fichiers et de les lire.","Les modules ajoutent de nouvelles fonctionnalités aux programmes.","Tu connais maintenant les bases de Python : variables, conditions, boucles, listes et fonctions."
+]},
+es:{
+titles:["¿Qué es Python?","Variables","Tipos de datos","Operaciones matemáticas","Entrada de datos","Condiciones if","Operadores de comparación","Bucle while","Bucle for","Listas","Funciones","Parámetros de funciones","Cadenas de texto","Diccionarios","Tuplas","Conjuntos","Manejo de errores","Archivos","Importar módulos","Resumen"],
+descriptions:[
+"Python es un lenguaje de programación que permite crear programas, sitios web y juegos.","Las variables almacenan información y pueden contener distintos valores.","Python tiene diferentes tipos de datos: cadenas, números y valores booleanos.","Puedes realizar cálculos matemáticos en Python mediante operadores.","El comando input() permite obtener información del usuario.","Las condiciones permiten que un programa tome decisiones.","Los operadores de comparación comprueban si un valor es mayor, menor o igual que otro.","Un bucle while repite el código mientras una condición sea verdadera.","Un bucle for repite acciones un número determinado de veces.","Una lista permite guardar varios valores en una sola variable.","Las funciones permiten crear comandos reutilizables.","Los parámetros permiten pasar datos a una función.","Las cadenas se utilizan para almacenar y procesar texto.","Los diccionarios almacenan datos en pares de clave y valor.","Una tupla es similar a una lista, pero sus elementos no se pueden cambiar.","Los conjuntos almacenan valores únicos sin duplicados.","La estructura try-except permite gestionar errores.","Python permite escribir información en archivos y leerla.","Los módulos añaden nuevas funciones a los programas.","Ahora conoces los fundamentos de Python: variables, condiciones, bucles, listas y funciones."
+]},
+pl:{
+titles:["Czym jest Python?","Zmienne","Typy danych","Operacje matematyczne","Wprowadzanie danych","Instrukcje if","Operatory porównania","Pętla while","Pętla for","Listy","Funkcje","Parametry funkcji","Łańcuchy znaków","Słowniki","Krotki","Zbiory","Obsługa błędów","Praca z plikami","Importowanie modułów","Podsumowanie"],
+descriptions:[
+"Python to język programowania, za pomocą którego można tworzyć programy, strony internetowe i gry.","Zmienne przechowują informacje i mogą mieć przypisane różne wartości.","Python ma różne typy danych: tekst, liczby i wartości logiczne.","W Pythonie można wykonywać obliczenia matematyczne za pomocą operatorów.","Polecenie input() pozwala pobierać informacje od użytkownika.","Warunki pozwalają programowi podejmować decyzje.","Operatory porównania sprawdzają, czy jedna wartość jest większa, mniejsza lub równa drugiej.","Pętla while powtarza kod, dopóki warunek jest prawdziwy.","Pętla for powtarza działania określoną liczbę razy.","Lista pozwala przechowywać wiele wartości w jednej zmiennej.","Funkcje pozwalają tworzyć własne, wielokrotnie używane polecenia.","Parametry pozwalają przekazywać dane do funkcji.","Łańcuchy znaków służą do przechowywania i przetwarzania tekstu.","Słowniki przechowują dane w parach klucz-wartość.","Krotka przypomina listę, ale jej elementów nie można zmieniać.","Zbiory przechowują unikalne wartości bez powtórzeń.","Konstrukcja try-except pozwala obsługiwać błędy.","Python pozwala zapisywać informacje w plikach i je odczytywać.","Moduły dodają programom nowe możliwości.","Znasz już podstawy Pythona: zmienne, warunki, pętle, listy i funkcje."
+]},
+ar:{
+titles:["ما هي Python؟","المتغيرات","أنواع البيانات","العمليات الحسابية","إدخال البيانات","الشروط if","عوامل المقارنة","حلقة while","حلقة for","القوائم","الدوال","معاملات الدوال","النصوص","القواميس","الصفوف","المجموعات","معالجة الأخطاء","العمل مع الملفات","استيراد الوحدات","الملخص"],
+descriptions:[
+"Python هي لغة برمجة تُستخدم لإنشاء البرامج والمواقع والألعاب.","تُستخدم المتغيرات لتخزين المعلومات والقيم.","تحتوي Python على أنواع بيانات مختلفة مثل النصوص والأرقام والقيم المنطقية.","يمكنك إجراء العمليات الحسابية في Python باستخدام العوامل.","تتيح لك الدالة input() الحصول على معلومات من المستخدم.","تسمح الشروط للبرنامج باتخاذ القرارات.","تتحقق عوامل المقارنة مما إذا كانت قيمة أكبر أو أصغر أو مساوية لقيمة أخرى.","تكرر حلقة while التعليمات ما دام الشرط صحيحًا.","تُستخدم حلقة for لتكرار التعليمات عددًا محددًا من المرات.","تتيح القائمة تخزين عدة قيم في متغير واحد.","تسمح الدوال بإنشاء أوامر يمكن إعادة استخدامها.","تسمح المعاملات بتمرير البيانات إلى الدالة.","تُستخدم النصوص لتخزين النصوص ومعالجتها.","تخزن القواميس البيانات على شكل أزواج من المفاتيح والقيم.","يشبه الصف القائمة، لكن لا يمكن تغيير عناصره.","تخزن المجموعات قيمًا فريدة دون تكرار.","تسمح بنية try-except بمعالجة الأخطاء.","تتيح Python كتابة المعلومات في الملفات وقراءتها.","تضيف الوحدات إمكانات وأدوات جديدة إلى البرامج.","أصبحت تعرف الآن أساسيات Python: المتغيرات والشروط والحلقات والقوائم والدوال."
+]},
+"pt-BR":{
+titles:["O que é Python?","Variáveis","Tipos de dados","Operações matemáticas","Entrada de dados","Condições if","Operadores de comparação","Laço while","Laço for","Listas","Funções","Parâmetros de funções","Strings","Dicionários","Tuplas","Conjuntos","Tratamento de erros","Trabalhando com arquivos","Importando módulos","Resumo"],
+descriptions:[
+"Python é uma linguagem de programação usada para criar programas, sites e jogos.","Variáveis armazenam informações e podem receber diferentes valores.","Python possui diferentes tipos de dados: textos, números e valores booleanos.","Você pode realizar cálculos matemáticos em Python usando operadores.","O comando input() permite obter informações do usuário.","As condições permitem que um programa tome decisões.","Os operadores de comparação verificam se um valor é maior, menor ou igual a outro.","Um laço while repete o código enquanto uma condição for verdadeira.","Um laço for repete ações por uma quantidade determinada de vezes.","Uma lista permite armazenar vários valores em uma única variável.","Funções permitem criar comandos que podem ser reutilizados.","Parâmetros permitem enviar dados para uma função.","Strings são usadas para armazenar e processar textos.","Dicionários armazenam dados em pares de chave e valor.","Uma tupla é semelhante a uma lista, mas seus elementos não podem ser alterados.","Conjuntos armazenam valores únicos, sem repetições.","A estrutura try-except permite tratar erros.","Python permite gravar informações em arquivos e ler esses dados.","Módulos adicionam novos recursos aos programas.","Agora você conhece os fundamentos do Python: variáveis, condições, laços, listas e funções."
+]},
+tr:{
+titles:["Python nedir?","Değişkenler","Veri türleri","Matematiksel işlemler","Veri girişi","If koşulları","Karşılaştırma operatörleri","While döngüsü","For döngüsü","Listeler","Fonksiyonlar","Fonksiyon parametreleri","Metinler","Sözlükler","Demetler","Kümeler","Hata yönetimi","Dosyalarla çalışma","Modülleri içe aktarma","Özet"],
+descriptions:[
+"Python, programlar, web siteleri ve oyunlar oluşturmak için kullanılan bir programlama dilidir.","Değişkenler bilgileri saklar ve farklı değerler alabilir.","Python'da metinler, sayılar ve mantıksal değerler gibi farklı veri türleri vardır.","Python'da operatörleri kullanarak matematiksel işlemler yapabilirsin.","input() komutu kullanıcıdan bilgi almayı sağlar.","Koşullar, programın karar vermesini sağlar.","Karşılaştırma operatörleri bir değerin diğerinden büyük, küçük veya eşit olup olmadığını kontrol eder.","while döngüsü, koşul doğru olduğu sürece kodu tekrarlar.","for döngüsü, işlemleri belirli sayıda tekrar etmek için kullanılır.","Liste, bir değişkende birden fazla değer saklamayı sağlar.","Fonksiyonlar tekrar kullanılabilir komutlar oluşturmanı sağlar.","Parametreler, bir fonksiyona veri aktarmayı sağlar.","Metinler, yazıları saklamak ve işlemek için kullanılır.","Sözlükler verileri anahtar-değer çiftleri şeklinde saklar.","Demet listeye benzer ancak elemanları değiştirilemez.","Kümeler tekrar etmeyen benzersiz değerleri saklar.","try-except yapısı hataları yönetmeyi sağlar.","Python dosyalara bilgi yazabilir ve dosyalardan bilgi okuyabilir.","Modüller programlara yeni özellikler ve araçlar ekler.","Artık Python'un temellerini biliyorsun: değişkenler, koşullar, döngüler, listeler ve fonksiyonlar."
+]},
+"en-CA":null,
+"ar-EG":null,
+fi:{
+titles:["Mikä Python on?","Muuttujat","Tietotyypit","Matemaattiset operaatiot","Käyttäjän syöte","If-ehdot","Vertailuoperaattorit","While-silmukka","For-silmukka","Listat","Funktiot","Funktion parametrit","Merkkijonot","Sanakirjat","Monikot","Joukot","Virheiden käsittely","Tiedostojen käsittely","Moduulien tuonti","Yhteenveto"],
+descriptions:[
+"Python on ohjelmointikieli, jolla voidaan luoda ohjelmia, verkkosivustoja ja pelejä.","Muuttujat tallentavat tietoa ja niille voidaan antaa erilaisia arvoja.","Pythonissa on erilaisia tietotyyppejä, kuten merkkijonoja, lukuja ja totuusarvoja.","Pythonilla voidaan tehdä matemaattisia laskutoimituksia operaattoreiden avulla.","input()-komennolla voidaan pyytää tietoa käyttäjältä.","Ehtojen avulla ohjelma voi tehdä päätöksiä.","Vertailuoperaattorit tarkistavat, onko arvo suurempi, pienempi tai yhtä suuri kuin toinen arvo.","While-silmukka toistaa koodia niin kauan kuin ehto on tosi.","For-silmukkaa käytetään toimintojen toistamiseen tietyn määrän kertoja.","Lista tallentaa useita arvoja yhteen muuttujaan.","Funktioiden avulla voidaan luoda uudelleenkäytettäviä komentoja.","Parametrien avulla tietoa voidaan välittää funktiolle.","Merkkijonoja käytetään tekstin tallentamiseen ja käsittelyyn.","Sanakirjat tallentavat tietoja avain-arvo-pareina.","Monikko muistuttaa listaa, mutta sen alkioita ei voi muuttaa.","Joukot tallentavat yksilöllisiä arvoja ilman kaksoiskappaleita.","try-except-rakenteen avulla voidaan käsitellä virheitä.","Pythonilla voidaan kirjoittaa tietoja tiedostoihin ja lukea niitä.","Moduulit lisäävät ohjelmiin uusia ominaisuuksia ja työkaluja.","Nyt tunnet Pythonin perusteet: muuttujat, ehdot, silmukat, listat ja funktiot."
+]}
+};
+
+/* Дополняем английские варианты для Канады и египетского арабского */
+lessonData["en-CA"] = lessonData.en;
+lessonData["ar-EG"] = {
+titles:["يعني إيه Python؟","المتغيرات","أنواع البيانات","العمليات الحسابية","إدخال البيانات","شروط if","عوامل المقارنة","حلقة while","حلقة for","القوائم","الدوال","معاملات الدوال","النصوص","القواميس","الصفوف","المجموعات","التعامل مع الأخطاء","العمل مع الملفات","استيراد الوحدات","ملخص"],
+descriptions:[
+"Python لغة برمجة بنستخدمها علشان نعمل برامج ومواقع وألعاب.","المتغيرات بتخزن المعلومات والقيم.","في Python أنواع بيانات مختلفة زي النصوص والأرقام والقيم المنطقية.","تقدر تعمل عمليات حسابية في Python باستخدام العوامل.","الأمر input() بيسمح لك تاخد معلومات من المستخدم.","الشروط بتخلي البرنامج يقدر ياخد قرارات.","عوامل المقارنة بتحدد إذا كانت قيمة أكبر أو أصغر أو مساوية لقيمة تانية.","حلقة while بتكرر الكود طول ما الشرط صحيح.","حلقة for بتكرر الأوامر عدد معين من المرات.","القائمة بتسمح لك تخزن أكتر من قيمة في متغير واحد.","الدوال بتساعدك تعمل أوامر تقدر تستخدمها أكتر من مرة.","المعاملات بتسمح لك تبعت بيانات للدالة.","النصوص بتستخدم لتخزين الكلام والتعامل معاه.","القواميس بتخزن البيانات في شكل مفتاح وقيمة.","الصف شبه القائمة، لكن مش ممكن تغير عناصره.","المجموعات بتخزن قيم مختلفة من غير تكرار.","تركيب try-except بيساعدك تتعامل مع الأخطاء.","Python بتسمح لك تكتب معلومات في الملفات وتقراها.","الوحدات بتضيف أدوات وإمكانيات جديدة للبرامج.","دلوقتي أنت عرفت أساسيات Python: المتغيرات والشروط والحلقات والقوائم والدوال."
+]
+};
+
+const translations = {
+uk:{home:"Головна",courses:"Курси",tasks:"Завдання",account:"Акаунт",lessonsPlus:"Lessons+",courseTitle:"Курс Python",courseDescription:"20 уроків для вивчення програмування з нуля.",chooseLesson:"Обери потрібний урок",backHome:"← Повернутися на головну",footer:"© 2026 LessonsCode. Навчайся програмувати!",lessonLabel:"Урок",search:"Пошук мови...",comingSoon:"Скоро",notFound:"Мову не знайдено",description:"20 уроків Python для початківців на LessonsCode."},
+ru:{home:"Главная",courses:"Курсы",tasks:"Задания",account:"Аккаунт",lessonsPlus:"Lessons+",courseTitle:"Курс Python",courseDescription:"20 уроков для изучения программирования с нуля.",chooseLesson:"Выбери нужный урок",backHome:"← Вернуться на главную",footer:"© 2026 LessonsCode. Учись программировать!",lessonLabel:"Урок",search:"Поиск языка...",comingSoon:"Скоро",notFound:"Язык не найден",description:"20 уроков Python для начинающих на LessonsCode."},
+en:{home:"Home",courses:"Courses",tasks:"Tasks",account:"Account",lessonsPlus:"Lessons+",courseTitle:"Python Course",courseDescription:"20 lessons to learn programming from scratch.",chooseLesson:"Choose a lesson",backHome:"← Back to home",footer:"© 2026 LessonsCode. Learn programming!",lessonLabel:"Lesson",search:"Search languages...",comingSoon:"Coming soon",notFound:"Language not found",description:"20 Python lessons for beginners on LessonsCode."},
+de:{home:"Startseite",courses:"Kurse",tasks:"Aufgaben",account:"Konto",lessonsPlus:"Lessons+",courseTitle:"Python-Kurs",courseDescription:"20 Lektionen, um Programmieren von Grund auf zu lernen.",chooseLesson:"Wähle eine Lektion",backHome:"← Zurück zur Startseite",footer:"© 2026 LessonsCode. Lerne programmieren!",lessonLabel:"Lektion",search:"Sprache suchen...",comingSoon:"Demnächst",notFound:"Sprache nicht gefunden",description:"20 Python-Lektionen für Anfänger auf LessonsCode."},
+fr:{home:"Accueil",courses:"Cours",tasks:"Exercices",account:"Compte",lessonsPlus:"Lessons+",courseTitle:"Cours Python",courseDescription:"20 leçons pour apprendre la programmation depuis zéro.",chooseLesson:"Choisis une leçon",backHome:"← Retour à l'accueil",footer:"© 2026 LessonsCode. Apprends à programmer !",lessonLabel:"Leçon",search:"Rechercher une langue...",comingSoon:"Bientôt",notFound:"Langue introuvable",description:"20 leçons Python pour débutants sur LessonsCode."},
+es:{home:"Inicio",courses:"Cursos",tasks:"Tareas",account:"Cuenta",lessonsPlus:"Lessons+",courseTitle:"Curso de Python",courseDescription:"20 lecciones para aprender programación desde cero.",chooseLesson:"Elige una lección",backHome:"← Volver al inicio",footer:"© 2026 LessonsCode. ¡Aprende a programar!",lessonLabel:"Lección",search:"Buscar idioma...",comingSoon:"Próximamente",notFound:"Idioma no encontrado",description:"20 lecciones de Python para principiantes en LessonsCode."},
+pl:{home:"Strona główna",courses:"Kursy",tasks:"Zadania",account:"Konto",lessonsPlus:"Lessons+",courseTitle:"Kurs Pythona",courseDescription:"20 lekcji programowania od podstaw.",chooseLesson:"Wybierz lekcję",backHome:"← Wróć na stronę główną",footer:"© 2026 LessonsCode. Ucz się programowania!",lessonLabel:"Lekcja",search:"Szukaj języka...",comingSoon:"Wkrótce",notFound:"Nie znaleziono języka",description:"20 lekcji Pythona dla początkujących na LessonsCode."},
+ar:{home:"الرئيسية",courses:"الدورات",tasks:"المهام",account:"الحساب",lessonsPlus:"Lessons+",courseTitle:"دورة Python",courseDescription:"20 درسًا لتعلم البرمجة من الصفر.",chooseLesson:"اختر درسًا",backHome:"العودة إلى الصفحة الرئيسية ←",footer:"© 2026 LessonsCode. تعلم البرمجة!",lessonLabel:"الدرس",search:"ابحث عن لغة...",comingSoon:"قريبًا",notFound:"لم يتم العثور على اللغة",description:"20 درسًا في Python للمبتدئين على LessonsCode."},
+"pt-BR":{home:"Início",courses:"Cursos",tasks:"Atividades",account:"Conta",lessonsPlus:"Lessons+",courseTitle:"Curso de Python",courseDescription:"20 aulas para aprender programação do zero.",chooseLesson:"Escolha uma aula",backHome:"← Voltar ao início",footer:"© 2026 LessonsCode. Aprenda programação!",lessonLabel:"Aula",search:"Pesquisar idioma...",comingSoon:"Em breve",notFound:"Idioma não encontrado",description:"20 aulas de Python para iniciantes no LessonsCode."},
+tr:{home:"Ana sayfa",courses:"Kurslar",tasks:"Görevler",account:"Hesap",lessonsPlus:"Lessons+",courseTitle:"Python Kursu",courseDescription:"Programlamayı sıfırdan öğrenmek için 20 ders.",chooseLesson:"Bir ders seç",backHome:"← Ana sayfaya dön",footer:"© 2026 LessonsCode. Programlama öğren!",lessonLabel:"Ders",search:"Dil ara...",comingSoon:"Yakında",notFound:"Dil bulunamadı",description:"LessonsCode üzerinde yeni başlayanlar için 20 Python dersi."},
+"en-CA":{home:"Home",courses:"Courses",tasks:"Tasks",account:"Account",lessonsPlus:"Lessons+",courseTitle:"Python Course",courseDescription:"20 lessons to learn programming from scratch.",chooseLesson:"Choose a lesson",backHome:"← Back to home",footer:"© 2026 LessonsCode. Learn programming!",lessonLabel:"Lesson",search:"Search languages...",comingSoon:"Coming soon",notFound:"Language not found",description:"20 Python lessons for beginners on LessonsCode."},
+"ar-EG":{home:"الرئيسية",courses:"الكورسات",tasks:"المهام",account:"الحساب",lessonsPlus:"Lessons+",courseTitle:"كورس Python",courseDescription:"20 درس علشان تتعلم البرمجة من الصفر.",chooseLesson:"اختار درس",backHome:"الرجوع للصفحة الرئيسية ←",footer:"© 2026 LessonsCode. اتعلم البرمجة!",lessonLabel:"الدرس",search:"ابحث عن لغة...",comingSoon:"قريبًا",notFound:"اللغة مش موجودة",description:"20 درس Python للمبتدئين على LessonsCode."},
+fi:{home:"Etusivu",courses:"Kurssit",tasks:"Tehtävät",account:"Tili",lessonsPlus:"Lessons+",courseTitle:"Python-kurssi",courseDescription:"20 oppituntia ohjelmoinnin oppimiseen alusta alkaen.",chooseLesson:"Valitse oppitunti",backHome:"← Takaisin etusivulle",footer:"© 2026 LessonsCode. Opi ohjelmoimaan!",lessonLabel:"Oppitunti",search:"Etsi kieltä...",comingSoon:"Tulossa pian",notFound:"Kieltä ei löytynyt",description:"20 Python-oppituntia aloittelijoille LessonsCodessa."}
+};
+
+const exampleTranslations = {
+uk:{helloWorld:"Привіт, світе!",person:"Олексій",promptName:"Як тебе звати? ",hello:"Привіт,",adult:"Повнолітній",underage:"Неповнолітній",apple:"яблуко",banana:"банан",orange:"апельсин",greeting:"Привіт!",red:"червоний",blue:"синій",green:"зелений",numberPrompt:"Введи число: ",notNumber:"Це не число!",fileText:"Привіт!"},
+ru:{helloWorld:"Привет, мир!",person:"Алексей",promptName:"Как тебя зовут? ",hello:"Привет,",adult:"Совершеннолетний",underage:"Несовершеннолетний",apple:"яблоко",banana:"банан",orange:"апельсин",greeting:"Привет!",red:"красный",blue:"синий",green:"зелёный",numberPrompt:"Введи число: ",notNumber:"Это не число!",fileText:"Привет!"},
+en:{helloWorld:"Hello, world!",person:"Alex",promptName:"What is your name? ",hello:"Hello,",adult:"Adult",underage:"Underage",apple:"apple",banana:"banana",orange:"orange",greeting:"Hello!",red:"red",blue:"blue",green:"green",numberPrompt:"Enter a number: ",notNumber:"This is not a number!",fileText:"Hello!"},
+de:{helloWorld:"Hallo, Welt!",person:"Alexander",promptName:"Wie heißt du? ",hello:"Hallo,",adult:"Volljährig",underage:"Minderjährig",apple:"Apfel",banana:"Banane",orange:"Orange",greeting:"Hallo!",red:"rot",blue:"blau",green:"grün",numberPrompt:"Gib eine Zahl ein: ",notNumber:"Das ist keine Zahl!",fileText:"Hallo!"},
+fr:{helloWorld:"Bonjour, le monde !",person:"Alexandre",promptName:"Comment tu t'appelles ? ",hello:"Bonjour,",adult:"Majeur",underage:"Mineur",apple:"pomme",banana:"banane",orange:"orange",greeting:"Bonjour !",red:"rouge",blue:"bleu",green:"vert",numberPrompt:"Entre un nombre : ",notNumber:"Ce n'est pas un nombre !",fileText:"Bonjour !"},
+es:{helloWorld:"¡Hola, mundo!",person:"Alejandro",promptName:"¿Cómo te llamas? ",hello:"Hola,",adult:"Adulto",underage:"Menor de edad",apple:"manzana",banana:"plátano",orange:"naranja",greeting:"¡Hola!",red:"rojo",blue:"azul",green:"verde",numberPrompt:"Introduce un número: ",notNumber:"¡Esto no es un número!",fileText:"¡Hola!"},
+pl:{helloWorld:"Witaj, świecie!",person:"Aleksander",promptName:"Jak masz na imię? ",hello:"Cześć,",adult:"Dorosły",underage:"Niepełnoletni",apple:"jabłko",banana:"banan",orange:"pomarańcza",greeting:"Cześć!",red:"czerwony",blue:"niebieski",green:"zielony",numberPrompt:"Wpisz liczbę: ",notNumber:"To nie jest liczba!",fileText:"Cześć!"},
+ar:{helloWorld:"مرحبًا بالعالم!",person:"أحمد",promptName:"ما اسمك؟ ",hello:"مرحبًا،",adult:"بالغ",underage:"قاصر",apple:"تفاحة",banana:"موز",orange:"برتقال",greeting:"مرحبًا!",red:"أحمر",blue:"أزرق",green:"أخضر",numberPrompt:"أدخل رقمًا: ",notNumber:"هذا ليس رقمًا!",fileText:"مرحبًا!"},
+"pt-BR":{helloWorld:"Olá, mundo!",person:"Alex",promptName:"Qual é o seu nome? ",hello:"Olá,",adult:"Adulto",underage:"Menor de idade",apple:"maçã",banana:"banana",orange:"laranja",greeting:"Olá!",red:"vermelho",blue:"azul",green:"verde",numberPrompt:"Digite um número: ",notNumber:"Isso não é um número!",fileText:"Olá!"},
+tr:{helloWorld:"Merhaba, dünya!",person:"Ahmet",promptName:"Adın ne? ",hello:"Merhaba,",adult:"Yetişkin",underage:"Reşit olmayan",apple:"elma",banana:"muz",orange:"portakal",greeting:"Merhaba!",red:"kırmızı",blue:"mavi",green:"yeşil",numberPrompt:"Bir sayı gir: ",notNumber:"Bu bir sayı değil!",fileText:"Merhaba!"},
+"en-CA":{helloWorld:"Hello, world!",person:"Alex",promptName:"What is your name? ",hello:"Hello,",adult:"Adult",underage:"Underage",apple:"apple",banana:"banana",orange:"orange",greeting:"Hello!",red:"red",blue:"blue",green:"green",numberPrompt:"Enter a number: ",notNumber:"This is not a number!",fileText:"Hello!"},
+"ar-EG":{helloWorld:"أهلًا بالعالم!",person:"أحمد",promptName:"اسمك إيه؟ ",hello:"أهلًا،",adult:"بالغ",underage:"قاصر",apple:"تفاحة",banana:"موز",orange:"برتقال",greeting:"أهلًا!",red:"أحمر",blue:"أزرق",green:"أخضر",numberPrompt:"اكتب رقم: ",notNumber:"ده مش رقم!",fileText:"أهلًا!"},
+fi:{helloWorld:"Hei, maailma!",person:"Aleksi",promptName:"Mikä sinun nimesi on? ",hello:"Hei,",adult:"Aikuinen",underage:"Alaikäinen",apple:"omena",banana:"banaani",orange:"appelsiini",greeting:"Hei!",red:"punainen",blue:"sininen",green:"vihreä",numberPrompt:"Anna numero: ",notNumber:"Tämä ei ole numero!",fileText:"Hei!"}
+};
+
+function getLocalizedExample(index, language) {
+    const t = exampleTranslations[language] || exampleTranslations.en;
+    const examples = [
+`print("${t.helloWorld}")`,
+`name = "${t.person}"
+age = 20
+
+print(name)
+print(age)`,
+`name = "${t.person}"
+age = 20
+height = 175.5
+is_student = True
+
+print(type(name))
+print(type(age))
+print(type(height))
+print(type(is_student))`,
+`a = 10
+b = 5
+
+print(a + b)
+print(a - b)
+print(a * b)
+print(a / b)
+print(a // b)
+print(a % b)`,
+`name = input("${t.promptName}")
+
+print("${t.hello}", name)`,
+`age = 18
+
+if age >= 18:
+    print("${t.adult}")
+else:
+    print("${t.underage}")`,
+`a = 10
+b = 5
+
+print(a > b)
+print(a < b)
+print(a == b)
+print(a != b)
+print(a >= b)
+print(a <= b)`,
+`number = 1
+
+while number <= 5:
+    print(number)
+    number += 1`,
+`for number in range(5):
+    print(number)`,
+`fruits = ["${t.apple}", "${t.banana}", "${t.orange}"]
+
+print(fruits[0])
+print(fruits[1])
+print(len(fruits))`,
+`def greeting():
+    print("${t.greeting}")
+
+greeting()`,
+`def greeting(name):
+    print("${t.hello}", name)
+
+greeting("${t.person}")`,
+`text = "Python"
+
+print(text.upper())
+print(text.lower())
+print(len(text))`,
+`person = {
+    "name": "${t.person}",
+    "age": 20
+}
+
+print(person["name"])
+print(person["age"])`,
+`colors = ("${t.red}", "${t.blue}", "${t.green}")
+
+print(colors[0])
+print(len(colors))`,
+`numbers = {1, 2, 3, 3, 4}
+
+print(numbers)
+print(len(numbers))`,
+`try:
+    number = int(input("${t.numberPrompt}"))
+    print(number)
+except ValueError:
+    print("${t.notNumber}")`,
+`with open("text.txt", "w", encoding="utf-8") as file:
+    file.write("${t.fileText}")
+
+with open("text.txt", "r", encoding="utf-8") as file:
+    print(file.read())`,
+`import random
+
+number = random.randint(1, 10)
+
+print(number)`,
+`def hello(name):
+    print("${t.hello}", name)
+
+hello("${t.person}")`
+    ];
+    return examples[index] || "";
+}
+
+const LANGUAGE_STORAGE_KEY = "lessonsCodeLanguage";
+const supportedLanguages = Object.keys(translations);
+const languageButton = document.getElementById("language-button");
+const languageDropdown = document.getElementById("language-dropdown");
+const languageSearch = document.getElementById("language-search");
+const languageList = document.getElementById("language-list");
+const currentLanguage = document.getElementById("current-language");
+
+let selectedLanguage = "uk";
+
+try {
+    const savedLanguage = localStorage.getItem(LANGUAGE_STORAGE_KEY);
+    if (savedLanguage && supportedLanguages.includes(savedLanguage)) {
+        selectedLanguage = savedLanguage;
+    }
+} catch (error) {
+    console.warn("Language preference could not be loaded.");
+}
+
+const sortedLanguages = [...languages].sort((a,b)=>a[0].localeCompare(b[0]));
+
+function translatePage(language) {
+    const dictionary = translations[language] || translations.uk;
+    const course = lessonData[language] || lessonData.en;
+
+    document.documentElement.lang = language;
+    document.documentElement.dir = ["ar","ar-EG"].includes(language) ? "rtl" : "ltr";
+
+    document.title = dictionary.courseTitle + " — LessonsCode";
+    document.querySelector('meta[name="description"]').content = dictionary.description;
+
+    document.querySelector('[data-translate="home"]').textContent = dictionary.home;
+    document.querySelector('[data-translate="courses"]').textContent = dictionary.courses;
+    document.querySelector('[data-translate="tasks"]').textContent = dictionary.tasks;
+    document.querySelector('[data-translate="account"]').textContent = dictionary.account;
+    document.querySelector('[data-translate="lessonsPlus"]').textContent = dictionary.lessonsPlus;
+
+    document.getElementById("course-title").textContent = dictionary.courseTitle;
+    document.getElementById("course-description").textContent = dictionary.courseDescription;
+    document.getElementById("navigation-title").textContent = dictionary.chooseLesson;
+    document.getElementById("back-home").textContent = dictionary.backHome;
+    document.getElementById("footer-text").textContent = dictionary.footer;
+    languageSearch.placeholder = dictionary.search;
+
+    const menu = document.getElementById("lesson-menu");
+    const container = document.getElementById("lessons-container");
+
+    menu.innerHTML = "";
+    container.innerHTML = "";
+
+    course.titles.forEach((lesson,index) => {
+        const number = index + 1;
+
+        const link = document.createElement("a");
+        link.href = "#lesson" + number;
+        link.textContent = dictionary.lessonLabel + " " + number;
+        menu.appendChild(link);
+
+        const section = document.createElement("section");
+        section.className = "lesson";
+        section.id = "lesson" + number;
+
+        const heading = document.createElement("h2");
+        heading.textContent = dictionary.lessonLabel + " " + number + ". " + lesson;
+
+        const description = document.createElement("p");
+        description.textContent = course.descriptions[index];
+
+        const code = document.createElement("pre");
+        code.textContent = getLocalizedExample(index, language);
+
+        section.appendChild(heading);
+        section.appendChild(description);
+        section.appendChild(code);
+        container.appendChild(section);
+    });
+
+    setupLessonNavigation();
+}
+
+function updateCurrentLanguage() {
+    const selected = languages.find(item => item[1] === selectedLanguage);
+    currentLanguage.textContent = selected ? selected[0] : "Українська";
+}
+
+function renderLanguages(searchText = "") {
+    languageList.innerHTML = "";
+    const normalizedSearch = searchText.trim().toLocaleLowerCase();
+
+    const filtered = sortedLanguages.filter(([name,code]) =>
+        name.toLocaleLowerCase().includes(normalizedSearch) ||
+        code.toLowerCase().includes(normalizedSearch)
+    );
+
+    if (!filtered.length) {
+        const empty = document.createElement("div");
+        empty.className = "language-empty";
+        empty.textContent = translations[selectedLanguage].notFound;
+        languageList.appendChild(empty);
+        return;
+    }
+
+    filtered.forEach(([name,code]) => {
+        const option = document.createElement("button");
+        option.type = "button";
+        option.className = "language-option";
+
+        const supported = supportedLanguages.includes(code);
+        if (code === selectedLanguage) option.classList.add("selected");
+
+        const nameSpan = document.createElement("span");
+        nameSpan.textContent = name;
+        option.appendChild(nameSpan);
+
+        if (!supported) {
+            option.disabled = true;
+            const status = document.createElement("span");
+            status.className = "language-status";
+            status.textContent = translations[selectedLanguage].comingSoon;
+            option.appendChild(status);
+        } else {
+            option.addEventListener("click", () => {
+                setLanguage(code);
+                languageDropdown.classList.remove("open");
+                languageButton.setAttribute("aria-expanded","false");
+                languageSearch.value = "";
+                renderLanguages();
+            });
+        }
+
+        languageList.appendChild(option);
+    });
+}
+
+function setLanguage(language) {
+    if (!translations[language] || !lessonData[language]) return;
+    selectedLanguage = language;
+
+    try {
+        localStorage.setItem(LANGUAGE_STORAGE_KEY, language);
+    } catch (error) {
+        console.warn("Language preference could not be saved.");
+    }
+
+    updateCurrentLanguage();
+    translatePage(language);
+    renderLanguages(languageSearch.value);
+}
+
+languageButton.addEventListener("click", () => {
+    const isOpen = languageDropdown.classList.toggle("open");
+    languageButton.setAttribute("aria-expanded", String(isOpen));
+    if (isOpen) {
+        renderLanguages(languageSearch.value);
+        languageSearch.focus();
+    }
+});
+
+languageSearch.addEventListener("input", () => renderLanguages(languageSearch.value));
+
+document.addEventListener("click", event => {
+    if (!event.target.closest(".language-picker")) {
+        languageDropdown.classList.remove("open");
+        languageButton.setAttribute("aria-expanded","false");
+    }
+});
+
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+        languageDropdown.classList.remove("open");
+        languageButton.setAttribute("aria-expanded","false");
+    }
+});
+
+let lessonObserver = null;
+
+function setupLessonNavigation() {
+    const links = document.querySelectorAll(".lesson-menu a");
+    const lessons = document.querySelectorAll(".lesson");
+
+    if (lessonObserver) lessonObserver.disconnect();
+
+    function setActiveLesson(id) {
+        links.forEach(link => {
+            link.classList.toggle("active", link.getAttribute("href") === "#" + id);
+        });
+    }
+
+    links.forEach(link => {
+        link.addEventListener("click", () => {
+            setActiveLesson(link.getAttribute("href").substring(1));
+        });
+    });
+
+    if (!("IntersectionObserver" in window)) {
+        setActiveLesson("lesson1");
+        return;
+    }
+
+    lessonObserver = new IntersectionObserver(entries => {
+        const visible = entries
+            .filter(entry => entry.isIntersecting)
+            .sort((a,b) => b.intersectionRatio - a.intersectionRatio);
+
+        if (visible.length) setActiveLesson(visible[0].target.id);
+    },{
+        rootMargin:"-150px 0px -55% 0px",
+        threshold:[0,.2,.5,.8]
+    });
+
+    lessons.forEach(lesson => lessonObserver.observe(lesson));
+
+    const targetId = location.hash.slice(1);
+    if (targetId && document.getElementById(targetId)) {
+        setActiveLesson(targetId);
+    } else {
+        setActiveLesson("lesson1");
+    }
+}
+
+setLanguage(selectedLanguage);
+renderLanguages();
+</script>
+</body>
+</html>
+```
