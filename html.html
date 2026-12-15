@@ -107,7 +107,11 @@ const languages=[
 ["pl","Polski"],["de","Deutsch"],["fr","Français"],
 ["es","Español"],["ar","العربية"],["pt-BR","Português (Brasil)"],
 ["tr","Türkçe"],["en-CA","English (Canada)"],
-["ar-EG","العربية (مصر)"],["fi","Suomi"]
+["ar-EG","العربية (مصر)"],["fi","Suomi"],
+["af","Afrikaans"],["sq","Shqip"],["am","አማርኛ"],
+["az","Azərbaycanca"],["eu","Euskara"],["be","Беларуская"],
+["bn","বাংলা"],["bs","Bosanski"],["bg","Български"],
+["my","မြန်မာ"]
 ];
 
 const ui={
@@ -132,219 +136,89 @@ ru:["Что такое HTML?","Первый заголовок","Абзацы и
 en:["What is HTML?","First heading","Paragraphs and text","Links","Images","Lists","Text formatting","Buttons","div containers","Page structure","Tables","Forms","Input fields","Dropdown lists","Comments","HTML attributes","Connecting CSS","Connecting JavaScript","Complete HTML structure","Final project"]
 };
 
-/*
-Each language has its own example words.
-HTML tags and attributes remain unchanged.
-*/
 const words={
-uk:{
-site:"Мій перший сайт",heading:"Головний заголовок",heading2:"Другий заголовок",heading3:"Третій заголовок",
-paragraph:"Це перший абзац.",paragraph2:"Це ще один абзац.",link:"Відкрити сайт",
-alt:"Опис зображення",fruit:"Яблуко",fruit2:"Банан",step1:"Перший крок",step2:"Другий крок",
-important:"Важливий текст",emphasis:"Виділений текст",button:"Натисни мене",block:"Мій блок",
-blockText:"Текст усередині блоку.",header:"Шапка сайту",nav:"Навігація",main:"Основний вміст",
-footer:"Нижня частина сайту",name:"Ім'я",age:"Вік",submit:"Надіслати",placeholder:"Введи ім'я",
-email:"Електронна пошта",password:"Пароль",country1:"Україна",country2:"Польща",country3:"Канада",
-comment:"Це коментар",hint:"Підказка",hello:"Привіт!",learning:"Я вивчаю HTML!",linkText:"Моє посилання"
-},
-ru:{
-site:"Мой первый сайт",heading:"Главный заголовок",heading2:"Второй заголовок",heading3:"Третий заголовок",
-paragraph:"Это первый абзац.",paragraph2:"Это ещё один абзац.",link:"Открыть сайт",
-alt:"Описание изображения",fruit:"Яблоко",fruit2:"Банан",step1:"Первый шаг",step2:"Второй шаг",
-important:"Важный текст",emphasis:"Выделенный текст",button:"Нажми меня",block:"Мой блок",
-blockText:"Текст внутри блока.",header:"Шапка сайта",nav:"Навигация",main:"Основное содержимое",
-footer:"Нижняя часть сайта",name:"Имя",age:"Возраст",submit:"Отправить",placeholder:"Введи имя",
-email:"Электронная почта",password:"Пароль",country1:"Украина",country2:"Польша",country3:"Канада",
-comment:"Это комментарий",hint:"Подсказка",hello:"Привет!",learning:"Я изучаю HTML!",linkText:"Моя ссылка"
-},
-en:{
-site:"My first website",heading:"Main heading",heading2:"Second heading",heading3:"Third heading",
-paragraph:"This is the first paragraph.",paragraph2:"This is another paragraph.",link:"Open website",
-alt:"Image description",fruit:"Apple",fruit2:"Banana",step1:"First step",step2:"Second step",
-important:"Important text",emphasis:"Emphasised text",button:"Click me",block:"My block",
-blockText:"Text inside the block.",header:"Website header",nav:"Navigation",main:"Main content",
-footer:"Website footer",name:"Name",age:"Age",submit:"Submit",placeholder:"Enter your name",
-email:"Email address",password:"Password",country1:"United States",country2:"Canada",country3:"United Kingdom",
-comment:"This is a comment",hint:"Hint",hello:"Hello!",learning:"I am learning HTML!",linkText:"My link"
-},
-"en-CA":{
-site:"My first website",heading:"Main heading",heading2:"Second heading",heading3:"Third heading",
-paragraph:"This is the first paragraph.",paragraph2:"This is another paragraph.",link:"Open website",
-alt:"Image description",fruit:"Apple",fruit2:"Banana",step1:"First step",step2:"Second step",
-important:"Important text",emphasis:"Emphasised text",button:"Click me",block:"My block",
-blockText:"Text inside the block.",header:"Website header",nav:"Navigation",main:"Main content",
-footer:"Website footer",name:"Name",age:"Age",submit:"Submit",placeholder:"Enter your name",
-email:"Email address",password:"Password",country1:"Canada",country2:"United States",country3:"United Kingdom",
-comment:"This is a comment",hint:"Hint",hello:"Hello!",learning:"I am learning HTML!",linkText:"My link"
-},
-pl:{
-site:"Moja pierwsza strona",heading:"Główny nagłówek",heading2:"Drugi nagłówek",heading3:"Trzeci nagłówek",
-paragraph:"To jest pierwszy akapit.",paragraph2:"To jest kolejny akapit.",link:"Otwórz stronę",
-alt:"Opis obrazu",fruit:"Jabłko",fruit2:"Banan",step1:"Pierwszy krok",step2:"Drugi krok",
-important:"Ważny tekst",emphasis:"Wyróżniony tekst",button:"Kliknij mnie",block:"Mój blok",
-blockText:"Tekst wewnątrz bloku.",header:"Nagłówek strony",nav:"Nawigacja",main:"Główna treść",
-footer:"Stopka strony",name:"Imię",age:"Wiek",submit:"Wyślij",placeholder:"Wpisz imię",
-email:"Adres e-mail",password:"Hasło",country1:"Polska",country2:"Ukraina",country3:"Kanada",
-comment:"To jest komentarz",hint:"Wskazówka",hello:"Cześć!",learning:"Uczę się HTML!",linkText:"Mój link"
-},
-de:{
-site:"Meine erste Webseite",heading:"Hauptüberschrift",heading2:"Zweite Überschrift",heading3:"Dritte Überschrift",
-paragraph:"Dies ist der erste Absatz.",paragraph2:"Dies ist ein weiterer Absatz.",link:"Webseite öffnen",
-alt:"Bildbeschreibung",fruit:"Apfel",fruit2:"Banane",step1:"Erster Schritt",step2:"Zweiter Schritt",
-important:"Wichtiger Text",emphasis:"Hervorgehobener Text",button:"Klick mich",block:"Mein Block",
-blockText:"Text innerhalb des Blocks.",header:"Webseitenkopf",nav:"Navigation",main:"Hauptinhalt",
-footer:"Fußbereich",name:"Name",age:"Alter",submit:"Senden",placeholder:"Namen eingeben",
-email:"E-Mail-Adresse",password:"Passwort",country1:"Deutschland",country2:"Österreich",country3:"Schweiz",
-comment:"Dies ist ein Kommentar",hint:"Hinweis",hello:"Hallo!",learning:"Ich lerne HTML!",linkText:"Mein Link"
-},
-fr:{
-site:"Mon premier site web",heading:"Titre principal",heading2:"Deuxième titre",heading3:"Troisième titre",
-paragraph:"Ceci est le premier paragraphe.",paragraph2:"Voici un autre paragraphe.",link:"Ouvrir le site",
-alt:"Description de l'image",fruit:"Pomme",fruit2:"Banane",step1:"Première étape",step2:"Deuxième étape",
-important:"Texte important",emphasis:"Texte mis en valeur",button:"Cliquez ici",block:"Mon bloc",
-blockText:"Texte à l'intérieur du bloc.",header:"En-tête du site",nav:"Navigation",main:"Contenu principal",
-footer:"Pied de page",name:"Nom",age:"Âge",submit:"Envoyer",placeholder:"Entrez votre nom",
-email:"Adresse e-mail",password:"Mot de passe",country1:"France",country2:"Belgique",country3:"Canada",
-comment:"Ceci est un commentaire",hint:"Conseil",hello:"Bonjour !",learning:"J'apprends HTML !",linkText:"Mon lien"
-},
-es:{
-site:"Mi primer sitio web",heading:"Encabezado principal",heading2:"Segundo encabezado",heading3:"Tercer encabezado",
-paragraph:"Este es el primer párrafo.",paragraph2:"Este es otro párrafo.",link:"Abrir sitio web",
-alt:"Descripción de la imagen",fruit:"Manzana",fruit2:"Plátano",step1:"Primer paso",step2:"Segundo paso",
-important:"Texto importante",emphasis:"Texto destacado",button:"Haz clic aquí",block:"Mi bloque",
-blockText:"Texto dentro del bloque.",header:"Cabecera del sitio",nav:"Navegación",main:"Contenido principal",
-footer:"Pie de página",name:"Nombre",age:"Edad",submit:"Enviar",placeholder:"Escribe tu nombre",
-email:"Correo electrónico",password:"Contraseña",country1:"España",country2:"México",country3:"Argentina",
-comment:"Esto es un comentario",hint:"Consejo",hello:"¡Hola!",learning:"¡Estoy aprendiendo HTML!",linkText:"Mi enlace"
-},
-ar:{
-site:"موقعي الأول",heading:"العنوان الرئيسي",heading2:"العنوان الثاني",heading3:"العنوان الثالث",
-paragraph:"هذه هي الفقرة الأولى.",paragraph2:"هذه فقرة أخرى.",link:"افتح الموقع",
-alt:"وصف الصورة",fruit:"تفاحة",fruit2:"موز",step1:"الخطوة الأولى",step2:"الخطوة الثانية",
-important:"نص مهم",emphasis:"نص مميز",button:"اضغط هنا",block:"كتلتي",
-blockText:"نص داخل الكتلة.",header:"رأس الموقع",nav:"التنقل",main:"المحتوى الرئيسي",
-footer:"تذييل الموقع",name:"الاسم",age:"العمر",submit:"إرسال",placeholder:"أدخل اسمك",
-email:"البريد الإلكتروني",password:"كلمة المرور",country1:"مصر",country2:"السعودية",country3:"الإمارات",
-comment:"هذا تعليق",hint:"تلميح",hello:"مرحبًا!",learning:"أنا أتعلم HTML!",linkText:"الرابط الخاص بي"
-},
-"ar-EG":{
-site:"موقعي الأول",heading:"العنوان الرئيسي",heading2:"العنوان التاني",heading3:"العنوان التالت",
-paragraph:"دي أول فقرة.",paragraph2:"دي فقرة تانية.",link:"افتح الموقع",
-alt:"وصف الصورة",fruit:"تفاحة",fruit2:"موز",step1:"أول خطوة",step2:"تاني خطوة",
-important:"نص مهم",emphasis:"نص مميز",button:"اضغط هنا",block:"البلوك بتاعي",
-blockText:"نص جوه البلوك.",header:"رأس الموقع",nav:"التنقل",main:"المحتوى الرئيسي",
-footer:"تذييل الموقع",name:"الاسم",age:"العمر",submit:"إرسال",placeholder:"اكتب اسمك",
-email:"البريد الإلكتروني",password:"كلمة المرور",country1:"مصر",country2:"السعودية",country3:"الإمارات",
-comment:"ده تعليق",hint:"معلومة",hello:"أهلاً!",learning:"أنا بتعلم HTML!",linkText:"الرابط بتاعي"
-},
-"pt-BR":{
-site:"Meu primeiro site",heading:"Título principal",heading2:"Segundo título",heading3:"Terceiro título",
-paragraph:"Este é o primeiro parágrafo.",paragraph2:"Este é outro parágrafo.",link:"Abrir site",
-alt:"Descrição da imagem",fruit:"Maçã",fruit2:"Banana",step1:"Primeira etapa",step2:"Segunda etapa",
-important:"Texto importante",emphasis:"Texto destacado",button:"Clique aqui",block:"Meu bloco",
-blockText:"Texto dentro do bloco.",header:"Cabeçalho do site",nav:"Navegação",main:"Conteúdo principal",
-footer:"Rodapé do site",name:"Nome",age:"Idade",submit:"Enviar",placeholder:"Digite seu nome",
-email:"E-mail",password:"Senha",country1:"Brasil",country2:"Portugal",country3:"Canadá",
-comment:"Isto é um comentário",hint:"Dica",hello:"Olá!",learning:"Estou aprendendo HTML!",linkText:"Meu link"
-},
-tr:{
-site:"İlk web sitem",heading:"Ana başlık",heading2:"İkinci başlık",heading3:"Üçüncü başlık",
-paragraph:"Bu ilk paragraftır.",paragraph2:"Bu başka bir paragraftır.",link:"Siteyi aç",
-alt:"Görsel açıklaması",fruit:"Elma",fruit2:"Muz",step1:"İlk adım",step2:"İkinci adım",
-important:"Önemli metin",emphasis:"Vurgulanan metin",button:"Bana tıkla",block:"Bloğum",
-blockText:"Blok içindeki metin.",header:"Site başlığı",nav:"Gezinme",main:"Ana içerik",
-footer:"Sayfa altbilgisi",name:"İsim",age:"Yaş",submit:"Gönder",placeholder:"Adınızı yazın",
-email:"E-posta adresi",password:"Şifre",country1:"Türkiye",country2:"Almanya",country3:"Kanada",
-comment:"Bu bir yorumdur",hint:"İpucu",hello:"Merhaba!",learning:"HTML öğreniyorum!",linkText:"Bağlantım"
-},
-fi:{
-site:"Ensimmäinen verkkosivuni",heading:"Pääotsikko",heading2:"Toinen otsikko",heading3:"Kolmas otsikko",
-paragraph:"Tämä on ensimmäinen kappale.",paragraph2:"Tämä on toinen kappale.",link:"Avaa verkkosivu",
-alt:"Kuvan kuvaus",fruit:"Omena",fruit2:"Banaani",step1:"Ensimmäinen vaihe",step2:"Toinen vaihe",
-important:"Tärkeä teksti",emphasis:"Korostettu teksti",button:"Klikkaa minua",block:"Oma lohkoni",
-blockText:"Teksti lohkon sisällä.",header:"Sivuston ylätunniste",nav:"Navigointi",main:"Pääsisältö",
-footer:"Alatunniste",name:"Nimi",age:"Ikä",submit:"Lähetä",placeholder:"Kirjoita nimesi",
-email:"Sähköpostiosoite",password:"Salasana",country1:"Suomi",country2:"Ruotsi",country3:"Kanada",
-comment:"Tämä on kommentti",hint:"Vihje",hello:"Hei!",learning:"Opiskelen HTML:ää!",linkText:"Linkkini"
-}
+uk:{site:"Мій перший сайт",heading:"Головний заголовок",heading2:"Другий заголовок",heading3:"Третій заголовок",paragraph:"Це перший абзац.",paragraph2:"Це ще один абзац.",link:"Відкрити сайт",alt:"Опис зображення",fruit:"Яблуко",fruit2:"Банан",step1:"Перший крок",step2:"Другий крок",important:"Важливий текст",emphasis:"Виділений текст",button:"Натисни мене",block:"Мій блок",blockText:"Текст усередині блоку.",header:"Шапка сайту",nav:"Навігація",main:"Основний вміст",footer:"Нижня частина сайту",name:"Ім'я",age:"Вік",submit:"Надіслати",placeholder:"Введи ім'я",email:"Електронна пошта",password:"Пароль",country1:"Україна",country2:"Польща",country3:"Канада",comment:"Це коментар",hint:"Підказка",hello:"Привіт!",learning:"Я вивчаю HTML!",linkText:"Моє посилання"},
+ru:{site:"Мой первый сайт",heading:"Главный заголовок",heading2:"Второй заголовок",heading3:"Третий заголовок",paragraph:"Это первый абзац.",paragraph2:"Это ещё один абзац.",link:"Открыть сайт",alt:"Описание изображения",fruit:"Яблоко",fruit2:"Банан",step1:"Первый шаг",step2:"Второй шаг",important:"Важный текст",emphasis:"Выделенный текст",button:"Нажми меня",block:"Мой блок",blockText:"Текст внутри блока.",header:"Шапка сайта",nav:"Навигация",main:"Основное содержимое",footer:"Нижняя часть сайта",name:"Имя",age:"Возраст",submit:"Отправить",placeholder:"Введи имя",email:"Электронная почта",password:"Пароль",country1:"Украина",country2:"Польша",country3:"Канада",comment:"Это комментарий",hint:"Подсказка",hello:"Привет!",learning:"Я изучаю HTML!",linkText:"Моя ссылка"},
+en:{site:"My first website",heading:"Main heading",heading2:"Second heading",heading3:"Third heading",paragraph:"This is the first paragraph.",paragraph2:"This is another paragraph.",link:"Open website",alt:"Image description",fruit:"Apple",fruit2:"Banana",step1:"First step",step2:"Second step",important:"Important text",emphasis:"Emphasised text",button:"Click me",block:"My block",blockText:"Text inside the block.",header:"Website header",nav:"Navigation",main:"Main content",footer:"Website footer",name:"Name",age:"Age",submit:"Submit",placeholder:"Enter your name",email:"Email address",password:"Password",country1:"United States",country2:"Canada",country3:"United Kingdom",comment:"This is a comment",hint:"Hint",hello:"Hello!",learning:"I am learning HTML!",linkText:"My link"}
 };
 
 const descriptions={
-uk:[
-"HTML — це мова розмітки, яка створює структуру вебсторінок.",
-"Тег h1 створює головний заголовок. Існують заголовки від h1 до h6.",
-"Тег p створює абзац тексту.",
-"Тег a створює посилання. Атрибут href задає адресу.",
-"Тег img додає зображення. Атрибути src та alt задають шлях і опис.",
-"Теги ul та ol створюють списки. Пункти записуються в li.",
-"Теги strong та em допомагають виділяти текст.",
-"Тег button створює кнопку.",
-"Тег div об'єднує елементи в один блок.",
-"Теги header, nav, main, section та footer організовують сторінку.",
-"Тег table створює таблицю. tr — рядок, th — заголовок, td — клітинка.",
-"Тег form об'єднує поля форми.",
-"Тег input створює поле введення. Його тип задає атрибут type.",
-"Теги select та option створюють список вибору.",
-"Коментарі допомагають залишати нотатки в коді.",
-"Атрибути задають додаткові властивості HTML-елементів.",
-"CSS відповідає за оформлення сторінки. Його підключають через link.",
-"JavaScript додає інтерактивність. Файл підключають через script.",
-"HTML-документ містить DOCTYPE, head та body.",
-"Створи сторінку з заголовком, текстом, посиланням, зображенням і списком."
-],
-ru:[
-"HTML — это язык разметки, который создаёт структуру веб-страниц.",
-"Тег h1 создаёт главный заголовок. Есть заголовки от h1 до h6.",
-"Тег p создаёт абзац текста.",
-"Тег a создаёт ссылку. Атрибут href задаёт адрес.",
-"Тег img добавляет изображение. Атрибуты src и alt задают путь и описание.",
-"Теги ul и ol создают списки. Элементы записываются в li.",
-"Теги strong и em помогают выделять текст.",
-"Тег button создаёт кнопку.",
-"Тег div объединяет элементы в один блок.",
-"Теги header, nav, main, section и footer организуют страницу.",
-"Тег table создаёт таблицу. tr — строка, th — заголовок, td — ячейка.",
-"Тег form объединяет поля формы.",
-"Тег input создаёт поле ввода. Тип задаёт атрибут type.",
-"Теги select и option создают список выбора.",
-"Комментарии помогают оставлять заметки в коде.",
-"Атрибуты задают дополнительные свойства HTML-элементов.",
-"CSS отвечает за оформление страницы. Его подключают через link.",
-"JavaScript добавляет интерактивность. Файл подключают через script.",
-"HTML-документ содержит DOCTYPE, head и body.",
-"Создай страницу с заголовком, текстом, ссылкой, изображением и списком."
-],
-en:[
-"HTML is a markup language that creates the structure of web pages.",
-"The h1 tag creates the main heading. Headings range from h1 to h6.",
-"The p tag creates a paragraph of text.",
-"The a tag creates a link. The href attribute specifies its address.",
-"The img tag adds an image. The src and alt attributes specify its path and description.",
-"The ul and ol tags create lists. List items use the li tag.",
-"The strong and em tags help emphasise text.",
-"The button tag creates a button.",
-"The div tag groups elements into one block.",
-"The header, nav, main, section and footer tags organise a page.",
-"The table tag creates a table. tr is a row, th a heading and td a cell.",
-"The form tag groups form fields.",
-"The input tag creates an input field. Its type is set with the type attribute.",
-"The select and option tags create a selection list.",
-"Comments let you leave notes in code.",
-"Attributes define extra properties of HTML elements.",
-"CSS controls the appearance of a page. It can be connected using link.",
-"JavaScript adds interactivity. A file is connected using script.",
-"An HTML document contains DOCTYPE, head and body.",
-"Create a page with a heading, text, link, image and list."
-]
+uk:["HTML — це мова розмітки, яка створює структуру вебсторінок.","Тег h1 створює головний заголовок. Існують заголовки від h1 до h6.","Тег p створює абзац тексту.","Тег a створює посилання. Атрибут href задає адресу.","Тег img додає зображення. Атрибути src та alt задають шлях і опис.","Теги ul та ol створюють списки. Пункти записуються в li.","Теги strong та em допомагають виділяти текст.","Тег button створює кнопку.","Тег div об'єднує елементи в один блок.","Теги header, nav, main, section та footer організовують сторінку.","Тег table створює таблицю. tr — рядок, th — заголовок, td — клітинка.","Тег form об'єднує поля форми.","Тег input створює поле введення. Його тип задає атрибут type.","Теги select та option створюють список вибору.","Коментарі допомагають залишати нотатки в коді.","Атрибути задають додаткові властивості HTML-елементів.","CSS відповідає за оформлення сторінки. Його підключають через link.","JavaScript додає інтерактивність. Файл підключають через script.","HTML-документ містить DOCTYPE, head та body.","Створи сторінку з заголовком, текстом, посиланням, зображенням і списком."],
+ru:["HTML — это язык разметки, который создаёт структуру веб-страниц.","Тег h1 создаёт главный заголовок. Есть заголовки от h1 до h6.","Тег p создаёт абзац текста.","Тег a создаёт ссылку. Атрибут href задаёт адрес.","Тег img добавляет изображение. Атрибуты src и alt задают путь и описание.","Теги ul и ol создают списки. Элементы записываются в li.","Теги strong и em помогают выделять текст.","Тег button создаёт кнопку.","Тег div объединяет элементы в один блок.","Теги header, nav, main, section и footer организуют страницу.","Тег table создаёт таблицу. tr — строка, th — заголовок, td — ячейка.","Тег form объединяет поля формы.","Тег input создаёт поле ввода. Тип задаёт атрибут type.","Теги select и option создают список выбора.","Комментарии помогают оставлять заметки в коде.","Атрибуты задают дополнительные свойства HTML-элементов.","CSS отвечает за оформление страницы. Его подключают через link.","JavaScript добавляет интерактивность. Файл подключают через script.","HTML-документ содержит DOCTYPE, head и body.","Создай страницу с заголовком, текстом, ссылкой, изображением и списком."],
+en:["HTML is a markup language that creates the structure of web pages.","The h1 tag creates the main heading. Headings range from h1 to h6.","The p tag creates a paragraph of text.","The a tag creates a link. The href attribute specifies its address.","The img tag adds an image. The src and alt attributes specify its path and description.","The ul and ol tags create lists. List items use the li tag.","The strong and em tags help emphasise text.","The button tag creates a button.","The div tag groups elements into one block.","The header, nav, main, section and footer tags organise a page.","The table tag creates a table. tr is a row, th a heading and td a cell.","The form tag groups form fields.","The input tag creates an input field. Its type is set with the type attribute.","The select and option tags create a selection list.","Comments let you leave notes in code.","Attributes define extra properties of HTML elements.","CSS controls the appearance of a page. It can be connected using link.","JavaScript adds interactivity. A file is connected using script.","An HTML document contains DOCTYPE, head and body.","Create a page with a heading, text, link, image and list."]
 };
 
-function getWords(code){
-return words[code]||words.en;
+const translationCache=new Map();
+
+const newLanguageCodes=["af","sq","am","az","eu","be","bn","bs","bg","my"];
+
+async function translateText(text,target){
+if(!text||target==="en")return text;
+const key=target+"|"+text;
+if(translationCache.has(key))return translationCache.get(key);
+
+try{
+const url="https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl="+encodeURIComponent(target)+"&dt=t&q="+encodeURIComponent(text);
+const response=await fetch(url);
+if(!response.ok)throw new Error("Translation request failed");
+const data=await response.json();
+const result=data[0].map(part=>part[0]).join("");
+const translated=result||text;
+translationCache.set(key,translated);
+return translated;
+}catch(error){
+console.warn("Automatic translation failed:",error);
+return text;
+}
 }
 
-function makeExamples(code){
-const w=getWords(code);
-return [
+async function translateArray(values,target){
+const result=[];
+for(let i=0;i<values.length;i+=4){
+const batch=values.slice(i,i+4);
+const translated=await Promise.all(batch.map(value=>translateText(value,target)));
+result.push(...translated);
+}
+return result;
+}
+
+async function getLanguageContent(code){
+if(!newLanguageCodes.includes(code)){
+return{
+ui:ui[code]||ui.en,
+titles:titles[code]||titles.en,
+descriptions:descriptions[code]||descriptions.en,
+words:words[code]||words.en
+};
+}
+
+const baseUI=ui.en;
+const baseTitles=titles.en;
+const baseDescriptions=descriptions.en;
+const baseWords=words.en;
+
+const translatedUI=await translateArray(baseUI,code);
+const translatedTitles=await translateArray(baseTitles,code);
+const translatedDescriptions=await translateArray(baseDescriptions,code);
+
+const wordKeys=Object.keys(baseWords);
+const wordValues=await translateArray(wordKeys.map(key=>baseWords[key]),code);
+const translatedWords={};
+
+wordKeys.forEach((key,index)=>{
+translatedWords[key]=wordValues[index];
+});
+
+return{
+ui:translatedUI,
+titles:translatedTitles,
+descriptions:translatedDescriptions,
+words:translatedWords
+};
+}
+
+function makeExamples(w,code){
+return[
 `<h1>${w.site}</h1>`,
 `<h1>${w.heading}</h1>\n<h2>${w.heading2}</h2>\n<h3>${w.heading3}</h3>`,
 `<p>${w.paragraph}</p>\n<p>${w.paragraph2}</p>`,
@@ -382,11 +256,18 @@ const languageDropdown=document.getElementById("language-dropdown");
 const languageSearch=document.getElementById("language-search");
 const languageList=document.getElementById("language-list");
 
-function renderLessons(){
-const text=ui[selectedLanguage]||ui.en;
-const lessonTitles=titles[selectedLanguage]||titles.en;
-const lessonDescriptions=descriptions[selectedLanguage]||descriptions.en;
-const examples=makeExamples(selectedLanguage);
+let currentRender=0;
+
+async function renderLessons(){
+const renderId=++currentRender;
+const content=await getLanguageContent(selectedLanguage);
+
+if(renderId!==currentRender)return;
+
+const text=content.ui;
+const lessonTitles=content.titles;
+const lessonDescriptions=content.descriptions;
+const examples=makeExamples(content.words,selectedLanguage);
 
 const menu=document.getElementById("lesson-menu");
 const container=document.getElementById("lessons-container");
@@ -427,13 +308,21 @@ container.appendChild(section);
 setupLessonNavigation();
 }
 
-function translatePage(code){
+async function translatePage(code){
 selectedLanguage=code;
-const text=ui[code]||ui.en;
-const isArabic=code==="ar"||code==="ar-EG";
 
+const isArabic=code==="ar"||code==="ar-EG";
 document.documentElement.lang=code;
 document.documentElement.dir=isArabic?"rtl":"ltr";
+
+const language=languages.find(item=>item[0]===code);
+document.getElementById("current-language").textContent=language?language[1]:"Українська";
+
+const content=await getLanguageContent(code);
+if(selectedLanguage!==code)return;
+
+const text=content.ui;
+
 document.title=text[4]+" — LessonsCode";
 document.querySelector('meta[name="description"]').content=text[5];
 
@@ -449,9 +338,6 @@ document.getElementById("navigation-title").textContent=text[6];
 document.getElementById("back-home").textContent=text[9];
 document.getElementById("footer-text").textContent=text[10];
 languageSearch.placeholder=text[11];
-
-const language=languages.find(item=>item[0]===code);
-document.getElementById("current-language").textContent=language?language[1]:"Українська";
 
 renderLessons();
 }
@@ -569,4 +455,3 @@ renderLanguages();
 </script>
 </body>
 </html>
-```
