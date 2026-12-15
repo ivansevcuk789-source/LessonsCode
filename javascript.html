@@ -64,54 +64,50 @@ footer{background:#10152b;color:#bfc7e8;text-align:center;padding:22px}
 
 <body>
 <header>
-    <a href="index.html" class="logo">LessonsCode</a>
-    <div class="header-right">
-        <nav>
-            <a href="index.html" data-i18n="home">Головна</a>
-            <a href="index.html#courses" data-i18n="courses">Курси</a>
-            <a href="tasks.html" data-i18n="tasks">Завдання</a>
-            <a href="login.html" data-i18n="account">Акаунт</a>
-            <a href="lessons-plus.html">Lessons+</a>
-        </nav>
-        <div class="language-picker" id="language-picker">
-            <button class="language-button" id="language-button" type="button" aria-expanded="false">
-                <span id="current-language">Українська</span>
-                <span class="language-arrow">▼</span>
-            </button>
-            <div class="language-dropdown" id="language-dropdown">
-                <input type="search" class="language-search" id="language-search"
-                       placeholder="Пошук мови..." autocomplete="off">
-                <div class="language-list" id="language-list"></div>
-            </div>
-        </div>
-    </div>
+<a href="index.html" class="logo">LessonsCode</a>
+<div class="header-right">
+<nav>
+<a href="index.html" data-i18n="home">Головна</a>
+<a href="index.html#courses" data-i18n="courses">Курси</a>
+<a href="tasks.html" data-i18n="tasks">Завдання</a>
+<a href="login.html" data-i18n="account">Акаунт</a>
+<a href="lessons-plus.html">Lessons+</a>
+</nav>
+<div class="language-picker" id="language-picker">
+<button class="language-button" id="language-button" type="button" aria-expanded="false">
+<span id="current-language">Українська</span>
+<span class="language-arrow">▼</span>
+</button>
+<div class="language-dropdown" id="language-dropdown">
+<input type="search" class="language-search" id="language-search" placeholder="Пошук мови..." autocomplete="off">
+<div class="language-list" id="language-list"></div>
+</div>
+</div>
+</div>
 </header>
 
 <section class="hero">
-    <h1 id="course-title">Курс JavaScript</h1>
-    <p id="course-description">20 уроків для вивчення JavaScript з нуля.</p>
+<h1 id="course-title">Курс JavaScript</h1>
+<p id="course-description">20 уроків для вивчення JavaScript з нуля.</p>
 </section>
 
 <div class="lesson-navigation">
-    <div class="navigation-title" id="navigation-title">Обери потрібний урок</div>
-    <nav class="lesson-menu" id="lesson-menu"></nav>
+<div class="navigation-title" id="navigation-title">Обери потрібний урок</div>
+<nav class="lesson-menu" id="lesson-menu"></nav>
 </div>
 
 <main class="lessons-container" id="lessons-container"></main>
-
 <a href="index.html" class="back-link" id="back-link">← Повернутися на головну</a>
-
 <footer><p id="footer-text">© 2026 LessonsCode. Навчайся програмувати!</p></footer>
 
 <script>
-const supportedLanguages = [
-    "uk","ru","en","pl","de","fr","es","ar",
-    "pt-BR","tr","en-CA","ar-EG","fi"
-];
+"use strict";
 
-const languages = [
+const supportedLanguages=["uk","ru","en","pl","de","fr","es","ar","pt-BR","tr","en-CA","ar-EG","fi"];
+
+const languages=[
 ["Англійська","English","Английский","en"],
-["Арабська","Arabic","Арабский","ar"],
+["Арабська","العربية","Арабский","ar"],
 ["Бенгальська","Bengali","Бенгальский","bn"],
 ["Болгарська","Bulgarian","Болгарский","bg"],
 ["Боснійська","Bosnian","Боснийский","bs"],
@@ -219,7 +215,7 @@ const languages = [
 ["Шотландська гельська","Scottish Gaelic","Шотландский гэльский","gd"]
 ];
 
-const baseTitles = [
+const baseTitles=[
 "Що таке JavaScript?","Перше повідомлення","Змінні","Типи даних",
 "Математичні операції","Умови if та else","Оператори порівняння",
 "Логічні оператори","Цикл for","Цикл while","Функції",
@@ -228,7 +224,7 @@ const baseTitles = [
 "Підсумковий проєкт"
 ];
 
-const baseDescriptions = [
+const baseDescriptions=[
 "JavaScript — це мова програмування, яка додає інтерактивність вебсайтам.",
 "Команда alert() показує повідомлення на екрані.",
 "Змінні зберігають інформацію. Для створення змінних використовують let та const.",
@@ -251,133 +247,50 @@ const baseDescriptions = [
 "Створи просту кнопку, яка змінює текст на сторінці після натискання."
 ];
 
-const translations = {
-uk:{
-name:"Українська",home:"Головна",courses:"Курси",tasks:"Завдання",account:"Акаунт",
-course:"Курс JavaScript",description:"20 уроків для вивчення JavaScript з нуля.",
-navigation:"Обери потрібний урок",lesson:"Урок",back:"← Повернутися на головну",
-footer:"© 2026 LessonsCode. Навчайся програмувати!",search:"Пошук мови...",
-soon:"Скоро",empty:"Мову не знайдено",titles:baseTitles,descriptions:baseDescriptions
-},
-ru:{
-name:"Русский",home:"Главная",courses:"Курсы",tasks:"Задания",account:"Аккаунт",
-course:"Курс JavaScript",description:"20 уроков для изучения JavaScript с нуля.",
-navigation:"Выбери нужный урок",lesson:"Урок",back:"← Вернуться на главную",
-footer:"© 2026 LessonsCode. Учись программировать!",search:"Поиск языка...",
-soon:"Скоро",empty:"Язык не найден",
-titles:["Что такое JavaScript?","Первое сообщение","Переменные","Типы данных","Математические операции","Условия if и else","Операторы сравнения","Логические операторы","Цикл for","Цикл while","Функции","Параметры функций","Массивы","Объекты","События","Работа с HTML","Изменение стилей","Стрелочные функции","Таймеры","Итоговый проект"],
-descriptions:["JavaScript — язык программирования, который добавляет интерактивность сайтам.","Команда alert() показывает сообщение на экране.","Переменные хранят информацию. Для их создания используют let и const.","Основные типы данных: строки, числа и логические значения.","JavaScript поддерживает сложение, вычитание, умножение и деление.","Условия позволяют выполнять разный код в зависимости от ситуации.","Операторы сравнения проверяют отношения между значениями.","Операторы &&, || и ! используются для логических условий.","Цикл for повторяет блок кода заданное количество раз.","Цикл while работает, пока условие остаётся истинным.","Функции позволяют объединять команды и использовать их повторно.","Параметры позволяют передавать функциям разные значения.","Массивы хранят несколько значений в одной переменной.","Объекты хранят данные в виде пар ключ-значение.","События позволяют реагировать на действия пользователя, например нажатие кнопки.","JavaScript может находить HTML-элементы и изменять их содержимое.","С помощью JavaScript можно изменять CSS-свойства элементов.","Стрелочные функции — короткий способ записи функций.","setTimeout() выполняет код с задержкой, а setInterval() повторяет его через интервалы.","Создай кнопку, которая меняет текст на странице после нажатия."]
-},
-en:{
-name:"English",home:"Home",courses:"Courses",tasks:"Tasks",account:"Account",
-course:"JavaScript Course",description:"20 lessons to learn JavaScript from scratch.",
-navigation:"Choose a lesson",lesson:"Lesson",back:"← Back to home",
-footer:"© 2026 LessonsCode. Learn to code!",search:"Search language...",
-soon:"Coming soon",empty:"Language not found",
-titles:["What is JavaScript?","First message","Variables","Data types","Math operations","If and else conditions","Comparison operators","Logical operators","For loop","While loop","Functions","Function parameters","Arrays","Objects","Events","Working with HTML","Changing styles","Arrow functions","Timers","Final project"],
-descriptions:["JavaScript is a programming language that adds interactivity to websites.","The alert() command displays a message on the screen.","Variables store information. Use let and const to create variables.","The main data types are strings, numbers, and boolean values.","JavaScript supports addition, subtraction, multiplication, and division.","Conditions let you run different code depending on the situation.","Comparison operators check relationships between values.","The &&, ||, and ! operators are used with logical conditions.","A for loop repeats a block of code a specified number of times.","A while loop runs as long as its condition remains true.","Functions let you group commands and reuse them.","Parameters let you pass different values to functions.","Arrays store multiple values in a single variable.","Objects store data as key-value pairs.","Events let you respond to user actions, such as clicking a button.","JavaScript can find HTML elements and change their content.","JavaScript can change CSS properties of elements.","Arrow functions provide a shorter way to write functions.","setTimeout() runs code after a delay, while setInterval() repeats it at intervals.","Create a simple button that changes text on the page when clicked."]
-},
-pl:{
-name:"Polski",home:"Strona główna",courses:"Kursy",tasks:"Zadania",account:"Konto",
-course:"Kurs JavaScript",description:"20 lekcji nauki JavaScript od podstaw.",
-navigation:"Wybierz lekcję",lesson:"Lekcja",back:"← Wróć na stronę główną",
-footer:"© 2026 LessonsCode. Ucz się programować!",search:"Szukaj języka...",
-soon:"Wkrótce",empty:"Nie znaleziono języka",
-titles:["Czym jest JavaScript?","Pierwszy komunikat","Zmienne","Typy danych","Działania matematyczne","Warunki if i else","Operatory porównania","Operatory logiczne","Pętla for","Pętla while","Funkcje","Parametry funkcji","Tablice","Obiekty","Zdarzenia","Praca z HTML","Zmiana stylów","Funkcje strzałkowe","Timery","Projekt końcowy"],
-descriptions:["JavaScript to język programowania, który dodaje interaktywność stronom internetowym.","Polecenie alert() wyświetla komunikat na ekranie.","Zmienne przechowują informacje. Do ich tworzenia używa się let i const.","Podstawowe typy danych to tekst, liczby i wartości logiczne.","JavaScript obsługuje dodawanie, odejmowanie, mnożenie i dzielenie.","Warunki pozwalają wykonywać różny kod w zależności od sytuacji.","Operatory porównania sprawdzają relacje między wartościami.","Operatory &&, || i ! służą do tworzenia warunków logicznych.","Pętla for powtarza blok kodu określoną liczbę razy.","Pętla while działa tak długo, jak warunek jest prawdziwy.","Funkcje pozwalają łączyć polecenia i używać ich ponownie.","Parametry pozwalają przekazywać różne wartości do funkcji.","Tablice przechowują wiele wartości w jednej zmiennej.","Obiekty przechowują dane w postaci par klucz-wartość.","Zdarzenia pozwalają reagować na działania użytkownika, np. kliknięcie.","JavaScript może znajdować elementy HTML i zmieniać ich zawartość.","JavaScript może zmieniać właściwości CSS elementów.","Funkcje strzałkowe to krótszy sposób zapisywania funkcji.","setTimeout() wykonuje kod z opóźnieniem, a setInterval() powtarza go w odstępach czasu.","Utwórz przycisk, który zmienia tekst na stronie po kliknięciu."]
-},
-de:{
-name:"Deutsch",home:"Startseite",courses:"Kurse",tasks:"Aufgaben",account:"Konto",
-course:"JavaScript-Kurs",description:"20 Lektionen, um JavaScript von Grund auf zu lernen.",
-navigation:"Wähle eine Lektion",lesson:"Lektion",back:"← Zurück zur Startseite",
-footer:"© 2026 LessonsCode. Lerne programmieren!",search:"Sprache suchen...",
-soon:"Demnächst",empty:"Sprache nicht gefunden",
-titles:["Was ist JavaScript?","Die erste Nachricht","Variablen","Datentypen","Mathematische Operationen","Bedingungen if und else","Vergleichsoperatoren","Logische Operatoren","For-Schleife","While-Schleife","Funktionen","Funktionsparameter","Arrays","Objekte","Ereignisse","Arbeiten mit HTML","Stile ändern","Pfeilfunktionen","Timer","Abschlussprojekt"],
-descriptions:["JavaScript ist eine Programmiersprache, die Websites interaktiv macht.","Der Befehl alert() zeigt eine Nachricht auf dem Bildschirm an.","Variablen speichern Informationen. Zum Erstellen verwendet man let und const.","Die wichtigsten Datentypen sind Zeichenketten, Zahlen und Wahrheitswerte.","JavaScript unterstützt Addition, Subtraktion, Multiplikation und Division.","Bedingungen führen je nach Situation unterschiedlichen Code aus.","Vergleichsoperatoren prüfen Beziehungen zwischen Werten.","Die Operatoren &&, || und ! werden für logische Bedingungen verwendet.","Eine for-Schleife wiederholt einen Codeblock eine bestimmte Anzahl von Malen.","Eine while-Schleife läuft, solange ihre Bedingung wahr ist.","Funktionen fassen Befehle zusammen und können wiederverwendet werden.","Parameter ermöglichen es, verschiedene Werte an Funktionen zu übergeben.","Arrays speichern mehrere Werte in einer einzigen Variable.","Objekte speichern Daten als Schlüssel-Wert-Paare.","Ereignisse ermöglichen Reaktionen auf Benutzeraktionen, zum Beispiel Klicks.","JavaScript kann HTML-Elemente finden und ihren Inhalt ändern.","Mit JavaScript lassen sich CSS-Eigenschaften von Elementen ändern.","Pfeilfunktionen sind eine kürzere Schreibweise für Funktionen.","setTimeout() führt Code verzögert aus, setInterval() wiederholt ihn in Intervallen.","Erstelle eine Schaltfläche, die den Seitentext nach einem Klick ändert."]
-},
-fr:{
-name:"Français",home:"Accueil",courses:"Cours",tasks:"Exercices",account:"Compte",
-course:"Cours JavaScript",description:"20 leçons pour apprendre JavaScript depuis zéro.",
-navigation:"Choisissez une leçon",lesson:"Leçon",back:"← Retour à l'accueil",
-footer:"© 2026 LessonsCode. Apprenez à programmer !",search:"Rechercher une langue...",
-soon:"Bientôt",empty:"Langue introuvable",
-titles:["Qu'est-ce que JavaScript ?","Premier message","Variables","Types de données","Opérations mathématiques","Conditions if et else","Opérateurs de comparaison","Opérateurs logiques","Boucle for","Boucle while","Fonctions","Paramètres des fonctions","Tableaux","Objets","Événements","Travailler avec HTML","Modifier les styles","Fonctions fléchées","Minuteurs","Projet final"],
-descriptions:["JavaScript est un langage de programmation qui ajoute de l'interactivité aux sites web.","La commande alert() affiche un message à l'écran.","Les variables stockent des informations. On utilise let et const pour les créer.","Les principaux types de données sont les chaînes, les nombres et les booléens.","JavaScript prend en charge l'addition, la soustraction, la multiplication et la division.","Les conditions permettent d'exécuter différents codes selon la situation.","Les opérateurs de comparaison vérifient les relations entre les valeurs.","Les opérateurs &&, || et ! servent à créer des conditions logiques.","Une boucle for répète un bloc de code un nombre défini de fois.","Une boucle while fonctionne tant que sa condition reste vraie.","Les fonctions regroupent des instructions et permettent de les réutiliser.","Les paramètres permettent de transmettre différentes valeurs aux fonctions.","Les tableaux stockent plusieurs valeurs dans une seule variable.","Les objets stockent des données sous forme de paires clé-valeur.","Les événements permettent de réagir aux actions de l'utilisateur, comme un clic.","JavaScript peut trouver des éléments HTML et modifier leur contenu.","JavaScript peut modifier les propriétés CSS des éléments.","Les fonctions fléchées offrent une manière plus courte d'écrire des fonctions.","setTimeout() exécute le code après un délai et setInterval() le répète à intervalles réguliers.","Créez un bouton qui modifie le texte de la page après un clic."]
-},
-es:{
-name:"Español",home:"Inicio",courses:"Cursos",tasks:"Tareas",account:"Cuenta",
-course:"Curso de JavaScript",description:"20 lecciones para aprender JavaScript desde cero.",
-navigation:"Elige una lección",lesson:"Lección",back:"← Volver al inicio",
-footer:"© 2026 LessonsCode. ¡Aprende a programar!",search:"Buscar idioma...",
-soon:"Próximamente",empty:"Idioma no encontrado",
-titles:["¿Qué es JavaScript?","Primer mensaje","Variables","Tipos de datos","Operaciones matemáticas","Condiciones if y else","Operadores de comparación","Operadores lógicos","Bucle for","Bucle while","Funciones","Parámetros de funciones","Arrays","Objetos","Eventos","Trabajar con HTML","Cambiar estilos","Funciones flecha","Temporizadores","Proyecto final"],
-descriptions:["JavaScript es un lenguaje de programación que añade interactividad a los sitios web.","El comando alert() muestra un mensaje en la pantalla.","Las variables almacenan información. Se utilizan let y const para crearlas.","Los principales tipos de datos son cadenas, números y valores booleanos.","JavaScript admite suma, resta, multiplicación y división.","Las condiciones permiten ejecutar código diferente según la situación.","Los operadores de comparación comprueban las relaciones entre valores.","Los operadores &&, || y ! se utilizan para crear condiciones lógicas.","Un bucle for repite un bloque de código un número determinado de veces.","Un bucle while funciona mientras su condición sea verdadera.","Las funciones permiten agrupar instrucciones y reutilizarlas.","Los parámetros permiten pasar diferentes valores a las funciones.","Los arrays almacenan varios valores en una sola variable.","Los objetos almacenan datos en pares clave-valor.","Los eventos permiten responder a acciones del usuario, como hacer clic.","JavaScript puede encontrar elementos HTML y cambiar su contenido.","JavaScript puede modificar las propiedades CSS de los elementos.","Las funciones flecha ofrecen una forma más corta de escribir funciones.","setTimeout() ejecuta código con retraso y setInterval() lo repite a intervalos.","Crea un botón que cambie el texto de la página al hacer clic."]
-},
-ar:{
-name:"العربية",home:"الرئيسية",courses:"الدورات",tasks:"المهام",account:"الحساب",
-course:"دورة JavaScript",description:"20 درسًا لتعلم JavaScript من الصفر.",
-navigation:"اختر درسًا",lesson:"الدرس",back:"العودة إلى الصفحة الرئيسية ←",
-footer:"© 2026 LessonsCode. تعلم البرمجة!",search:"ابحث عن لغة...",
-soon:"قريبًا",empty:"لم يتم العثور على اللغة",
-titles:["ما هي JavaScript؟","الرسالة الأولى","المتغيرات","أنواع البيانات","العمليات الحسابية","الشروط if و else","عوامل المقارنة","العوامل المنطقية","حلقة for","حلقة while","الدوال","معاملات الدوال","المصفوفات","الكائنات","الأحداث","العمل مع HTML","تغيير التنسيقات","الدوال السهمية","المؤقتات","المشروع النهائي"],
-descriptions:["JavaScript هي لغة برمجة تضيف التفاعل إلى مواقع الويب.","تعرض التعليمة alert() رسالة على الشاشة.","تخزن المتغيرات المعلومات. نستخدم let و const لإنشاء المتغيرات.","أنواع البيانات الأساسية هي النصوص والأرقام والقيم المنطقية.","تدعم JavaScript الجمع والطرح والضرب والقسمة.","تسمح الشروط بتنفيذ تعليمات مختلفة حسب الحالة.","تتحقق عوامل المقارنة من العلاقات بين القيم.","تُستخدم العوامل && و || و ! لإنشاء الشروط المنطقية.","تكرر حلقة for مجموعة من التعليمات عددًا محددًا من المرات.","تستمر حلقة while في العمل ما دام الشرط صحيحًا.","تسمح الدوال بتجميع التعليمات وإعادة استخدامها.","تسمح المعاملات بتمرير قيم مختلفة إلى الدوال.","تخزن المصفوفات عدة قيم في متغير واحد.","تخزن الكائنات البيانات في أزواج من المفتاح والقيمة.","تسمح الأحداث بالاستجابة لإجراءات المستخدم، مثل النقر على زر.","يمكن لـ JavaScript العثور على عناصر HTML وتغيير محتواها.","يمكن استخدام JavaScript لتغيير خصائص CSS للعناصر.","توفر الدوال السهمية طريقة أقصر لكتابة الدوال.","تنفذ setTimeout() التعليمات بعد تأخير، بينما تكرر setInterval() تنفيذها.","أنشئ زرًا يغير نص الصفحة عند النقر عليه."]
-},
-"pt-BR":{
-name:"Português (Brasil)",home:"Início",courses:"Cursos",tasks:"Tarefas",account:"Conta",
-course:"Curso de JavaScript",description:"20 aulas para aprender JavaScript do zero.",
-navigation:"Escolha uma aula",lesson:"Aula",back:"← Voltar ao início",
-footer:"© 2026 LessonsCode. Aprenda a programar!",search:"Pesquisar idioma...",
-soon:"Em breve",empty:"Idioma não encontrado",
-titles:["O que é JavaScript?","Primeira mensagem","Variáveis","Tipos de dados","Operações matemáticas","Condições if e else","Operadores de comparação","Operadores lógicos","Laço for","Laço while","Funções","Parâmetros de funções","Arrays","Objetos","Eventos","Trabalhando com HTML","Alterando estilos","Funções de seta","Temporizadores","Projeto final"],
-descriptions:["JavaScript é uma linguagem de programação que adiciona interatividade aos sites.","O comando alert() exibe uma mensagem na tela.","Variáveis armazenam informações. Use let e const para criá-las.","Os principais tipos de dados são textos, números e valores booleanos.","JavaScript oferece adição, subtração, multiplicação e divisão.","As condições permitem executar códigos diferentes dependendo da situação.","Os operadores de comparação verificam relações entre valores.","Os operadores &&, || e ! são usados em condições lógicas.","O laço for repete um bloco de código um número definido de vezes.","O laço while funciona enquanto a condição for verdadeira.","Funções agrupam comandos e permitem reutilizá-los.","Parâmetros permitem enviar valores diferentes para funções.","Arrays armazenam vários valores em uma única variável.","Objetos armazenam dados em pares de chave e valor.","Eventos permitem responder às ações do usuário, como clicar em um botão.","JavaScript pode encontrar elementos HTML e alterar seu conteúdo.","JavaScript pode alterar propriedades CSS dos elementos.","Funções de seta oferecem uma forma mais curta de escrever funções.","setTimeout() executa código após um atraso; setInterval() o repete em intervalos.","Crie um botão que altere o texto da página quando for clicado."]
-},
-tr:{
-name:"Türkçe",home:"Ana sayfa",courses:"Kurslar",tasks:"Görevler",account:"Hesap",
-course:"JavaScript Kursu",description:"JavaScript'i sıfırdan öğrenmek için 20 ders.",
-navigation:"Bir ders seç",lesson:"Ders",back:"← Ana sayfaya dön",
-footer:"© 2026 LessonsCode. Kodlamayı öğren!",search:"Dil ara...",
-soon:"Yakında",empty:"Dil bulunamadı",
-titles:["JavaScript nedir?","İlk mesaj","Değişkenler","Veri türleri","Matematik işlemleri","if ve else koşulları","Karşılaştırma operatörleri","Mantıksal operatörler","For döngüsü","While döngüsü","Fonksiyonlar","Fonksiyon parametreleri","Diziler","Nesneler","Olaylar","HTML ile çalışma","Stilleri değiştirme","Ok fonksiyonları","Zamanlayıcılar","Bitirme projesi"],
-descriptions:["JavaScript, web sitelerine etkileşim kazandıran bir programlama dilidir.","alert() komutu ekranda bir mesaj gösterir.","Değişkenler bilgi saklar. Değişken oluşturmak için let ve const kullanılır.","Temel veri türleri metinler, sayılar ve mantıksal değerlerdir.","JavaScript toplama, çıkarma, çarpma ve bölme işlemlerini destekler.","Koşullar, duruma göre farklı kodların çalıştırılmasını sağlar.","Karşılaştırma operatörleri değerler arasındaki ilişkileri kontrol eder.","&&, || ve ! operatörleri mantıksal koşullarda kullanılır.","For döngüsü bir kod bloğunu belirli sayıda tekrarlar.","While döngüsü koşul doğru olduğu sürece çalışır.","Fonksiyonlar komutları gruplandırır ve yeniden kullanılmasını sağlar.","Parametreler fonksiyonlara farklı değerler aktarmanızı sağlar.","Diziler bir değişkende birden fazla değer saklar.","Nesneler verileri anahtar-değer çiftleri olarak saklar.","Olaylar, düğmeye tıklamak gibi kullanıcı eylemlerine yanıt vermeyi sağlar.","JavaScript HTML öğelerini bulabilir ve içeriklerini değiştirebilir.","JavaScript öğelerin CSS özelliklerini değiştirebilir.","Ok fonksiyonları fonksiyon yazmanın daha kısa bir yoludur.","setTimeout() kodu gecikmeli çalıştırır; setInterval() belirli aralıklarla tekrarlar.","Tıklandığında sayfadaki metni değiştiren basit bir düğme oluştur."]
-},
-"en-CA":{
-name:"English (Canada)",home:"Home",courses:"Courses",tasks:"Tasks",account:"Account",
-course:"JavaScript Course",description:"20 lessons to learn JavaScript from the beginning.",
-navigation:"Choose a lesson",lesson:"Lesson",back:"← Return to home",
-footer:"© 2026 LessonsCode. Learn to code!",search:"Search languages...",
-soon:"Coming soon",empty:"Language not found",
-titles:["What is JavaScript?","Your first message","Variables","Data types","Math operations","If and else conditions","Comparison operators","Logical operators","For loop","While loop","Functions","Function parameters","Arrays","Objects","Events","Working with HTML","Changing styles","Arrow functions","Timers","Final project"],
-descriptions:["JavaScript is a programming language that adds interactivity to websites.","The alert() command displays a message on the screen.","Variables store information. Use let and const to create variables.","The main data types are strings, numbers, and Boolean values.","JavaScript supports addition, subtraction, multiplication, and division.","Conditions let you run different code depending on the situation.","Comparison operators check the relationships between values.","The &&, ||, and ! operators are used with logical conditions.","A for loop repeats a block of code a set number of times.","A while loop runs as long as its condition remains true.","Functions group commands so they can be reused.","Parameters let you pass different values to functions.","Arrays store multiple values in one variable.","Objects store data as key-value pairs.","Events let you respond to user actions, such as clicking a button.","JavaScript can find HTML elements and change their content.","JavaScript can change the CSS properties of elements.","Arrow functions provide a shorter way to write functions.","setTimeout() runs code after a delay; setInterval() repeats it at intervals.","Create a button that changes the page text when clicked."]
-},
-"ar-EG":{
-name:"العربية (مصر)",home:"الرئيسية",courses:"الكورسات",tasks:"التدريبات",account:"الحساب",
-course:"كورس JavaScript",description:"20 درس لتعلم JavaScript من البداية.",
-navigation:"اختار درس",lesson:"الدرس",back:"الرجوع للصفحة الرئيسية ←",
-footer:"© 2026 LessonsCode. اتعلم البرمجة!",search:"ابحث عن لغة...",
-soon:"قريبًا",empty:"اللغة مش موجودة",
-titles:["يعني إيه JavaScript؟","أول رسالة","المتغيرات","أنواع البيانات","العمليات الحسابية","شروط if و else","عوامل المقارنة","العوامل المنطقية","حلقة for","حلقة while","الدوال","معاملات الدوال","المصفوفات","الكائنات","الأحداث","التعامل مع HTML","تغيير التنسيقات","الدوال السهمية","المؤقتات","المشروع النهائي"],
-descriptions:["JavaScript لغة برمجة بتضيف التفاعل لمواقع الويب.","الأمر alert() بيعرض رسالة على الشاشة.","المتغيرات بتخزن المعلومات. بنستخدم let و const لإنشاء المتغيرات.","أنواع البيانات الأساسية هي النصوص والأرقام والقيم المنطقية.","JavaScript بتدعم الجمع والطرح والضرب والقسمة.","الشروط بتسمح بتشغيل كود مختلف حسب الموقف.","عوامل المقارنة بتفحص العلاقة بين القيم.","العوامل && و || و ! بتُستخدم في الشروط المنطقية.","حلقة for بتكرر مجموعة أوامر عدد محدد من المرات.","حلقة while بتفضل شغالة طول ما الشرط صحيح.","الدوال بتجمع الأوامر وبتسمح باستخدامها مرة تانية.","المعاملات بتسمح بتمرير قيم مختلفة للدوال.","المصفوفات بتخزن أكتر من قيمة في متغير واحد.","الكائنات بتخزن البيانات في صورة أزواج مفتاح وقيمة.","الأحداث بتسمح بالاستجابة لتصرفات المستخدم، زي الضغط على زر.","JavaScript تقدر تلاقي عناصر HTML وتغير محتواها.","JavaScript تقدر تغير خصائص CSS للعناصر.","الدوال السهمية طريقة أقصر لكتابة الدوال.","setTimeout() بتنفذ الكود بعد تأخير، وsetInterval() بتكرره على فترات.","اعمل زر بسيط يغير نص الصفحة لما تضغط عليه."]
-},
-fi:{
-name:"Suomi",home:"Etusivu",courses:"Kurssit",tasks:"Tehtävät",account:"Tili",
-course:"JavaScript-kurssi",description:"20 oppituntia JavaScriptin opiskeluun alusta alkaen.",
-navigation:"Valitse oppitunti",lesson:"Oppitunti",back:"← Takaisin etusivulle",
-footer:"© 2026 LessonsCode. Opi ohjelmoimaan!",search:"Hae kieltä...",
-soon:"Tulossa pian",empty:"Kieltä ei löytynyt",
-titles:["Mikä on JavaScript?","Ensimmäinen viesti","Muuttujat","Tietotyypit","Matemaattiset operaatiot","if- ja else-ehdot","Vertailuoperaattorit","Loogiset operaattorit","For-silmukka","While-silmukka","Funktiot","Funktion parametrit","Taulukot","Oliot","Tapahtumat","HTML:n käsittely","Tyylien muuttaminen","Nuolifunktiot","Ajastimet","Loppuprojekti"],
-descriptions:["JavaScript on ohjelmointikieli, joka lisää verkkosivuille vuorovaikutteisuutta.","alert()-komento näyttää viestin näytöllä.","Muuttujat tallentavat tietoa. Muuttujien luomiseen käytetään let- ja const-avainsanoja.","Tärkeimmät tietotyypit ovat merkkijonot, numerot ja totuusarvot.","JavaScript tukee yhteenlaskua, vähennystä, kertolaskua ja jakolaskua.","Ehtojen avulla voidaan suorittaa eri koodia tilanteen mukaan.","Vertailuoperaattorit tarkistavat arvojen välisiä suhteita.","Operaattoreita &&, || ja ! käytetään loogisissa ehdoissa.","For-silmukka toistaa koodilohkon määritetyn määrän kertoja.","While-silmukka toimii niin kauan kuin ehto on tosi.","Funktiot kokoavat komentoja ja mahdollistavat niiden uudelleenkäytön.","Parametrien avulla funktioille voidaan antaa erilaisia arvoja.","Taulukot tallentavat useita arvoja yhteen muuttujaan.","Oliot tallentavat tietoja avain-arvo-pareina.","Tapahtumien avulla voidaan reagoida käyttäjän toimintaan, kuten painikkeen napsautukseen.","JavaScript voi etsiä HTML-elementtejä ja muuttaa niiden sisältöä.","JavaScriptillä voi muuttaa elementtien CSS-ominaisuuksia.","Nuolifunktiot ovat lyhyempi tapa kirjoittaa funktioita.","setTimeout() suorittaa koodin viiveen jälkeen ja setInterval() toistaa sen aikavälein.","Luo painike, joka muuttaa sivun tekstiä, kun sitä napsautetaan."]
-}
+const translations={
+uk:{name:"Українська",home:"Головна",courses:"Курси",tasks:"Завдання",account:"Акаунт",course:"Курс JavaScript",description:"20 уроків для вивчення JavaScript з нуля.",navigation:"Обери потрібний урок",lesson:"Урок",back:"← Повернутися на головну",footer:"© 2026 LessonsCode. Навчайся програмувати!",search:"Пошук мови...",soon:"Скоро",empty:"Мову не знайдено",titles:baseTitles,descriptions:baseDescriptions},
+ru:{name:"Русский",home:"Главная",courses:"Курсы",tasks:"Задания",account:"Аккаунт",course:"Курс JavaScript",description:"20 уроков для изучения JavaScript с нуля.",navigation:"Выбери нужный урок",lesson:"Урок",back:"← Вернуться на главную",footer:"© 2026 LessonsCode. Учись программировать!",search:"Поиск языка...",soon:"Скоро",empty:"Язык не найден",titles:["Что такое JavaScript?","Первое сообщение","Переменные","Типы данных","Математические операции","Условия if и else","Операторы сравнения","Логические операторы","Цикл for","Цикл while","Функции","Параметры функций","Массивы","Объекты","События","Работа с HTML","Изменение стилей","Стрелочные функции","Таймеры","Итоговый проект"],descriptions:["JavaScript — язык программирования, который добавляет интерактивность сайтам.","Команда alert() показывает сообщение на экране.","Переменные хранят информацию. Для их создания используют let и const.","Основные типы данных: строки, числа и логические значения.","JavaScript поддерживает сложение, вычитание, умножение и деление.","Условия позволяют выполнять разный код в зависимости от ситуации.","Операторы сравнения проверяют отношения между значениями.","Операторы &&, || и ! используются для логических условий.","Цикл for повторяет блок кода заданное количество раз.","Цикл while работает, пока условие остаётся истинным.","Функции позволяют объединять команды и использовать их повторно.","Параметры позволяют передавать функциям разные значения.","Массивы хранят несколько значений в одной переменной.","Объекты хранят данные в виде пар ключ-значение.","События позволяют реагировать на действия пользователя, например нажатие кнопки.","JavaScript может находить HTML-элементы и изменять их содержимое.","С помощью JavaScript можно изменять CSS-свойства элементов.","Стрелочные функции — короткий способ записи функций.","setTimeout() выполняет код с задержкой, а setInterval() повторяет его через интервалы.","Создай кнопку, которая меняет текст на странице после нажатия."]},
+en:{name:"English",home:"Home",courses:"Courses",tasks:"Tasks",account:"Account",course:"JavaScript Course",description:"20 lessons to learn JavaScript from scratch.",navigation:"Choose a lesson",lesson:"Lesson",back:"← Back to home",footer:"© 2026 LessonsCode. Learn to code!",search:"Search language...",soon:"Coming soon",empty:"Language not found",titles:["What is JavaScript?","First message","Variables","Data types","Math operations","If and else conditions","Comparison operators","Logical operators","For loop","While loop","Functions","Function parameters","Arrays","Objects","Events","Working with HTML","Changing styles","Arrow functions","Timers","Final project"],descriptions:["JavaScript is a programming language that adds interactivity to websites.","The alert() command displays a message on the screen.","Variables store information. Use let and const to create variables.","The main data types are strings, numbers, and boolean values.","JavaScript supports addition, subtraction, multiplication, and division.","Conditions let you run different code depending on the situation.","Comparison operators check relationships between values.","The &&, ||, and ! operators are used with logical conditions.","A for loop repeats a block of code a specified number of times.","A while loop runs as long as its condition remains true.","Functions let you group commands and reuse them.","Parameters let you pass different values to functions.","Arrays store multiple values in a single variable.","Objects store data as key-value pairs.","Events let you respond to user actions, such as clicking a button.","JavaScript can find HTML elements and change their content.","JavaScript can change CSS properties of elements.","Arrow functions provide a shorter way to write functions.","setTimeout() runs code after a delay, while setInterval() repeats it at intervals.","Create a simple button that changes text on the page when clicked."]},
+pl:{name:"Polski",home:"Strona główna",courses:"Kursy",tasks:"Zadania",account:"Konto",course:"Kurs JavaScript",description:"20 lekcji nauki JavaScript od podstaw.",navigation:"Wybierz lekcję",lesson:"Lekcja",back:"← Wróć na stronę główną",footer:"© 2026 LessonsCode. Ucz się programować!",search:"Szukaj języka...",soon:"Wkrótce",empty:"Nie znaleziono języka",titles:["Czym jest JavaScript?","Pierwszy komunikat","Zmienne","Typy danych","Działania matematyczne","Warunki if i else","Operatory porównania","Operatory logiczne","Pętla for","Pętla while","Funkcje","Parametry funkcji","Tablice","Obiekty","Zdarzenia","Praca z HTML","Zmiana stylów","Funkcje strzałkowe","Timery","Projekt końcowy"],descriptions:["JavaScript to język programowania, który dodaje interaktywność stronom internetowym.","Polecenie alert() wyświetla komunikat na ekranie.","Zmienne przechowują informacje. Do ich tworzenia używa się let i const.","Podstawowe typy danych to tekst, liczby i wartości logiczne.","JavaScript obsługuje dodawanie, odejmowanie, mnożenie i dzielenie.","Warunki pozwalają wykonywać różny kod w zależności od sytuacji.","Operatory porównania sprawdzają relacje między wartościami.","Operatory &&, || i ! służą do tworzenia warunków logicznych.","Pętla for powtarza blok kodu określoną liczbę razy.","Pętla while działa tak długo, jak warunek jest prawdziwy.","Funkcje pozwalają łączyć polecenia i używać ich ponownie.","Parametry pozwalają przekazywać różne wartości do funkcji.","Tablice przechowują wiele wartości w jednej zmiennej.","Obiekty przechowują dane w postaci par klucz-wartość.","Zdarzenia pozwalają reagować na działania użytkownika, np. kliknięcie.","JavaScript może znajdować elementy HTML i zmieniać ich zawartość.","JavaScript może zmieniać właściwości CSS elementów.","Funkcje strzałkowe to krótszy sposób zapisywania funkcji.","setTimeout() wykonuje kod z opóźnieniem, a setInterval() powtarza go w odstępach czasu.","Utwórz przycisk, który zmienia tekst na stronie po kliknięciu."]},
+de:{name:"Deutsch",home:"Startseite",courses:"Kurse",tasks:"Aufgaben",account:"Konto",course:"JavaScript-Kurs",description:"20 Lektionen, um JavaScript von Grund auf zu lernen.",navigation:"Wähle eine Lektion",lesson:"Lektion",back:"← Zurück zur Startseite",footer:"© 2026 LessonsCode. Lerne programmieren!",search:"Sprache suchen...",soon:"Demnächst",empty:"Sprache nicht gefunden",titles:["Was ist JavaScript?","Die erste Nachricht","Variablen","Datentypen","Mathematische Operationen","Bedingungen if und else","Vergleichsoperatoren","Logische Operatoren","For-Schleife","While-Schleife","Funktionen","Funktionsparameter","Arrays","Objekte","Ereignisse","Arbeiten mit HTML","Stile ändern","Pfeilfunktionen","Timer","Abschlussprojekt"],descriptions:["JavaScript ist eine Programmiersprache, die Websites interaktiv macht.","Der Befehl alert() zeigt eine Nachricht auf dem Bildschirm an.","Variablen speichern Informationen. Zum Erstellen verwendet man let und const.","Die wichtigsten Datentypen sind Zeichenketten, Zahlen und Wahrheitswerte.","JavaScript unterstützt Addition, Subtraktion, Multiplikation und Division.","Bedingungen führen je nach Situation unterschiedlichen Code aus.","Vergleichsoperatoren prüfen Beziehungen zwischen Werten.","Die Operatoren &&, || und ! werden für logische Bedingungen verwendet.","Eine for-Schleife wiederholt einen Codeblock eine bestimmte Anzahl von Malen.","Eine while-Schleife läuft, solange ihre Bedingung wahr ist.","Funktionen fassen Befehle zusammen und können wiederverwendet werden.","Parameter ermöglichen es, verschiedene Werte an Funktionen zu übergeben.","Arrays speichern mehrere Werte in einer einzigen Variable.","Objekte speichern Daten als Schlüssel-Wert-Paare.","Ereignisse ermöglichen Reaktionen auf Benutzeraktionen, zum Beispiel Klicks.","JavaScript kann HTML-Elemente finden und ihren Inhalt ändern.","Mit JavaScript lassen sich CSS-Eigenschaften von Elementen ändern.","Pfeilfunktionen sind eine kürzere Schreibweise für Funktionen.","setTimeout() führt Code verzögert aus, setInterval() wiederholt ihn in Intervallen.","Erstelle eine Schaltfläche, die den Seitentext nach einem Klick ändert."]},
+fr:{name:"Français",home:"Accueil",courses:"Cours",tasks:"Exercices",account:"Compte",course:"Cours JavaScript",description:"20 leçons pour apprendre JavaScript depuis zéro.",navigation:"Choisissez une leçon",lesson:"Leçon",back:"← Retour à l'accueil",footer:"© 2026 LessonsCode. Apprenez à programmer !",search:"Rechercher une langue...",soon:"Bientôt",empty:"Langue introuvable",titles:["Qu'est-ce que JavaScript ?","Premier message","Variables","Types de données","Opérations mathématiques","Conditions if et else","Opérateurs de comparaison","Opérateurs logiques","Boucle for","Boucle while","Fonctions","Paramètres des fonctions","Tableaux","Objets","Événements","Travailler avec HTML","Modifier les styles","Fonctions fléchées","Minuteurs","Projet final"],descriptions:["JavaScript est un langage de programmation qui ajoute de l'interactivité aux sites web.","La commande alert() affiche un message à l'écran.","Les variables stockent des informations. On utilise let et const pour les créer.","Les principaux types de données sont les chaînes, les nombres et les booléens.","JavaScript prend en charge l'addition, la soustraction, la multiplication et la division.","Les conditions permettent d'exécuter différents codes selon la situation.","Les opérateurs de comparaison vérifient les relations entre les valeurs.","Les opérateurs &&, || et ! servent à créer des conditions logiques.","Une boucle for répète un bloc de code un nombre défini de fois.","Une boucle while fonctionne tant que sa condition reste vraie.","Les fonctions regroupent des instructions et permettent de les réutiliser.","Les paramètres permettent de transmettre différentes valeurs aux fonctions.","Les tableaux stockent plusieurs valeurs dans une seule variable.","Les objets stockent des données sous forme de paires clé-valeur.","Les événements permettent de réagir aux actions de l'utilisateur, comme un clic.","JavaScript peut trouver des éléments HTML et modifier leur contenu.","JavaScript peut modifier les propriétés CSS des éléments.","Les fonctions fléchées offrent une manière plus courte d'écrire des fonctions.","setTimeout() exécute le code après un délai et setInterval() le répète à intervalles réguliers.","Créez un bouton qui modifie le texte de la page après un clic."]},
+es:{name:"Español",home:"Inicio",courses:"Cursos",tasks:"Tareas",account:"Cuenta",course:"Curso de JavaScript",description:"20 lecciones para aprender JavaScript desde cero.",navigation:"Elige una lección",lesson:"Lección",back:"← Volver al inicio",footer:"© 2026 LessonsCode. ¡Aprende a programar!",search:"Buscar idioma...",soon:"Próximamente",empty:"Idioma no encontrado",titles:["¿Qué es JavaScript?","Primer mensaje","Variables","Tipos de datos","Operaciones matemáticas","Condiciones if y else","Operadores de comparación","Operadores lógicos","Bucle for","Bucle while","Funciones","Parámetros de funciones","Arrays","Objetos","Eventos","Trabajar con HTML","Cambiar estilos","Funciones flecha","Temporizadores","Proyecto final"],descriptions:["JavaScript es un lenguaje de programación que añade interactividad a los sitios web.","El comando alert() muestra un mensaje en la pantalla.","Las variables almacenan información. Se utilizan let y const para crearlas.","Los principales tipos de datos son cadenas, números y valores booleanos.","JavaScript admite suma, resta, multiplicación y división.","Las condiciones permiten ejecutar código diferente según la situación.","Los operadores de comparación comprueban las relaciones entre valores.","Los operadores &&, || y ! se utilizan para crear condiciones lógicas.","Un bucle for repite un bloque de código un número determinado de veces.","Un bucle while funciona mientras su condición sea verdadera.","Las funciones permiten agrupar instrucciones y reutilizarlas.","Los parámetros permiten pasar diferentes valores a las funciones.","Los arrays almacenan varios valores en una sola variable.","Los objetos almacenan datos en pares clave-valor.","Los eventos permiten responder a acciones del usuario, como hacer clic.","JavaScript puede encontrar elementos HTML y cambiar su contenido.","JavaScript puede modificar las propiedades CSS de los elementos.","Las funciones flecha ofrecen una forma más corta de escribir funciones.","setTimeout() ejecuta código con retraso y setInterval() lo repite a intervalos.","Crea un botón que cambie el texto de la página al hacer clic."]},
+ar:{name:"العربية",home:"الرئيسية",courses:"الدورات",tasks:"المهام",account:"الحساب",course:"دورة JavaScript",description:"20 درسًا لتعلم JavaScript من الصفر.",navigation:"اختر درسًا",lesson:"الدرس",back:"العودة إلى الصفحة الرئيسية ←",footer:"© 2026 LessonsCode. تعلم البرمجة!",search:"ابحث عن لغة...",soon:"قريبًا",empty:"لم يتم العثور على اللغة",titles:["ما هي JavaScript؟","الرسالة الأولى","المتغيرات","أنواع البيانات","العمليات الحسابية","الشروط if و else","عوامل المقارنة","العوامل المنطقية","حلقة for","حلقة while","الدوال","معاملات الدوال","المصفوفات","الكائنات","الأحداث","العمل مع HTML","تغيير التنسيقات","الدوال السهمية","المؤقتات","المشروع النهائي"],descriptions:["JavaScript هي لغة برمجة تضيف التفاعل إلى مواقع الويب.","تعرض التعليمة alert() رسالة على الشاشة.","تخزن المتغيرات المعلومات. نستخدم let و const لإنشاء المتغيرات.","أنواع البيانات الأساسية هي النصوص والأرقام والقيم المنطقية.","تدعم JavaScript الجمع والطرح والضرب والقسمة.","تسمح الشروط بتنفيذ تعليمات مختلفة حسب الحالة.","تتحقق عوامل المقارنة من العلاقات بين القيم.","تُستخدم العوامل && و || و ! لإنشاء الشروط المنطقية.","تكرر حلقة for مجموعة من التعليمات عددًا محددًا من المرات.","تستمر حلقة while في العمل ما دام الشرط صحيحًا.","تسمح الدوال بتجميع التعليمات وإعادة استخدامها.","تسمح المعاملات بتمرير قيم مختلفة إلى الدوال.","تخزن المصفوفات عدة قيم في متغير واحد.","تخزن الكائنات البيانات في أزواج من المفتاح والقيمة.","تسمح الأحداث بالاستجابة لإجراءات المستخدم، مثل النقر على زر.","يمكن لـ JavaScript العثور على عناصر HTML وتغيير محتواها.","يمكن استخدام JavaScript لتغيير خصائص CSS للعناصر.","توفر الدوال السهمية طريقة أقصر لكتابة الدوال.","تنفذ setTimeout() التعليمات بعد تأخير، بينما تكرر setInterval() تنفيذها.","أنشئ زرًا يغير نص الصفحة عند النقر عليه."]},
+"pt-BR":{name:"Português (Brasil)",home:"Início",courses:"Cursos",tasks:"Tarefas",account:"Conta",course:"Curso de JavaScript",description:"20 aulas para aprender JavaScript do zero.",navigation:"Escolha uma aula",lesson:"Aula",back:"← Voltar ao início",footer:"© 2026 LessonsCode. Aprenda a programar!",search:"Pesquisar idioma...",soon:"Em breve",empty:"Idioma não encontrado",titles:["O que é JavaScript?","Primeira mensagem","Variáveis","Tipos de dados","Operações matemáticas","Condições if e else","Operadores de comparação","Operadores lógicos","Laço for","Laço while","Funções","Parâmetros de funções","Arrays","Objetos","Eventos","Trabalhando com HTML","Alterando estilos","Funções de seta","Temporizadores","Projeto final"],descriptions:["JavaScript é uma linguagem de programação que adiciona interatividade aos sites.","O comando alert() exibe uma mensagem na tela.","Variáveis armazenam informações. Use let e const para criá-las.","Os principais tipos de dados são textos, números e valores booleanos.","JavaScript oferece adição, subtração, multiplicação e divisão.","As condições permitem executar códigos diferentes dependendo da situação.","Os operadores de comparação verificam relações entre valores.","Os operadores &&, || e ! são usados em condições lógicas.","O laço for repete um bloco de código um número definido de vezes.","O laço while funciona enquanto a condição for verdadeira.","Funções agrupam comandos e permitem reutilizá-los.","Parâmetros permitem enviar valores diferentes para funções.","Arrays armazenam vários valores em uma única variável.","Objetos armazenam dados em pares de chave e valor.","Eventos permitem responder às ações do usuário, como clicar em um botão.","JavaScript pode encontrar elementos HTML e alterar seu conteúdo.","JavaScript pode alterar propriedades CSS dos elementos.","Funções de seta oferecem uma forma mais curta de escrever funções.","setTimeout() executa código após um atraso; setInterval() o repete em intervalos.","Crie um botão que altere o texto da página quando for clicado."]},
+tr:{name:"Türkçe",home:"Ana sayfa",courses:"Kurslar",tasks:"Görevler",account:"Hesap",course:"JavaScript Kursu",description:"JavaScript'i sıfırdan öğrenmek için 20 ders.",navigation:"Bir ders seç",lesson:"Ders",back:"← Ana sayfaya dön",footer:"© 2026 LessonsCode. Kodlamayı öğren!",search:"Dil ara...",soon:"Yakında",empty:"Dil bulunamadı",titles:["JavaScript nedir?","İlk mesaj","Değişkenler","Veri türleri","Matematik işlemleri","if ve else koşulları","Karşılaştırma operatörleri","Mantıksal operatörler","For döngüsü","While döngüsü","Fonksiyonlar","Fonksiyon parametreleri","Diziler","Nesneler","Olaylar","HTML ile çalışma","Stilleri değiştirme","Ok fonksiyonları","Zamanlayıcılar","Bitirme projesi"],descriptions:["JavaScript, web sitelerine etkileşim kazandıran bir programlama dilidir.","alert() komutu ekranda bir mesaj gösterir.","Değişkenler bilgi saklar. Değişken oluşturmak için let ve const kullanılır.","Temel veri türleri metinler, sayılar ve mantıksal değerlerdir.","JavaScript toplama, çıkarma, çarpma ve bölme işlemlerini destekler.","Koşullar, duruma göre farklı kodların çalıştırılmasını sağlar.","Karşılaştırma operatörleri değerler arasındaki ilişkileri kontrol eder.","&&, || ve ! operatörleri mantıksal koşullarda kullanılır.","For döngüsü bir kod bloğunu belirli sayıda tekrarlar.","While döngüsü koşul doğru olduğu sürece çalışır.","Fonksiyonlar komutları gruplandırır ve yeniden kullanılmasını sağlar.","Parametreler fonksiyonlara farklı değerler aktarmanızı sağlar.","Diziler bir değişkende birden fazla değer saklar.","Nesneler verileri anahtar-değer çiftleri olarak saklar.","Olaylar, düğmeye tıklamak gibi kullanıcı eylemlerine yanıt vermeyi sağlar.","JavaScript HTML öğelerini bulabilir ve içeriklerini değiştirebilir.","JavaScript öğelerin CSS özelliklerini değiştirebilir.","Ok fonksiyonları fonksiyon yazmanın daha kısa bir yoludur.","setTimeout() kodu gecikmeli çalıştırır; setInterval() belirli aralıklarla tekrarlar.","Tıklandığında sayfadaki metni değiştiren basit bir düğme oluştur."]},
+"en-CA":{name:"English (Canada)",home:"Home",courses:"Courses",tasks:"Tasks",account:"Account",course:"JavaScript Course",description:"20 lessons to learn JavaScript from the beginning.",navigation:"Choose a lesson",lesson:"Lesson",back:"← Return to home",footer:"© 2026 LessonsCode. Learn to code!",search:"Search languages...",soon:"Coming soon",empty:"Language not found",titles:["What is JavaScript?","Your first message","Variables","Data types","Math operations","If and else conditions","Comparison operators","Logical operators","For loop","While loop","Functions","Function parameters","Arrays","Objects","Events","Working with HTML","Changing styles","Arrow functions","Timers","Final project"],descriptions:["JavaScript is a programming language that adds interactivity to websites.","The alert() command displays a message on the screen.","Variables store information. Use let and const to create variables.","The main data types are strings, numbers, and Boolean values.","JavaScript supports addition, subtraction, multiplication, and division.","Conditions let you run different code depending on the situation.","Comparison operators check the relationships between values.","The &&, ||, and ! operators are used with logical conditions.","A for loop repeats a block of code a set number of times.","A while loop runs as long as its condition remains true.","Functions group commands so they can be reused.","Parameters let you pass different values to functions.","Arrays store multiple values in one variable.","Objects store data as key-value pairs.","Events let you respond to user actions, such as clicking a button.","JavaScript can find HTML elements and change their content.","JavaScript can change the CSS properties of elements.","Arrow functions provide a shorter way to write functions.","setTimeout() runs code after a delay; setInterval() repeats it at intervals.","Create a button that changes the page text when clicked."]},
+"ar-EG":{name:"العربية (مصر)",home:"الرئيسية",courses:"الكورسات",tasks:"التدريبات",account:"الحساب",course:"كورس JavaScript",description:"20 درس لتعلم JavaScript من البداية.",navigation:"اختار درس",lesson:"الدرس",back:"الرجوع للصفحة الرئيسية ←",footer:"© 2026 LessonsCode. اتعلم البرمجة!",search:"ابحث عن لغة...",soon:"قريبًا",empty:"اللغة مش موجودة",titles:["يعني إيه JavaScript؟","أول رسالة","المتغيرات","أنواع البيانات","العمليات الحسابية","شروط if و else","عوامل المقارنة","العوامل المنطقية","حلقة for","حلقة while","الدوال","معاملات الدوال","المصفوفات","الكائنات","الأحداث","التعامل مع HTML","تغيير التنسيقات","الدوال السهمية","المؤقتات","المشروع النهائي"],descriptions:["JavaScript لغة برمجة بتضيف التفاعل لمواقع الويب.","الأمر alert() بيعرض رسالة على الشاشة.","المتغيرات بتخزن المعلومات. بنستخدم let و const لإنشاء المتغيرات.","أنواع البيانات الأساسية هي النصوص والأرقام والقيم المنطقية.","JavaScript بتدعم الجمع والطرح والضرب والقسمة.","الشروط بتسمح بتشغيل كود مختلف حسب الموقف.","عوامل المقارنة بتفحص العلاقة بين القيم.","العوامل && و || و ! بتُستخدم في الشروط المنطقية.","حلقة for بتكرر مجموعة أوامر عدد محدد من المرات.","حلقة while بتفضل شغالة طول ما الشرط صحيح.","الدوال بتجمع الأوامر وبتسمح باستخدامها مرة تانية.","المعاملات بتسمح بتمرير قيم مختلفة للدوال.","المصفوفات بتخزن أكتر من قيمة في متغير واحد.","الكائنات بتخزن البيانات في صورة أزواج مفتاح وقيمة.","الأحداث بتسمح بالاستجابة لتصرفات المستخدم، زي الضغط على زر.","JavaScript تقدر تلاقي عناصر HTML وتغير محتواها.","JavaScript تقدر تغير خصائص CSS للعناصر.","الدوال السهمية طريقة أقصر لكتابة الدوال.","setTimeout() بتنفذ الكود بعد تأخير، وsetInterval() بتكرره على فترات.","اعمل زر بسيط يغير نص الصفحة لما تضغط عليه."]},
+fi:{name:"Suomi",home:"Etusivu",courses:"Kurssit",tasks:"Tehtävät",account:"Tili",course:"JavaScript-kurssi",description:"20 oppituntia JavaScriptin opiskeluun alusta alkaen.",navigation:"Valitse oppitunti",lesson:"Oppitunti",back:"← Takaisin etusivulle",footer:"© 2026 LessonsCode. Opi ohjelmoimaan!",search:"Hae kieltä...",soon:"Tulossa pian",empty:"Kieltä ei löytynyt",titles:["Mikä on JavaScript?","Ensimmäinen viesti","Muuttujat","Tietotyypit","Matemaattiset operaatiot","if- ja else-ehdot","Vertailuoperaattorit","Loogiset operaattorit","For-silmukka","While-silmukka","Funktiot","Funktion parametrit","Taulukot","Oliot","Tapahtumat","HTML:n käsittely","Tyylien muuttaminen","Nuolifunktiot","Ajastimet","Loppuprojekti"],descriptions:["JavaScript on ohjelmointikieli, joka lisää verkkosivuille vuorovaikutteisuutta.","alert()-komento näyttää viestin näytöllä.","Muuttujat tallentavat tietoa. Muuttujien luomiseen käytetään let- ja const-avainsanoja.","Tärkeimmät tietotyypit ovat merkkijonot, numerot ja totuusarvot.","JavaScript tukee yhteenlaskua, vähennystä, kertolaskua ja jakolaskua.","Ehtojen avulla voidaan suorittaa eri koodia tilanteen mukaan.","Vertailuoperaattorit tarkistavat arvojen välisiä suhteita.","Operaattoreita &&, || ja ! käytetään loogisissa ehdoissa.","For-silmukka toistaa koodilohkon määritetyn määrän kertoja.","While-silmukka toimii niin kauan kuin ehto on tosi.","Funktiot kokoavat komentoja ja mahdollistavat niiden uudelleenkäytön.","Parametrien avulla funktioille voidaan antaa erilaisia arvoja.","Taulukot tallentavat useita arvoja yhteen muuttujaan.","Oliot tallentavat tietoja avain-arvo-pareina.","Tapahtumien avulla voidaan reagoida käyttäjän toimintaan, kuten painikkeen napsautukseen.","JavaScript voi etsiä HTML-elementtejä ja muuttaa niiden sisältöä.","JavaScriptillä voi muuttaa elementtien CSS-ominaisuuksia.","Nuolifunktiot ovat lyhyempi tapa kirjoittaa funktioita.","setTimeout() suorittaa koodin viiveen jälkeen ja setInterval() toistaa sen aikavälein.","Luo painike, joka muuttaa sivun tekstiä, kun sitä napsautetaan."]}
 };
 
-const examples = [
-`console.log("Hello, JavaScript!");`,
-`alert("Hello!");`,
-`let name = "Alex";
+/* Локализованные слова, которые используются внутри примеров кода. */
+const sampleWords={
+uk:["Привіт, JavaScript!","Привіт!","Олексій","Олена","Повнолітній","Неповнолітній","Умови виконано","Привіт, ","Яблуко","Банан","Груша","Кнопку натиснуто!","Новий заголовок","Привіт!","Ласкаво просимо!","Минуло 2 секунди","Повідомлення повторюється","Натисни мене"],
+ru:["Привет, JavaScript!","Привет!","Алексей","Ольга","Совершеннолетний","Несовершеннолетний","Условия выполнены","Привет, ","Яблоко","Банан","Груша","Кнопка нажата!","Новый заголовок","Привет!","Добро пожаловать!","Прошло 2 секунды","Повторяющееся сообщение","Нажми меня"],
+en:["Hello, JavaScript!","Hello!","Alex","Olivia","Adult","Underage","Conditions are met","Hello, ","Apple","Banana","Pear","Button clicked!","New heading","Hello!","Welcome!","2 seconds have passed","Repeated message","Click me"],
+"en-CA":["Hello, JavaScript!","Hello!","Alex","Olivia","Adult","Underage","Conditions are met","Hello, ","Apple","Banana","Pear","Button clicked!","New heading","Hello!","Welcome!","2 seconds have passed","Repeated message","Click me"],
+pl:["Cześć, JavaScript!","Cześć!","Aleksander","Oliwia","Dorosły","Niepełnoletni","Warunki są spełnione","Cześć, ","Jabłko","Banan","Gruszka","Przycisk kliknięty!","Nowy nagłówek","Cześć!","Witamy!","Minęły 2 sekundy","Powtarzana wiadomość","Kliknij mnie"],
+de:["Hallo, JavaScript!","Hallo!","Alex","Olivia","Volljährig","Minderjährig","Bedingungen erfüllt","Hallo, ","Apfel","Banane","Birne","Schaltfläche angeklickt!","Neue Überschrift","Hallo!","Willkommen!","2 Sekunden sind vergangen","Wiederholte Nachricht","Klick mich"],
+fr:["Bonjour, JavaScript !","Bonjour !","Alex","Olivia","Majeur","Mineur","Les conditions sont remplies","Bonjour, ","Pomme","Banane","Poire","Bouton cliqué !","Nouveau titre","Bonjour !","Bienvenue !","2 secondes se sont écoulées","Message répété","Cliquez ici"],
+es:["¡Hola, JavaScript!","¡Hola!","Alex","Olivia","Mayor de edad","Menor de edad","Se cumplen las condiciones","Hola, ","Manzana","Plátano","Pera","¡Botón pulsado!","Nuevo encabezado","¡Hola!","¡Bienvenido!","Han pasado 2 segundos","Mensaje repetido","Haz clic aquí"],
+ar:["مرحبًا، JavaScript!","مرحبًا!","أحمد","ليلى","بالغ","قاصر","الشروط متحققة","مرحبًا، ","تفاحة","موز","كمثرى","تم الضغط على الزر!","عنوان جديد","مرحبًا!","أهلًا بك!","مرّت ثانيتان","رسالة متكررة","اضغط هنا"],
+"ar-EG":["أهلاً، JavaScript!","أهلاً!","أحمد","ليلى","بالغ","قاصر","الشروط متحققة","أهلاً، ","تفاحة","موز","كمثرى","تم الضغط على الزر!","عنوان جديد","أهلاً!","أهلاً بيك!","عدّى ثانيتين","رسالة متكررة","اضغط هنا"],
+"pt-BR":["Olá, JavaScript!","Olá!","Alex","Olívia","Maior de idade","Menor de idade","Condições atendidas","Olá, ","Maçã","Banana","Pera","Botão clicado!","Novo título","Olá!","Bem-vindo!","2 segundos se passaram","Mensagem repetida","Clique aqui"],
+tr:["Merhaba, JavaScript!","Merhaba!","Ali","Olivia","Yetişkin","Reşit değil","Koşullar sağlandı","Merhaba, ","Elma","Muz","Armut","Düğmeye tıklandı!","Yeni başlık","Merhaba!","Hoş geldin!","2 saniye geçti","Tekrarlanan mesaj","Bana tıkla"],
+fi:["Hei, JavaScript!","Hei!","Alex","Olivia","Aikuinen","Alaikäinen","Ehdot täyttyvät","Hei, ","Omena","Banaani","Päärynä","Painiketta napsautettiin!","Uusi otsikko","Hei!","Tervetuloa!","2 sekuntia on kulunut","Toistuva viesti","Klikkaa minua"]
+};
+
+function makeExamples(language){
+const w=sampleWords[language]||sampleWords.en;
+return [
+`console.log("${w[0]}");`,
+`alert("${w[1]}");`,
+`let name = "${w[2]}";
 const age = 13;
 
 console.log(name);
 console.log(age);`,
-`let name = "Olivia";
+`let name = "${w[3]}";
 let age = 15;
 let isStudent = true;
 
@@ -394,9 +307,9 @@ console.log(a / b);`,
 `let age = 18;
 
 if (age >= 18) {
-    console.log("Adult");
+    console.log("${w[4]}");
 } else {
-    console.log("Underage");
+    console.log("${w[5]}");
 }`,
 `console.log(5 > 3);
 console.log(5 < 3);
@@ -406,7 +319,7 @@ console.log(5 !== 3);`,
 let hasTicket = true;
 
 if (age >= 16 && hasTicket) {
-    console.log("Conditions are met");
+    console.log("${w[6]}");
 }`,
 `for (let i = 1; i <= 5; i++) {
     console.log(i);
@@ -418,21 +331,21 @@ while (i <= 5) {
     i++;
 }`,
 `function sayHello() {
-    console.log("Hello!");
+    console.log("${w[1]}");
 }
 
 sayHello();`,
 `function greet(name) {
-    console.log("Hello, " + name);
+    console.log("${w[7]}" + name);
 }
 
-greet("Alex");`,
-`let fruits = ["Apple", "Banana", "Pear"];
+greet("${w[2]}");`,
+`let fruits = ["${w[8]}", "${w[9]}", "${w[10]}"];
 
 console.log(fruits[0]);
 console.log(fruits[1]);`,
 `let user = {
-    name: "Alex",
+    name: "${w[2]}",
     age: 13
 };
 
@@ -441,278 +354,265 @@ console.log(user.age);`,
 `const button = document.getElementById("button");
 
 button.addEventListener("click", function() {
-    alert("Button clicked!");
+    alert("${w[11]}");
 });`,
 `document.getElementById("title").textContent =
-    "New heading";`,
+    "${w[12]}";`,
 `const title = document.getElementById("title");
 
 title.style.color = "blue";
 title.style.fontSize = "30px";`,
 `const greet = () => {
-    console.log("Hello!");
+    console.log("${w[1]}");
 };
 
 greet();`,
 `setTimeout(() => {
-    console.log("2 seconds have passed");
+    console.log("${w[15]}");
 }, 2000);
 
 setInterval(() => {
-    console.log("Repeated message");
+    console.log("${w[16]}");
 }, 5000);`,
 `<!DOCTYPE html>
 <html>
 <body>
 
-<h1 id="title">Hello!</h1>
-<button id="button">Click me</button>
+<h1 id="title">${w[13]}</h1>
+<button id="button">${w[17]}</button>
 
 <script>
 document.getElementById("button").addEventListener("click", function() {
-    document.getElementById("title").textContent = "Welcome!";
+    document.getElementById("title").textContent = "${w[14]}";
 });
 <\/script>
 
 </body>
 </html>`
 ];
-
-const picker = document.getElementById("language-picker");
-const languageButton = document.getElementById("language-button");
-const currentLanguage = document.getElementById("current-language");
-const languageSearch = document.getElementById("language-search");
-const languageList = document.getElementById("language-list");
-const lessonMenu = document.getElementById("lesson-menu");
-const lessonsContainer = document.getElementById("lessons-container");
-
-let observer = null;
-
-function getSavedLanguage(){
-    try{
-        const saved = localStorage.getItem("lessonsCodeLanguage");
-        return supportedLanguages.includes(saved) ? saved : "uk";
-    }catch(error){
-        return "uk";
-    }
 }
 
-function getLanguageName(code){
-    const item = languages.find(language => language[3] === code);
-    if(!item) return code;
-    if(code === "uk") return item[0];
-    if(code === "ru") return item[2];
-    return item[1];
+const picker=document.getElementById("language-picker");
+const languageButton=document.getElementById("language-button");
+const currentLanguage=document.getElementById("current-language");
+const languageSearch=document.getElementById("language-search");
+const languageList=document.getElementById("language-list");
+const lessonMenu=document.getElementById("lesson-menu");
+const lessonsContainer=document.getElementById("lessons-container");
+
+let observer=null;
+
+function getSavedLanguage(){
+try{
+const saved=localStorage.getItem("lessonsCodeLanguage");
+return supportedLanguages.includes(saved)?saved:"uk";
+}catch(error){return "uk";}
 }
 
 function renderLanguages(filter=""){
-    languageList.innerHTML = "";
-    const query = filter.trim().toLowerCase();
+languageList.replaceChildren();
+const query=filter.trim().toLowerCase();
 
-    const filtered = [...languages]
-        .sort((a,b)=>a[0].localeCompare(b[0],"uk"))
-        .filter(item=>item.join(" ").toLowerCase().includes(query));
+const filtered=[...languages]
+.sort((a,b)=>a[0].localeCompare(b[0],"uk"))
+.filter(item=>item.join(" ").toLowerCase().includes(query));
 
-    if(!filtered.length){
-        const empty = document.createElement("div");
-        empty.className = "language-empty";
-        empty.textContent = translations[getSavedLanguage()].empty;
-        languageList.appendChild(empty);
-        return;
-    }
+if(!filtered.length){
+const empty=document.createElement("div");
+empty.className="language-empty";
+empty.textContent=translations[getSavedLanguage()].empty;
+languageList.appendChild(empty);
+return;
+}
 
-    filtered.forEach(item=>{
-        const [ukName,enName,ruName,code] = item;
-        const supported = supportedLanguages.includes(code);
-        const button = document.createElement("button");
-        button.type = "button";
-        button.className = "language-option";
-        button.disabled = !supported;
+filtered.forEach(item=>{
+const [ukName,enName,ruName,code]=item;
+const supported=supportedLanguages.includes(code);
+const button=document.createElement("button");
+button.type="button";
+button.className="language-option";
+button.disabled=!supported;
 
-        if(code === getSavedLanguage()) button.classList.add("selected");
+if(code===getSavedLanguage())button.classList.add("selected");
 
-        const label = document.createElement("span");
-        label.textContent = code === "uk" ? ukName :
-                            code === "ru" ? ruName : enName;
-        button.appendChild(label);
+const label=document.createElement("span");
 
-        if(!supported){
-            const status = document.createElement("span");
-            status.className = "language-status";
-            status.textContent = translations[getSavedLanguage()].soon;
-            button.appendChild(status);
-        }else{
-            button.addEventListener("click",()=>{
-                changeLanguage(code);
-                closeLanguagePicker();
-            });
-        }
-        languageList.appendChild(button);
-    });
+/* Показываем арабское название, а не слово Arabic. */
+if(code==="ar")label.textContent="العربية";
+else if(code==="ar-EG")label.textContent="العربية (مصر)";
+else if(code==="uk")label.textContent=ukName;
+else if(code==="ru")label.textContent=ruName;
+else label.textContent=enName;
+
+button.appendChild(label);
+
+if(!supported){
+const status=document.createElement("span");
+status.className="language-status";
+status.textContent=translations[getSavedLanguage()].soon;
+button.appendChild(status);
+}else{
+button.addEventListener("click",()=>{
+changeLanguage(code);
+closeLanguagePicker();
+});
+}
+languageList.appendChild(button);
+});
 }
 
 function openLanguagePicker(){
-    picker.classList.add("open");
-    languageButton.setAttribute("aria-expanded","true");
-    languageSearch.focus();
+picker.classList.add("open");
+languageButton.setAttribute("aria-expanded","true");
+languageSearch.focus();
 }
 
 function closeLanguagePicker(){
-    picker.classList.remove("open");
-    languageButton.setAttribute("aria-expanded","false");
+picker.classList.remove("open");
+languageButton.setAttribute("aria-expanded","false");
 }
 
 languageButton.addEventListener("click",()=>{
-    picker.classList.contains("open") ? closeLanguagePicker() : openLanguagePicker();
+picker.classList.contains("open")?closeLanguagePicker():openLanguagePicker();
 });
 
 languageSearch.addEventListener("input",()=>{
-    renderLanguages(languageSearch.value);
+renderLanguages(languageSearch.value);
 });
 
 document.addEventListener("click",event=>{
-    if(!picker.contains(event.target)) closeLanguagePicker();
+if(!picker.contains(event.target))closeLanguagePicker();
 });
 
 document.addEventListener("keydown",event=>{
-    if(event.key === "Escape") closeLanguagePicker();
+if(event.key==="Escape")closeLanguagePicker();
 });
 
 function setActiveLesson(id){
-    document.querySelectorAll(".lesson-menu a").forEach(link=>{
-        link.classList.toggle("active",link.getAttribute("href")==="#"+id);
-    });
+document.querySelectorAll(".lesson-menu a").forEach(link=>{
+link.classList.toggle("active",link.getAttribute("href")==="#"+id);
+});
 }
 
 function setupLessonNavigation(){
-    if(observer) observer.disconnect();
-    if(!("IntersectionObserver" in window)) return;
+if(observer)observer.disconnect();
+if(!("IntersectionObserver" in window))return;
 
-    observer = new IntersectionObserver(entries=>{
-        const visible = entries
-            .filter(entry=>entry.isIntersecting)
-            .sort((a,b)=>b.intersectionRatio-a.intersectionRatio);
+observer=new IntersectionObserver(entries=>{
+const visible=entries.filter(entry=>entry.isIntersecting)
+.sort((a,b)=>b.intersectionRatio-a.intersectionRatio);
+if(visible.length)setActiveLesson(visible[0].target.id);
+},{rootMargin:"-150px 0px -55% 0px",threshold:[0,.2,.5,.8]});
 
-        if(visible.length) setActiveLesson(visible[0].target.id);
-    },{
-        rootMargin:"-150px 0px -55% 0px",
-        threshold:[0,0.2,0.5,0.8]
-    });
-
-    document.querySelectorAll(".lesson").forEach(lesson=>{
-        observer.observe(lesson);
-    });
+document.querySelectorAll(".lesson").forEach(lesson=>observer.observe(lesson));
 }
 
 function translatePage(language){
-    const t = translations[language];
-    if(!t) return;
+const t=translations[language];
+if(!t)return;
 
-    document.documentElement.lang = language;
-    document.documentElement.dir =
-        language === "ar" || language === "ar-EG" ? "rtl" : "ltr";
+document.documentElement.lang=language;
+document.documentElement.dir=(language==="ar"||language==="ar-EG")?"rtl":"ltr";
 
-    const pageTitles = {
-        uk:"Уроки JavaScript — LessonsCode",
-        ru:"Уроки JavaScript — LessonsCode",
-        en:"JavaScript Lessons — LessonsCode",
-        pl:"Lekcje JavaScript — LessonsCode",
-        de:"JavaScript-Lektionen — LessonsCode",
-        fr:"Leçons JavaScript — LessonsCode",
-        es:"Lecciones de JavaScript — LessonsCode",
-        ar:"دروس JavaScript — LessonsCode",
-        "pt-BR":"Aulas de JavaScript — LessonsCode",
-        tr:"JavaScript Dersleri — LessonsCode",
-        "en-CA":"JavaScript Lessons — LessonsCode",
-        "ar-EG":"دروس JavaScript — LessonsCode",
-        fi:"JavaScript-opetus — LessonsCode"
-    };
+const pageTitles={
+uk:"Уроки JavaScript — LessonsCode",
+ru:"Уроки JavaScript — LessonsCode",
+en:"JavaScript Lessons — LessonsCode",
+pl:"Lekcje JavaScript — LessonsCode",
+de:"JavaScript-Lektionen — LessonsCode",
+fr:"Leçons JavaScript — LessonsCode",
+es:"Lecciones de JavaScript — LessonsCode",
+ar:"دروس JavaScript — LessonsCode",
+"pt-BR":"Aulas de JavaScript — LessonsCode",
+tr:"JavaScript Dersleri — LessonsCode",
+"en-CA":"JavaScript Lessons — LessonsCode",
+"ar-EG":"دروس JavaScript — LessonsCode",
+fi:"JavaScript-opetus — LessonsCode"
+};
 
-    document.title = pageTitles[language];
+document.title=pageTitles[language];
 
-    document.querySelectorAll("[data-i18n]").forEach(element=>{
-        const key = element.dataset.i18n;
-        if(t[key]) element.textContent = t[key];
-    });
+document.querySelectorAll("[data-i18n]").forEach(element=>{
+const key=element.dataset.i18n;
+if(t[key])element.textContent=t[key];
+});
 
-    document.getElementById("course-title").textContent = t.course;
-    document.getElementById("course-description").textContent = t.description;
-    document.getElementById("navigation-title").textContent = t.navigation;
-    document.getElementById("back-link").textContent = t.back;
-    document.getElementById("footer-text").textContent = t.footer;
+document.getElementById("course-title").textContent=t.course;
+document.getElementById("course-description").textContent=t.description;
+document.getElementById("navigation-title").textContent=t.navigation;
+document.getElementById("back-link").textContent=t.back;
+document.getElementById("footer-text").textContent=t.footer;
 
-    const descriptionMeta = document.querySelector('meta[name="description"]');
-    if(descriptionMeta){
-        descriptionMeta.content = t.description;
-    }
+const descriptionMeta=document.querySelector('meta[name="description"]');
+if(descriptionMeta)descriptionMeta.content=t.description;
 
-    languageSearch.placeholder = t.search;
-    currentLanguage.textContent = t.name;
+languageSearch.placeholder=t.search;
+currentLanguage.textContent=t.name;
 
-    lessonMenu.innerHTML = "";
-    lessonsContainer.innerHTML = "";
+lessonMenu.replaceChildren();
+lessonsContainer.replaceChildren();
 
-    t.titles.forEach((title,index)=>{
-        const number = index+1;
-        const id = "lesson"+number;
+const localizedExamples=makeExamples(language);
 
-        const link = document.createElement("a");
-        link.href = "#"+id;
-        link.textContent = t.lesson+" "+number;
-        link.addEventListener("click",()=>setActiveLesson(id));
-        lessonMenu.appendChild(link);
+t.titles.forEach((title,index)=>{
+const number=index+1;
+const id="lesson"+number;
 
-        const section = document.createElement("section");
-        section.className = "lesson";
-        section.id = id;
+const link=document.createElement("a");
+link.href="#"+id;
+link.textContent=t.lesson+" "+number;
+link.addEventListener("click",()=>setActiveLesson(id));
+lessonMenu.appendChild(link);
 
-        const heading = document.createElement("h2");
-        heading.textContent = t.lesson+" "+number+". "+title;
+const section=document.createElement("section");
+section.className="lesson";
+section.id=id;
 
-        const paragraph = document.createElement("p");
-        paragraph.textContent = t.descriptions[index];
+const heading=document.createElement("h2");
+heading.textContent=t.lesson+" "+number+". "+title;
 
-        const code = document.createElement("pre");
-        code.textContent = examples[index];
+const paragraph=document.createElement("p");
+paragraph.textContent=t.descriptions[index];
 
-        section.append(heading,paragraph,code);
-        lessonsContainer.appendChild(section);
-    });
+const code=document.createElement("pre");
+/* Берём пример именно для выбранного языка. */
+code.textContent=localizedExamples[index];
 
-    setupLessonNavigation();
+section.append(heading,paragraph,code);
+lessonsContainer.appendChild(section);
+});
 
-    if(window.location.hash){
-        let targetId = "";
-        try{
-            targetId = decodeURIComponent(window.location.hash.substring(1));
-        }catch(error){
-            targetId = "";
-        }
+setupLessonNavigation();
 
-        const target = document.getElementById(targetId);
-        setActiveLesson(target && target.classList.contains("lesson") ? targetId : "lesson1");
-    }else{
-        setActiveLesson("lesson1");
-    }
+if(window.location.hash){
+let targetId="";
+try{
+targetId=decodeURIComponent(window.location.hash.substring(1));
+}catch(error){targetId="";}
 
-    renderLanguages(languageSearch.value);
+const target=document.getElementById(targetId);
+setActiveLesson(target&&target.classList.contains("lesson")?targetId:"lesson1");
+}else{
+setActiveLesson("lesson1");
+}
+
+renderLanguages(languageSearch.value);
 }
 
 function changeLanguage(language){
-    if(!supportedLanguages.includes(language)) return;
+if(!supportedLanguages.includes(language))return;
 
-    try{
-        localStorage.setItem("lessonsCodeLanguage",language);
-    }catch(error){
-        console.warn("Could not save language preference.",error);
-    }
+try{
+localStorage.setItem("lessonsCodeLanguage",language);
+}catch(error){
+console.warn("Could not save language preference.",error);
+}
 
-    languageSearch.value = "";
-    translatePage(language);
+languageSearch.value="";
+translatePage(language);
 }
 
 translatePage(getSavedLanguage());
 </script>
 </body>
 </html>
-```
