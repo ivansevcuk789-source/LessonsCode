@@ -313,9 +313,9 @@
 <script type="module">
 "use strict";
 
-/* =========================
+/* =================================
    СПИСОК МОВ
-========================= */
+================================= */
 
 const languages = [
     ["Українська", "uk"],
@@ -425,18 +425,9 @@ const languages = [
     ["Kreyòl ayisyen", "ht"]
 ];
 
-/* =========================
-   МОВИ З АВТОПЕРЕКЛАДОМ
-========================= */
-
-const autoLanguages = new Set([
-    "af", "sq", "am", "az", "eu",
-    "be", "bn", "bs", "bg", "my"
-]);
-
-/* =========================
-   РУЧНІ ПЕРЕКЛАДИ
-========================= */
+/* =================================
+   ПЕРЕКЛАДИ
+================================= */
 
 const translations = {
     uk: {
@@ -475,9 +466,9 @@ const translations = {
         firebaseError: "Не вдалося підключитися до системи акаунтів.",
         notSpecified: "Не вказано",
         search: "Пошук мови...",
-        soon: "Скоро",
         empty: "Мову не знайдено",
-        translating: "Переклад..."
+        translating: "Переклад...",
+        translationError: "Не вдалося перекласти деякі тексти."
     },
 
     ru: {
@@ -516,9 +507,9 @@ const translations = {
         firebaseError: "Не удалось подключиться к системе аккаунтов.",
         notSpecified: "Не указано",
         search: "Поиск языка...",
-        soon: "Скоро",
         empty: "Язык не найден",
-        translating: "Перевод..."
+        translating: "Перевод...",
+        translationError: "Не удалось перевести некоторые тексты."
     },
 
     en: {
@@ -557,427 +548,33 @@ const translations = {
         firebaseError: "Could not connect to the account system.",
         notSpecified: "Not specified",
         search: "Search languages...",
-        soon: "Coming soon",
         empty: "Language not found",
-        translating: "Translating..."
-    },
-
-    pl: {
-        pageTitle: "Moje konto — LessonsCode",
-        registerTitle: "Utwórz konto",
-        namePlaceholder: "Twoje imię",
-        emailPlaceholder: "Adres e-mail",
-        passwordPlaceholder: "Hasło",
-        registerPasswordPlaceholder: "Hasło (minimum 6 znaków)",
-        registerButton: "Zarejestruj się",
-        registering: "Tworzenie konta...",
-        loginTitle: "Zaloguj się",
-        loginButton: "Zaloguj się",
-        loggingIn: "Logowanie...",
-        welcome: "Witamy!",
-        nameLabel: "Imię",
-        emailLabel: "E-mail",
-        logout: "Wyloguj się",
-        loggingOut: "Wylogowywanie...",
-        home: "← Wróć na stronę główną",
-        checking: "Sprawdzanie subskrypcji Lessons+...",
-        needLogin: "Zaloguj się, aby sprawdzić subskrypcję.",
-        activated: "Lessons+ jest aktywne!",
-        notActivated: "Subskrypcja Lessons+ nie została jeszcze aktywowana.",
-        checkFailed: "Nie udało się sprawdzić subskrypcji. Spróbuj później.",
-        registerSuccess: "Konto zostało utworzone!",
-        loginSuccess: "Zalogowano pomyślnie!",
-        logoutSuccess: "Wylogowano z konta.",
-        emailUsed: "Ten adres e-mail jest już używany.",
-        invalidEmail: "Nieprawidłowy adres e-mail.",
-        weakPassword: "Hasło musi mieć co najmniej 6 znaków.",
-        invalidCredentials: "Nieprawidłowy e-mail lub hasło.",
-        networkError: "Błąd sieci. Sprawdź połączenie z internetem.",
-        tooManyRequests: "Zbyt wiele prób. Spróbuj później.",
-        generalError: "Wystąpił błąd. Spróbuj ponownie.",
-        firebaseError: "Nie można połączyć się z systemem kont.",
-        notSpecified: "Nie podano",
-        search: "Szukaj języka...",
-        soon: "Wkrótce",
-        empty: "Nie znaleziono języka",
-        translating: "Tłumaczenie..."
-    },
-
-    de: {
-        pageTitle: "Mein Konto — LessonsCode",
-        registerTitle: "Konto erstellen",
-        namePlaceholder: "Dein Name",
-        emailPlaceholder: "E-Mail-Adresse",
-        passwordPlaceholder: "Passwort",
-        registerPasswordPlaceholder: "Passwort (mindestens 6 Zeichen)",
-        registerButton: "Registrieren",
-        registering: "Konto wird erstellt...",
-        loginTitle: "Bei deinem Konto anmelden",
-        loginButton: "Anmelden",
-        loggingIn: "Anmeldung läuft...",
-        welcome: "Willkommen!",
-        nameLabel: "Name",
-        emailLabel: "E-Mail",
-        logout: "Abmelden",
-        loggingOut: "Abmeldung läuft...",
-        home: "← Zurück zur Startseite",
-        checking: "Lessons+-Abonnement wird überprüft...",
-        needLogin: "Melde dich an, um dein Abonnement zu prüfen.",
-        activated: "Lessons+ ist aktiviert!",
-        notActivated: "Das Lessons+-Abonnement ist noch nicht aktiviert.",
-        checkFailed: "Abonnement konnte nicht überprüft werden. Versuche es später erneut.",
-        registerSuccess: "Konto erfolgreich erstellt!",
-        loginSuccess: "Du bist angemeldet!",
-        logoutSuccess: "Du hast dich abgemeldet.",
-        emailUsed: "Diese E-Mail-Adresse wird bereits verwendet.",
-        invalidEmail: "Ungültige E-Mail-Adresse.",
-        weakPassword: "Das Passwort muss mindestens 6 Zeichen enthalten.",
-        invalidCredentials: "Falsche E-Mail-Adresse oder falsches Passwort.",
-        networkError: "Netzwerkfehler. Überprüfe deine Internetverbindung.",
-        tooManyRequests: "Zu viele Versuche. Bitte später erneut versuchen.",
-        generalError: "Ein Fehler ist aufgetreten. Bitte erneut versuchen.",
-        firebaseError: "Verbindung zum Kontosystem fehlgeschlagen.",
-        notSpecified: "Nicht angegeben",
-        search: "Sprache suchen...",
-        soon: "Demnächst",
-        empty: "Sprache nicht gefunden",
-        translating: "Übersetzung..."
-    },
-
-    fr: {
-        pageTitle: "Mon compte — LessonsCode",
-        registerTitle: "Créer un compte",
-        namePlaceholder: "Votre nom",
-        emailPlaceholder: "Adresse e-mail",
-        passwordPlaceholder: "Mot de passe",
-        registerPasswordPlaceholder: "Mot de passe (6 caractères minimum)",
-        registerButton: "S'inscrire",
-        registering: "Création du compte...",
-        loginTitle: "Se connecter",
-        loginButton: "Se connecter",
-        loggingIn: "Connexion...",
-        welcome: "Bienvenue !",
-        nameLabel: "Nom",
-        emailLabel: "E-mail",
-        logout: "Se déconnecter",
-        loggingOut: "Déconnexion...",
-        home: "← Retour à l'accueil",
-        checking: "Vérification de l'abonnement Lessons+...",
-        needLogin: "Connectez-vous pour vérifier votre abonnement.",
-        activated: "Lessons+ est activé !",
-        notActivated: "L'abonnement Lessons+ n'est pas encore activé.",
-        checkFailed: "Impossible de vérifier l'abonnement. Réessayez plus tard.",
-        registerSuccess: "Compte créé avec succès !",
-        loginSuccess: "Connexion réussie !",
-        logoutSuccess: "Vous êtes déconnecté.",
-        emailUsed: "Cette adresse e-mail est déjà utilisée.",
-        invalidEmail: "Adresse e-mail invalide.",
-        weakPassword: "Le mot de passe doit contenir au moins 6 caractères.",
-        invalidCredentials: "Adresse e-mail ou mot de passe incorrect.",
-        networkError: "Erreur réseau. Vérifiez votre connexion Internet.",
-        tooManyRequests: "Trop de tentatives. Réessayez plus tard.",
-        generalError: "Une erreur s'est produite. Réessayez.",
-        firebaseError: "Connexion au système de comptes impossible.",
-        notSpecified: "Non renseigné",
-        search: "Rechercher une langue...",
-        soon: "Bientôt",
-        empty: "Langue introuvable",
-        translating: "Traduction..."
-    },
-
-    es: {
-        pageTitle: "Mi cuenta — LessonsCode",
-        registerTitle: "Crear una cuenta",
-        namePlaceholder: "Tu nombre",
-        emailPlaceholder: "Correo electrónico",
-        passwordPlaceholder: "Contraseña",
-        registerPasswordPlaceholder: "Contraseña (mínimo 6 caracteres)",
-        registerButton: "Registrarse",
-        registering: "Creando cuenta...",
-        loginTitle: "Iniciar sesión",
-        loginButton: "Entrar",
-        loggingIn: "Iniciando sesión...",
-        welcome: "¡Bienvenido!",
-        nameLabel: "Nombre",
-        emailLabel: "Correo electrónico",
-        logout: "Cerrar sesión",
-        loggingOut: "Cerrando sesión...",
-        home: "← Volver al inicio",
-        checking: "Comprobando la suscripción de Lessons+...",
-        needLogin: "Inicia sesión para comprobar tu suscripción.",
-        activated: "¡Lessons+ está activado!",
-        notActivated: "La suscripción de Lessons+ aún no está activada.",
-        checkFailed: "No se pudo comprobar la suscripción. Inténtalo más tarde.",
-        registerSuccess: "¡Cuenta creada correctamente!",
-        loginSuccess: "¡Has iniciado sesión correctamente!",
-        logoutSuccess: "Has cerrado sesión.",
-        emailUsed: "Este correo electrónico ya está en uso.",
-        invalidEmail: "Correo electrónico no válido.",
-        weakPassword: "La contraseña debe tener al menos 6 caracteres.",
-        invalidCredentials: "Correo electrónico o contraseña incorrectos.",
-        networkError: "Error de red. Comprueba tu conexión a Internet.",
-        tooManyRequests: "Demasiados intentos. Inténtalo más tarde.",
-        generalError: "Se ha producido un error. Inténtalo de nuevo.",
-        firebaseError: "No se pudo conectar con el sistema de cuentas.",
-        notSpecified: "No especificado",
-        search: "Buscar idioma...",
-        soon: "Próximamente",
-        empty: "Idioma no encontrado",
-        translating: "Traduciendo..."
-    },
-
-    ar: {
-        pageTitle: "حسابي — LessonsCode",
-        registerTitle: "إنشاء حساب",
-        namePlaceholder: "اسمك",
-        emailPlaceholder: "البريد الإلكتروني",
-        passwordPlaceholder: "كلمة المرور",
-        registerPasswordPlaceholder: "كلمة المرور (6 أحرف على الأقل)",
-        registerButton: "إنشاء حساب",
-        registering: "جارٍ إنشاء الحساب...",
-        loginTitle: "تسجيل الدخول",
-        loginButton: "دخول",
-        loggingIn: "جارٍ تسجيل الدخول...",
-        welcome: "مرحباً!",
-        nameLabel: "الاسم",
-        emailLabel: "البريد الإلكتروني",
-        logout: "تسجيل الخروج",
-        loggingOut: "جارٍ تسجيل الخروج...",
-        home: "العودة إلى الصفحة الرئيسية ←",
-        checking: "جارٍ التحقق من اشتراك Lessons+...",
-        needLogin: "سجّل الدخول للتحقق من اشتراكك.",
-        activated: "تم تفعيل Lessons+!",
-        notActivated: "لم يتم تفعيل اشتراك Lessons+ بعد.",
-        checkFailed: "تعذر التحقق من الاشتراك. حاول لاحقاً.",
-        registerSuccess: "تم إنشاء الحساب بنجاح!",
-        loginSuccess: "تم تسجيل الدخول بنجاح!",
-        logoutSuccess: "تم تسجيل الخروج.",
-        emailUsed: "هذا البريد الإلكتروني مستخدم بالفعل.",
-        invalidEmail: "البريد الإلكتروني غير صالح.",
-        weakPassword: "يجب أن تتكون كلمة المرور من 6 أحرف على الأقل.",
-        invalidCredentials: "البريد الإلكتروني أو كلمة المرور غير صحيحة.",
-        networkError: "خطأ في الشبكة. تحقق من اتصال الإنترنت.",
-        tooManyRequests: "محاولات كثيرة. حاول لاحقاً.",
-        generalError: "حدث خطأ. حاول مرة أخرى.",
-        firebaseError: "تعذر الاتصال بنظام الحسابات.",
-        notSpecified: "غير محدد",
-        search: "ابحث عن لغة...",
-        soon: "قريباً",
-        empty: "لم يتم العثور على اللغة",
-        translating: "جارٍ الترجمة..."
-    },
-
-    "pt-BR": {
-        pageTitle: "Minha conta — LessonsCode",
-        registerTitle: "Criar uma conta",
-        namePlaceholder: "Seu nome",
-        emailPlaceholder: "E-mail",
-        passwordPlaceholder: "Senha",
-        registerPasswordPlaceholder: "Senha (mínimo de 6 caracteres)",
-        registerButton: "Cadastrar",
-        registering: "Criando conta...",
-        loginTitle: "Entrar na conta",
-        loginButton: "Entrar",
-        loggingIn: "Entrando...",
-        welcome: "Bem-vindo!",
-        nameLabel: "Nome",
-        emailLabel: "E-mail",
-        logout: "Sair da conta",
-        loggingOut: "Saindo...",
-        home: "← Voltar para a página inicial",
-        checking: "Verificando a assinatura Lessons+...",
-        needLogin: "Entre na sua conta para verificar a assinatura.",
-        activated: "Lessons+ está ativado!",
-        notActivated: "A assinatura Lessons+ ainda não foi ativada.",
-        checkFailed: "Não foi possível verificar a assinatura. Tente mais tarde.",
-        registerSuccess: "Conta criada com sucesso!",
-        loginSuccess: "Login realizado com sucesso!",
-        logoutSuccess: "Você saiu da conta.",
-        emailUsed: "Este e-mail já está em uso.",
-        invalidEmail: "Endereço de e-mail inválido.",
-        weakPassword: "A senha deve ter pelo menos 6 caracteres.",
-        invalidCredentials: "E-mail ou senha incorretos.",
-        networkError: "Erro de rede. Verifique sua conexão com a internet.",
-        tooManyRequests: "Muitas tentativas. Tente novamente mais tarde.",
-        generalError: "Ocorreu um erro. Tente novamente.",
-        firebaseError: "Não foi possível conectar ao sistema de contas.",
-        notSpecified: "Não informado",
-        search: "Pesquisar idioma...",
-        soon: "Em breve",
-        empty: "Idioma não encontrado",
-        translating: "Traduzindo..."
-    },
-
-    tr: {
-        pageTitle: "Hesabım — LessonsCode",
-        registerTitle: "Hesap oluştur",
-        namePlaceholder: "Adınız",
-        emailPlaceholder: "E-posta adresi",
-        passwordPlaceholder: "Şifre",
-        registerPasswordPlaceholder: "Şifre (en az 6 karakter)",
-        registerButton: "Kaydol",
-        registering: "Hesap oluşturuluyor...",
-        loginTitle: "Hesabınıza giriş yapın",
-        loginButton: "Giriş yap",
-        loggingIn: "Giriş yapılıyor...",
-        welcome: "Hoş geldiniz!",
-        nameLabel: "Ad",
-        emailLabel: "E-posta",
-        logout: "Çıkış yap",
-        loggingOut: "Çıkış yapılıyor...",
-        home: "← Ana sayfaya dön",
-        checking: "Lessons+ aboneliği kontrol ediliyor...",
-        needLogin: "Aboneliğinizi kontrol etmek için giriş yapın.",
-        activated: "Lessons+ etkinleştirildi!",
-        notActivated: "Lessons+ aboneliği henüz etkinleştirilmedi.",
-        checkFailed: "Abonelik kontrol edilemedi. Daha sonra tekrar deneyin.",
-        registerSuccess: "Hesap başarıyla oluşturuldu!",
-        loginSuccess: "Başarıyla giriş yaptınız!",
-        logoutSuccess: "Hesabınızdan çıkış yaptınız.",
-        emailUsed: "Bu e-posta adresi zaten kullanılıyor.",
-        invalidEmail: "Geçersiz e-posta adresi.",
-        weakPassword: "Şifre en az 6 karakter içermelidir.",
-        invalidCredentials: "E-posta veya şifre yanlış.",
-        networkError: "Ağ hatası. İnternet bağlantınızı kontrol edin.",
-        tooManyRequests: "Çok fazla deneme. Daha sonra tekrar deneyin.",
-        generalError: "Bir hata oluştu. Tekrar deneyin.",
-        firebaseError: "Hesap sistemine bağlanılamadı.",
-        notSpecified: "Belirtilmedi",
-        search: "Dil ara...",
-        soon: "Yakında",
-        empty: "Dil bulunamadı",
-        translating: "Çevriliyor..."
-    },
-
-    "en-CA": {
-        pageTitle: "My Account — LessonsCode",
-        registerTitle: "Create an account",
-        namePlaceholder: "Your name",
-        emailPlaceholder: "Email address",
-        passwordPlaceholder: "Password",
-        registerPasswordPlaceholder: "Password (at least 6 characters)",
-        registerButton: "Sign up",
-        registering: "Creating your account...",
-        loginTitle: "Sign in to your account",
-        loginButton: "Sign in",
-        loggingIn: "Signing in...",
-        welcome: "Welcome!",
-        nameLabel: "Name",
-        emailLabel: "Email",
-        logout: "Sign out",
-        loggingOut: "Signing out...",
-        home: "← Return to the homepage",
-        checking: "Checking your Lessons+ subscription...",
-        needLogin: "Sign in to check your subscription.",
-        activated: "Lessons+ is activated!",
-        notActivated: "Your Lessons+ subscription has not been activated yet.",
-        checkFailed: "Couldn't check your subscription. Please try again later.",
-        registerSuccess: "Your account was created successfully!",
-        loginSuccess: "You've signed in successfully!",
-        logoutSuccess: "You've signed out.",
-        emailUsed: "This email address is already in use.",
-        invalidEmail: "Invalid email address.",
-        weakPassword: "Your password must contain at least 6 characters.",
-        invalidCredentials: "Incorrect email address or password.",
-        networkError: "Network error. Check your internet connection.",
-        tooManyRequests: "Too many attempts. Please try again later.",
-        generalError: "Something went wrong. Please try again.",
-        firebaseError: "Couldn't connect to the account system.",
-        notSpecified: "Not specified",
-        search: "Search languages...",
-        soon: "Coming soon",
-        empty: "Language not found",
-        translating: "Translating..."
-    },
-
-    "ar-EG": {
-        pageTitle: "حسابي — LessonsCode",
-        registerTitle: "إنشاء حساب",
-        namePlaceholder: "اسمك",
-        emailPlaceholder: "البريد الإلكتروني",
-        passwordPlaceholder: "كلمة المرور",
-        registerPasswordPlaceholder: "كلمة المرور (6 أحرف على الأقل)",
-        registerButton: "سجّل حسابك",
-        registering: "بننشئ الحساب...",
-        loginTitle: "تسجيل الدخول لحسابك",
-        loginButton: "دخول",
-        loggingIn: "بنسجّل دخولك...",
-        welcome: "أهلاً بيك!",
-        nameLabel: "الاسم",
-        emailLabel: "البريد الإلكتروني",
-        logout: "تسجيل الخروج",
-        loggingOut: "بنسجّل خروجك...",
-        home: "الرجوع للصفحة الرئيسية ←",
-        checking: "بنتحقق من اشتراك Lessons+...",
-        needLogin: "سجّل دخولك علشان نتحقق من الاشتراك.",
-        activated: "تم تفعيل Lessons+!",
-        notActivated: "اشتراك Lessons+ لسه ما اتفعّلش.",
-        checkFailed: "ما قدرناش نتحقق من الاشتراك. جرّب تاني بعدين.",
-        registerSuccess: "تم إنشاء الحساب بنجاح!",
-        loginSuccess: "تم تسجيل الدخول بنجاح!",
-        logoutSuccess: "تم تسجيل الخروج.",
-        emailUsed: "البريد الإلكتروني ده مستخدم بالفعل.",
-        invalidEmail: "البريد الإلكتروني غير صحيح.",
-        weakPassword: "كلمة المرور لازم تكون 6 أحرف على الأقل.",
-        invalidCredentials: "البريد الإلكتروني أو كلمة المرور غير صحيحين.",
-        networkError: "مشكلة في الشبكة. اتأكد من اتصال الإنترنت.",
-        tooManyRequests: "محاولات كتير. جرّب بعدين.",
-        generalError: "حصل خطأ. حاول مرة تانية.",
-        firebaseError: "مش قادرين نتصل بنظام الحسابات.",
-        notSpecified: "غير محدد",
-        search: "ابحث عن لغة...",
-        soon: "قريباً",
-        empty: "اللغة مش موجودة",
-        translating: "بنترجم..."
-    },
-
-    fi: {
-        pageTitle: "Oma tili — LessonsCode",
-        registerTitle: "Luo tili",
-        namePlaceholder: "Nimesi",
-        emailPlaceholder: "Sähköpostiosoite",
-        passwordPlaceholder: "Salasana",
-        registerPasswordPlaceholder: "Salasana (vähintään 6 merkkiä)",
-        registerButton: "Rekisteröidy",
-        registering: "Tiliä luodaan...",
-        loginTitle: "Kirjaudu tilillesi",
-        loginButton: "Kirjaudu",
-        loggingIn: "Kirjaudutaan...",
-        welcome: "Tervetuloa!",
-        nameLabel: "Nimi",
-        emailLabel: "Sähköposti",
-        logout: "Kirjaudu ulos",
-        loggingOut: "Kirjaudutaan ulos...",
-        home: "← Takaisin etusivulle",
-        checking: "Tarkistetaan Lessons+-tilausta...",
-        needLogin: "Kirjaudu sisään tarkistaaksesi tilauksesi.",
-        activated: "Lessons+ on aktivoitu!",
-        notActivated: "Lessons+-tilausta ei ole vielä aktivoitu.",
-        checkFailed: "Tilauksen tarkistaminen epäonnistui. Yritä myöhemmin uudelleen.",
-        registerSuccess: "Tili luotiin onnistuneesti!",
-        loginSuccess: "Kirjautuminen onnistui!",
-        logoutSuccess: "Olet kirjautunut ulos.",
-        emailUsed: "Tämä sähköpostiosoite on jo käytössä.",
-        invalidEmail: "Virheellinen sähköpostiosoite.",
-        weakPassword: "Salasanassa on oltava vähintään 6 merkkiä.",
-        invalidCredentials: "Väärä sähköpostiosoite tai salasana.",
-        networkError: "Verkkovirhe. Tarkista internetyhteytesi.",
-        tooManyRequests: "Liian monta yritystä. Yritä myöhemmin uudelleen.",
-        generalError: "Tapahtui virhe. Yritä uudelleen.",
-        firebaseError: "Tiliyhteyden muodostaminen epäonnistui.",
-        notSpecified: "Ei määritetty",
-        search: "Etsi kieltä...",
-        soon: "Tulossa pian",
-        empty: "Kieltä ei löytynyt",
-        translating: "Käännetään..."
+        translating: "Translating...",
+        translationError: "Some texts could not be translated."
     }
 };
 
-/* =========================
+/* =================================
    АВТОМАТИЧЕСКИЙ ПЕРЕВОД
-========================= */
+================================= */
 
 const translationCache = new Map();
+
+const allLanguageCodes = new Set(
+    languages.map(language => language[1])
+);
+
+function getTranslationCode(code) {
+    const aliases = {
+        "pt-BR": "pt",
+        "en-CA": "en",
+        "ar-EG": "ar",
+        "zh-TW": "zh-TW",
+        "be-tarask": "be"
+    };
+
+    return aliases[code] || code;
+}
 
 async function translateText(text, targetLanguage) {
     const cacheKey = targetLanguage + "|" + text;
@@ -986,81 +583,100 @@ async function translateText(text, targetLanguage) {
         return translationCache.get(cacheKey);
     }
 
-    const url = new URL(
-        "https://translate.googleapis.com/translate_a/single"
-    );
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 8000);
 
-    url.searchParams.set("client", "gtx");
-    url.searchParams.set("sl", "uk");
-    url.searchParams.set("tl", targetLanguage);
-    url.searchParams.set("dt", "t");
-    url.searchParams.set("q", text);
+    try {
+        const url = new URL(
+            "https://translate.googleapis.com/translate_a/single"
+        );
 
-    const response = await fetch(url.toString());
+        url.searchParams.set("client", "gtx");
+        url.searchParams.set("sl", "uk");
+        url.searchParams.set("tl", getTranslationCode(targetLanguage));
+        url.searchParams.set("dt", "t");
+        url.searchParams.set("q", text);
 
-    if (!response.ok) {
-        throw new Error("Translation service unavailable");
+        const response = await fetch(url.toString(), {
+            signal: controller.signal
+        });
+
+        if (!response.ok) {
+            throw new Error("Translation service error");
+        }
+
+        const data = await response.json();
+
+        const translated = data[0]
+            .map(part => part[0])
+            .filter(Boolean)
+            .join("");
+
+        if (!translated) {
+            throw new Error("Empty translation");
+        }
+
+        translationCache.set(cacheKey, translated);
+        return translated;
+
+    } finally {
+        clearTimeout(timeout);
     }
-
-    const data = await response.json();
-    const translated = data[0]
-        .map(part => part[0])
-        .filter(Boolean)
-        .join("");
-
-    if (!translated) {
-        throw new Error("Empty translation");
-    }
-
-    translationCache.set(cacheKey, translated);
-    return translated;
 }
 
 async function loadAutomaticLanguage(lang) {
     if (translations[lang]) return;
 
-    translations[lang] = {};
-
+    const result = {};
     const entries = Object.entries(translations.uk);
-    const batchSize = 5;
+    let failed = false;
+
+    const batchSize = 4;
 
     for (let i = 0; i < entries.length; i += batchSize) {
         const batch = entries.slice(i, i + batchSize);
 
         await Promise.all(batch.map(async ([key, original]) => {
             try {
-                translations[lang][key] =
-                    await translateText(original, lang);
+                result[key] = await translateText(original, lang);
             } catch (error) {
                 console.warn("Translation failed:", lang, key, error);
-                translations[lang][key] = original;
+                result[key] = original;
+                failed = true;
             }
         }));
     }
+
+    translations[lang] = result;
+
+    if (failed) {
+        console.warn("Some translations were unavailable:", lang);
+    }
 }
 
-/* =========================
-   СТАН І ЕЛЕМЕНТИ
-========================= */
+/* =================================
+   ЭЛЕМЕНТЫ И СОСТОЯНИЕ
+================================= */
 
 const $ = id => document.getElementById(id);
 
 function getSavedLanguage() {
     try {
         const saved = localStorage.getItem("lessonsCodeLanguage");
-        return saved && (
-            translations[saved] || autoLanguages.has(saved)
-        ) ? saved : "uk";
+
+        return saved && allLanguageCodes.has(saved)
+            ? saved
+            : "uk";
     } catch {
         return "uk";
     }
 }
 
-function saveLanguage(language) {
+function saveLanguage(lang) {
     try {
-        localStorage.setItem("lessonsCodeLanguage", language);
+        localStorage.setItem("lessonsCodeLanguage", lang);
     } catch (error) {
-        console.warn("Could not save language preference:", error);
+        console.warn("Could not save language:", error);
     }
 }
 
@@ -1088,18 +704,18 @@ function t(key) {
            key;
 }
 
-/* =========================
-   МОВНЕ МЕНЮ
-========================= */
+/* =================================
+   СПИСОК ЯЗЫКОВ
+================================= */
 
 function renderLanguages(filter = "") {
     languageList.innerHTML = "";
 
-    const normalizedFilter = filter.trim().toLocaleLowerCase();
+    const query = filter.trim().toLocaleLowerCase();
 
     const filtered = languages.filter(([name, code]) =>
-        name.toLocaleLowerCase().includes(normalizedFilter) ||
-        code.toLowerCase().includes(normalizedFilter)
+        name.toLocaleLowerCase().includes(query) ||
+        code.toLowerCase().includes(query)
     );
 
     if (filtered.length === 0) {
@@ -1112,48 +728,38 @@ function renderLanguages(filter = "") {
 
     filtered.forEach(([name, code]) => {
         const button = document.createElement("button");
+
         button.type = "button";
         button.className = "language-option";
-
-        const available = Boolean(
-            translations[code] || autoLanguages.has(code)
-        );
 
         if (code === currentLang) {
             button.classList.add("selected");
         }
 
-        button.disabled = !available;
-
         const nameSpan = document.createElement("span");
         nameSpan.textContent = name;
         button.appendChild(nameSpan);
 
-        if (!available) {
-            const status = document.createElement("span");
-            status.className = "language-status";
-            status.textContent = t("soon");
-            button.appendChild(status);
-        }
+        button.addEventListener("click", async () => {
+            languagePicker.classList.remove("open");
+            languageButton.setAttribute("aria-expanded", "false");
+            languageSearch.value = "";
 
-        if (available) {
-            button.addEventListener("click", async () => {
-                languagePicker.classList.remove("open");
-                languageButton.setAttribute("aria-expanded", "false");
-                languageSearch.value = "";
-                await setLanguage(code);
-            });
-        }
+            await setLanguage(code);
+        });
 
         languageList.appendChild(button);
     });
 }
 
 languageButton.addEventListener("click", () => {
-    const isOpen = languagePicker.classList.toggle("open");
-    languageButton.setAttribute("aria-expanded", String(isOpen));
+    const open = languagePicker.classList.toggle("open");
 
-    if (isOpen) languageSearch.focus();
+    languageButton.setAttribute("aria-expanded", String(open));
+
+    if (open) {
+        languageSearch.focus();
+    }
 });
 
 languageSearch.addEventListener("input", () => {
@@ -1174,9 +780,9 @@ document.addEventListener("keydown", event => {
     }
 });
 
-/* =========================
-   ВІДОБРАЖЕННЯ АКАУНТА
-========================= */
+/* =================================
+   СООБЩЕНИЯ И АККАУНТ
+================================= */
 
 function showMessage(key, isError = false) {
     currentMessageKey = key;
@@ -1203,67 +809,32 @@ function updateAccountDetails() {
         (currentUser.email || t("notSpecified"));
 }
 
-/* =========================
-   ЗМІНА МОВИ
-========================= */
+/* =================================
+   ПРИМЕНЕНИЕ ПЕРЕВОДА
+================================= */
 
-async function setLanguage(lang) {
-    if (!translations[lang] && !autoLanguages.has(lang)) return;
-
-    const changeId = ++languageChangeId;
-
-    currentLang = lang;
-    saveLanguage(lang);
-
-    currentLanguage.textContent =
-        languages.find(item => item[1] === lang)?.[0] || lang;
-
-    languageList.querySelectorAll(".language-option").forEach(button => {
-        button.classList.remove("selected");
-    });
-
-    languageButton.disabled = true;
-
-    if (autoLanguages.has(lang) && !translations[lang]) {
-        currentLanguage.textContent += "…";
-
-        try {
-            await loadAutomaticLanguage(lang);
-        } catch (error) {
-            console.error("Automatic translation error:", error);
-        }
-    }
-
-    if (changeId !== languageChangeId) return;
-
-    document.documentElement.lang = lang;
-
-    const rtlLanguages = [
-        "ar", "ar-EG", "fa", "he", "ur",
-        "ps", "sd", "yi"
-    ];
-
-    document.documentElement.dir =
-        rtlLanguages.includes(lang) ? "rtl" : "ltr";
-
+function applyTranslations() {
     document.title = t("pageTitle");
+
     $("page-title").textContent = t("pageTitle");
     $("register-title").textContent = t("registerTitle");
     $("login-title").textContent = t("loginTitle");
+
     $("register-button").textContent = t("registerButton");
     $("login-button").textContent = t("loginButton");
+
     $("welcome-title").textContent = t("welcome");
     $("logout-button").textContent = t("logout");
     $("home-link").textContent = t("home");
 
     $("register-name").placeholder = t("namePlaceholder");
     $("register-email").placeholder = t("emailPlaceholder");
-    $("register-password").placeholder = t("registerPasswordPlaceholder");
+
+    $("register-password").placeholder =
+        t("registerPasswordPlaceholder");
+
     $("login-email").placeholder = t("emailPlaceholder");
     $("login-password").placeholder = t("passwordPlaceholder");
-
-    currentLanguage.textContent =
-        languages.find(item => item[1] === lang)?.[0] || lang;
 
     languageSearch.placeholder = t("search");
 
@@ -1280,12 +851,58 @@ async function setLanguage(lang) {
     }
 
     renderLanguages(languageSearch.value);
+}
+
+/* =================================
+   ПЕРЕКЛЮЧЕНИЕ ЯЗЫКА
+================================= */
+
+async function setLanguage(lang) {
+    if (!allLanguageCodes.has(lang)) return;
+
+    const changeId = ++languageChangeId;
+
+    currentLang = lang;
+    saveLanguage(lang);
+
+    currentLanguage.textContent =
+        languages.find(item => item[1] === lang)?.[0] || lang;
+
+    languageButton.disabled = true;
+
+    const rtlLanguages = [
+        "ar", "ar-EG", "fa", "he", "ur",
+        "ps", "sd", "yi"
+    ];
+
+    document.documentElement.lang = lang;
+    document.documentElement.dir =
+        rtlLanguages.includes(lang) ? "rtl" : "ltr";
+
+    if (!translations[lang]) {
+        currentLanguage.textContent =
+            t("translating");
+
+        try {
+            await loadAutomaticLanguage(lang);
+        } catch (error) {
+            console.error("Language translation error:", error);
+        }
+    }
+
+    if (changeId !== languageChangeId) return;
+
+    currentLanguage.textContent =
+        languages.find(item => item[1] === lang)?.[0] || lang;
+
+    applyTranslations();
+
     languageButton.disabled = false;
 }
 
-/* =========================
-   FIREBASE CONFIGURATION
-========================= */
+/* =================================
+   FIREBASE
+================================= */
 
 const firebaseConfig = {
     apiKey: "AIzaSyCxN39uiSTnYNyGnY7AdjhxYTpVN92fMA4",
@@ -1300,9 +917,9 @@ const firebaseConfig = {
 const WORKER_URL =
     "https://lessonscode-api.ivansevcuk789.workers.dev";
 
-/* =========================
-   FIREBASE ІНІЦІАЛІЗАЦІЯ
-========================= */
+/* =================================
+   ИНИЦИАЛИЗАЦИЯ FIREBASE
+================================= */
 
 async function initializeFirebase() {
     try {
@@ -1345,6 +962,7 @@ async function initializeFirebase() {
             } else {
                 authSection.style.display = "block";
                 accountSection.style.display = "none";
+
                 showSubscription("needLogin");
             }
         });
@@ -1359,9 +977,9 @@ async function initializeFirebase() {
     }
 }
 
-/* =========================
-   ОБРОБКА ПОМИЛОК
-========================= */
+/* =================================
+   ОБРАБОТКА ОШИБОК
+================================= */
 
 function getErrorMessage(error) {
     const errors = {
@@ -1383,9 +1001,9 @@ function setButtonLoading(button, loading, normalText, loadingText) {
     button.textContent = loading ? t(loadingText) : t(normalText);
 }
 
-/* =========================
-   РЕЄСТРАЦІЯ ТА ВХІД
-========================= */
+/* =================================
+   РЕГИСТРАЦИЯ, ВХОД И ВЫХОД
+================================= */
 
 function setupForms(firebase) {
     const {
@@ -1414,7 +1032,13 @@ function setupForms(firebase) {
         }
 
         const button = $("register-button");
-        setButtonLoading(button, true, "registerButton", "registering");
+
+        setButtonLoading(
+            button,
+            true,
+            "registerButton",
+            "registering"
+        );
 
         try {
             const result = await createUserWithEmailAndPassword(
@@ -1438,7 +1062,12 @@ function setupForms(firebase) {
             showMessage(getErrorMessage(error), true);
 
         } finally {
-            setButtonLoading(button, false, "registerButton", "registering");
+            setButtonLoading(
+                button,
+                false,
+                "registerButton",
+                "registering"
+            );
         }
     });
 
@@ -1449,7 +1078,12 @@ function setupForms(firebase) {
         const password = $("login-password").value;
         const button = $("login-button");
 
-        setButtonLoading(button, true, "loginButton", "loggingIn");
+        setButtonLoading(
+            button,
+            true,
+            "loginButton",
+            "loggingIn"
+        );
 
         try {
             await signInWithEmailAndPassword(auth, email, password);
@@ -1462,7 +1096,12 @@ function setupForms(firebase) {
             showMessage(getErrorMessage(error), true);
 
         } finally {
-            setButtonLoading(button, false, "loginButton", "loggingIn");
+            setButtonLoading(
+                button,
+                false,
+                "loginButton",
+                "loggingIn"
+            );
         }
     });
 
@@ -1487,9 +1126,9 @@ function setupForms(firebase) {
     });
 }
 
-/* =========================
-   ПЕРЕВІРКА ДОСТУПУ LESSONS+
-========================= */
+/* =================================
+   ПРОВЕРКА LESSONS+
+================================= */
 
 async function checkLessonsPlus(auth) {
     showSubscription("checking");
@@ -1533,11 +1172,12 @@ async function checkLessonsPlus(auth) {
     }
 }
 
-/* =========================
-   ЗАПУСК
-========================= */
+/* =================================
+   ЗАПУСК СТРАНИЦЫ
+================================= */
 
 renderLanguages();
+applyTranslations();
 setLanguage(currentLang);
 initializeFirebase();
 
