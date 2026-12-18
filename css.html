@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="uk" dir="ltr">
 <head>
@@ -56,10 +57,8 @@ header nav{width:100%}
 </head>
 
 <body>
-
 <header>
 <a href="index.html" class="logo">LessonsCode</a>
-
 <div class="header-right">
 <nav>
 <a href="index.html" data-i18n="home">Головна</a>
@@ -68,12 +67,10 @@ header nav{width:100%}
 <a href="login.html" data-i18n="account">Акаунт</a>
 <a href="lessons-plus.html">Lessons+</a>
 </nav>
-
 <div class="language-picker" id="language-picker">
 <button class="language-button" id="language-button" type="button" aria-expanded="false" aria-controls="language-dropdown">
 <span id="current-language">Українська</span> ▼
 </button>
-
 <div class="language-dropdown" id="language-dropdown">
 <input type="search" class="language-search" id="language-search" placeholder="Пошук мови..." autocomplete="off" aria-label="Пошук мови">
 <div id="language-list"></div>
@@ -93,17 +90,13 @@ header nav{width:100%}
 </div>
 
 <main class="lessons-container" id="lessons-container"></main>
-
 <a href="index.html" class="back-link" id="back-link">← Повернутися на головну</a>
-
-<footer>
-<p id="footer-text">© 2026 LessonsCode. Навчайся програмувати!</p>
-</footer>
+<footer><p id="footer-text">© 2026 LessonsCode. Навчайся програмувати!</p></footer>
 
 <script>
 "use strict";
 
-/* Приклади CSS. Код не перекладається. */
+/* CSS-приклади залишаються без перекладу. */
 const examples = [
 `h1 {
     color: blue;
@@ -199,9 +192,9 @@ button:hover {
 }`
 ];
 
-/* Основні уроки українською */
+/* Готові переклади уроків */
 const lessonData = {
-uk: [
+uk:[
 ["Що таке CSS?","CSS — це мова стилів, яка допомагає змінювати зовнішній вигляд сайтів."],
 ["Колір тексту","Властивість color змінює колір тексту."],
 ["Колір фону","Властивість background-color змінює колір фону елемента."],
@@ -223,8 +216,7 @@ uk: [
 ["Плавні переходи","Властивість transition створює плавну зміну стилів."],
 ["Підсумковий проєкт","Створи власну картку профілю, використовуючи кольори, відступи, рамки та тіні."]
 ],
-
-ru: [
+ru:[
 ["Что такое CSS?","CSS — это язык стилей, который помогает изменять внешний вид сайтов."],
 ["Цвет текста","Свойство color изменяет цвет текста."],
 ["Цвет фона","Свойство background-color изменяет цвет фона элемента."],
@@ -246,8 +238,7 @@ ru: [
 ["Плавные переходы","Свойство transition создаёт плавное изменение стилей."],
 ["Итоговый проект","Создай собственную карточку профиля, используя цвета, отступы, рамки и тени."]
 ],
-
-en: [
+en:[
 ["What is CSS?","CSS is a style language used to change the appearance of websites."],
 ["Text color","The color property changes the color of text."],
 ["Background color","The background-color property changes an element's background color."],
@@ -269,8 +260,7 @@ en: [
 ["Smooth transitions","The transition property creates smooth changes between styles."],
 ["Final project","Create your own profile card using colors, spacing, borders, and shadows."]
 ],
-
-it: [
+it:[
 ["Che cos'è CSS?","CSS è un linguaggio di stile che permette di modificare l'aspetto dei siti web."],
 ["Colore del testo","La proprietà color cambia il colore del testo."],
 ["Colore dello sfondo","La proprietà background-color cambia il colore di sfondo di un elemento."],
@@ -292,8 +282,7 @@ it: [
 ["Transizioni fluide","La proprietà transition crea cambiamenti graduali negli stili."],
 ["Progetto finale","Crea una scheda profilo usando colori, spaziature, bordi e ombre."]
 ],
-
-ar: [
+ar:[
 ["ما هي CSS؟","CSS هي لغة تنسيق تساعد على تغيير مظهر مواقع الويب."],
 ["لون النص","تغيّر الخاصية color لون النص."],
 ["لون الخلفية","تغيّر الخاصية background-color لون خلفية العنصر."],
@@ -315,8 +304,7 @@ ar: [
 ["الانتقالات السلسة","تنشئ الخاصية transition تغييرات سلسة في التنسيقات."],
 ["المشروع النهائي","أنشئ بطاقة ملف شخصي باستخدام الألوان والمسافات والحدود والظلال."]
 ],
-
-zh: [
+zh:[
 ["什么是 CSS？","CSS 是一种样式语言，用于改变网站的外观。"],
 ["文字颜色","color 属性用于改变文字颜色。"],
 ["背景颜色","background-color 属性用于改变元素的背景颜色。"],
@@ -338,8 +326,7 @@ zh: [
 ["平滑过渡","transition 属性可以创建平滑的样式变化。"],
 ["最终项目","使用颜色、间距、边框和阴影创建自己的个人资料卡片。"]
 ],
-
-es: [
+es:[
 ["¿Qué es CSS?","CSS es un lenguaje de estilos que permite cambiar la apariencia de los sitios web."],
 ["Color del texto","La propiedad color cambia el color del texto."],
 ["Color de fondo","La propiedad background-color cambia el color de fondo de un elemento."],
@@ -361,8 +348,7 @@ es: [
 ["Transiciones suaves","La propiedad transition crea cambios graduales de estilo."],
 ["Proyecto final","Crea tu propia tarjeta de perfil usando colores, espacios, bordes y sombras."]
 ],
-
-fr: [
+fr:[
 ["Qu’est-ce que CSS ?","CSS est un langage de styles qui permet de modifier l’apparence des sites web."],
 ["Couleur du texte","La propriété color modifie la couleur du texte."],
 ["Couleur d’arrière-plan","La propriété background-color modifie la couleur d’arrière-plan d’un élément."],
@@ -384,8 +370,7 @@ fr: [
 ["Transitions fluides","La propriété transition crée des changements de style progressifs."],
 ["Projet final","Crée ta propre carte de profil avec des couleurs, des espacements, des bordures et des ombres."]
 ],
-
-pl: [
+pl:[
 ["Czym jest CSS?","CSS to język stylów, który pozwala zmieniać wygląd stron internetowych."],
 ["Kolor tekstu","Właściwość color zmienia kolor tekstu."],
 ["Kolor tła","Właściwość background-color zmienia kolor tła elementu."],
@@ -407,8 +392,7 @@ pl: [
 ["Płynne przejścia","Właściwość transition tworzy płynne zmiany stylów."],
 ["Projekt końcowy","Stwórz własną kartę profilu, używając kolorów, odstępów, obramowań i cieni."]
 ],
-
-ko: [
+ko:[
 ["CSS란?","CSS는 웹사이트의 모양을 변경하는 스타일 언어입니다."],
 ["텍스트 색상","color 속성은 텍스트 색상을 변경합니다."],
 ["배경색","background-color 속성은 요소의 배경색을 변경합니다."],
@@ -430,8 +414,7 @@ ko: [
 ["부드러운 전환","transition 속성은 스타일을 부드럽게 변경합니다."],
 ["최종 프로젝트","색상, 여백, 테두리와 그림자를 사용하여 프로필 카드를 만드세요."]
 ],
-
-ja: [
+ja:[
 ["CSSとは？","CSSはウェブサイトの見た目を変更するためのスタイル言語です。"],
 ["文字の色","colorプロパティは文字の色を変更します。"],
 ["背景色","background-colorプロパティは要素の背景色を変更します。"],
@@ -453,8 +436,7 @@ ja: [
 ["滑らかなトランジション","transitionプロパティはスタイルを滑らかに変化させます。"],
 ["最終プロジェクト","色、余白、境界線、影を使ってプロフィールカードを作成しましょう。"]
 ],
-
-tr: [
+tr:[
 ["CSS nedir?","CSS, web sitelerinin görünümünü değiştirmek için kullanılan bir stil dilidir."],
 ["Metin rengi","color özelliği metnin rengini değiştirir."],
 ["Arka plan rengi","background-color özelliği bir öğenin arka plan rengini değiştirir."],
@@ -476,8 +458,7 @@ tr: [
 ["Yumuşak geçişler","transition özelliği stiller arasında yumuşak değişiklikler oluşturur."],
 ["Bitirme projesi","Renkler, boşluklar, kenarlıklar ve gölgeler kullanarak profil kartı oluştur."]
 ],
-
-pt: [
+pt:[
 ["O que é CSS?","CSS é uma linguagem de estilos usada para alterar a aparência de sites."],
 ["Cor do texto","A propriedade color altera a cor do texto."],
 ["Cor de fundo","A propriedade background-color altera a cor de fundo de um elemento."],
@@ -501,146 +482,69 @@ pt: [
 ]
 };
 
-/* Усі мови, доступні в перемикачі */
-const languages = [
-["uk","Українська"],["ru","Русский"],["en","English"],
-["pl","Polski"],["de","Deutsch"],["fr","Français"],
-["es","Español"],["ar","العربية"],["pt","Português"],
-["pt-BR","Português (Brasil)"],["tr","Türkçe"],
-["en-CA","English (Canada)"],["ar-EG","العربية (مصر)"],
-["fi","Suomi"],["sv","Svenska"],["no","Norsk"],
-["de-AT","Deutsch (Österreich)"],["de-CH","Deutsch (Schweiz)"],
-["ro","Română"],["ro-MD","Română (Moldova)"],
-["be","Беларуская"],["hr","Hrvatski"],["da","Dansk"],
-["nl","Nederlands"],["af","Afrikaans"],["sq","Shqip"],
-["am","አማርኛ"],["hy","Հայերեն"],["az","Azərbaycan"],
-["eu","Euskara"],["bn","বাংলা"],["bs","Bosanski"],
-["bg","Български"],["my","မြန်မာ"],["ca","Català"],
-["zh","简体中文"],["cs","Čeština"],["et","Eesti"],
-["tl","Filipino"],["gl","Galego"],["ka","ქართული"],
-["el","Ελληνικά"],["gu","ગુજરાતી"],["ht","Kreyòl ayisyen"],
-["ha","Hausa"],["he","עברית"],["hi","हिन्दी"],
-["hu","Magyar"],["is","Íslenska"],["ig","Igbo"],
-["id","Bahasa Indonesia"],["ga","Gaeilge"],["ja","日本語"],
-["jv","Basa Jawa"],["kn","ಕನ್ನಡ"],["kk","Қазақша"],
-["km","ខ្មែរ"],["ko","한국어"],["ku","Kurdî"],
-["ky","Кыргызча"],["lo","ລາວ"],["la","Latina"],
-["lv","Latviešu"],["lt","Lietuvių"],["lb","Lëtzebuergesch"],
-["mk","Македонски"],["mg","Malagasy"],["ms","Bahasa Melayu"],
-["ml","മലയാളം"],["mt","Malti"],["mi","Māori"],
-["mr","मराठी"],["mn","Монгол"],["ne","नेपाली"],
-["ny","Chichewa"],["or","ଓଡ଼ିଆ"],["ps","پښتو"],
-["fa","فارسی"],["pa","ਪੰਜਾਬੀ"],["sm","Gagana Samoa"],
-["gd","Gàidhlig"],["sr","Српски"],["st","Sesotho"],
-["sn","Shona"],["sd","سنڌي"],["si","සිංහල"],
-["sk","Slovenčina"],["sl","Slovenščina"],["so","Soomaali"],
-["su","Basa Sunda"],["sw","Kiswahili"],["tg","Тоҷикӣ"],
-["ta","தமிழ்"],["tt","Татарча"],["te","తెలుగు"],
-["th","ไทย"],["tk","Türkmençe"],["ur","اردو"],
-["uz","O‘zbekcha"],["vi","Tiếng Việt"],["cy","Cymraeg"],
-["xh","isiXhosa"],["yi","ייִדיש"],["yo","Yorùbá"],
-["zu","isiZulu"]
+/* Список языков */
+const languages=[
+["uk","Українська"],["ru","Русский"],["en","English"],["pl","Polski"],["de","Deutsch"],["fr","Français"],["es","Español"],["ar","العربية"],["pt","Português"],["pt-BR","Português (Brasil)"],["tr","Türkçe"],["en-CA","English (Canada)"],["ar-EG","العربية (مصر)"],["fi","Suomi"],["sv","Svenska"],["no","Norsk"],["de-AT","Deutsch (Österreich)"],["de-CH","Deutsch (Schweiz)"],["ro","Română"],["ro-MD","Română (Moldova)"],["be","Беларуская"],["hr","Hrvatski"],["da","Dansk"],["nl","Nederlands"],["af","Afrikaans"],["sq","Shqip"],["am","አማርኛ"],["hy","Հայերեն"],["az","Azərbaycan"],["eu","Euskara"],["bn","বাংলা"],["bs","Bosanski"],["bg","Български"],["my","မြန်မာ"],["ca","Català"],["zh","简体中文"],["cs","Čeština"],["et","Eesti"],["tl","Filipino"],["gl","Galego"],["ka","ქართული"],["el","Ελληνικά"],["gu","ગુજરાતી"],["ht","Kreyòl ayisyen"],["ha","Hausa"],["he","עברית"],["hi","हिन्दी"],["hu","Magyar"],["is","Íslenska"],["ig","Igbo"],["id","Bahasa Indonesia"],["ga","Gaeilge"],["ja","日本語"],["jv","Basa Jawa"],["kn","ಕನ್ನಡ"],["kk","Қазақша"],["km","ខ្មែរ"],["ko","한국어"],["ku","Kurdî"],["ky","Кыргызча"],["lo","ລາວ"],["la","Latina"],["lv","Latviešu"],["lt","Lietuvių"],["lb","Lëtzebuergesch"],["mk","Македонски"],["mg","Malagasy"],["ms","Bahasa Melayu"],["ml","മലയാളം"],["mt","Malti"],["mi","Māori"],["mr","मराठी"],["mn","Монгол"],["ne","नेपाली"],["ny","Chichewa"],["or","ଓଡ଼ିଆ"],["ps","پښتو"],["fa","فارسی"],["pa","ਪੰਜਾਬੀ"],["sm","Gagana Samoa"],["gd","Gàidhlig"],["sr","Српски"],["st","Sesotho"],["sn","Shona"],["sd","سنڌي"],["si","සිංහල"],["sk","Slovenčina"],["sl","Slovenščina"],["so","Soomaali"],["su","Basa Sunda"],["sw","Kiswahili"],["tg","Тоҷикӣ"],["ta","தமிழ்"],["tt","Татарча"],["te","తెలుగు"],["th","ไทย"],["tk","Türkmençe"],["ur","اردو"],["uz","O‘zbekcha"],["vi","Tiếng Việt"],["cy","Cymraeg"],["xh","isiXhosa"],["yi","ייִדיש"],["yo","Yorùbá"],["zu","isiZulu"]
 ];
 
-const supportedLanguages = languages.map(([code]) => code);
-const languageNames = Object.fromEntries(languages);
+const supportedLanguages=languages.map(item=>item[0]);
+const languageNames=Object.fromEntries(languages);
+const translationTargets={"pt-BR":"pt","en-CA":"en","ar-EG":"ar","de-AT":"de","de-CH":"de","ro-MD":"ro","zh":"zh-CN","tl":"fil"};
+const rtlLanguages=["ar","ar-EG","he","fa","ur","ps","sd","yi"];
 
-const translationTargets = {
-    "pt-BR":"pt",
-    "en-CA":"en",
-    "ar-EG":"ar",
-    "de-AT":"de",
-    "de-CH":"de",
-    "ro-MD":"ro",
-    "zh":"zh-CN",
-    "tl":"fil"
+const ui={
+uk:{name:"Українська",home:"Головна",courses:"Курси",tasks:"Завдання",account:"Акаунт",course:"Курс CSS",description:"20 уроків для вивчення дизайну вебсайтів з нуля.",navigation:"Обери потрібний урок",lesson:"Урок",back:"← Повернутися на головну",footer:"© 2026 LessonsCode. Навчайся програмувати!",search:"Пошук мови...",empty:"Мову не знайдено"},
+ru:{name:"Русский",home:"Главная",courses:"Курсы",tasks:"Задания",account:"Аккаунт",course:"Курс CSS",description:"20 уроков по изучению дизайна сайтов с нуля.",navigation:"Выбери нужный урок",lesson:"Урок",back:"← Вернуться на главную",footer:"© 2026 LessonsCode. Учись программировать!",search:"Поиск языка...",empty:"Язык не найден"},
+en:{name:"English",home:"Home",courses:"Courses",tasks:"Tasks",account:"Account",course:"CSS Course",description:"20 lessons to learn website design from scratch.",navigation:"Choose a lesson",lesson:"Lesson",back:"← Back to home",footer:"© 2026 LessonsCode. Learn to code!",search:"Search languages...",empty:"Language not found"}
 };
+const baseUI={...ui.en};
 
-const rtlLanguages = ["ar","ar-EG","he","fa","ur","ps","sd","yi"];
+const picker=document.getElementById("language-picker");
+const button=document.getElementById("language-button");
+const current=document.getElementById("current-language");
+const search=document.getElementById("language-search");
+const list=document.getElementById("language-list");
+const menu=document.getElementById("lesson-menu");
+const container=document.getElementById("lessons-container");
 
-const ui = {
-uk:{
-name:"Українська",home:"Головна",courses:"Курси",tasks:"Завдання",account:"Акаунт",
-course:"Курс CSS",description:"20 уроків для вивчення дизайну вебсайтів з нуля.",
-navigation:"Обери потрібний урок",lesson:"Урок",
-back:"← Повернутися на головну",
-footer:"© 2026 LessonsCode. Навчайся програмувати!",
-search:"Пошук мови...",empty:"Мову не знайдено"
-},
-ru:{
-name:"Русский",home:"Главная",courses:"Курсы",tasks:"Задания",account:"Аккаунт",
-course:"Курс CSS",description:"20 уроков по изучению дизайна сайтов с нуля.",
-navigation:"Выбери нужный урок",lesson:"Урок",
-back:"← Вернуться на главную",
-footer:"© 2026 LessonsCode. Учись программировать!",
-search:"Поиск языка...",empty:"Язык не найден"
-},
-en:{
-name:"English",home:"Home",courses:"Courses",tasks:"Tasks",account:"Account",
-course:"CSS Course",description:"20 lessons to learn website design from scratch.",
-navigation:"Choose a lesson",lesson:"Lesson",
-back:"← Back to home",
-footer:"© 2026 LessonsCode. Learn to code!",
-search:"Search languages...",empty:"Language not found"
-}
-};
+let activeLanguage="uk";
+let translationCache=new Map();
+let translationGeneration=0;
+let observer=null;
 
-const baseUI = {...ui.en};
-
-const picker = document.getElementById("language-picker");
-const button = document.getElementById("language-button");
-const current = document.getElementById("current-language");
-const search = document.getElementById("language-search");
-const list = document.getElementById("language-list");
-const menu = document.getElementById("lesson-menu");
-const container = document.getElementById("lessons-container");
-
-let activeLanguage = "uk";
-let translationCache = new Map();
-let translationGeneration = 0;
-let observer = null;
-
+/* Работа с сохранённым языком */
 function savedLanguage(){
     try{
-        const value = localStorage.getItem("lessonsCodeLanguage");
-        return supportedLanguages.includes(value) ? value : "uk";
-    }catch(error){
-        return "uk";
-    }
+        const value=localStorage.getItem("lessonsCodeLanguage");
+        return supportedLanguages.includes(value)?value:"uk";
+    }catch(error){return "uk";}
 }
-
 function saveLanguage(code){
-    try{
-        localStorage.setItem("lessonsCodeLanguage",code);
-    }catch(error){
-        console.warn("Не вдалося зберегти мову",error);
-    }
+    try{localStorage.setItem("lessonsCodeLanguage",code);}
+    catch(error){console.warn("Не удалось сохранить язык",error);}
 }
 
+/* Переключатель языков */
 function renderLanguages(filter=""){
     list.replaceChildren();
-
-    const query = filter.trim().toLocaleLowerCase();
-
-    const matches = languages.filter(([code,name]) =>
-        (name+" "+code).toLocaleLowerCase().includes(query)
-    );
+    const query=filter.trim().toLocaleLowerCase();
+    const matches=languages.filter(([code,name])=>(name+" "+code).toLocaleLowerCase().includes(query));
 
     if(!matches.length){
-        const empty = document.createElement("div");
-        empty.className = "language-empty";
-        empty.textContent = ui[activeLanguage]?.empty || baseUI.empty;
+        const empty=document.createElement("div");
+        empty.className="language-empty";
+        empty.textContent=(ui[activeLanguage]||baseUI).empty;
         list.appendChild(empty);
         return;
     }
 
     matches.forEach(([code,name])=>{
-        const item = document.createElement("button");
-        item.type = "button";
-        item.className = "language-option";
-        item.textContent = name;
+        const item=document.createElement("button");
+        item.type="button";
+        item.className="language-option";
+        item.textContent=name;
 
-        if(code === activeLanguage){
+        if(code===activeLanguage){
             item.classList.add("selected");
             item.setAttribute("aria-current","true");
         }
@@ -649,7 +553,6 @@ function renderLanguages(filter=""){
             changeLanguage(code);
             closePicker();
         });
-
         list.appendChild(item);
     });
 }
@@ -659,114 +562,137 @@ function openPicker(){
     button.setAttribute("aria-expanded","true");
     search.focus();
 }
-
 function closePicker(){
     picker.classList.remove("open");
     button.setAttribute("aria-expanded","false");
 }
-
 button.addEventListener("click",()=>{
-    picker.classList.contains("open") ? closePicker() : openPicker();
+    picker.classList.contains("open")?closePicker():openPicker();
 });
-
-search.addEventListener("input",()=>{
-    renderLanguages(search.value);
-});
-
+search.addEventListener("input",()=>renderLanguages(search.value));
 document.addEventListener("click",event=>{
-    if(!picker.contains(event.target)) closePicker();
+    if(!picker.contains(event.target))closePicker();
 });
-
 document.addEventListener("keydown",event=>{
-    if(event.key === "Escape") closePicker();
+    if(event.key==="Escape")closePicker();
 });
 
-/* Переклад тексту через Google Translate */
+/* Перевод с ограничением времени */
 async function translateText(text,targetLanguage){
-    if(!text) return text;
+    if(!text)return text;
 
-    const target = translationTargets[targetLanguage] || targetLanguage;
+    const target=translationTargets[targetLanguage]||targetLanguage;
+    if(target==="uk")return text;
 
-    if(target === "uk") return text;
+    const key=target+"|"+text;
+    if(translationCache.has(key))return translationCache.get(key);
 
-    const key = target+"|"+text;
-
-    if(translationCache.has(key)){
-        return translationCache.get(key);
-    }
+    const controller=new AbortController();
+    const timeout=setTimeout(()=>controller.abort(),7000);
 
     try{
-        const url = new URL("https://translate.googleapis.com/translate_a/single");
-
+        const url=new URL("https://translate.googleapis.com/translate_a/single");
         url.searchParams.set("client","gtx");
         url.searchParams.set("sl","en");
         url.searchParams.set("tl",target);
         url.searchParams.set("dt","t");
         url.searchParams.set("q",text);
 
-        const response = await fetch(url.toString());
+        const response=await fetch(url.toString(),{
+            signal:controller.signal,
+            cache:"default"
+        });
 
-        if(!response.ok){
-            throw new Error("Translation service unavailable");
-        }
+        if(!response.ok)throw new Error("Translation service unavailable");
 
-        const data = await response.json();
+        const data=await response.json();
+        const result=Array.isArray(data[0])?data[0].map(part=>part[0]||"").join(""):"";
 
-        const result = data[0]
-            .map(part=>part[0] || "")
-            .join("");
-
-        if(!result) throw new Error("Empty translation");
+        if(!result)throw new Error("Empty translation");
 
         translationCache.set(key,result);
         return result;
-
     }catch(error){
-        console.warn("Помилка перекладу:",targetLanguage,error);
+        console.warn("Translation failed:",targetLanguage,error);
         return text;
+    }finally{
+        clearTimeout(timeout);
     }
 }
 
-/* Переклад даних уроків для мов без готового перекладу */
+/* Выполнение задач небольшими группами */
+async function runInBatches(items,batchSize,worker,generation){
+    const results=[];
+
+    for(let i=0;i<items.length;i+=batchSize){
+        if(generation!==translationGeneration)return null;
+
+        const batch=items.slice(i,i+batchSize);
+        const batchResults=await Promise.all(batch.map(worker));
+
+        if(generation!==translationGeneration)return null;
+        results.push(...batchResults);
+    }
+    return results;
+}
+
+/* Перевод уроков для языков без готовых данных */
 async function prepareLessons(code,generation){
-    if(lessonData[code]) return;
+    if(lessonData[code])return;
 
-    const source = lessonData.en;
-    const translated = [];
+    const source=lessonData.en;
+    const tasks=[];
 
-    for(let i=0;i<source.length;i++){
-        if(generation !== translationGeneration) return;
+    source.forEach((lesson,index)=>{
+        tasks.push({index,part:0,text:lesson[0]});
+        tasks.push({index,part:1,text:lesson[1]});
+    });
 
-        const title = await translateText(source[i][0],code);
-        const description = await translateText(source[i][1],code);
+    const translated=await runInBatches(
+        tasks,
+        5,
+        task=>translateText(task.text,code),
+        generation
+    );
 
-        translated.push([title,description]);
-    }
+    if(!translated||generation!==translationGeneration)return;
 
-    if(generation === translationGeneration){
-        lessonData[code] = translated;
+    const result=source.map(()=>["",""]);
+    tasks.forEach((task,index)=>{
+        result[task.index][task.part]=translated[index]||task.text;
+    });
+
+    if(generation===translationGeneration){
+        lessonData[code]=result;
     }
 }
 
-/* Переклад елементів інтерфейсу */
+/* Перевод интерфейса */
 async function prepareUI(code,generation){
-    if(ui[code]) return;
+    if(ui[code])return;
 
-    const translated = {name:languageNames[code] || code};
+    const keys=Object.keys(baseUI).filter(key=>key!=="name");
+    const values=await runInBatches(
+        keys,
+        5,
+        key=>translateText(baseUI[key],code),
+        generation
+    );
 
-    for(const key of Object.keys(baseUI)){
-        if(generation !== translationGeneration) return;
+    if(!values||generation!==translationGeneration)return;
 
-        translated[key] = await translateText(baseUI[key],code);
-    }
+    const translated={name:languageNames[code]||code};
+    keys.forEach((key,index)=>{
+        translated[key]=values[index]||baseUI[key];
+    });
 
-    if(generation === translationGeneration){
-        ui[code] = translated;
+    if(generation===translationGeneration){
+        ui[code]=translated;
     }
 }
 
 function pageTitle(code){
-    const titles = {
+    const titles={
         uk:"Уроки CSS — LessonsCode",
         ru:"Уроки CSS — LessonsCode",
         en:"CSS Lessons — LessonsCode",
@@ -781,10 +707,10 @@ function pageTitle(code){
         tr:"CSS Dersleri — LessonsCode",
         pt:"Aulas de CSS — LessonsCode"
     };
-
-    return titles[code] || "CSS Lessons — LessonsCode";
+    return titles[code]||"CSS Lessons — LessonsCode";
 }
 
+/* Навигация по урокам */
 function setActiveLesson(id){
     document.querySelectorAll(".lesson-menu a").forEach(link=>{
         link.classList.toggle("active",link.getAttribute("href")==="#"+id);
@@ -794,62 +720,53 @@ function setActiveLesson(id){
 function setupNavigation(){
     if(observer){
         observer.disconnect();
-        observer = null;
+        observer=null;
     }
+    if(!("IntersectionObserver" in window))return;
 
-    if(!("IntersectionObserver" in window)) return;
-
-    observer = new IntersectionObserver(entries=>{
-        const visible = entries
+    observer=new IntersectionObserver(entries=>{
+        const visible=entries
             .filter(entry=>entry.isIntersecting)
             .sort((a,b)=>b.intersectionRatio-a.intersectionRatio);
 
-        if(visible.length){
-            setActiveLesson(visible[0].target.id);
-        }
+        if(visible.length)setActiveLesson(visible[0].target.id);
     },{
         rootMargin:"-150px 0px -55% 0px",
         threshold:[0,0.2,0.5,0.8]
     });
 
-    document.querySelectorAll(".lesson").forEach(section=>{
-        observer.observe(section);
-    });
+    document.querySelectorAll(".lesson").forEach(section=>observer.observe(section));
 }
 
 function renderLessons(code){
-    const t = ui[code] || ui.en;
-    const lessons = lessonData[code] || lessonData.en;
+    const t=ui[code]||ui.en;
+    const lessons=lessonData[code]||lessonData.en;
 
     menu.replaceChildren();
     container.replaceChildren();
 
     lessons.forEach((lesson,index)=>{
-        const number = index+1;
-        const id = "lesson"+number;
+        const number=index+1;
+        const id="lesson"+number;
 
-        const link = document.createElement("a");
-        link.href = "#"+id;
-        link.textContent = t.lesson+" "+number;
-
-        link.addEventListener("click",()=>{
-            setActiveLesson(id);
-        });
-
+        const link=document.createElement("a");
+        link.href="#"+id;
+        link.textContent=t.lesson+" "+number;
+        link.addEventListener("click",()=>setActiveLesson(id));
         menu.appendChild(link);
 
-        const section = document.createElement("section");
-        section.className = "lesson";
-        section.id = id;
+        const section=document.createElement("section");
+        section.className="lesson";
+        section.id=id;
 
-        const heading = document.createElement("h2");
-        heading.textContent = t.lesson+" "+number+". "+lesson[0];
+        const heading=document.createElement("h2");
+        heading.textContent=t.lesson+" "+number+". "+lesson[0];
 
-        const description = document.createElement("p");
-        description.textContent = lesson[1];
+        const description=document.createElement("p");
+        description.textContent=lesson[1];
 
-        const codeBlock = document.createElement("pre");
-        codeBlock.textContent = examples[index];
+        const codeBlock=document.createElement("pre");
+        codeBlock.textContent=examples[index];
 
         section.append(heading,description,codeBlock);
         container.appendChild(section);
@@ -857,72 +774,67 @@ function renderLessons(code){
 
     setupNavigation();
 
-    let target = null;
-
+    let target=null;
     try{
         if(window.location.hash){
-            target = document.getElementById(
-                decodeURIComponent(window.location.hash.slice(1))
-            );
+            target=document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
         }
     }catch(error){}
 
-    if(target && target.classList.contains("lesson")){
+    if(target&&target.classList.contains("lesson")){
         setActiveLesson(target.id);
     }else{
         setActiveLesson("lesson1");
     }
 }
 
-/* Застосування вибраної мови */
+/* Применение выбранного языка */
 async function applyLanguage(code){
-    if(!supportedLanguages.includes(code)) return;
+    if(!supportedLanguages.includes(code))return;
 
-    activeLanguage = code;
-    const generation = ++translationGeneration;
+    activeLanguage=code;
+    const generation=++translationGeneration;
 
-    document.documentElement.lang = code;
-    document.documentElement.dir = rtlLanguages.includes(code) ? "rtl" : "ltr";
+    document.documentElement.lang=code;
+    document.documentElement.dir=rtlLanguages.includes(code)?"rtl":"ltr";
+    current.textContent=languageNames[code]||code;
 
-    current.textContent = languageNames[code] || code;
-
+    /* Сразу показываем английскую версию, пока идёт перевод */
     if(!ui[code]){
-        await prepareUI(code,generation);
+        document.getElementById("course-title").textContent=baseUI.course;
+        document.getElementById("course-description").textContent=baseUI.description;
+        document.getElementById("navigation-title").textContent=baseUI.navigation;
+        renderLessons("en");
     }
 
-    if(generation !== translationGeneration) return;
+    await Promise.all([
+        prepareUI(code,generation),
+        prepareLessons(code,generation)
+    ]);
 
-    if(!lessonData[code]){
-        await prepareLessons(code,generation);
-    }
+    if(generation!==translationGeneration)return;
 
-    if(generation !== translationGeneration) return;
+    const t=ui[code]||ui.en;
 
-    const t = ui[code] || ui.en;
+    document.title=pageTitle(code);
 
-    document.title = pageTitle(code);
-
-    const descriptionMeta = document.querySelector('meta[name="description"]');
-
-    if(descriptionMeta){
-        descriptionMeta.content = t.description;
-    }
+    const descriptionMeta=document.querySelector('meta[name="description"]');
+    if(descriptionMeta)descriptionMeta.content=t.description;
 
     document.querySelectorAll("[data-i18n]").forEach(element=>{
-        const key = element.dataset.i18n;
-
+        const key=element.dataset.i18n;
         if(Object.prototype.hasOwnProperty.call(t,key)){
-            element.textContent = t[key];
+            element.textContent=t[key];
         }
     });
 
-    document.getElementById("course-title").textContent = t.course;
-    document.getElementById("course-description").textContent = t.description;
-    document.getElementById("navigation-title").textContent = t.navigation;
-    document.getElementById("back-link").textContent = t.back;
-    document.getElementById("footer-text").textContent = t.footer;
+    document.getElementById("course-title").textContent=t.course;
+    document.getElementById("course-description").textContent=t.description;
+    document.getElementById("navigation-title").textContent=t.navigation;
+    document.getElementById("back-link").textContent=t.back;
+    document.getElementById("footer-text").textContent=t.footer;
 
-    search.placeholder = t.search;
+    search.placeholder=t.search;
     search.setAttribute("aria-label",t.search);
 
     renderLessons(code);
@@ -930,14 +842,13 @@ async function applyLanguage(code){
 }
 
 function changeLanguage(code){
-    if(!supportedLanguages.includes(code)) return;
-
+    if(!supportedLanguages.includes(code))return;
     saveLanguage(code);
-    search.value = "";
+    search.value="";
     applyLanguage(code);
 }
 
-/* Запуск сторінки */
+/* Запуск */
 renderLanguages();
 applyLanguage(savedLanguage());
 
