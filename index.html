@@ -769,16 +769,9 @@ const languages = [
 ["zu","isiZulu"]
 ];
 
-/*
-  Усі мови зі списку тепер доступні для вибору.
-  Для перекладу використовується автоматичний сервіс.
-*/
 const supported = languages.map(([code]) => code);
-
-/* Назви мов для перемикача */
 const languageNames = Object.fromEntries(languages);
 
-/* Регіональні варіанти */
 const translationTargets = {
     "en-CA": "en",
     "pt-BR": "pt",
@@ -790,7 +783,6 @@ const translationTargets = {
     "tl": "fil"
 };
 
-/* Мови з напрямком справа наліво */
 const rtlLanguages = [
     "ar",
     "ar-EG",
@@ -802,7 +794,6 @@ const rtlLanguages = [
     "yi"
 ];
 
-/* Службові повідомлення */
 const messages = {
     uk: {
         search: "Пошук мови...",
@@ -984,17 +975,34 @@ async function translateText(text, targetLanguage) {
         url.searchParams.set("dt", "t");
         url.searchParams.set("q", text);
 
-        const response = await fetch(url.toString());
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 4500);
+
+        let response;
+
+        try {
+            response = await fetch(url.toString(), {
+                signal: controller.signal,
+                cache: "force-cache"
+            });
+        } finally {
+            clearTimeout(timeoutId);
+        }
 
         if (!response.ok) {
-            throw new Error("Translation service error");
+            throw new Error("Translation service error: " + response.status);
         }
 
         const data = await response.json();
 
+        if (!Array.isArray(data) || !Array.isArray(data[0])) {
+            throw new Error("Invalid translation response");
+        }
+
         const translated = data[0]
-            .map(part => part[0] || "")
-            .join("");
+            .map(part => part && part[0] ? part[0] : "")
+            .join("")
+            .trim();
 
         if (!translated) {
             throw new Error("Empty translation");
@@ -1015,16 +1023,15 @@ async function translatePage(language) {
     const requestId = ++translationRequest;
     const elements = translatableElements;
 
-    if (language === "uk") {
-        elements.forEach(element => {
-            element.textContent = getOriginalText(element);
-        });
+    elements.forEach(element => {
+        element.textContent = getOriginalText(element);
+    });
 
+    if (language === "uk") {
         return;
     }
 
-    const targetLanguage =
-        translationTargets[language] || language;
+    const targetLanguage = translationTargets[language] || language;
 
     const uniqueTexts = [
         ...new Set(
@@ -1035,28 +1042,41 @@ async function translatePage(language) {
     ];
 
     const translatedTexts = new Map();
+    let nextIndex = 0;
 
-    /*
-      Перекладаємо невеликими групами,
-      щоб не надсилати всі запити одночасно.
-    */
-    for (let i = 0; i < uniqueTexts.length; i += 6) {
-        if (requestId !== translationRequest) {
-            return;
+    const workerCount = Math.min(12, uniqueTexts.length);
+
+    async function worker() {
+        while (nextIndex < uniqueTexts.length) {
+            if (requestId !== translationRequest) {
+                return;
+            }
+
+            const index = nextIndex++;
+            const original = uniqueTexts[index];
+
+            try {
+                const translated = await translateText(
+                    original,
+                    targetLanguage
+                );
+
+                translatedTexts.set(
+                    original,
+                    translated || original
+                );
+            } catch (error) {
+                translatedTexts.set(original, original);
+            }
         }
-
-        const batch = uniqueTexts.slice(i, i + 6);
-
-        const results = await Promise.all(
-            batch.map(text =>
-                translateText(text, targetLanguage)
-            )
-        );
-
-        batch.forEach((text, index) => {
-            translatedTexts.set(text, results[index]);
-        });
     }
+
+    await Promise.all(
+        Array.from(
+            { length: workerCount },
+            () => worker()
+        )
+    );
 
     if (requestId !== translationRequest) {
         return;
