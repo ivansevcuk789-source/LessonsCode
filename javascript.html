@@ -210,16 +210,8 @@ const languages=[
 ["Шотландська гельська","Gàidhlig","Шотландский гэльский","gd"]
 ];
 
-/* Усі мови зі списку доступні для вибору */
 const supportedLanguages=languages.map(item=>item[3]);
-
-/* Регіональні варіанти переводяться через базовий код мови */
-const translationCodes={
-"pt-BR":"pt",
-"en-CA":"en",
-"ar-EG":"ar"
-};
-
+const translationCodes={"pt-BR":"pt","en-CA":"en","ar-EG":"ar"};
 const languageNames={};
 languages.forEach(item=>languageNames[item[3]]=item[1]);
 
@@ -268,44 +260,117 @@ lesson:"Урок",
 back:"← Повернутися на головну",
 footer:"© 2026 LessonsCode. Навчайся програмувати!",
 search:"Пошук мови...",
-soon:"Скоро",
 empty:"Мову не знайдено"
 };
 
 const manual={
 uk:baseUI,
-ru:{name:"Русский",home:"Главная",courses:"Курсы",tasks:"Задания",account:"Аккаунт",course:"Курс JavaScript",description:"20 уроков для изучения JavaScript с нуля.",navigation:"Выбери нужный урок",lesson:"Урок",back:"← Вернуться на главную",footer:"© 2026 LessonsCode. Учись программировать!",search:"Поиск языка...",soon:"Скоро",empty:"Язык не найден"},
-en:{name:"English",home:"Home",courses:"Courses",tasks:"Tasks",account:"Account",course:"JavaScript Course",description:"20 lessons to learn JavaScript from scratch.",navigation:"Choose a lesson",lesson:"Lesson",back:"← Back to home",footer:"© 2026 LessonsCode. Learn to code!",search:"Search language...",soon:"Coming soon",empty:"Language not found"},
-pl:{name:"Polski",home:"Strona główna",courses:"Kursy",tasks:"Zadania",account:"Konto",course:"Kurs JavaScript",description:"20 lekcji nauki JavaScript od podstaw.",navigation:"Wybierz lekcję",lesson:"Lekcja",back:"← Wróć na stronę główną",footer:"© 2026 LessonsCode. Ucz się programować!",search:"Szukaj języka...",soon:"Wkrótce",empty:"Nie znaleziono języka"},
-de:{name:"Deutsch",home:"Startseite",courses:"Kurse",tasks:"Aufgaben",account:"Konto",course:"JavaScript-Kurs",description:"20 Lektionen, um JavaScript von Grund auf zu lernen.",navigation:"Wähle eine Lektion",lesson:"Lektion",back:"← Zurück zur Startseite",footer:"© 2026 LessonsCode. Lerne programmieren!",search:"Sprache suchen...",soon:"Demnächst",empty:"Sprache nicht gefunden"},
-fr:{name:"Français",home:"Accueil",courses:"Cours",tasks:"Exercices",account:"Compte",course:"Cours JavaScript",description:"20 leçons pour apprendre JavaScript depuis zéro.",navigation:"Choisissez une leçon",lesson:"Leçon",back:"← Retour à l'accueil",footer:"© 2026 LessonsCode. Apprenez à programmer !",search:"Rechercher une langue...",soon:"Bientôt",empty:"Langue introuvable"},
-es:{name:"Español",home:"Inicio",courses:"Cursos",tasks:"Tareas",account:"Cuenta",course:"Curso de JavaScript",description:"20 lecciones para aprender JavaScript desde cero.",navigation:"Elige una lección",lesson:"Lección",back:"← Volver al inicio",footer:"© 2026 LessonsCode. ¡Aprende a programar!",search:"Buscar idioma...",soon:"Próximamente",empty:"Idioma no encontrado"},
-ar:{name:"العربية",home:"الرئيسية",courses:"الدورات",tasks:"المهام",account:"الحساب",course:"دورة JavaScript",description:"20 درسًا لتعلم JavaScript من الصفر.",navigation:"اختر درسًا",lesson:"الدرس",back:"العودة إلى الصفحة الرئيسية ←",footer:"© 2026 LessonsCode. تعلم البرمجة!",search:"ابحث عن لغة...",soon:"قريبًا",empty:"لم يتم العثور على اللغة"},
-"pt-BR":{name:"Português (Brasil)",home:"Início",courses:"Cursos",tasks:"Tarefas",account:"Conta",course:"Curso de JavaScript",description:"20 aulas para aprender JavaScript do zero.",navigation:"Escolha uma aula",lesson:"Aula",back:"← Voltar ao início",footer:"© 2026 LessonsCode. Aprenda a programar!",search:"Pesquisar idioma...",soon:"Em breve",empty:"Idioma não encontrado"},
-tr:{name:"Türkçe",home:"Ana sayfa",courses:"Kurslar",tasks:"Görevler",account:"Hesap",course:"JavaScript Kursu",description:"JavaScript'i sıfırdan öğrenmek için 20 ders.",navigation:"Bir ders seç",lesson:"Ders",back:"← Ana sayfaya dön",footer:"© 2026 LessonsCode. Kodlamayı öğren!",search:"Dil ara...",soon:"Yakında",empty:"Dil bulunamadı"},
-"en-CA":{name:"English (Canada)",home:"Home",courses:"Courses",tasks:"Tasks",account:"Account",course:"JavaScript Course",description:"20 lessons to learn JavaScript from the beginning.",navigation:"Choose a lesson",lesson:"Lesson",back:"← Return to home",footer:"© 2026 LessonsCode. Learn to code!",search:"Search languages...",soon:"Coming soon",empty:"Language not found"},
-"ar-EG":{name:"العربية (مصر)",home:"الرئيسية",courses:"الكورسات",tasks:"التدريبات",account:"الحساب",course:"كورس JavaScript",description:"20 درس لتعلم JavaScript من البداية.",navigation:"اختار درس",lesson:"الدرس",back:"الرجوع للصفحة الرئيسية ←",footer:"© 2026 LessonsCode. اتعلم البرمجة!",search:"ابحث عن لغة...",soon:"قريبًا",empty:"اللغة مش موجودة"},
-fi:{name:"Suomi",home:"Etusivu",courses:"Kurssit",tasks:"Tehtävät",account:"Tili",course:"JavaScript-kurssi",description:"20 oppituntia JavaScriptin opiskeluun alusta alkaen.",navigation:"Valitse oppitunti",lesson:"Oppitunti",back:"← Takaisin etusivulle",footer:"© 2026 LessonsCode. Opi ohjelmoimaan!",search:"Hae kieltä...",soon:"Tulossa pian",empty:"Kieltä ei löytynyt"}
+ru:{name:"Русский",home:"Главная",courses:"Курсы",tasks:"Задания",account:"Аккаунт",course:"Курс JavaScript",description:"20 уроков для изучения JavaScript с нуля.",navigation:"Выбери нужный урок",lesson:"Урок",back:"← Вернуться на главную",footer:"© 2026 LessonsCode. Учись программировать!",search:"Поиск языка...",empty:"Язык не найден"},
+en:{name:"English",home:"Home",courses:"Courses",tasks:"Tasks",account:"Account",course:"JavaScript Course",description:"20 lessons to learn JavaScript from scratch.",navigation:"Choose a lesson",lesson:"Lesson",back:"← Back to home",footer:"© 2026 LessonsCode. Learn to code!",search:"Search language...",empty:"Language not found"},
+pl:{name:"Polski",home:"Strona główna",courses:"Kursy",tasks:"Zadania",account:"Konto",course:"Kurs JavaScript",description:"20 lekcji nauki JavaScript od podstaw.",navigation:"Wybierz lekcję",lesson:"Lekcja",back:"← Wróć na stronę główną",footer:"© 2026 LessonsCode. Ucz się programować!",search:"Szukaj języka...",empty:"Nie znaleziono języka"},
+de:{name:"Deutsch",home:"Startseite",courses:"Kurse",tasks:"Aufgaben",account:"Konto",course:"JavaScript-Kurs",description:"20 Lektionen, um JavaScript von Grund auf zu lernen.",navigation:"Wähle eine Lektion",lesson:"Lektion",back:"← Zurück zur Startseite",footer:"© 2026 LessonsCode. Lerne programmieren!",search:"Sprache suchen...",empty:"Sprache nicht gefunden"},
+fr:{name:"Français",home:"Accueil",courses:"Cours",tasks:"Exercices",account:"Compte",course:"Cours JavaScript",description:"20 leçons pour apprendre JavaScript depuis zéro.",navigation:"Choisissez une leçon",lesson:"Leçon",back:"← Retour à l'accueil",footer:"© 2026 LessonsCode. Apprenez à programmer !",search:"Rechercher une langue...",empty:"Langue introuvable"},
+es:{name:"Español",home:"Inicio",courses:"Cursos",tasks:"Tareas",account:"Cuenta",course:"Curso de JavaScript",description:"20 lecciones para aprender JavaScript desde cero.",navigation:"Elige una lección",lesson:"Lección",back:"← Volver al inicio",footer:"© 2026 LessonsCode. ¡Aprende a programar!",search:"Buscar idioma...",empty:"Idioma no encontrado"},
+ar:{name:"العربية",home:"الرئيسية",courses:"الدورات",tasks:"المهام",account:"الحساب",course:"دورة JavaScript",description:"20 درسًا لتعلم JavaScript من الصفر.",navigation:"اختر درسًا",lesson:"الدرس",back:"العودة إلى الصفحة الرئيسية ←",footer:"© 2026 LessonsCode. تعلم البرمجة!",search:"ابحث عن لغة...",empty:"لم يتم العثور على اللغة"},
+"pt-BR":{name:"Português (Brasil)",home:"Início",courses:"Cursos",tasks:"Tarefas",account:"Conta",course:"Curso de JavaScript",description:"20 aulas para aprender JavaScript do zero.",navigation:"Escolha uma aula",lesson:"Aula",back:"← Voltar ao início",footer:"© 2026 LessonsCode. Aprenda a programar!",search:"Pesquisar idioma...",empty:"Idioma não encontrado"},
+tr:{name:"Türkçe",home:"Ana sayfa",courses:"Kurslar",tasks:"Görevler",account:"Hesap",course:"JavaScript Kursu",description:"JavaScript'i sıfırdan öğrenmek için 20 ders.",navigation:"Bir ders seç",lesson:"Ders",back:"← Ana sayfaya dön",footer:"© 2026 LessonsCode. Kodlamayı öğren!",search:"Dil ara...",empty:"Dil bulunamadı"},
+"en-CA":{name:"English (Canada)",home:"Home",courses:"Courses",tasks:"Tasks",account:"Account",course:"JavaScript Course",description:"20 lessons to learn JavaScript from the beginning.",navigation:"Choose a lesson",lesson:"Lesson",back:"← Return to home",footer:"© 2026 LessonsCode. Learn to code!",search:"Search languages...",empty:"Language not found"},
+"ar-EG":{name:"العربية (مصر)",home:"الرئيسية",courses:"الكورسات",tasks:"التدريبات",account:"الحساب",course:"كورس JavaScript",description:"20 درس لتعلم JavaScript من البداية.",navigation:"اختار درس",lesson:"الدرس",back:"الرجوع للصفحة الرئيسية ←",footer:"© 2026 LessonsCode. اتعلم البرمجة!",search:"ابحث عن لغة...",empty:"اللغة مش موجودة"},
+fi:{name:"Suomi",home:"Etusivu",courses:"Kurssit",tasks:"Tehtävät",account:"Tili",course:"JavaScript-kurssi",description:"20 oppituntia JavaScriptin opiskeluun alusta alkaen.",navigation:"Valitse oppitunti",lesson:"Oppitunti",back:"← Takaisin etusivulle",footer:"© 2026 LessonsCode. Opi ohjelmoimaan!",search:"Hae kieltä...",empty:"Kieltä ei löytynyt"}
 };
 
 const sampleWords={
 uk:["Привіт, JavaScript!","Привіт!","Олексій","Олена","Повнолітній","Неповнолітній","Умови виконано","Привіт, ","Яблуко","Банан","Груша","Кнопку натиснуто!","Новий заголовок","Привіт!","Ласкаво просимо!","Минуло 2 секунди","Повідомлення повторюється","Натисни мене"],
 ru:["Привет, JavaScript!","Привет!","Алексей","Ольга","Совершеннолетний","Несовершеннолетний","Условия выполнены","Привет, ","Яблоко","Банан","Груша","Кнопка нажата!","Новый заголовок","Привет!","Добро пожаловать!","Прошло 2 секунды","Повторяющееся сообщение","Нажми меня"],
 en:["Hello, JavaScript!","Hello!","Alex","Olivia","Adult","Underage","Conditions are met","Hello, ","Apple","Banana","Pear","Button clicked!","New heading","Hello!","Welcome!","2 seconds have passed","Repeated message","Click me"],
-"en-CA":["Hello, JavaScript!","Hello!","Alex","Olivia","Adult","Underage","Conditions are met","Hello, ","Apple","Banana","Pear","Button clicked!","New heading","Hello!","Welcome!","2 seconds have passed","Repeated message","Click me"],
 pl:["Cześć, JavaScript!","Cześć!","Aleksander","Oliwia","Dorosły","Niepełnoletni","Warunki są spełnione","Cześć, ","Jabłko","Banan","Gruszka","Przycisk kliknięty!","Nowy nagłówek","Cześć!","Witamy!","Minęły 2 sekundy","Powtarzana wiadomość","Kliknij mnie"],
 de:["Hallo, JavaScript!","Hallo!","Alex","Olivia","Volljährig","Minderjährig","Bedingungen erfüllt","Hallo, ","Apfel","Banane","Birne","Schaltfläche angeklickt!","Neue Überschrift","Hallo!","Willkommen!","2 Sekunden sind vergangen","Wiederholte Nachricht","Klick mich"],
 fr:["Bonjour, JavaScript !","Bonjour !","Alex","Olivia","Majeur","Mineur","Les conditions sont remplies","Bonjour, ","Pomme","Banane","Poire","Bouton cliqué !","Nouveau titre","Bonjour !","Bienvenue !","2 secondes se sont écoulées","Message répété","Cliquez ici"],
 es:["¡Hola, JavaScript!","¡Hola!","Alex","Olivia","Mayor de edad","Menor de edad","Se cumplen las condiciones","Hola, ","Manzana","Plátano","Pera","¡Botón pulsado!","Nuevo encabezado","¡Hola!","¡Bienvenido!","Han pasado 2 segundos","Mensaje repetido","Haz clic aquí"],
 ar:["مرحبًا، JavaScript!","مرحبًا!","أحمد","ليلى","بالغ","قاصر","الشروط متحققة","مرحبًا، ","تفاحة","موز","كمثرى","تم الضغط على الزر!","عنوان جديد","مرحبًا!","أهلًا بك!","مرّت ثانيتان","رسالة متكررة","اضغط هنا"],
-"ar-EG":["أهلاً، JavaScript!","أهلاً!","أحمد","ليلى","بالغ","قاصر","الشروط متحققة","أهلاً، ","تفاحة","موز","كمثرى","تم الضغط على الزر!","عنوان جديد","أهلاً!","أهلاً بيك!","عدّى ثانيتين","رسالة متكررة","اضغط هنا"],
 "pt-BR":["Olá, JavaScript!","Olá!","Alex","Olívia","Maior de idade","Menor de idade","Condições atendidas","Olá, ","Maçã","Banana","Pera","Botão clicado!","Novo título","Olá!","Bem-vindo!","2 segundos se passaram","Mensagem repetida","Clique aqui"],
 tr:["Merhaba, JavaScript!","Merhaba!","Ali","Olivia","Yetişkin","Reşit değil","Koşullar sağlandı","Merhaba, ","Elma","Muz","Armut","Düğmeye tıklandı!","Yeni başlık","Merhaba!","Hoş geldin!","2 saniye geçti","Tekrarlanan mesaj","Bana tıkla"],
 fi:["Hei, JavaScript!","Hei!","Alex","Olivia","Aikuinen","Alaikäinen","Ehdot täyttyvät","Hei, ","Omena","Banaani","Päärynä","Painiketta napsautettiin!","Uusi otsikko","Hei!","Tervetuloa!","2 sekuntia on kulunut","Toistuva viesti","Klikkaa minua"]
 };
 
-function makeExamples(language){
-const w=sampleWords[language]||sampleWords.en;
+const translationCache=new Map();
+
+async function translateText(text,language){
+if(!text||language==="uk")return text;
+
+const target=translationCodes[language]||language;
+const key=target+"|"+text;
+
+if(translationCache.has(key))return translationCache.get(key);
+
+const controller=new AbortController();
+const timeout=setTimeout(()=>controller.abort(),8000);
+
+try{
+const url="https://translate.googleapis.com/translate_a/single?client=gtx&sl=uk&tl="+encodeURIComponent(target)+"&dt=t&q="+encodeURIComponent(text);
+const response=await fetch(url,{signal:controller.signal});
+
+if(!response.ok)throw new Error("Translation failed");
+
+const data=await response.json();
+const translated=data[0].map(part=>part[0]).join("");
+
+if(!translated)throw new Error("Empty translation");
+
+translationCache.set(key,translated);
+return translated;
+}catch(error){
+console.warn("Translation unavailable:",language,error);
+return text;
+}finally{
+clearTimeout(timeout);
+}
+}
+
+async function translateList(list,language){
+const result=[];
+
+for(let i=0;i<list.length;i+=5){
+const batch=list.slice(i,i+5);
+const translated=await Promise.all(
+batch.map(item=>translateText(item,language))
+);
+result.push(...translated);
+}
+
+return result;
+}
+
+async function getTranslations(language){
+const uiSource=manual[language]||baseUI;
+const ui={...uiSource};
+
+if(language!=="uk"){
+const keys=Object.keys(baseUI);
+const values=keys.map(key=>baseUI[key]);
+const translated=await translateList(values,language);
+
+keys.forEach((key,index)=>{
+if(!manual[language]||!manual[language][key]){
+ui[key]=translated[index];
+}
+});
+}
+
+ui.name=languageNames[language]||language;
+
+const titles=await translateList(baseTitles,language);
+const descriptions=await translateList(baseDescriptions,language);
+
+return{...ui,titles,descriptions};
+}
+
+async function getLocalizedWords(language){
+if(sampleWords[language])return sampleWords[language];
+return translateList(sampleWords.uk,language);
+}
+
+function makeExamples(w){
 return [
 `console.log("${w[0]}");`,
 `alert("${w[1]}");`,
@@ -416,82 +481,6 @@ document.getElementById("button").addEventListener("click", function() {
 ];
 }
 
-const translationCache=new Map();
-
-async function translateText(text,language){
-if(!text)return text;
-if(language==="uk")return text;
-
-const targetLanguage=translationCodes[language]||language;
-const key=targetLanguage+"|"+text;
-
-if(translationCache.has(key)){
-return translationCache.get(key);
-}
-
-try{
-const url="https://translate.googleapis.com/translate_a/single?client=gtx&sl=uk&tl="+encodeURIComponent(targetLanguage)+"&dt=t&q="+encodeURIComponent(text);
-const response=await fetch(url);
-
-if(!response.ok){
-throw new Error("Translation request failed");
-}
-
-const data=await response.json();
-const translated=data[0].map(part=>part[0]).join("");
-
-if(!translated){
-throw new Error("Empty translation");
-}
-
-translationCache.set(key,translated);
-return translated;
-
-}catch(error){
-console.warn("Translation unavailable:",language,error);
-return text;
-}
-}
-
-async function translateList(list,language){
-const result=[];
-
-for(let i=0;i<list.length;i+=4){
-const batch=list.slice(i,i+4);
-const translated=await Promise.all(
-batch.map(item=>translateText(item,language))
-);
-result.push(...translated);
-}
-
-return result;
-}
-
-async function getTranslations(language){
-if(manual[language]){
-return{
-...manual[language],
-titles:baseTitles,
-descriptions:baseDescriptions
-};
-}
-
-const translatedUI=await translateList(Object.values(baseUI),language);
-const uiKeys=Object.keys(baseUI);
-const ui={};
-
-uiKeys.forEach((key,index)=>{
-ui[key]=translatedUI[index];
-});
-
-ui.name=languageNames[language]||language;
-
-const titles=await translateList(baseTitles,language);
-const descriptions=await translateList(baseDescriptions,language);
-
-return{...ui,titles,descriptions};
-}
-
 const picker=document.getElementById("language-picker");
 const languageButton=document.getElementById("language-button");
 const currentLanguage=document.getElementById("current-language");
@@ -575,43 +564,30 @@ renderLanguages(languageSearch.value);
 });
 
 document.addEventListener("click",event=>{
-if(!picker.contains(event.target)){
-closeLanguagePicker();
-}
+if(!picker.contains(event.target))closeLanguagePicker();
 });
 
 document.addEventListener("keydown",event=>{
-if(event.key==="Escape"){
-closeLanguagePicker();
-}
+if(event.key==="Escape")closeLanguagePicker();
 });
 
 function setActiveLesson(id){
 document.querySelectorAll(".lesson-menu a").forEach(link=>{
-link.classList.toggle(
-"active",
-link.getAttribute("href")==="#"+id
-);
+link.classList.toggle("active",link.getAttribute("href")==="#"+id);
 });
 }
 
 function setupLessonNavigation(){
-if(observer){
-observer.disconnect();
-}
+if(observer)observer.disconnect();
 
-if(!("IntersectionObserver" in window)){
-return;
-}
+if(!("IntersectionObserver" in window))return;
 
 observer=new IntersectionObserver(entries=>{
 const visible=entries
 .filter(entry=>entry.isIntersecting)
 .sort((a,b)=>b.intersectionRatio-a.intersectionRatio);
 
-if(visible.length){
-setActiveLesson(visible[0].target.id);
-}
+if(visible.length)setActiveLesson(visible[0].target.id);
 },{
 rootMargin:"-150px 0px -55% 0px",
 threshold:[0,.2,.5,.8]
@@ -622,11 +598,9 @@ observer.observe(lesson);
 });
 }
 
-function renderLessons(t,language){
+function renderLessons(t,examples){
 lessonMenu.replaceChildren();
 lessonsContainer.replaceChildren();
-
-const localizedExamples=makeExamples(language);
 
 t.titles.forEach((title,index)=>{
 const number=index+1;
@@ -635,11 +609,7 @@ const id="lesson"+number;
 const link=document.createElement("a");
 link.href="#"+id;
 link.textContent=t.lesson+" "+number;
-
-link.addEventListener("click",()=>{
-setActiveLesson(id);
-});
-
+link.addEventListener("click",()=>setActiveLesson(id));
 lessonMenu.appendChild(link);
 
 const section=document.createElement("section");
@@ -653,7 +623,7 @@ const paragraph=document.createElement("p");
 paragraph.textContent=t.descriptions[index];
 
 const code=document.createElement("pre");
-code.textContent=localizedExamples[index];
+code.textContent=examples[index];
 
 section.append(heading,paragraph,code);
 lessonsContainer.appendChild(section);
@@ -666,16 +636,12 @@ let targetId="";
 
 try{
 targetId=decodeURIComponent(window.location.hash.substring(1));
-}catch(error){
-targetId="";
-}
+}catch(error){}
 
 const target=document.getElementById(targetId);
 
 setActiveLesson(
-target&&target.classList.contains("lesson")
-?targetId
-:"lesson1"
+target&&target.classList.contains("lesson")?targetId:"lesson1"
 );
 }else{
 setActiveLesson("lesson1");
@@ -687,17 +653,16 @@ const currentRender=++renderNumber;
 
 document.documentElement.lang=language;
 document.documentElement.dir=
-["ar","ar-EG","he","fa","ur","ps","ug"].includes(language)
-?"rtl"
-:"ltr";
+["ar","ar-EG","he","fa","ur","ps","ug"].includes(language)?"rtl":"ltr";
 
 currentLanguage.textContent=languageNames[language]||language;
 
-const t=await getTranslations(language);
+const [t,words]=await Promise.all([
+getTranslations(language),
+getLocalizedWords(language)
+]);
 
-if(currentRender!==renderNumber){
-return;
-}
+if(currentRender!==renderNumber)return;
 
 const pageTitles={
 uk:"Уроки JavaScript — LessonsCode",
@@ -719,10 +684,7 @@ document.title=pageTitles[language]||"JavaScript — LessonsCode";
 
 document.querySelectorAll("[data-i18n]").forEach(element=>{
 const key=element.dataset.i18n;
-
-if(t[key]){
-element.textContent=t[key];
-}
+if(t[key])element.textContent=t[key];
 });
 
 document.getElementById("course-title").textContent=t.course;
@@ -732,21 +694,17 @@ document.getElementById("back-link").textContent=t.back;
 document.getElementById("footer-text").textContent=t.footer;
 
 const descriptionMeta=document.querySelector('meta[name="description"]');
-
-if(descriptionMeta){
-descriptionMeta.content=t.description;
-}
+if(descriptionMeta)descriptionMeta.content=t.description;
 
 languageSearch.placeholder=t.search;
 
-renderLessons(t,language);
+const examples=makeExamples(words);
+renderLessons(t,examples);
 renderLanguages(languageSearch.value);
 }
 
 function changeLanguage(language){
-if(!supportedLanguages.includes(language)){
-return;
-}
+if(!supportedLanguages.includes(language))return;
 
 try{
 localStorage.setItem("lessonsCodeLanguage",language);
