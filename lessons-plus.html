@@ -164,122 +164,45 @@
 <script>
 "use strict";
 
-/* Мови з готовим перекладом або автоматичним перекладом */
-const supportedLanguages = [
-    "uk","ru","en","pl","de","fr","es","ar",
-    "pt-BR","tr","en-CA","ar-EG","fi",
-    "af","sq","am","az","eu","be","bn","bs","bg","my"
-];
+const LANGUAGE_STORAGE_KEY = "lessonsCodeLanguage";
 
-/* Назви мов написані їхньою рідною мовою */
 const languages = [
-["Українська","Українська","Ukrainian","uk"],
-["Русский","Русский","Russian","ru"],
-["English","English","Английский","en"],
-["Polski","Polski","Польский","pl"],
-["Deutsch","Deutsch","Немецкий","de"],
-["Français","Français","Французский","fr"],
-["Español","Español","Испанский","es"],
-["العربية","العربية","Арабский","ar"],
-["Português (Brasil)","Português (Brasil)","Португальский (Бразилия)","pt-BR"],
-["Türkçe","Türkçe","Турецкий","tr"],
-["English (Canada)","English (Canada)","Английский (Канада)","en-CA"],
-["العربية (مصر)","العربية (مصر)","Арабский (Египет)","ar-EG"],
-["Suomi","Suomi","Финский","fi"],
-
-["Afrikaans","Afrikaans","Африкаанс","af"],
-["Shqip","Shqip","Албанский","sq"],
-["አማርኛ","አማርኛ","Амхарский","am"],
-["Azərbaycanca","Azərbaycanca","Азербайджанский","az"],
-["Euskara","Euskara","Баскский","eu"],
-["Беларуская","Беларуская","Белорусский","be"],
-["বাংলা","বাংলা","Бенгальский","bn"],
-["Bosanski","Bosanski","Боснийский","bs"],
-["Български","Български","Болгарский","bg"],
-["မြန်မာ","မြန်မာ","Бирманский","my"],
-
-["Català","Català","Каталанский","ca"],
-["Čeština","Čeština","Чешский","cs"],
-["Cymraeg","Cymraeg","Валлийский","cy"],
-["Dansk","Dansk","Датский","da"],
-["Ελληνικά","Ελληνικά","Греческий","el"],
-["Eesti","Eesti","Эстонский","et"],
-["فارسی","فارسی","Персидский","fa"],
-["Filipino","Filipino","Филиппинский","fil"],
-["Gaeilge","Gaeilge","Ирландский","ga"],
-["ગુજરાતી","ગુજરાતી","Гуджарати","gu"],
-["עברית","עברית","Иврит","he"],
-["हिन्दी","हिन्दी","Хинди","hi"],
-["Hrvatski","Hrvatski","Хорватский","hr"],
-["Magyar","Magyar","Венгерский","hu"],
-["Հայերեն","Հայերեն","Армянский","hy"],
-["Bahasa Indonesia","Bahasa Indonesia","Индонезийский","id"],
-["Íslenska","Íslenska","Исландский","is"],
-["Italiano","Italiano","Итальянский","it"],
-["日本語","日本語","Японский","ja"],
-["ქართული","ქართული","Грузинский","ka"],
-["Қазақша","Қазақша","Казахский","kk"],
-["ភាសាខ្មែរ","ភាសាខ្មែរ","Кхмерский","km"],
-["ಕನ್ನಡ","ಕನ್ನಡ","Каннада","kn"],
-["한국어","한국어","Корейский","ko"],
-["Кыргызча","Кыргызча","Киргизский","ky"],
-["Lietuvių","Lietuvių","Литовский","lt"],
-["Latviešu","Latviešu","Латышский","lv"],
-["Македонски","Македонски","Македонский","mk"],
-["മലയാളം","മലയാളം","Малаялам","ml"],
-["Монгол","Монгол","Монгольский","mn"],
-["मराठी","मराठी","Маратхи","mr"],
-["Bahasa Melayu","Bahasa Melayu","Малайский","ms"],
-["Malti","Malti","Мальтийский","mt"],
-["Nederlands","Nederlands","Нидерландский","nl"],
-["Norsk","Norsk","Норвежский","no"],
-["नेपाली","नेपाली","Непальский","ne"],
-["پښتو","پښتو","Пушту","ps"],
-["Română","Română","Румынский","ro"],
-["Српски","Српски","Сербский","sr"],
-["Slovenčina","Slovenčina","Словацкий","sk"],
-["Slovenščina","Slovenščina","Словенский","sl"],
-["Svenska","Svenska","Шведский","sv"],
-["Kiswahili","Kiswahili","Суахили","sw"],
-["தமிழ்","தமிழ்","Тамильский","ta"],
-["తెలుగు","తెలుగు","Телугу","te"],
-["ไทย","ไทย","Тайский","th"],
-["Татарча","Татарча","Татарский","tt"],
-["اردو","اردو","Урду","ur"],
-["Oʻzbekcha","Oʻzbekcha","Узбекский","uz"],
-["Tiếng Việt","Tiếng Việt","Вьетнамский","vi"],
-["中文","中文","Китайский","zh"],
-["中文（繁體）","中文（繁體）","Китайский традиционный","zh-TW"],
-["ייִדיש","ייִדיש","Идиш","yi"],
-["Esperanto","Esperanto","Эсперанто","eo"],
-["Latin","Latin","Латынь","la"],
-["অসমীয়া","অসমীয়া","Ассамский","as"],
-["ລາວ","ລາວ","Лаосский","lo"],
-["සිංහල","සිංහල","Сингальский","si"],
-["Kinyarwanda","Kinyarwanda","Киньяруанда","rw"],
-["ਪੰਜਾਬੀ","ਪੰਜਾਬੀ","Панджаби","pa"],
-["سنڌي","سنڌي","Синдхи","sd"],
-["བོད་སྐད","བོད་སྐད","Тибетский","bo"],
-["Føroyskt","Føroyskt","Фарерский","fo"],
-["Galego","Galego","Галисийский","gl"],
-["Kurdî","Kurdî","Курдский","ku"],
-["Lëtzebuergesch","Lëtzebuergesch","Люксембургский","lb"],
-["Māori","Māori","Маори","mi"],
-["Samoan","Samoan","Самоанский","sm"],
-["isiZulu","isiZulu","Зулу","zu"],
-["isiXhosa","isiXhosa","Коса","xh"],
-["Hausa","Hausa","Хауса","ha"],
-["Yorùbá","Yorùbá","Йоруба","yo"],
-["Igbo","Igbo","Игбо","ig"],
-["Frysk","Frysk","Фризский","fy"],
-["Corsu","Corsu","Корсиканский","co"],
-["Occitan","Occitan","Окситанский","oc"],
-["Brezhoneg","Brezhoneg","Бретонский","br"],
-["Interlingua","Interlingua","Интерлингва","ia"],
-["Kreyòl ayisyen","Kreyòl ayisyen","Гаитянский креольский","ht"]
+["Українська","uk"],["Русский","ru"],["English","en"],["Polski","pl"],
+["Deutsch","de"],["Français","fr"],["Español","es"],["العربية","ar"],
+["Português (Brasil)","pt-BR"],["Türkçe","tr"],["English (Canada)","en-CA"],
+["العربية (مصر)","ar-EG"],["Suomi","fi"],
+["Afrikaans","af"],["Shqip","sq"],["አማርኛ","am"],["Azərbaycanca","az"],
+["Euskara","eu"],["Беларуская","be"],["বাংলা","bn"],["Bosanski","bs"],
+["Български","bg"],["မြန်မာ","my"],["Català","ca"],["Čeština","cs"],
+["Cymraeg","cy"],["Dansk","da"],["Ελληνικά","el"],["Eesti","et"],
+["فارسی","fa"],["Filipino","fil"],["Gaeilge","ga"],["ગુજરાતી","gu"],
+["עברית","he"],["हिन्दी","hi"],["Hrvatski","hr"],["Magyar","hu"],
+["Հայերեն","hy"],["Bahasa Indonesia","id"],["Íslenska","is"],
+["Italiano","it"],["日本語","ja"],["ქართული","ka"],["Қазақша","kk"],
+["ភាសាខ្មែរ","km"],["ಕನ್ನಡ","kn"],["한국어","ko"],["Кыргызча","ky"],
+["Lietuvių","lt"],["Latviešu","lv"],["Македонски","mk"],
+["മലയാളം","ml"],["Монгол","mn"],["मराठी","mr"],["Bahasa Melayu","ms"],
+["Malti","mt"],["Nederlands","nl"],["Norsk","no"],["नेपाली","ne"],
+["پښتو","ps"],["Română","ro"],["Српски","sr"],["Slovenčina","sk"],
+["Slovenščina","sl"],["Svenska","sv"],["Kiswahili","sw"],
+["தமிழ்","ta"],["తెలుగు","te"],["ไทย","th"],["Татарча","tt"],
+["اردو","ur"],["Oʻzbekcha","uz"],["Tiếng Việt","vi"],["中文","zh"],
+["中文（繁體）","zh-TW"],["ייִדיש","yi"],["Esperanto","eo"],
+["Latin","la"],["অসমীয়া","as"],["ລາວ","lo"],["සිංහල","si"],
+["Kinyarwanda","rw"],["ਪੰਜਾਬੀ","pa"],["سنڌي","sd"],["བོད་སྐད","bo"],
+["Føroyskt","fo"],["Galego","gl"],["Kurdî","ku"],
+["Lëtzebuergesch","lb"],["Māori","mi"],["Samoan","sm"],
+["isiZulu","zu"],["isiXhosa","xh"],["Hausa","ha"],["Yorùbá","yo"],
+["Igbo","ig"],["Frysk","fy"],["Corsu","co"],["Occitan","oc"],
+["Brezhoneg","br"],["Interlingua","ia"],["Kreyòl ayisyen","ht"]
 ];
 
-/* Готовые переводы */
+/* Мови, для яких увімкнений переклад */
+const supportedLanguages = [
+"uk","ru","en","pl","de","fr","es","ar","pt-BR","tr",
+"en-CA","ar-EG","fi","af","sq","am","az","eu","be","bn","bs","bg","my"
+];
+
 const translations = {
 uk:{
 name:"Українська",home:"Головна",courses:"Курси",about:"Про нас",tasks:"Завдання",account:"Акаунт",
@@ -291,301 +214,62 @@ featuresTitle:"Що планується у Lessons+?",
 featuresDescription:"Розширюй свої знання та створюй власні проєкти.",
 cardTitles:["📚 100 уроків","💻 Більше практики","🚀 Проєкти","🏆 Перевірка знань","⭐ Нові матеріали"],
 cardTexts:["Розширені навчальні матеріали з Python, HTML, CSS та JavaScript.","Додаткові завдання для закріплення знань і розвитку навичок.","Створюй власні сайти, програми та невеликі ігри.","Додаткові тести та навчальні випробування.","Поступове додавання нових уроків і корисних матеріалів."],
-subscriptionTitle:"Підписка Lessons+",
-subscriptionText1:"Вартість та умови підписки будуть оголошені після запуску платіжної системи.",
-subscriptionText2:"Зараз Lessons+ перебуває в розробці.",
-warningTitle:"Важливо:",
-warningText:"ця сторінка поки що інформаційна. Оплата та автоматичне відкриття доступу ще не підключені.",
-startTitle:"Почни навчатися вже зараз!",
-startText:"Основні курси LessonsCode доступні без Lessons+.",
-coursesButton:"Переглянути курси",
-footerSlogan:"Навчайся. Практикуйся. Створюй!",
-footerCopyright:"© 2026 LessonsCode. Усі права захищені.",
+subscriptionTitle:"Підписка Lessons+",subscriptionText1:"Вартість та умови підписки будуть оголошені після запуску платіжної системи.",subscriptionText2:"Зараз Lessons+ перебуває в розробці.",
+warningTitle:"Важливо:",warningText:"ця сторінка поки що інформаційна. Оплата та автоматичне відкриття доступу ще не підключені.",
+startTitle:"Почни навчатися вже зараз!",startText:"Основні курси LessonsCode доступні без Lessons+.",coursesButton:"Переглянути курси",
+footerSlogan:"Навчайся. Практикуйся. Створюй!",footerCopyright:"© 2026 LessonsCode. Усі права захищені.",
 search:"Пошук мови...",soon:"Скоро",empty:"Мову не знайдено"
 },
-
 ru:{
 name:"Русский",home:"Главная",courses:"Курсы",about:"О нас",tasks:"Задания",account:"Аккаунт",
 heroDescription:"Больше знаний, больше практики, больше возможностей!",
 introTitle:"Открой больше возможностей!",
 introText1:"Lessons+ — расширенная версия обучения на платформе LessonsCode.",
 introText2:"Углублённые уроки, дополнительные задания и новые учебные проекты.",
-featuresTitle:"Что планируется в Lessons+?",
-featuresDescription:"Расширяй свои знания и создавай собственные проекты.",
+featuresTitle:"Что планируется в Lessons+?",featuresDescription:"Расширяй свои знания и создавай собственные проекты.",
 cardTitles:["📚 100 уроков","💻 Больше практики","🚀 Проекты","🏆 Проверка знаний","⭐ Новые материалы"],
 cardTexts:["Расширенные учебные материалы по Python, HTML, CSS и JavaScript.","Дополнительные задания для закрепления знаний и развития навыков.","Создавай собственные сайты, программы и небольшие игры.","Дополнительные тесты и учебные испытания.","Постепенное добавление новых уроков и полезных материалов."],
-subscriptionTitle:"Подписка Lessons+",
-subscriptionText1:"Стоимость и условия подписки будут объявлены после запуска платёжной системы.",
-subscriptionText2:"Сейчас Lessons+ находится в разработке.",
-warningTitle:"Важно:",
-warningText:"эта страница пока информационная. Оплата и автоматическое открытие доступа ещё не подключены.",
-startTitle:"Начни учиться уже сейчас!",
-startText:"Основные курсы LessonsCode доступны без Lessons+.",
-coursesButton:"Посмотреть курсы",
-footerSlogan:"Учись. Практикуйся. Создавай!",
-footerCopyright:"© 2026 LessonsCode. Все права защищены.",
+subscriptionTitle:"Подписка Lessons+",subscriptionText1:"Стоимость и условия подписки будут объявлены после запуска платёжной системы.",subscriptionText2:"Сейчас Lessons+ находится в разработке.",
+warningTitle:"Важно:",warningText:"Эта страница пока информационная. Оплата и автоматическое открытие доступа ещё не подключены.",
+startTitle:"Начни учиться уже сейчас!",startText:"Основные курсы LessonsCode доступны без Lessons+.",coursesButton:"Посмотреть курсы",
+footerSlogan:"Учись. Практикуйся. Создавай!",footerCopyright:"© 2026 LessonsCode. Все права защищены.",
 search:"Поиск языка...",soon:"Скоро",empty:"Язык не найден"
 },
-
 en:{
 name:"English",home:"Home",courses:"Courses",about:"About us",tasks:"Tasks",account:"Account",
 heroDescription:"More knowledge, more practice, more opportunities!",
 introTitle:"Discover more opportunities!",
 introText1:"Lessons+ is an extended learning version of the LessonsCode platform.",
 introText2:"Advanced lessons, extra tasks, and new learning projects.",
-featuresTitle:"What's planned for Lessons+?",
-featuresDescription:"Expand your knowledge and create your own projects.",
+featuresTitle:"What's planned for Lessons+?",featuresDescription:"Expand your knowledge and create your own projects.",
 cardTitles:["📚 100 lessons","💻 More practice","🚀 Projects","🏆 Knowledge checks","⭐ New materials"],
 cardTexts:["Extended learning materials for Python, HTML, CSS, and JavaScript.","Extra tasks to reinforce knowledge and develop skills.","Create your own websites, programs, and small games.","Additional tests and learning challenges.","New lessons and useful materials will be added gradually."],
-subscriptionTitle:"Lessons+ Subscription",
-subscriptionText1:"The price and subscription terms will be announced after the payment system launches.",
-subscriptionText2:"Lessons+ is currently under development.",
-warningTitle:"Important:",
-warningText:"This page is currently informational. Payments and automatic access activation are not connected yet.",
-startTitle:"Start learning right now!",
-startText:"The main LessonsCode courses are available without Lessons+.",
-coursesButton:"View courses",
-footerSlogan:"Learn. Practice. Create!",
-footerCopyright:"© 2026 LessonsCode. All rights reserved.",
+subscriptionTitle:"Lessons+ Subscription",subscriptionText1:"The price and subscription terms will be announced after the payment system launches.",subscriptionText2:"Lessons+ is currently under development.",
+warningTitle:"Important:",warningText:"This page is currently informational. Payments and automatic access activation are not connected yet.",
+startTitle:"Start learning right now!",startText:"The main LessonsCode courses are available without Lessons+.",coursesButton:"View courses",
+footerSlogan:"Learn. Practice. Create!",footerCopyright:"© 2026 LessonsCode. All rights reserved.",
 search:"Search language...",soon:"Coming soon",empty:"Language not found"
-},
-
-pl:{
-name:"Polski",home:"Strona główna",courses:"Kursy",about:"O nas",tasks:"Zadania",account:"Konto",
-heroDescription:"Więcej wiedzy, więcej praktyki, więcej możliwości!",
-introTitle:"Odkryj więcej możliwości!",
-introText1:"Lessons+ to rozszerzona wersja nauki na platformie LessonsCode.",
-introText2:"Zaawansowane lekcje, dodatkowe zadania i nowe projekty edukacyjne.",
-featuresTitle:"Co planujemy w Lessons+?",
-featuresDescription:"Rozwijaj swoją wiedzę i twórz własne projekty.",
-cardTitles:["📚 100 lekcji","💻 Więcej praktyki","🚀 Projekty","🏆 Sprawdzanie wiedzy","⭐ Nowe materiały"],
-cardTexts:["Rozszerzone materiały do nauki Pythona, HTML, CSS i JavaScript.","Dodatkowe zadania pomagające utrwalać wiedzę i rozwijać umiejętności.","Twórz własne strony internetowe, programy i małe gry.","Dodatkowe testy i wyzwania edukacyjne.","Nowe lekcje i przydatne materiały będą dodawane stopniowo."],
-subscriptionTitle:"Subskrypcja Lessons+",
-subscriptionText1:"Cena i warunki subskrypcji zostaną ogłoszone po uruchomieniu systemu płatności.",
-subscriptionText2:"Lessons+ jest obecnie w przygotowaniu.",
-warningTitle:"Ważne:",
-warningText:"Ta strona ma obecnie charakter informacyjny. Płatności i automatyczne przyznawanie dostępu nie są jeszcze dostępne.",
-startTitle:"Zacznij naukę już teraz!",
-startText:"Podstawowe kursy LessonsCode są dostępne bez Lessons+.",
-coursesButton:"Zobacz kursy",
-footerSlogan:"Ucz się. Ćwicz. Twórz!",
-footerCopyright:"© 2026 LessonsCode. Wszelkie prawa zastrzeżone.",
-search:"Szukaj języka...",soon:"Wkrótce",empty:"Nie znaleziono języka"
-},
-
-de:{
-name:"Deutsch",home:"Startseite",courses:"Kurse",about:"Über uns",tasks:"Aufgaben",account:"Konto",
-heroDescription:"Mehr Wissen, mehr Praxis, mehr Möglichkeiten!",
-introTitle:"Entdecke mehr Möglichkeiten!",
-introText1:"Lessons+ ist eine erweiterte Lernversion der LessonsCode-Plattform.",
-introText2:"Vertiefende Lektionen, zusätzliche Aufgaben und neue Lernprojekte.",
-featuresTitle:"Was ist für Lessons+ geplant?",
-featuresDescription:"Erweitere dein Wissen und erstelle eigene Projekte.",
-cardTitles:["📚 100 Lektionen","💻 Mehr Praxis","🚀 Projekte","🏆 Wissenstests","⭐ Neue Materialien"],
-cardTexts:["Erweiterte Lernmaterialien zu Python, HTML, CSS und JavaScript.","Zusätzliche Aufgaben zur Festigung des Wissens und Entwicklung von Fähigkeiten.","Erstelle eigene Websites, Programme und kleine Spiele.","Zusätzliche Tests und Lernherausforderungen.","Neue Lektionen und hilfreiche Materialien werden schrittweise hinzugefügt."],
-subscriptionTitle:"Lessons+-Abonnement",
-subscriptionText1:"Preis und Abonnementbedingungen werden nach dem Start des Zahlungssystems bekannt gegeben.",
-subscriptionText2:"Lessons+ befindet sich derzeit in Entwicklung.",
-warningTitle:"Wichtig:",
-warningText:"Diese Seite dient derzeit nur zur Information. Zahlungen und die automatische Freischaltung sind noch nicht eingerichtet.",
-startTitle:"Beginne jetzt mit dem Lernen!",
-startText:"Die Hauptkurse von LessonsCode sind ohne Lessons+ verfügbar.",
-coursesButton:"Kurse ansehen",
-footerSlogan:"Lernen. Üben. Erstellen!",
-footerCopyright:"© 2026 LessonsCode. Alle Rechte vorbehalten.",
-search:"Sprache suchen...",soon:"Demnächst",empty:"Sprache nicht gefunden"
-},
-
-fr:{
-name:"Français",home:"Accueil",courses:"Cours",about:"À propos",tasks:"Exercices",account:"Compte",
-heroDescription:"Plus de connaissances, plus de pratique, plus de possibilités !",
-introTitle:"Découvrez plus de possibilités !",
-introText1:"Lessons+ est une version d'apprentissage avancée de la plateforme LessonsCode.",
-introText2:"Des leçons approfondies, des exercices supplémentaires et de nouveaux projets.",
-featuresTitle:"Que prévoit Lessons+ ?",
-featuresDescription:"Développez vos connaissances et créez vos propres projets.",
-cardTitles:["📚 100 leçons","💻 Plus de pratique","🚀 Projets","🏆 Vérification des connaissances","⭐ Nouveaux contenus"],
-cardTexts:["Des ressources pédagogiques avancées sur Python, HTML, CSS et JavaScript.","Des exercices supplémentaires pour renforcer les connaissances et développer les compétences.","Créez vos propres sites web, programmes et petits jeux.","Des tests supplémentaires et des défis d'apprentissage.","De nouvelles leçons et ressources seront ajoutées progressivement."],
-subscriptionTitle:"Abonnement Lessons+",
-subscriptionText1:"Le prix et les conditions de l'abonnement seront annoncés après le lancement du système de paiement.",
-subscriptionText2:"Lessons+ est actuellement en développement.",
-warningTitle:"Important :",
-warningText:"Cette page est actuellement informative. Les paiements et l'activation automatique de l'accès ne sont pas encore disponibles.",
-startTitle:"Commencez à apprendre dès maintenant !",
-startText:"Les cours principaux de LessonsCode sont accessibles sans Lessons+.",
-coursesButton:"Voir les cours",
-footerSlogan:"Apprenez. Pratiquez. Créez !",
-footerCopyright:"© 2026 LessonsCode. Tous droits réservés.",
-search:"Rechercher une langue...",soon:"Bientôt",empty:"Langue introuvable"
-},
-
-es:{
-name:"Español",home:"Inicio",courses:"Cursos",about:"Sobre nosotros",tasks:"Tareas",account:"Cuenta",
-heroDescription:"¡Más conocimientos, más práctica, más oportunidades!",
-introTitle:"¡Descubre más oportunidades!",
-introText1:"Lessons+ es una versión ampliada del aprendizaje en la plataforma LessonsCode.",
-introText2:"Lecciones avanzadas, tareas adicionales y nuevos proyectos educativos.",
-featuresTitle:"¿Qué está previsto para Lessons+?",
-featuresDescription:"Amplía tus conocimientos y crea tus propios proyectos.",
-cardTitles:["📚 100 lecciones","💻 Más práctica","🚀 Proyectos","🏆 Evaluación de conocimientos","⭐ Nuevos materiales"],
-cardTexts:["Materiales ampliados de Python, HTML, CSS y JavaScript.","Tareas adicionales para reforzar conocimientos y desarrollar habilidades.","Crea tus propios sitios web, programas y pequeños juegos.","Pruebas adicionales y retos de aprendizaje.","Se añadirán nuevas lecciones y materiales útiles poco a poco."],
-subscriptionTitle:"Suscripción Lessons+",
-subscriptionText1:"El precio y las condiciones se anunciarán cuando se lance el sistema de pagos.",
-subscriptionText2:"Lessons+ se encuentra actualmente en desarrollo.",
-warningTitle:"Importante:",
-warningText:"Esta página es informativa por ahora. Los pagos y la activación automática del acceso todavía no están disponibles.",
-startTitle:"¡Empieza a aprender ahora!",
-startText:"Los cursos principales de LessonsCode están disponibles sin Lessons+.",
-coursesButton:"Ver cursos",
-footerSlogan:"¡Aprende. Practica. Crea!",
-footerCopyright:"© 2026 LessonsCode. Todos los derechos reservados.",
-search:"Buscar idioma...",soon:"Próximamente",empty:"Idioma no encontrado"
-},
-
-ar:{
-name:"العربية",home:"الرئيسية",courses:"الدورات",about:"من نحن",tasks:"المهام",account:"الحساب",
-heroDescription:"مزيد من المعرفة، ومزيد من التدريب، ومزيد من الفرص!",
-introTitle:"اكتشف المزيد من الفرص!",
-introText1:"Lessons+ هي نسخة تعليمية متقدمة من منصة LessonsCode.",
-introText2:"دروس متقدمة ومهام إضافية ومشاريع تعليمية جديدة.",
-featuresTitle:"ما الذي نخطط له في Lessons+؟",
-featuresDescription:"طوّر معرفتك وأنشئ مشاريعك الخاصة.",
-cardTitles:["📚 100 درس","💻 تدريب أكثر","🚀 مشاريع","🏆 اختبار المعرفة","⭐ مواد جديدة"],
-cardTexts:["مواد تعليمية متقدمة في Python وHTML وCSS وJavaScript.","مهام إضافية لترسيخ المعرفة وتطوير المهارات.","أنشئ مواقعك وبرامجك وألعابك الصغيرة.","اختبارات إضافية وتحديات تعليمية.","ستتم إضافة دروس ومواد مفيدة جديدة تدريجيًا."],
-subscriptionTitle:"اشتراك Lessons+",
-subscriptionText1:"سيتم الإعلان عن السعر وشروط الاشتراك بعد إطلاق نظام الدفع.",
-subscriptionText2:"لا تزال Lessons+ قيد التطوير حاليًا.",
-warningTitle:"مهم:",
-warningText:"هذه الصفحة للمعلومات فقط حاليًا. لم يتم تفعيل الدفع أو فتح الوصول تلقائيًا بعد.",
-startTitle:"ابدأ التعلم الآن!",
-startText:"الدورات الأساسية في LessonsCode متاحة دون Lessons+.",
-coursesButton:"عرض الدورات",
-footerSlogan:"تعلّم. تدرّب. أنشئ!",
-footerCopyright:"© 2026 LessonsCode. جميع الحقوق محفوظة.",
-search:"ابحث عن لغة...",soon:"قريبًا",empty:"لم يتم العثور على اللغة"
-},
-
-"pt-BR":{
-name:"Português (Brasil)",home:"Início",courses:"Cursos",about:"Sobre nós",tasks:"Tarefas",account:"Conta",
-heroDescription:"Mais conhecimento, mais prática, mais oportunidades!",
-introTitle:"Descubra mais possibilidades!",
-introText1:"Lessons+ é uma versão ampliada do aprendizado na plataforma LessonsCode.",
-introText2:"Aulas avançadas, tarefas extras e novos projetos educacionais.",
-featuresTitle:"O que está planejado para o Lessons+?",
-featuresDescription:"Amplie seus conhecimentos e crie seus próprios projetos.",
-cardTitles:["📚 100 aulas","💻 Mais prática","🚀 Projetos","🏆 Testes de conhecimento","⭐ Novos materiais"],
-cardTexts:["Materiais avançados de Python, HTML, CSS e JavaScript.","Tarefas extras para reforçar conhecimentos e desenvolver habilidades.","Crie seus próprios sites, programas e pequenos jogos.","Testes adicionais e desafios de aprendizado.","Novas aulas e materiais úteis serão adicionados gradualmente."],
-subscriptionTitle:"Assinatura Lessons+",
-subscriptionText1:"O preço e as condições da assinatura serão anunciados após o lançamento do sistema de pagamentos.",
-subscriptionText2:"O Lessons+ está em desenvolvimento no momento.",
-warningTitle:"Importante:",
-warningText:"Esta página é apenas informativa por enquanto. Os pagamentos e a liberação automática de acesso ainda não estão disponíveis.",
-startTitle:"Comece a aprender agora!",
-startText:"Os cursos principais do LessonsCode estão disponíveis sem o Lessons+.",
-coursesButton:"Ver cursos",
-footerSlogan:"Aprenda. Pratique. Crie!",
-footerCopyright:"© 2026 LessonsCode. Todos os direitos reservados.",
-search:"Pesquisar idioma...",soon:"Em breve",empty:"Idioma não encontrado"
-},
-
-tr:{
-name:"Türkçe",home:"Ana sayfa",courses:"Kurslar",about:"Hakkımızda",tasks:"Görevler",account:"Hesap",
-heroDescription:"Daha fazla bilgi, daha fazla pratik, daha fazla fırsat!",
-introTitle:"Daha fazla fırsat keşfet!",
-introText1:"Lessons+, LessonsCode platformunun genişletilmiş eğitim sürümüdür.",
-introText2:"İleri düzey dersler, ek görevler ve yeni eğitim projeleri.",
-featuresTitle:"Lessons+ için neler planlanıyor?",
-featuresDescription:"Bilgini geliştir ve kendi projelerini oluştur.",
-cardTitles:["📚 100 ders","💻 Daha fazla pratik","🚀 Projeler","🏆 Bilgi testleri","⭐ Yeni materyaller"],
-cardTexts:["Python, HTML, CSS ve JavaScript için genişletilmiş eğitim materyalleri.","Bilgiyi pekiştirmek ve becerileri geliştirmek için ek görevler.","Kendi web sitelerini, programlarını ve küçük oyunlarını oluştur.","Ek testler ve öğrenme görevleri.","Yeni dersler ve faydalı materyaller aşamalı olarak eklenecek."],
-subscriptionTitle:"Lessons+ Aboneliği",
-subscriptionText1:"Fiyat ve abonelik koşulları ödeme sistemi başlatıldıktan sonra açıklanacaktır.",
-subscriptionText2:"Lessons+ şu anda geliştirme aşamasındadır.",
-warningTitle:"Önemli:",
-warningText:"Bu sayfa şimdilik bilgilendirme amaçlıdır. Ödeme ve otomatik erişim etkinleştirme henüz kullanıma açılmadı.",
-startTitle:"Hemen öğrenmeye başla!",
-startText:"LessonsCode'un temel kursları Lessons+ olmadan kullanılabilir.",
-coursesButton:"Kursları görüntüle",
-footerSlogan:"Öğren. Pratik yap. Üret!",
-footerCopyright:"© 2026 LessonsCode. Tüm hakları saklıdır.",
-search:"Dil ara...",soon:"Yakında",empty:"Dil bulunamadı"
-},
-
-"en-CA":{
-name:"English (Canada)",home:"Home",courses:"Courses",about:"About us",tasks:"Tasks",account:"Account",
-heroDescription:"More knowledge, more practice, more opportunities!",
-introTitle:"Discover more opportunities!",
-introText1:"Lessons+ is an expanded learning version of the LessonsCode platform.",
-introText2:"Advanced lessons, extra tasks, and new learning projects.",
-featuresTitle:"What's planned for Lessons+?",
-featuresDescription:"Expand your knowledge and create your own projects.",
-cardTitles:["📚 100 lessons","💻 More practice","🚀 Projects","🏆 Knowledge checks","⭐ New materials"],
-cardTexts:["Extended learning materials for Python, HTML, CSS, and JavaScript.","Extra tasks to reinforce knowledge and develop skills.","Create your own websites, programs, and small games.","Additional tests and learning challenges.","New lessons and useful materials will be added gradually."],
-subscriptionTitle:"Lessons+ Subscription",
-subscriptionText1:"The price and subscription terms will be announced after the payment system launches.",
-subscriptionText2:"Lessons+ is currently under development.",
-warningTitle:"Important:",
-warningText:"This page is currently informational. Payments and automatic access activation are not available yet.",
-startTitle:"Start learning today!",
-startText:"The main LessonsCode courses are available without Lessons+.",
-coursesButton:"Browse courses",
-footerSlogan:"Learn. Practise. Create!",
-footerCopyright:"© 2026 LessonsCode. All rights reserved.",
-search:"Search languages...",soon:"Coming soon",empty:"Language not found"
-},
-
-"ar-EG":{
-name:"العربية (مصر)",home:"الرئيسية",courses:"الكورسات",about:"عن المنصة",tasks:"التدريبات",account:"الحساب",
-heroDescription:"معرفة أكتر، تدريب أكتر، وفرص أكتر!",
-introTitle:"اكتشف فرص أكتر!",
-introText1:"Lessons+ نسخة تعليمية موسعة من منصة LessonsCode.",
-introText2:"دروس متقدمة وتدريبات إضافية ومشاريع تعليمية جديدة.",
-featuresTitle:"إيه المخطط لـ Lessons+؟",
-featuresDescription:"طوّر معلوماتك واعمل مشاريعك بنفسك.",
-cardTitles:["📚 100 درس","💻 تدريب أكتر","🚀 مشاريع","🏆 اختبارات","⭐ محتوى جديد"],
-cardTexts:["مواد تعليمية متقدمة في Python وHTML وCSS وJavaScript.","تدريبات إضافية لتثبيت المعلومات وتطوير المهارات.","اعمل مواقع وبرامج وألعاب بسيطة بنفسك.","اختبارات إضافية وتحديات تعليمية.","هنضيف دروس ومواد مفيدة جديدة بشكل تدريجي."],
-subscriptionTitle:"اشتراك Lessons+",
-subscriptionText1:"هنعلن عن السعر وشروط الاشتراك بعد تشغيل نظام الدفع.",
-subscriptionText2:"Lessons+ لسه تحت التطوير حاليًا.",
-warningTitle:"مهم:",
-warningText:"الصفحة دي للمعلومات بس حاليًا. الدفع وفتح الوصول تلقائيًا لسه مش متاحين.",
-startTitle:"ابدأ التعلم من دلوقتي!",
-startText:"الكورسات الأساسية في LessonsCode متاحة من غير Lessons+.",
-coursesButton:"شوف الكورسات",
-footerSlogan:"اتعلم. اتدرّب. ابتكر!",
-footerCopyright:"© 2026 LessonsCode. جميع الحقوق محفوظة.",
-search:"ابحث عن لغة...",soon:"قريبًا",empty:"اللغة مش موجودة"
-},
-
-fi:{
-name:"Suomi",home:"Etusivu",courses:"Kurssit",about:"Tietoa meistä",tasks:"Tehtävät",account:"Tili",
-heroDescription:"Enemmän tietoa, enemmän harjoittelua, enemmän mahdollisuuksia!",
-introTitle:"Löydä lisää mahdollisuuksia!",
-introText1:"Lessons+ on LessonsCode-alustan laajennettu oppimisversio.",
-introText2:"Syventäviä oppitunteja, lisätehtäviä ja uusia oppimisprojekteja.",
-featuresTitle:"Mitä Lessons+ sisältää?",
-featuresDescription:"Laajenna osaamistasi ja luo omia projekteja.",
-cardTitles:["📚 100 oppituntia","💻 Lisää harjoittelua","🚀 Projektit","🏆 Osaamisen testaus","⭐ Uutta materiaalia"],
-cardTexts:["Laajennettuja oppimateriaaleja Pythonista, HTML:stä, CSS:stä ja JavaScriptistä.","Lisätehtäviä tietojen vahvistamiseen ja taitojen kehittämiseen.","Luo omia verkkosivustoja, ohjelmia ja pieniä pelejä.","Lisätestejä ja oppimishaasteita.","Uusia oppitunteja ja hyödyllisiä materiaaleja lisätään vähitellen."],
-subscriptionTitle:"Lessons+-tilaus",
-subscriptionText1:"Hinta ja tilausehdot ilmoitetaan maksujärjestelmän käyttöönoton jälkeen.",
-subscriptionText2:"Lessons+ on tällä hetkellä kehitteillä.",
-warningTitle:"Tärkeää:",
-warningText:"Tämä sivu on tällä hetkellä vain tiedotussivu. Maksaminen ja automaattinen käyttöoikeuden aktivointi eivät ole vielä käytössä.",
-startTitle:"Aloita oppiminen jo tänään!",
-startText:"LessonsCoden peruskurssit ovat käytettävissä ilman Lessons+ -palvelua.",
-coursesButton:"Katso kurssit",
-footerSlogan:"Opiskele. Harjoittele. Luo!",
-footerCopyright:"© 2026 LessonsCode. Kaikki oikeudet pidätetään.",
-search:"Hae kieltä...",soon:"Tulossa pian",empty:"Kieltä ei löytynyt"
 }
 };
 
-/* Получение сохранённого языка */
+const elements = {
+picker:document.getElementById("language-picker"),
+button:document.getElementById("language-button"),
+current:document.getElementById("current-language"),
+search:document.getElementById("language-search"),
+list:document.getElementById("language-list")
+};
+
+let currentLang = "uk";
+let translationRun = 0;
+
+const originalTexts = new Map();
+const translationCache = new Map();
+
 function getSavedLanguage(){
     try{
-        const saved=localStorage.getItem("lessonsCodeLanguage");
-        return supportedLanguages.includes(saved)?saved:"uk";
+        const saved = localStorage.getItem(LANGUAGE_STORAGE_KEY);
+        return supportedLanguages.includes(saved) ? saved : "uk";
     }catch(error){
         return "uk";
     }
@@ -593,42 +277,52 @@ function getSavedLanguage(){
 
 function saveLanguage(language){
     try{
-        localStorage.setItem("lessonsCodeLanguage",language);
+        localStorage.setItem(LANGUAGE_STORAGE_KEY,language);
     }catch(error){
-        console.warn("Не удалось сохранить язык.");
+        console.warn("Не вдалося зберегти мову.");
     }
 }
 
-/* Элементы страницы */
-const languagePicker=document.getElementById("language-picker");
-const languageButton=document.getElementById("language-button");
-const currentLanguage=document.getElementById("current-language");
-const languageSearch=document.getElementById("language-search");
-const languageList=document.getElementById("language-list");
-
-let currentLang="uk";
-
-/* Перевод текста */
 function setText(id,value){
-    const element=document.getElementById(id);
-    if(element) element.textContent=value;
+    const element = document.getElementById(id);
+    if(element) element.textContent = value;
+}
+
+function rememberOriginalTexts(){
+    const walker = document.createTreeWalker(
+        document.body,
+        NodeFilter.SHOW_TEXT,
+        {
+            acceptNode(node){
+                const parent = node.parentElement;
+                if(!parent || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+
+                if(parent.closest("script,style,noscript,textarea,input,select,option")) {
+                    return NodeFilter.FILTER_REJECT;
+                }
+
+                return NodeFilter.FILTER_ACCEPT;
+            }
+        }
+    );
+
+    let node;
+    while(node = walker.nextNode()){
+        originalTexts.set(node,node.nodeValue);
+    }
 }
 
 function applyTranslation(t,language){
-    currentLang=language;
+    currentLang = language;
+    document.documentElement.lang = language;
+    document.documentElement.dir = language.startsWith("ar") || language === "he" || language === "fa" || language === "ur" ? "rtl" : "ltr";
 
-    document.documentElement.lang=language;
-    document.documentElement.dir=
-        language==="ar"||language==="ar-EG"?"rtl":"ltr";
-
-    const metaDescription=document.querySelector('meta[name="description"]');
-    if(metaDescription){
-        metaDescription.content=t.introText1+" "+t.introText2;
-    }
+    const meta = document.querySelector('meta[name="description"]');
+    if(meta) meta.content = t.introText1 + " " + t.introText2;
 
     document.querySelectorAll("[data-i18n]").forEach(element=>{
-        const key=element.dataset.i18n;
-        if(t[key]) element.textContent=t[key];
+        const key = element.dataset.i18n;
+        if(t[key]) element.textContent = t[key];
     });
 
     setText("hero-description",t.heroDescription);
@@ -654,201 +348,198 @@ function applyTranslation(t,language){
     setText("footer-slogan",t.footerSlogan);
     setText("footer-copyright",t.footerCopyright);
 
-    currentLanguage.textContent=t.name;
-    languageSearch.placeholder=t.search;
-
-    renderLanguages(languageSearch.value);
+    elements.current.textContent = t.name;
+    elements.search.placeholder = t.search;
+    renderLanguages(elements.search.value);
 }
 
-/* Автоматический перевод для новых языков */
-const originalTexts=new Map();
-const translationCache=new Map();
+async function translateText(text,targetLanguage,signal){
+    const key = targetLanguage + "|" + text;
 
-function rememberOriginalTexts(){
-    document.querySelectorAll("body *").forEach(element=>{
-        if(element.children.length===0 && element.textContent.trim()){
-            originalTexts.set(element,element.textContent);
-        }
-    });
-}
-
-async function translateText(text,targetLanguage){
-    const cacheKey=targetLanguage+"|"+text;
-
-    if(translationCache.has(cacheKey)){
-        return translationCache.get(cacheKey);
+    if(translationCache.has(key)){
+        return translationCache.get(key);
     }
 
-    const url="https://translate.googleapis.com/translate_a/single?client=gtx&sl=uk&tl="+
-        encodeURIComponent(targetLanguage)+"&dt=t&q="+encodeURIComponent(text);
+    const url = "https://translate.googleapis.com/translate_a/single?client=gtx&sl=uk&tl=" +
+        encodeURIComponent(targetLanguage) + "&dt=t&q=" + encodeURIComponent(text);
 
-    const response=await fetch(url);
+    const response = await fetch(url,{signal});
 
-    if(!response.ok){
-        throw new Error("Translation request failed");
+    if(!response.ok) throw new Error("Translation request failed");
+
+    const data = await response.json();
+    const result = data[0].map(part=>part[0]).join("");
+
+    if(result){
+        translationCache.set(key,result);
     }
 
-    const data=await response.json();
-    const translated=data[0].map(part=>part[0]).join("");
-
-    translationCache.set(cacheKey,translated);
-    return translated;
+    return result || text;
 }
 
 async function translateAutomatically(language){
-    const token=++translationRun;
-    currentLang=language;
+    const token = ++translationRun;
 
-    document.documentElement.lang=language;
-    document.documentElement.dir=
-        language==="ar"||language==="ar-EG"?"rtl":"ltr";
+    currentLang = language;
+    document.documentElement.lang = language;
+    document.documentElement.dir = language.startsWith("ar") || language === "he" || language === "fa" || language === "ur" ? "rtl" : "ltr";
 
-    const languageInfo=languages.find(item=>item[3]===language);
-    currentLanguage.textContent=languageInfo?languageInfo[1]:language;
+    const info = languages.find(item=>item[1] === language);
+    elements.current.textContent = info ? info[0] : language;
+    elements.search.placeholder = "Search language...";
+    renderLanguages(elements.search.value);
 
-    languageSearch.placeholder="Search language...";
-    renderLanguages(languageSearch.value);
+    const entries = Array.from(originalTexts.entries());
+    const batchSize = 5;
 
-    const elements=Array.from(originalTexts.entries());
+    for(let i=0;i<entries.length;i+=batchSize){
+        if(token !== translationRun) return;
 
-    for(let i=0;i<elements.length;i++){
-        if(token!==translationRun) return;
+        const batch = entries.slice(i,i+batchSize);
 
-        const [element,original]=elements[i];
+        await Promise.all(batch.map(async([node,original])=>{
+            if(!node.isConnected) return;
 
-        if(!element.isConnected) continue;
+            const controller = new AbortController();
+            const timeout = setTimeout(()=>controller.abort(),7000);
 
-        try{
-            const translated=await translateText(original,language);
-            if(token!==translationRun) return;
-            element.textContent=translated;
-        }catch(error){
-            console.warn("Не удалось перевести текст:",original);
-        }
+            try{
+                const translated = await translateText(original,language,controller.signal);
+
+                if(token === translationRun && node.isConnected){
+                    node.nodeValue = translated;
+                }
+            }catch(error){
+                if(error.name !== "AbortError"){
+                    console.warn("Не вдалося перекласти текст:",original);
+                }
+            }finally{
+                clearTimeout(timeout);
+            }
+        }));
     }
 
-    if(token!==translationRun) return;
+    if(token !== translationRun) return;
 
-    const metaDescription=document.querySelector('meta[name="description"]');
-    if(metaDescription){
+    const meta = document.querySelector('meta[name="description"]');
+    if(meta){
         try{
-            metaDescription.content=await translateText(
+            meta.content = await translateText(
                 "Lessons+ — розширене навчання програмуванню на LessonsCode.",
-                language
+                language,
+                AbortSignal.timeout(7000)
             );
         }catch(error){}
     }
 
-    currentLanguage.textContent=languageInfo?languageInfo[1]:language;
+    if(token === translationRun){
+        elements.current.textContent = info ? info[0] : language;
+    }
 }
 
-let translationRun=0;
-
-/* Переключение языка */
 function translatePage(language){
+    if(!supportedLanguages.includes(language)) return;
+
+    translationRun++;
+
     if(translations[language]){
-        translationRun++;
         applyTranslation(translations[language],language);
     }else{
         translateAutomatically(language);
     }
 }
 
-/* Список языков */
 function renderLanguages(filter=""){
-    languageList.innerHTML="";
+    elements.list.innerHTML = "";
 
-    const query=filter.trim().toLowerCase();
+    const query = filter.trim().toLowerCase();
 
-    const filtered=languages.filter(item=>
-        item.join(" ").toLowerCase().includes(query)
+    const filtered = languages.filter(item=>
+        item[0].toLowerCase().includes(query) ||
+        item[1].toLowerCase().includes(query)
     );
 
-    if(filtered.length===0){
-        const empty=document.createElement("div");
-        empty.className="language-empty";
-        empty.textContent=translations[currentLang]?.empty||"Language not found";
-        languageList.appendChild(empty);
+    if(!filtered.length){
+        const empty = document.createElement("div");
+        empty.className = "language-empty";
+        empty.textContent = translations[currentLang]?.empty || "Language not found";
+        elements.list.appendChild(empty);
         return;
     }
 
-    filtered.forEach(item=>{
-        const [ukName,nativeName,ruName,code]=item;
-        const available=supportedLanguages.includes(code);
+    filtered.forEach(([name,code])=>{
+        const available = supportedLanguages.includes(code);
 
-        const button=document.createElement("button");
-        button.type="button";
-        button.className="language-option";
-        button.disabled=!available;
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "language-option";
+        button.disabled = !available;
         button.setAttribute("role","option");
-        button.setAttribute("aria-selected",String(code===currentLang));
+        button.setAttribute("aria-selected",String(code === currentLang));
 
-        if(code===currentLang){
-            button.classList.add("selected");
-        }
+        if(code === currentLang) button.classList.add("selected");
 
-        const label=document.createElement("span");
-        label.textContent=nativeName;
+        const label = document.createElement("span");
+        label.textContent = name;
         button.appendChild(label);
 
         if(!available){
-            const status=document.createElement("span");
-            status.className="language-status";
-            status.textContent=translations[currentLang]?.soon||"Soon";
+            const status = document.createElement("span");
+            status.className = "language-status";
+            status.textContent = translations[currentLang]?.soon || "Soon";
             button.appendChild(status);
         }else{
             button.addEventListener("click",()=>{
                 saveLanguage(code);
                 translatePage(code);
-                languageSearch.value="";
+                elements.search.value = "";
                 closeLanguagePicker();
             });
         }
 
-        languageList.appendChild(button);
+        elements.list.appendChild(button);
     });
 }
 
-/* Открытие и закрытие меню */
 function openLanguagePicker(){
-    languagePicker.classList.add("open");
-    languageButton.setAttribute("aria-expanded","true");
-    languageSearch.focus();
+    elements.picker.classList.add("open");
+    elements.button.setAttribute("aria-expanded","true");
+    elements.search.focus();
 }
 
 function closeLanguagePicker(){
-    languagePicker.classList.remove("open");
-    languageButton.setAttribute("aria-expanded","false");
+    elements.picker.classList.remove("open");
+    elements.button.setAttribute("aria-expanded","false");
 }
 
-languageButton.addEventListener("click",()=>{
-    if(languagePicker.classList.contains("open")){
+elements.button.addEventListener("click",()=>{
+    if(elements.picker.classList.contains("open")){
         closeLanguagePicker();
     }else{
         openLanguagePicker();
     }
 });
 
-languageSearch.addEventListener("input",()=>{
-    renderLanguages(languageSearch.value);
+elements.search.addEventListener("input",()=>{
+    renderLanguages(elements.search.value);
 });
 
 document.addEventListener("click",event=>{
-    if(!languagePicker.contains(event.target)){
+    if(!elements.picker.contains(event.target)){
         closeLanguagePicker();
     }
 });
 
 document.addEventListener("keydown",event=>{
-    if(event.key==="Escape"){
+    if(event.key === "Escape"){
         closeLanguagePicker();
-        languageButton.focus();
+        elements.button.focus();
     }
 });
 
-/* Запуск */
+/* Запуск сторінки */
 rememberOriginalTexts();
-currentLang=getSavedLanguage();
+currentLang = getSavedLanguage();
 translatePage(currentLang);
 
 </script>
