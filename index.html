@@ -681,7 +681,7 @@ aria-label="Повернутися нагору">↑</button>
 "use strict";
 
 /* =========================================
-   ОБЩИЕ НАСТРОЙКИ
+   ОСНОВНІ НАЛАШТУВАННЯ
 ========================================= */
 
 const STORAGE_KEY = "lessonsCodeLanguage";
@@ -740,6 +740,10 @@ const rtlLanguages = [
     "ar","ar-EG","he","fa","ur","ps","sd","yi"
 ];
 
+const MAX_CONCURRENT_REQUESTS = 3;
+const REQUEST_TIMEOUT = 8000;
+const MAX_ATTEMPTS = 2;
+
 /* =========================================
    ЭЛЕМЕНТЫ СТРАНИЦЫ
 ========================================= */
@@ -759,13 +763,15 @@ const translatableElements = [
     ...document.querySelectorAll("[data-i18n]")
 ];
 
-/* Сохраняем исходный украинский текст один раз */
+/* Сохраняем исходный текст */
 translatableElements.forEach(element => {
-    element.dataset.originalText = element.textContent.trim();
+    if (!element.dataset.originalText) {
+        element.dataset.originalText = element.textContent.trim();
+    }
 });
 
 /* =========================================
-   ПОЛУЧЕНИЕ И СОХРАНЕНИЕ ЯЗЫКА
+   СОХРАНЕНИЕ ЯЗЫКА
 ========================================= */
 
 function readSavedLanguage() {
@@ -776,7 +782,7 @@ function readSavedLanguage() {
             return saved;
         }
     } catch (error) {
-        console.warn("Не удалось прочитать сохранённый язык:", error);
+        console.warn("Не удалось прочитать язык:", error);
     }
 
     return "uk";
@@ -784,17 +790,19 @@ function readSavedLanguage() {
 
 function saveLanguage(language) {
     try {
-        localStorage.setItem(STORAGE_KEY, language);
+        localStorage.setItem(STORAGE_KEY,language);
     } catch (error) {
         console.warn("Не удалось сохранить язык:", error);
     }
 }
 
 let selectedLanguage = readSavedLanguage();
+
 let translationRun = 0;
+let activeController = null;
 
 /* =========================================
-   СЛУЖЕБНЫЕ ПЕРЕВОДЫ ИНТЕРФЕЙСА
+   СООБЩЕНИЯ ИНТЕРФЕЙСА
 ========================================= */
 
 const interfaceMessages = {
@@ -804,8 +812,7 @@ const interfaceMessages = {
         menu:"Відкрити меню",
         top:"Повернутися нагору",
         translating:"Перекладаємо сторінку...",
-        failed:"Частину тексту не вдалося перекласти. Перевір інтернет-з'єднання.",
-        title:"LessonsCode — Уроки програмування з нуля"
+        failed:"Не вдалося перекласти частину тексту. Перевір інтернет-з'єднання."
     },
 
     ru: {
@@ -814,8 +821,7 @@ const interfaceMessages = {
         menu:"Открыть меню",
         top:"Вернуться наверх",
         translating:"Переводим страницу...",
-        failed:"Часть текста не удалось перевести. Проверь подключение к интернету.",
-        title:"LessonsCode — Уроки программирования с нуля"
+        failed:"Не удалось перевести часть текста. Проверь интернет-соединение."
     },
 
     en: {
@@ -824,8 +830,7 @@ const interfaceMessages = {
         menu:"Open menu",
         top:"Back to top",
         translating:"Translating page...",
-        failed:"Some text could not be translated. Check your internet connection.",
-        title:"LessonsCode — Learn Programming"
+        failed:"Some text could not be translated. Check your internet connection."
     },
 
     pl: {
@@ -834,8 +839,7 @@ const interfaceMessages = {
         menu:"Otwórz menu",
         top:"Wróć na górę",
         translating:"Tłumaczenie strony...",
-        failed:"Nie udało się przetłumaczyć części tekstu. Sprawdź połączenie z internetem.",
-        title:"LessonsCode — Nauka programowania"
+        failed:"Nie udało się przetłumaczyć części tekstu."
     },
 
     de: {
@@ -844,8 +848,7 @@ const interfaceMessages = {
         menu:"Menü öffnen",
         top:"Nach oben",
         translating:"Seite wird übersetzt...",
-        failed:"Ein Teil des Textes konnte nicht übersetzt werden. Überprüfe deine Internetverbindung.",
-        title:"LessonsCode — Programmieren lernen"
+        failed:"Ein Teil des Textes konnte nicht übersetzt werden."
     },
 
     fr: {
@@ -854,8 +857,7 @@ const interfaceMessages = {
         menu:"Ouvrir le menu",
         top:"Retour en haut",
         translating:"Traduction de la page...",
-        failed:"Certains textes n'ont pas pu être traduits. Vérifiez votre connexion Internet.",
-        title:"LessonsCode — Apprendre la programmation"
+        failed:"Certains textes n'ont pas pu être traduits."
     },
 
     es: {
@@ -864,8 +866,7 @@ const interfaceMessages = {
         menu:"Abrir menú",
         top:"Volver arriba",
         translating:"Traduciendo la página...",
-        failed:"No se pudo traducir parte del texto. Comprueba tu conexión a Internet.",
-        title:"LessonsCode — Aprende programación"
+        failed:"No se pudo traducir parte del texto."
     },
 
     ar: {
@@ -874,8 +875,7 @@ const interfaceMessages = {
         menu:"افتح القائمة",
         top:"العودة إلى الأعلى",
         translating:"جارٍ ترجمة الصفحة...",
-        failed:"تعذرت ترجمة بعض النصوص. تحقق من اتصالك بالإنترنت.",
-        title:"LessonsCode — تعلم البرمجة"
+        failed:"تعذرت ترجمة بعض النصوص."
     },
 
     tr: {
@@ -884,8 +884,7 @@ const interfaceMessages = {
         menu:"Menüyü aç",
         top:"Yukarı dön",
         translating:"Sayfa çevriliyor...",
-        failed:"Bazı metinler çevrilemedi. İnternet bağlantını kontrol et.",
-        title:"LessonsCode — Programlama Öğren"
+        failed:"Bazı metinler çevrilemedi."
     },
 
     fi: {
@@ -894,81 +893,60 @@ const interfaceMessages = {
         menu:"Avaa valikko",
         top:"Takaisin ylös",
         translating:"Sivua käännetään...",
-        failed:"Osaa tekstistä ei voitu kääntää. Tarkista internetyhteys.",
-        title:"LessonsCode — Opi ohjelmointia"
+        failed:"Osaa tekstistä ei voitu kääntää."
     }
 };
 
 function getBaseLanguage(language) {
-    if (["en-CA","pt-BR","ro-MD"].includes(language)) {
+    if (language === "ar-EG") return "ar";
+
+    if (["de-AT","de-CH"].includes(language)) {
+        return "de";
+    }
+
+    if (["pt-BR"].includes(language)) {
+        return "pt";
+    }
+
+    if (["en-CA"].includes(language)) {
         return "en";
     }
 
-    if (language === "ar-EG") return "ar";
-    if (["de-AT","de-CH"].includes(language)) return "de";
+    if (["ro-MD"].includes(language)) {
+        return "ro";
+    }
 
     return language;
 }
 
-function getInterfaceMessages(language) {
-    const base = getBaseLanguage(language);
-    return interfaceMessages[base] || interfaceMessages.en;
+function getMessages(language) {
+    return interfaceMessages[getBaseLanguage(language)] ||
+        interfaceMessages.en;
 }
 
 /* =========================================
-   КЕШ ПЕРЕВОДОВ
+   КЭШ ПЕРЕВОДОВ
 ========================================= */
 
 const translationCache = new Map();
 
 /* =========================================
-   ОГРАНИЧЕНИЕ ЗАПРОСОВ И ПОВТОРЫ
+   ОТМЕНА ПРЕДЫДУЩЕГО ПЕРЕВОДА
 ========================================= */
 
-const MAX_CONCURRENT_REQUESTS = 3;
-
-let activeRequests = 0;
-const requestQueue = [];
-
-async function withRequestLimit(task) {
-    if (activeRequests >= MAX_CONCURRENT_REQUESTS) {
-        await new Promise(resolve => {
-            requestQueue.push(resolve);
-        });
+function cancelPreviousTranslation() {
+    if (activeController) {
+        activeController.abort();
     }
 
-    activeRequests++;
-
-    try {
-        return await task();
-    } finally {
-        activeRequests--;
-
-        const next = requestQueue.shift();
-
-        if (next) {
-            next();
-        }
-    }
-}
-
-function wait(ms) {
-    return new Promise(resolve => setTimeout(resolve, ms));
+    activeController = new AbortController();
 }
 
 /* =========================================
-   ПЕРЕВОД ОДНОЙ ФРАЗЫ
+   ЗАПРОС К ПЕРЕВОДЧИКУ
 ========================================= */
 
-async function translateText(text, language, run) {
-    if (!text || language === "uk") {
-        return {
-            text,
-            failed:false
-        };
-    }
-
-    const target = languageTargets[language] || language;
+async function requestTranslation(text,target,run) {
     const cacheKey = target + "|" + text;
 
     if (translationCache.has(cacheKey)) {
@@ -978,69 +956,69 @@ async function translateText(text, language, run) {
         };
     }
 
-    for (let attempt = 0; attempt < 3; attempt++) {
+    for (let attempt = 0; attempt < MAX_ATTEMPTS; attempt++) {
         if (run !== translationRun) {
-            return {
-                text,
-                failed:false
-            };
+            return {text,failed:false};
         }
 
+        const parentController = activeController;
+
+        if (!parentController || parentController.signal.aborted) {
+            return {text,failed:false};
+        }
+
+        const controller = new AbortController();
+
+        const abortFromParent = () => controller.abort();
+
+        parentController.signal.addEventListener(
+            "abort",
+            abortFromParent,
+            {once:true}
+        );
+
+        const timeout = setTimeout(
+            () => controller.abort(),
+            REQUEST_TIMEOUT
+        );
+
         try {
-            const translated = await withRequestLimit(async () => {
-                const url = new URL(
-                    "https://translate.googleapis.com/translate_a/single"
-                );
+            const url = new URL(
+                "https://translate.googleapis.com/translate_a/single"
+            );
 
-                url.searchParams.set("client","gtx");
-                url.searchParams.set("sl","uk");
-                url.searchParams.set("tl",target);
-                url.searchParams.set("dt","t");
-                url.searchParams.set("q",text);
+            url.searchParams.set("client","gtx");
+            url.searchParams.set("sl","uk");
+            url.searchParams.set("tl",target);
+            url.searchParams.set("dt","t");
+            url.searchParams.set("q",text);
 
-                const controller = new AbortController();
-
-                const timeout = setTimeout(
-                    () => controller.abort(),
-                    10000
-                );
-
-                try {
-                    const response = await fetch(url.toString(), {
-                        signal:controller.signal
-                    });
-
-                    if (!response.ok) {
-                        throw new Error("HTTP " + response.status);
-                    }
-
-                    const data = await response.json();
-
-                    if (!Array.isArray(data) || !Array.isArray(data[0])) {
-                        throw new Error("Invalid translation response");
-                    }
-
-                    const result = data[0]
-                        .map(part => part && part[0] ? part[0] : "")
-                        .join("")
-                        .trim();
-
-                    if (!result) {
-                        throw new Error("Empty translation");
-                    }
-
-                    return result;
-
-                } finally {
-                    clearTimeout(timeout);
-                }
+            const response = await fetch(url.toString(),{
+                method:"GET",
+                signal:controller.signal
             });
 
+            if (!response.ok) {
+                throw new Error("HTTP " + response.status);
+            }
+
+            const data = await response.json();
+
+            if (!Array.isArray(data) || !Array.isArray(data[0])) {
+                throw new Error("Invalid response");
+            }
+
+            const translated = data[0]
+                .map(part => part && part[0] ? part[0] : "")
+                .join("")
+                .trim();
+
+            if (!translated) {
+                throw new Error("Empty translation");
+            }
+
             if (run !== translationRun) {
-                return {
-                    text,
-                    failed:false
-                };
+                return {text,failed:false};
             }
 
             translationCache.set(cacheKey,translated);
@@ -1052,15 +1030,20 @@ async function translateText(text, language, run) {
 
         } catch (error) {
             if (run !== translationRun) {
-                return {
-                    text,
-                    failed:false
-                };
+                return {text,failed:false};
             }
 
-            if (attempt < 2) {
-                await wait(500 * (attempt + 1));
+            if (attempt + 1 < MAX_ATTEMPTS) {
+                await new Promise(resolve => setTimeout(resolve,350));
             }
+
+        } finally {
+            clearTimeout(timeout);
+
+            parentController.signal.removeEventListener(
+                "abort",
+                abortFromParent
+            );
         }
     }
 
@@ -1071,47 +1054,57 @@ async function translateText(text, language, run) {
 }
 
 /* =========================================
-   ПЕРЕВОД ВСЕХ ТЕКСТОВ
+   ОЧЕРЕДЬ ПЕРЕВОДА
+========================================= */
+
+async function translateText(text,language,run) {
+    if (!text || language === "uk") {
+        return {text,failed:false};
+    }
+
+    const target = languageTargets[language] || language;
+
+    return requestTranslation(text,target,run);
+}
+
+/* =========================================
+   ПЕРЕВОД СТРАНИЦЫ
 ========================================= */
 
 async function translatePage(language) {
     const run = ++translationRun;
 
-    const messages = getInterfaceMessages(language);
+    cancelPreviousTranslation();
 
-    /* Обновляем подпись выбранного языка */
+    const messages = getMessages(language);
+
     currentLanguage.textContent =
         languageNames[language] || language;
 
-    /* Направление текста */
     document.documentElement.lang = language;
 
     document.documentElement.dir =
         rtlLanguages.includes(language) ? "rtl" : "ltr";
 
-    /* Системные подписи */
     languageSearch.placeholder = messages.search;
 
     menuToggle.setAttribute("aria-label",messages.menu);
     topButton.setAttribute("aria-label",messages.top);
-
-    /* Заголовок вкладки */
-    document.title = messages.title;
-
-    /* Предупреждение о процессе перевода */
-    translationStatus.textContent = messages.translating;
-    translationStatus.classList.add("visible");
 
     if (language === "uk") {
         translatableElements.forEach(element => {
             element.textContent = element.dataset.originalText;
         });
 
+        document.title = "LessonsCode — Уроки програмування з нуля";
         translationStatus.classList.remove("visible");
+
         return;
     }
 
-    /* Собираем все уникальные тексты */
+    translationStatus.textContent = messages.translating;
+    translationStatus.classList.add("visible");
+
     const uniqueTexts = [
         ...new Set(
             translatableElements
@@ -1126,11 +1119,7 @@ async function translatePage(language) {
     let failedCount = 0;
 
     async function worker() {
-        while (true) {
-            if (run !== translationRun) {
-                return;
-            }
-
+        while (run === translationRun) {
             const index = nextIndex++;
 
             if (index >= uniqueTexts.length) {
@@ -1145,6 +1134,10 @@ async function translatePage(language) {
                 run
             );
 
+            if (run !== translationRun) {
+                return;
+            }
+
             translatedTexts.set(original,result.text);
 
             if (result.failed) {
@@ -1153,7 +1146,10 @@ async function translatePage(language) {
         }
     }
 
-    const workerCount = Math.min(4,uniqueTexts.length);
+    const workerCount = Math.min(
+        MAX_CONCURRENT_REQUESTS,
+        uniqueTexts.length
+    );
 
     await Promise.all(
         Array.from(
@@ -1162,12 +1158,10 @@ async function translatePage(language) {
         )
     );
 
-    /* Не применяем старый перевод после смены языка */
     if (run !== translationRun) {
         return;
     }
 
-    /* Обновляем все элементы страницы */
     translatableElements.forEach(element => {
         const original = element.dataset.originalText;
 
@@ -1175,7 +1169,6 @@ async function translatePage(language) {
             translatedTexts.get(original) || original;
     });
 
-    /* Обновляем сообщение о результате */
     if (failedCount > 0) {
         translationStatus.textContent = messages.failed;
         translationStatus.classList.add("visible");
@@ -1204,7 +1197,7 @@ function renderLanguages(query = "") {
         const empty = document.createElement("div");
 
         empty.className = "language-empty";
-        empty.textContent = getInterfaceMessages(selectedLanguage).notFound;
+        empty.textContent = getMessages(selectedLanguage).notFound;
 
         languageList.appendChild(empty);
         return;
@@ -1222,6 +1215,10 @@ function renderLanguages(query = "") {
         }
 
         option.addEventListener("click",async () => {
+            selectedLanguage = code;
+
+            saveLanguage(code);
+
             languageDropdown.classList.remove("open");
 
             languageButton.setAttribute(
@@ -1230,11 +1227,6 @@ function renderLanguages(query = "") {
             );
 
             languageSearch.value = "";
-
-            selectedLanguage = code;
-
-            /* Единый ключ для всех страниц */
-            saveLanguage(code);
 
             renderLanguages();
 
@@ -1246,7 +1238,7 @@ function renderLanguages(query = "") {
 }
 
 /* =========================================
-   ПЕРЕКЛЮЧАТЕЛЬ ЯЗЫКОВ
+   ОТКРЫТИЕ И ЗАКРЫТИЕ СПИСКА ЯЗЫКОВ
 ========================================= */
 
 languageButton.addEventListener("click",() => {
@@ -1342,12 +1334,10 @@ document.addEventListener("keydown",event => {
 });
 
 /* =========================================
-   СТАРТ СТРАНИЦЫ
+   ЗАПУСК
 ========================================= */
 
 renderLanguages();
-
-/* Применяем сохранённый язык автоматически */
 translatePage(selectedLanguage);
 
 </script>
