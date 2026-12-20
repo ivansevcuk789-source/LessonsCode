@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="uk" dir="ltr">
 <head>
@@ -5,7 +6,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>LessonsCode — Уроки програмування з нуля: Python, HTML, CSS, JavaScript</title>
+<title>LessonsCode — Уроки програмування з нуля</title>
 
 <meta name="description" content="Вивчай програмування з нуля на LessonsCode! Уроки Python, HTML, CSS та JavaScript для початківців, приклади коду й практичні завдання.">
 <meta name="robots" content="index, follow">
@@ -120,7 +121,7 @@
     cursor: pointer;
 }
 
-.language-option:hover:not(:disabled) {
+.language-option:hover {
     background: #edf2ff;
     color: #4d5fe0;
 }
@@ -131,16 +132,30 @@
     font-weight: 600;
 }
 
-.language-option:disabled {
-    color: #9aa4b7;
-    cursor: not-allowed;
-}
-
 .language-empty {
     padding: 12px;
     color: #737f96;
     font-size: 13px;
     text-align: center;
+}
+
+.translation-status {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    width: 260px;
+    padding: 9px 12px;
+    border-radius: 9px;
+    background: #fff4df;
+    color: #79551a;
+    box-shadow: 0 5px 18px rgba(30,50,100,.1);
+    font-size: 12px;
+    line-height: 1.5;
+    display: none;
+}
+
+.translation-status.visible {
+    display: block;
 }
 
 .faq-section {
@@ -187,12 +202,14 @@ html[dir="rtl"] .language-dropdown {
     left: 0;
 }
 
-html[dir="rtl"] .language-option {
+html[dir="rtl"] .language-option,
+html[dir="rtl"] .language-search {
     text-align: right;
 }
 
-html[dir="rtl"] .language-search {
-    text-align: right;
+html[dir="rtl"] .translation-status {
+    right: auto;
+    left: 0;
 }
 
 html[dir="rtl"] .hero-buttons,
@@ -223,7 +240,8 @@ html[dir="rtl"] .footer-links {
         font-size: 12px;
     }
 
-    .language-dropdown {
+    .language-dropdown,
+    .translation-status {
         width: min(260px,85vw);
     }
 }
@@ -247,7 +265,9 @@ aria-expanded="false" aria-controls="main-nav">☰</button>
 <a href="#about" data-i18n="about">Про нас</a>
 <a href="tasks.html" data-i18n="tasks">Завдання</a>
 <a href="login.html" data-i18n="account">Акаунт</a>
-<a href="lessons-plus.html" class="plus-link">⭐ Lessons+</a>
+<a href="lessons-plus.html" class="plus-link">
+⭐ <span data-i18n="plus">Lessons+</span>
+</a>
 </nav>
 
 <div class="language-picker">
@@ -264,6 +284,9 @@ id="language-search" placeholder="Пошук мови..."
 autocomplete="off">
 <div class="language-list" id="language-list"></div>
 </div>
+
+<div class="translation-status" id="translation-status"
+role="status" aria-live="polite"></div>
 </div>
 
 </div>
@@ -640,7 +663,7 @@ LessonsCode буде розвиватися: ми плануємо додава�
 <a href="index.html" data-i18n="home">Головна</a>
 <a href="tasks.html" data-i18n="tasks">Завдання</a>
 <a href="login.html" data-i18n="account">Акаунт</a>
-<a href="lessons-plus.html">Lessons+</a>
+<a href="lessons-plus.html" data-i18n="plus">Lessons+</a>
 </div>
 
 <p class="copyright">
@@ -657,451 +680,523 @@ aria-label="Повернутися нагору">↑</button>
 <script>
 "use strict";
 
+/* =========================================
+   ОБЩИЕ НАСТРОЙКИ
+========================================= */
+
 const STORAGE_KEY = "lessonsCodeLanguage";
 
-/* Усі мови, які є в перемикачі */
 const languages = [
-["af","Afrikaans"],
-["sq","Shqip"],
-["am","አማርኛ"],
-["ar","العربية"],
-["ar-EG","العربية (مصر)"],
-["hy","Հայերեն"],
-["az","Azərbaycan"],
-["eu","Euskara"],
-["be","Беларуская"],
-["bn","বাংলা"],
-["bs","Bosanski"],
-["bg","Български"],
-["my","မြန်မာ"],
-["ca","Català"],
-["zh","简体中文"],
-["hr","Hrvatski"],
-["cs","Čeština"],
-["da","Dansk"],
-["nl","Nederlands"],
-["en","English"],
-["en-CA","English (Canada)"],
-["et","Eesti"],
-["tl","Filipino"],
-["fi","Suomi"],
-["fr","Français"],
-["gl","Galego"],
-["ka","ქართული"],
-["de","Deutsch"],
-["de-AT","Deutsch (Österreich)"],
-["de-CH","Deutsch (Schweiz)"],
-["el","Ελληνικά"],
-["gu","ગુજરાતી"],
-["ht","Kreyòl ayisyen"],
-["ha","Hausa"],
-["he","עברית"],
-["hi","हिन्दी"],
-["hu","Magyar"],
-["is","Íslenska"],
-["ig","Igbo"],
-["id","Bahasa Indonesia"],
-["ga","Gaeilge"],
-["it","Italiano"],
-["ja","日本語"],
-["jv","Basa Jawa"],
-["kn","ಕನ್ನಡ"],
-["kk","Қазақша"],
-["km","ខ្មែរ"],
-["ko","한국어"],
-["ku","Kurdî"],
-["ky","Кыргызча"],
-["lo","ລາວ"],
-["la","Latina"],
-["lv","Latviešu"],
-["lt","Lietuvių"],
-["lb","Lëtzebuergesch"],
-["mk","Македонски"],
-["mg","Malagasy"],
-["ms","Bahasa Melayu"],
-["ml","മലയാളം"],
-["mt","Malti"],
-["mi","Māori"],
-["mr","मराठी"],
-["mn","Монгол"],
-["ne","नेपाली"],
-["no","Norsk"],
-["ny","Chichewa"],
-["or","ଓଡ଼ିଆ"],
-["ps","پښتو"],
-["fa","فارسی"],
-["pl","Polski"],
-["pt","Português"],
-["pt-BR","Português (Brasil)"],
-["pa","ਪੰਜਾਬੀ"],
-["ro","Română"],
-["ro-MD","Română (Moldova)"],
-["ru","Русский"],
-["sm","Gagana Samoa"],
-["gd","Gàidhlig"],
-["sr","Српски"],
-["st","Sesotho"],
-["sn","Shona"],
-["sd","سنڌي"],
-["si","සිංහල"],
-["sk","Slovenčina"],
-["sl","Slovenščina"],
-["so","Soomaali"],
-["es","Español"],
-["su","Basa Sunda"],
-["sw","Kiswahili"],
-["sv","Svenska"],
-["tg","Тоҷикӣ"],
-["ta","தமிழ்"],
-["tt","Татарча"],
-["te","తెలుగు"],
-["th","ไทย"],
-["tr","Türkçe"],
-["tk","Türkmençe"],
-["uk","Українська"],
-["ur","اردو"],
-["uz","O‘zbekcha"],
-["vi","Tiếng Việt"],
-["cy","Cymraeg"],
-["xh","isiXhosa"],
-["yi","ייִדיש"],
-["yo","Yorùbá"],
-["zu","isiZulu"]
+["af","Afrikaans"],["sq","Shqip"],["am","አማርኛ"],["ar","العربية"],
+["ar-EG","العربية (مصر)"],["hy","Հայերեն"],["az","Azərbaycan"],
+["eu","Euskara"],["be","Беларуская"],["bn","বাংলা"],["bs","Bosanski"],
+["bg","Български"],["my","မြန်မာ"],["ca","Català"],["zh","简体中文"],
+["hr","Hrvatski"],["cs","Čeština"],["da","Dansk"],["nl","Nederlands"],
+["en","English"],["en-CA","English (Canada)"],["et","Eesti"],
+["tl","Filipino"],["fi","Suomi"],["fr","Français"],["gl","Galego"],
+["ka","ქართული"],["de","Deutsch"],["de-AT","Deutsch (Österreich)"],
+["de-CH","Deutsch (Schweiz)"],["el","Ελληνικά"],["gu","ગુજરાતી"],
+["ht","Kreyòl ayisyen"],["ha","Hausa"],["he","עברית"],["hi","हिन्दी"],
+["hu","Magyar"],["is","Íslenska"],["ig","Igbo"],["id","Bahasa Indonesia"],
+["ga","Gaeilge"],["it","Italiano"],["ja","日本語"],["jv","Basa Jawa"],
+["kn","ಕನ್ನಡ"],["kk","Қазақша"],["km","ខ្មែរ"],["ko","한국어"],
+["ku","Kurdî"],["ky","Кыргызча"],["lo","ລາວ"],["la","Latina"],
+["lv","Latviešu"],["lt","Lietuvių"],["lb","Lëtzebuergesch"],
+["mk","Македонски"],["mg","Malagasy"],["ms","Bahasa Melayu"],
+["ml","മലയാളം"],["mt","Malti"],["mi","Māori"],["mr","मराठी"],
+["mn","Монгол"],["ne","नेपाली"],["no","Norsk"],["ny","Chichewa"],
+["or","ଓଡ଼ିଆ"],["ps","پښتو"],["fa","فارسی"],["pl","Polski"],
+["pt","Português"],["pt-BR","Português (Brasil)"],["pa","ਪੰਜਾਬੀ"],
+["ro","Română"],["ro-MD","Română (Moldova)"],["ru","Русский"],
+["sm","Gagana Samoa"],["gd","Gàidhlig"],["sr","Српски"],
+["st","Sesotho"],["sn","Shona"],["sd","سنڌي"],["si","සිංහල"],
+["sk","Slovenčina"],["sl","Slovenščina"],["so","Soomaali"],
+["es","Español"],["su","Basa Sunda"],["sw","Kiswahili"],
+["sv","Svenska"],["tg","Тоҷикӣ"],["ta","தமிழ்"],["tt","Татарча"],
+["te","తెలుగు"],["th","ไทย"],["tr","Türkçe"],["tk","Türkmençe"],
+["uk","Українська"],["ur","اردو"],["uz","O‘zbekcha"],
+["vi","Tiếng Việt"],["cy","Cymraeg"],["xh","isiXhosa"],
+["yi","ייִדיש"],["yo","Yorùbá"],["zu","isiZulu"]
 ];
 
-const supported = languages.map(([code]) => code);
+const supportedLanguages = new Set(
+    languages.map(([code]) => code)
+);
+
 const languageNames = Object.fromEntries(languages);
 
-const translationTargets = {
-    "en-CA": "en",
-    "pt-BR": "pt",
-    "ar-EG": "ar",
-    "de-AT": "de",
-    "de-CH": "de",
-    "ro-MD": "ro",
-    "zh": "zh-CN",
-    "tl": "fil"
+const languageTargets = {
+    "en-CA":"en",
+    "pt-BR":"pt",
+    "ar-EG":"ar",
+    "de-AT":"de",
+    "de-CH":"de",
+    "ro-MD":"ro",
+    "zh":"zh-CN",
+    "tl":"fil"
 };
 
 const rtlLanguages = [
-    "ar",
-    "ar-EG",
-    "he",
-    "fa",
-    "ur",
-    "ps",
-    "sd",
-    "yi"
+    "ar","ar-EG","he","fa","ur","ps","sd","yi"
 ];
 
-const messages = {
-    uk: {
-        search: "Пошук мови...",
-        notFound: "Мову не знайдено",
-        menu: "Відкрити меню",
-        top: "Повернутися нагору",
-        title: "LessonsCode — Уроки програмування з нуля"
-    },
+/* =========================================
+   ЭЛЕМЕНТЫ СТРАНИЦЫ
+========================================= */
 
-    ru: {
-        search: "Поиск языка...",
-        notFound: "Язык не найден",
-        menu: "Открыть меню",
-        top: "Вернуться наверх",
-        title: "LessonsCode — Уроки программирования с нуля"
-    },
-
-    en: {
-        search: "Search languages...",
-        notFound: "Language not found",
-        menu: "Open menu",
-        top: "Back to top",
-        title: "LessonsCode — Learn Programming"
-    },
-
-    pl: {
-        search: "Szukaj języka...",
-        notFound: "Nie znaleziono języka",
-        menu: "Otwórz menu",
-        top: "Wróć na górę",
-        title: "LessonsCode — Nauka programowania"
-    },
-
-    de: {
-        search: "Sprache suchen...",
-        notFound: "Sprache nicht gefunden",
-        menu: "Menü öffnen",
-        top: "Nach oben",
-        title: "LessonsCode — Programmieren lernen"
-    },
-
-    fr: {
-        search: "Rechercher une langue...",
-        notFound: "Langue introuvable",
-        menu: "Ouvrir le menu",
-        top: "Retour en haut",
-        title: "LessonsCode — Apprendre la programmation"
-    },
-
-    es: {
-        search: "Buscar idioma...",
-        notFound: "No se encontró el idioma",
-        menu: "Abrir menú",
-        top: "Volver arriba",
-        title: "LessonsCode — Aprende programación"
-    },
-
-    ar: {
-        search: "ابحث عن لغة...",
-        notFound: "لم يتم العثور على اللغة",
-        menu: "افتح القائمة",
-        top: "العودة إلى الأعلى",
-        title: "LessonsCode — تعلم البرمجة"
-    },
-
-    tr: {
-        search: "Dil ara...",
-        notFound: "Dil bulunamadı",
-        menu: "Menüyü aç",
-        top: "Yukarı dön",
-        title: "LessonsCode — Programlama Öğren"
-    },
-
-    fi: {
-        search: "Hae kieltä...",
-        notFound: "Kieltä ei löytynyt",
-        menu: "Avaa valikko",
-        top: "Takaisin ylös",
-        title: "LessonsCode — Opi ohjelmointia"
-    }
-};
-
-function getMessageLanguage(language) {
-    if (language === "en-CA") return "en";
-    if (language === "pt-BR") return "en";
-    if (language === "ar-EG") return "ar";
-    if (language === "de-AT") return "de";
-    if (language === "de-CH") return "de";
-    if (language === "ro-MD") return "en";
-
-    return language;
-}
-
-function getMessages(language) {
-    const baseLanguage = getMessageLanguage(language);
-    return messages[baseLanguage] || messages.en;
-}
-
-/* Елементи сторінки */
 const languageButton = document.getElementById("language-button");
 const languageDropdown = document.getElementById("language-dropdown");
 const languageSearch = document.getElementById("language-search");
 const languageList = document.getElementById("language-list");
 const currentLanguage = document.getElementById("current-language");
+const translationStatus = document.getElementById("translation-status");
 
 const menuToggle = document.getElementById("menu-toggle");
 const mainNav = document.getElementById("main-nav");
 const topButton = document.getElementById("top-button");
 
-const descriptionMeta = document.querySelector(
-    'meta[name="description"]'
-);
+const translatableElements = [
+    ...document.querySelectorAll("[data-i18n]")
+];
 
-let selectedLanguage = "uk";
-let translationRequest = 0;
+/* Сохраняем исходный украинский текст один раз */
+translatableElements.forEach(element => {
+    element.dataset.originalText = element.textContent.trim();
+});
 
-/* Читання з localStorage */
-function getSavedLanguage() {
+/* =========================================
+   ПОЛУЧЕНИЕ И СОХРАНЕНИЕ ЯЗЫКА
+========================================= */
+
+function readSavedLanguage() {
     try {
         const saved = localStorage.getItem(STORAGE_KEY);
 
-        if (saved && supported.includes(saved)) {
+        if (saved && supportedLanguages.has(saved)) {
             return saved;
         }
     } catch (error) {
-        console.warn("Не вдалося прочитати налаштування мови:", error);
+        console.warn("Не удалось прочитать сохранённый язык:", error);
     }
 
     return "uk";
 }
 
-/* Збереження мови */
 function saveLanguage(language) {
     try {
         localStorage.setItem(STORAGE_KEY, language);
     } catch (error) {
-        console.warn("Не вдалося зберегти мову:", error);
+        console.warn("Не удалось сохранить язык:", error);
     }
 }
 
-selectedLanguage = getSavedLanguage();
+let selectedLanguage = readSavedLanguage();
+let translationRun = 0;
 
-/* Збереження початкових текстів */
-const translatableElements = [
-    ...document.querySelectorAll("[data-i18n]")
-];
+/* =========================================
+   СЛУЖЕБНЫЕ ПЕРЕВОДЫ ИНТЕРФЕЙСА
+========================================= */
 
-translatableElements.forEach(element => {
-    element.dataset.originalText = element.textContent.trim();
-});
+const interfaceMessages = {
+    uk: {
+        search:"Пошук мови...",
+        notFound:"Мову не знайдено",
+        menu:"Відкрити меню",
+        top:"Повернутися нагору",
+        translating:"Перекладаємо сторінку...",
+        failed:"Частину тексту не вдалося перекласти. Перевір інтернет-з'єднання.",
+        title:"LessonsCode — Уроки програмування з нуля"
+    },
 
-function getOriginalText(element) {
-    return element.dataset.originalText || "";
+    ru: {
+        search:"Поиск языка...",
+        notFound:"Язык не найден",
+        menu:"Открыть меню",
+        top:"Вернуться наверх",
+        translating:"Переводим страницу...",
+        failed:"Часть текста не удалось перевести. Проверь подключение к интернету.",
+        title:"LessonsCode — Уроки программирования с нуля"
+    },
+
+    en: {
+        search:"Search languages...",
+        notFound:"Language not found",
+        menu:"Open menu",
+        top:"Back to top",
+        translating:"Translating page...",
+        failed:"Some text could not be translated. Check your internet connection.",
+        title:"LessonsCode — Learn Programming"
+    },
+
+    pl: {
+        search:"Szukaj języka...",
+        notFound:"Nie znaleziono języka",
+        menu:"Otwórz menu",
+        top:"Wróć na górę",
+        translating:"Tłumaczenie strony...",
+        failed:"Nie udało się przetłumaczyć części tekstu. Sprawdź połączenie z internetem.",
+        title:"LessonsCode — Nauka programowania"
+    },
+
+    de: {
+        search:"Sprache suchen...",
+        notFound:"Sprache nicht gefunden",
+        menu:"Menü öffnen",
+        top:"Nach oben",
+        translating:"Seite wird übersetzt...",
+        failed:"Ein Teil des Textes konnte nicht übersetzt werden. Überprüfe deine Internetverbindung.",
+        title:"LessonsCode — Programmieren lernen"
+    },
+
+    fr: {
+        search:"Rechercher une langue...",
+        notFound:"Langue introuvable",
+        menu:"Ouvrir le menu",
+        top:"Retour en haut",
+        translating:"Traduction de la page...",
+        failed:"Certains textes n'ont pas pu être traduits. Vérifiez votre connexion Internet.",
+        title:"LessonsCode — Apprendre la programmation"
+    },
+
+    es: {
+        search:"Buscar idioma...",
+        notFound:"No se encontró el idioma",
+        menu:"Abrir menú",
+        top:"Volver arriba",
+        translating:"Traduciendo la página...",
+        failed:"No se pudo traducir parte del texto. Comprueba tu conexión a Internet.",
+        title:"LessonsCode — Aprende programación"
+    },
+
+    ar: {
+        search:"ابحث عن لغة...",
+        notFound:"لم يتم العثور على اللغة",
+        menu:"افتح القائمة",
+        top:"العودة إلى الأعلى",
+        translating:"جارٍ ترجمة الصفحة...",
+        failed:"تعذرت ترجمة بعض النصوص. تحقق من اتصالك بالإنترنت.",
+        title:"LessonsCode — تعلم البرمجة"
+    },
+
+    tr: {
+        search:"Dil ara...",
+        notFound:"Dil bulunamadı",
+        menu:"Menüyü aç",
+        top:"Yukarı dön",
+        translating:"Sayfa çevriliyor...",
+        failed:"Bazı metinler çevrilemedi. İnternet bağlantını kontrol et.",
+        title:"LessonsCode — Programlama Öğren"
+    },
+
+    fi: {
+        search:"Hae kieltä...",
+        notFound:"Kieltä ei löytynyt",
+        menu:"Avaa valikko",
+        top:"Takaisin ylös",
+        translating:"Sivua käännetään...",
+        failed:"Osaa tekstistä ei voitu kääntää. Tarkista internetyhteys.",
+        title:"LessonsCode — Opi ohjelmointia"
+    }
+};
+
+function getBaseLanguage(language) {
+    if (["en-CA","pt-BR","ro-MD"].includes(language)) {
+        return "en";
+    }
+
+    if (language === "ar-EG") return "ar";
+    if (["de-AT","de-CH"].includes(language)) return "de";
+
+    return language;
 }
 
-/* Кеш перекладів */
+function getInterfaceMessages(language) {
+    const base = getBaseLanguage(language);
+    return interfaceMessages[base] || interfaceMessages.en;
+}
+
+/* =========================================
+   КЕШ ПЕРЕВОДОВ
+========================================= */
+
 const translationCache = new Map();
 
-/* Переклад одного тексту */
-async function translateText(text, targetLanguage) {
-    if (targetLanguage === "uk") {
-        return text;
+/* =========================================
+   ОГРАНИЧЕНИЕ ЗАПРОСОВ И ПОВТОРЫ
+========================================= */
+
+const MAX_CONCURRENT_REQUESTS = 3;
+
+let activeRequests = 0;
+const requestQueue = [];
+
+async function withRequestLimit(task) {
+    if (activeRequests >= MAX_CONCURRENT_REQUESTS) {
+        await new Promise(resolve => {
+            requestQueue.push(resolve);
+        });
     }
 
-    const cacheKey = targetLanguage + "|" + text;
-
-    if (translationCache.has(cacheKey)) {
-        return translationCache.get(cacheKey);
-    }
+    activeRequests++;
 
     try {
-        const url = new URL(
-            "https://translate.googleapis.com/translate_a/single"
-        );
+        return await task();
+    } finally {
+        activeRequests--;
 
-        url.searchParams.set("client", "gtx");
-        url.searchParams.set("sl", "uk");
-        url.searchParams.set("tl", targetLanguage);
-        url.searchParams.set("dt", "t");
-        url.searchParams.set("q", text);
+        const next = requestQueue.shift();
 
-        const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 4500);
-
-        let response;
-
-        try {
-            response = await fetch(url.toString(), {
-                signal: controller.signal,
-                cache: "force-cache"
-            });
-        } finally {
-            clearTimeout(timeoutId);
+        if (next) {
+            next();
         }
-
-        if (!response.ok) {
-            throw new Error("Translation service error: " + response.status);
-        }
-
-        const data = await response.json();
-
-        if (!Array.isArray(data) || !Array.isArray(data[0])) {
-            throw new Error("Invalid translation response");
-        }
-
-        const translated = data[0]
-            .map(part => part && part[0] ? part[0] : "")
-            .join("")
-            .trim();
-
-        if (!translated) {
-            throw new Error("Empty translation");
-        }
-
-        translationCache.set(cacheKey, translated);
-
-        return translated;
-
-    } catch (error) {
-        console.warn("Translation error:", error);
-        return text;
     }
 }
 
-/* Переклад усієї сторінки */
-async function translatePage(language) {
-    const requestId = ++translationRequest;
-    const elements = translatableElements;
+function wait(ms) {
+    return new Promise(resolve => setTimeout(resolve, ms));
+}
 
-    elements.forEach(element => {
-        element.textContent = getOriginalText(element);
-    });
+/* =========================================
+   ПЕРЕВОД ОДНОЙ ФРАЗЫ
+========================================= */
+
+async function translateText(text, language, run) {
+    if (!text || language === "uk") {
+        return {
+            text,
+            failed:false
+        };
+    }
+
+    const target = languageTargets[language] || language;
+    const cacheKey = target + "|" + text;
+
+    if (translationCache.has(cacheKey)) {
+        return {
+            text:translationCache.get(cacheKey),
+            failed:false
+        };
+    }
+
+    for (let attempt = 0; attempt < 3; attempt++) {
+        if (run !== translationRun) {
+            return {
+                text,
+                failed:false
+            };
+        }
+
+        try {
+            const translated = await withRequestLimit(async () => {
+                const url = new URL(
+                    "https://translate.googleapis.com/translate_a/single"
+                );
+
+                url.searchParams.set("client","gtx");
+                url.searchParams.set("sl","uk");
+                url.searchParams.set("tl",target);
+                url.searchParams.set("dt","t");
+                url.searchParams.set("q",text);
+
+                const controller = new AbortController();
+
+                const timeout = setTimeout(
+                    () => controller.abort(),
+                    10000
+                );
+
+                try {
+                    const response = await fetch(url.toString(), {
+                        signal:controller.signal
+                    });
+
+                    if (!response.ok) {
+                        throw new Error("HTTP " + response.status);
+                    }
+
+                    const data = await response.json();
+
+                    if (!Array.isArray(data) || !Array.isArray(data[0])) {
+                        throw new Error("Invalid translation response");
+                    }
+
+                    const result = data[0]
+                        .map(part => part && part[0] ? part[0] : "")
+                        .join("")
+                        .trim();
+
+                    if (!result) {
+                        throw new Error("Empty translation");
+                    }
+
+                    return result;
+
+                } finally {
+                    clearTimeout(timeout);
+                }
+            });
+
+            if (run !== translationRun) {
+                return {
+                    text,
+                    failed:false
+                };
+            }
+
+            translationCache.set(cacheKey,translated);
+
+            return {
+                text:translated,
+                failed:false
+            };
+
+        } catch (error) {
+            if (run !== translationRun) {
+                return {
+                    text,
+                    failed:false
+                };
+            }
+
+            if (attempt < 2) {
+                await wait(500 * (attempt + 1));
+            }
+        }
+    }
+
+    return {
+        text,
+        failed:true
+    };
+}
+
+/* =========================================
+   ПЕРЕВОД ВСЕХ ТЕКСТОВ
+========================================= */
+
+async function translatePage(language) {
+    const run = ++translationRun;
+
+    const messages = getInterfaceMessages(language);
+
+    /* Обновляем подпись выбранного языка */
+    currentLanguage.textContent =
+        languageNames[language] || language;
+
+    /* Направление текста */
+    document.documentElement.lang = language;
+
+    document.documentElement.dir =
+        rtlLanguages.includes(language) ? "rtl" : "ltr";
+
+    /* Системные подписи */
+    languageSearch.placeholder = messages.search;
+
+    menuToggle.setAttribute("aria-label",messages.menu);
+    topButton.setAttribute("aria-label",messages.top);
+
+    /* Заголовок вкладки */
+    document.title = messages.title;
+
+    /* Предупреждение о процессе перевода */
+    translationStatus.textContent = messages.translating;
+    translationStatus.classList.add("visible");
 
     if (language === "uk") {
+        translatableElements.forEach(element => {
+            element.textContent = element.dataset.originalText;
+        });
+
+        translationStatus.classList.remove("visible");
         return;
     }
 
-    const targetLanguage = translationTargets[language] || language;
-
+    /* Собираем все уникальные тексты */
     const uniqueTexts = [
         ...new Set(
-            elements
-                .map(getOriginalText)
+            translatableElements
+                .map(element => element.dataset.originalText)
                 .filter(Boolean)
         )
     ];
 
     const translatedTexts = new Map();
-    let nextIndex = 0;
 
-    const workerCount = Math.min(12, uniqueTexts.length);
+    let nextIndex = 0;
+    let failedCount = 0;
 
     async function worker() {
-        while (nextIndex < uniqueTexts.length) {
-            if (requestId !== translationRequest) {
+        while (true) {
+            if (run !== translationRun) {
                 return;
             }
 
             const index = nextIndex++;
+
+            if (index >= uniqueTexts.length) {
+                return;
+            }
+
             const original = uniqueTexts[index];
 
-            try {
-                const translated = await translateText(
-                    original,
-                    targetLanguage
-                );
+            const result = await translateText(
+                original,
+                language,
+                run
+            );
 
-                translatedTexts.set(
-                    original,
-                    translated || original
-                );
-            } catch (error) {
-                translatedTexts.set(original, original);
+            translatedTexts.set(original,result.text);
+
+            if (result.failed) {
+                failedCount++;
             }
         }
     }
 
+    const workerCount = Math.min(4,uniqueTexts.length);
+
     await Promise.all(
         Array.from(
-            { length: workerCount },
+            {length:workerCount},
             () => worker()
         )
     );
 
-    if (requestId !== translationRequest) {
+    /* Не применяем старый перевод после смены языка */
+    if (run !== translationRun) {
         return;
     }
 
-    elements.forEach(element => {
-        const original = getOriginalText(element);
+    /* Обновляем все элементы страницы */
+    translatableElements.forEach(element => {
+        const original = element.dataset.originalText;
 
         element.textContent =
             translatedTexts.get(original) || original;
     });
+
+    /* Обновляем сообщение о результате */
+    if (failedCount > 0) {
+        translationStatus.textContent = messages.failed;
+        translationStatus.classList.add("visible");
+    } else {
+        translationStatus.classList.remove("visible");
+    }
 }
 
-/* Відображення списку мов */
-function renderLanguages(searchText = "") {
+/* =========================================
+   СПИСОК ЯЗЫКОВ
+========================================= */
+
+function renderLanguages(query = "") {
     languageList.innerHTML = "";
 
-    const normalizedSearch = searchText
-        .trim()
-        .toLowerCase();
+    const normalized = query.trim().toLowerCase();
 
-    const filtered = languages.filter(([code, name]) => {
+    const filtered = languages.filter(([code,name]) => {
         return (
-            name.toLowerCase().includes(normalizedSearch) ||
-            code.toLowerCase().includes(normalizedSearch)
+            name.toLowerCase().includes(normalized) ||
+            code.toLowerCase().includes(normalized)
         );
     });
 
@@ -1109,120 +1204,52 @@ function renderLanguages(searchText = "") {
         const empty = document.createElement("div");
 
         empty.className = "language-empty";
-        empty.textContent = getMessages(selectedLanguage).notFound;
+        empty.textContent = getInterfaceMessages(selectedLanguage).notFound;
 
         languageList.appendChild(empty);
         return;
     }
 
-    filtered.forEach(([code, name]) => {
+    filtered.forEach(([code,name]) => {
         const option = document.createElement("button");
 
         option.type = "button";
         option.className = "language-option";
         option.textContent = name;
 
-        const enabled = supported.includes(code);
-        option.disabled = !enabled;
-
         if (code === selectedLanguage) {
             option.classList.add("selected");
         }
 
-        if (enabled) {
-            option.addEventListener("click", async () => {
-                languageDropdown.classList.remove("open");
+        option.addEventListener("click",async () => {
+            languageDropdown.classList.remove("open");
 
-                languageButton.setAttribute(
-                    "aria-expanded",
-                    "false"
-                );
+            languageButton.setAttribute(
+                "aria-expanded",
+                "false"
+            );
 
-                languageSearch.value = "";
+            languageSearch.value = "";
 
-                await applyLanguage(code);
-            });
-        }
+            selectedLanguage = code;
+
+            /* Единый ключ для всех страниц */
+            saveLanguage(code);
+
+            renderLanguages();
+
+            await translatePage(code);
+        });
 
         languageList.appendChild(option);
     });
 }
 
-/* Зміна мови */
-async function applyLanguage(language) {
-    if (!supported.includes(language)) {
-        return;
-    }
+/* =========================================
+   ПЕРЕКЛЮЧАТЕЛЬ ЯЗЫКОВ
+========================================= */
 
-    selectedLanguage = language;
-    saveLanguage(language);
-
-    const currentMessages = getMessages(language);
-
-    document.documentElement.lang = language;
-
-    document.documentElement.dir =
-        rtlLanguages.includes(language)
-            ? "rtl"
-            : "ltr";
-
-    currentLanguage.textContent =
-        languageNames[language] || language;
-
-    languageSearch.placeholder = currentMessages.search;
-
-    menuToggle.setAttribute(
-        "aria-label",
-        currentMessages.menu
-    );
-
-    topButton.setAttribute(
-        "aria-label",
-        currentMessages.top
-    );
-
-    document.title = currentMessages.title;
-
-    if (descriptionMeta) {
-        descriptionMeta.content =
-            language === "uk"
-                ? "Вивчай програмування з нуля на LessonsCode! Уроки Python, HTML, CSS та JavaScript для початківців, приклади коду й практичні завдання."
-                : currentMessages.title + " — Python, HTML, CSS та JavaScript.";
-    }
-
-    renderLanguages(languageSearch.value);
-
-    await translatePage(language);
-}
-
-/* Мобільне меню */
-menuToggle.addEventListener("click", () => {
-    const isOpen = mainNav.classList.toggle("open");
-
-    menuToggle.setAttribute(
-        "aria-expanded",
-        String(isOpen)
-    );
-
-    menuToggle.textContent = isOpen ? "✕" : "☰";
-});
-
-/* Закриття меню після переходу */
-mainNav.querySelectorAll("a").forEach(link => {
-    link.addEventListener("click", () => {
-        mainNav.classList.remove("open");
-
-        menuToggle.setAttribute(
-            "aria-expanded",
-            "false"
-        );
-
-        menuToggle.textContent = "☰";
-    });
-});
-
-/* Відкриття перемикача мов */
-languageButton.addEventListener("click", () => {
+languageButton.addEventListener("click",() => {
     const isOpen = languageDropdown.classList.toggle("open");
 
     languageButton.setAttribute(
@@ -1236,13 +1263,11 @@ languageButton.addEventListener("click", () => {
     }
 });
 
-/* Пошук мов */
-languageSearch.addEventListener("input", () => {
+languageSearch.addEventListener("input",() => {
     renderLanguages(languageSearch.value);
 });
 
-/* Закриття списку при натисканні поза ним */
-document.addEventListener("click", event => {
+document.addEventListener("click",event => {
     if (!event.target.closest(".language-picker")) {
         languageDropdown.classList.remove("open");
 
@@ -1253,16 +1278,50 @@ document.addEventListener("click", event => {
     }
 });
 
-/* Кнопка повернення нагору */
-topButton.addEventListener("click", () => {
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
+/* =========================================
+   МОБИЛЬНОЕ МЕНЮ
+========================================= */
+
+menuToggle.addEventListener("click",() => {
+    const isOpen = mainNav.classList.toggle("open");
+
+    menuToggle.setAttribute(
+        "aria-expanded",
+        String(isOpen)
+    );
+
+    menuToggle.textContent = isOpen ? "✕" : "☰";
+});
+
+mainNav.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click",() => {
+        mainNav.classList.remove("open");
+
+        menuToggle.setAttribute(
+            "aria-expanded",
+            "false"
+        );
+
+        menuToggle.textContent = "☰";
     });
 });
 
-/* Закриття меню клавішею Escape */
-document.addEventListener("keydown", event => {
+/* =========================================
+   КНОПКА НАВЕРХ
+========================================= */
+
+topButton.addEventListener("click",() => {
+    window.scrollTo({
+        top:0,
+        behavior:"smooth"
+    });
+});
+
+/* =========================================
+   КЛАВИША ESCAPE
+========================================= */
+
+document.addEventListener("keydown",event => {
     if (event.key === "Escape") {
         languageDropdown.classList.remove("open");
 
@@ -1282,9 +1341,14 @@ document.addEventListener("keydown", event => {
     }
 });
 
-/* Початкове завантаження */
+/* =========================================
+   СТАРТ СТРАНИЦЫ
+========================================= */
+
 renderLanguages();
-applyLanguage(selectedLanguage);
+
+/* Применяем сохранённый язык автоматически */
+translatePage(selectedLanguage);
 
 </script>
 
