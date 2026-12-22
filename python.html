@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="20 уроків Python для початківців на LessonsCode.">
+<meta name="description" content="Уроки Python для початківців на LessonsCode.">
 <meta name="theme-color" content="#10152b">
 <title>Уроки Python — LessonsCode</title>
 <link rel="stylesheet" href="style.css">
@@ -44,6 +44,10 @@ header nav a:hover{color:#a99aff}
 .lesson{scroll-margin-top:150px;background:white;padding:28px;margin-bottom:25px;border-radius:17px;border:1px solid #e7eaf3;box-shadow:0 7px 25px rgba(30,40,80,.06)}
 .lesson h2{color:#5145b5;margin-top:0;font-size:24px}
 .lesson p{color:#65708a}
+.lesson-plus{border-color:#cfc4ff}
+.lesson-plus h2{color:#7654cf}
+.plus-status{width:min(900px,90%);margin:20px auto 0;padding:14px 18px;border:1px solid #dedaff;border-radius:12px;background:#fff;color:#5145b5;text-align:center;font-weight:bold}
+.plus-status a{color:#5145b5;font-weight:bold}
 pre{background:#151b31;color:#dce5ff;padding:20px;border-radius:12px;overflow-x:auto;text-align:left;font-size:15px;white-space:pre;direction:ltr}
 .back-link{display:block;width:fit-content;margin:35px auto 50px;padding:12px 22px;background:linear-gradient(120deg,#5267e8,#8254d6);color:white;text-decoration:none;border-radius:10px;font-weight:bold}
 footer{background:#10152b;color:#bfc7e8;text-align:center;padding:22px}
@@ -107,6 +111,10 @@ header nav{justify-content:center;gap:12px}
 <nav class="lesson-menu" id="lesson-menu"></nav>
 </div>
 
+<div class="plus-status" id="plus-status">
+Перевірка доступу Lessons+...
+</div>
+
 <main class="lessons-container" id="lessons-container"></main>
 
 <p class="translation-note" id="translation-note"></p>
@@ -117,8 +125,41 @@ header nav{justify-content:center;gap:12px}
 <p id="footer-text">© 2026 LessonsCode. Навчайся програмувати!</p>
 </footer>
 
-<script>
+<script type="module">
 "use strict";
+
+/* =====================================
+   FIREBASE
+===================================== */
+
+import { initializeApp } from
+    "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+
+import {
+    getAuth,
+    onAuthStateChanged
+} from
+    "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+const firebaseConfig = {
+    apiKey: "AIzaSyCxN39uiSTnYNyGnY7AdjhxYTpVN92fMA4",
+    authDomain: "lessonscode-79e10.firebaseapp.com",
+    projectId: "lessonscode-79e10",
+    storageBucket: "lessonscode-79e10.firebasestorage.app",
+    messagingSenderId: "1065135280023",
+    appId: "1:5135280023:web:4e59be5a0666e93ed7fed2",
+    measurementId: "G-GGVMXL5YNC"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+const API_URL =
+    "https://lessonscode-api.ivansevcuk789.workers.dev";
+
+let plusLessons = [];
+let translatedPlusLessons = [];
+let authCheckRun = 0;
 
 /* =====================================
    LANGUAGES
@@ -174,7 +215,7 @@ const translationTargets = {
 };
 
 /* =====================================
-   SOURCE LESSONS
+   FREE LESSONS
 ===================================== */
 
 const sourceTitles = [
@@ -369,9 +410,6 @@ print(number)`,
 hello("Alex")`
 ];
 
-/* Только обычные текстовые фразы.
-   Python-команды и переменные не переводятся. */
-
 const examplePhrases = [
 "Hello, world!",
 "What is your name? ",
@@ -517,8 +555,8 @@ const dropdown = document.getElementById("language-dropdown");
 const search = document.getElementById("language-search");
 const list = document.getElementById("language-list");
 const currentLanguage = document.getElementById("current-language");
-
 const translationNote = document.getElementById("translation-note");
+const plusStatusElement = document.getElementById("plus-status");
 
 let selectedLanguage = "uk";
 let translationRun = 0;
@@ -528,6 +566,7 @@ const translationCache = new Map();
 
 try{
     const saved = localStorage.getItem(STORAGE_KEY);
+
     if(saved && activeLanguages.has(saved)){
         selectedLanguage = saved;
     }
@@ -547,13 +586,14 @@ function delay(ms){
     return new Promise(resolve=>setTimeout(resolve,ms));
 }
 
-async function translateText(text,target,run){
-    if(!text || target==="en"){
+async function translateText(text,target,run,source="en"){
+
+    if(!text || target===source){
         return text;
     }
 
     const language = getTranslationCode(target);
-    const cacheKey = language+"|"+text;
+    const cacheKey = source+"|"+language+"|"+text;
 
     if(translationCache.has(cacheKey)){
         return translationCache.get(cacheKey);
@@ -571,7 +611,7 @@ async function translateText(text,target,run){
             );
 
             url.searchParams.set("client","gtx");
-            url.searchParams.set("sl","en");
+            url.searchParams.set("sl",source);
             url.searchParams.set("tl",language);
             url.searchParams.set("dt","t");
             url.searchParams.set("q",text);
@@ -632,13 +672,10 @@ async function translateText(text,target,run){
 }
 
 /* Перевод массива с ограничением параллельных запросов. */
-async function translateArray(array,target,run){
 
-    if(target==="uk"){
-        return array;
-    }
+async function translateArray(array,target,run,source="en"){
 
-    if(target==="en"){
+    if(target===source){
         return array;
     }
 
@@ -664,7 +701,8 @@ async function translateArray(array,target,run){
             result[index] = await translateText(
                 array[index],
                 target,
-                run
+                run,
+                source
             );
         }
     }
@@ -680,13 +718,10 @@ async function translateArray(array,target,run){
 }
 
 /* Перевод объекта интерфейса. */
+
 async function translateObject(object,target,run){
 
-    if(target==="uk"){
-        return {...object};
-    }
-
-    if(target==="en"){
+    if(target==="uk" || target==="en"){
         return {...object};
     }
 
@@ -820,7 +855,7 @@ async function getInterfaceTranslations(language,run){
 }
 
 /* =====================================
-   RENDER ALL 20 LESSONS
+   RENDER LESSONS
 ===================================== */
 
 function renderLessons(ui,course,translatedExamples,run){
@@ -835,11 +870,12 @@ function renderLessons(ui,course,translatedExamples,run){
     menu.innerHTML = "";
     container.innerHTML = "";
 
+    /* 20 бесплатных уроков */
+
     for(let index=0;index<20;index++){
 
         const number = index+1;
 
-        /* Кнопка урока */
         const link = document.createElement("a");
 
         link.href = "#lesson"+number;
@@ -847,7 +883,6 @@ function renderLessons(ui,course,translatedExamples,run){
 
         menu.appendChild(link);
 
-        /* Карточка урока */
         const section = document.createElement("section");
 
         section.className = "lesson";
@@ -872,6 +907,40 @@ function renderLessons(ui,course,translatedExamples,run){
 
         container.appendChild(section);
     }
+
+    /* Дополнительные уроки Lessons+ */
+
+    translatedPlusLessons.forEach(lesson=>{
+
+        const link = document.createElement("a");
+
+        link.href = "#lesson"+lesson.number;
+        link.textContent = ui.lesson+" "+lesson.number;
+
+        menu.appendChild(link);
+
+        const section = document.createElement("section");
+
+        section.className = "lesson lesson-plus";
+        section.id = "lesson"+lesson.number;
+
+        const heading = document.createElement("h2");
+
+        heading.textContent =
+            ui.lesson+" "+lesson.number+". "+lesson.title;
+
+        const description = document.createElement("p");
+
+        description.textContent = lesson.description;
+
+        const code = document.createElement("pre");
+
+        code.textContent = lesson.example;
+
+        section.append(heading,description,code);
+
+        container.appendChild(section);
+    });
 
     setupLessonNavigation();
 }
@@ -906,7 +975,7 @@ async function setLanguage(language){
     translationNote.textContent =
         language==="uk"
         ? ""
-        : "Translating all 20 lessons...";
+        : "Translating all lessons...";
 
     try{
 
@@ -927,26 +996,48 @@ async function setLanguage(language){
         const translatedExamples =
             buildTranslatedExamples(translatedPhrases);
 
-        /* Язык и направление страницы */
+        /* Перевод дополнительных уроков с украинского */
+
+        const plusTitles = await translateArray(
+            plusLessons.map(lesson=>lesson.title),
+            language,
+            run,
+            "uk"
+        );
+
+        const plusDescriptions = await translateArray(
+            plusLessons.map(lesson=>lesson.description),
+            language,
+            run,
+            "uk"
+        );
+
+        if(run!==translationRun){
+            return;
+        }
+
+        translatedPlusLessons = plusLessons.map((lesson,index)=>({
+            ...lesson,
+            title:plusTitles[index],
+            description:plusDescriptions[index]
+        }));
+
         document.documentElement.lang = language;
 
         document.documentElement.dir =
             rtlLanguages.includes(language) ? "rtl" : "ltr";
 
-        /* Заголовок и описание */
         document.title = ui.courseTitle+" — LessonsCode";
 
         document.querySelector('meta[name="description"]').content =
             ui.courseDescription;
 
-        /* Навигация */
         document.getElementById("nav-home").textContent = ui.home;
         document.getElementById("nav-courses").textContent = ui.courses;
         document.getElementById("nav-tasks").textContent = ui.tasks;
         document.getElementById("nav-account").textContent = ui.account;
         document.getElementById("nav-plus").textContent = ui.plus;
 
-        /* Заголовок курса */
         document.getElementById("course-title").textContent =
             ui.courseTitle;
 
@@ -964,7 +1055,6 @@ async function setLanguage(language){
 
         search.placeholder = ui.search;
 
-        /* Отображение всех уроков */
         renderLessons(
             ui,
             course,
@@ -972,7 +1062,6 @@ async function setLanguage(language){
             run
         );
 
-        /* Сообщение о результате */
         if(translationFailures>0){
 
             translationNote.textContent = ui.failed;
@@ -1108,6 +1197,109 @@ function setupLessonNavigation(){
         : "lesson1"
     );
 }
+
+/* =====================================
+   LESSONS+ AUTHORIZATION
+===================================== */
+
+onAuthStateChanged(auth,async user=>{
+
+    const currentRun = ++authCheckRun;
+
+    plusLessons = [];
+    translatedPlusLessons = [];
+
+    if(!user){
+
+        plusStatusElement.innerHTML =
+            'Для доступу до уроків Lessons+ <a href="login.html">увійди в акаунт</a>.';
+
+        await setLanguage(selectedLanguage);
+        return;
+    }
+
+    plusStatusElement.textContent =
+        "Перевіряємо підписку Lessons+...";
+
+    try{
+
+        const token = await user.getIdToken();
+
+        if(currentRun!==authCheckRun){
+            return;
+        }
+
+        const accessResponse = await fetch(
+            API_URL+"/check-access",
+            {
+                method:"GET",
+                headers:{
+                    Authorization:"Bearer "+token
+                },
+                cache:"no-store"
+            }
+        );
+
+        const accessData = await accessResponse.json();
+
+        if(currentRun!==authCheckRun){
+            return;
+        }
+
+        if(!accessResponse.ok || accessData.access!==true){
+
+            plusStatusElement.textContent =
+                "Підписку Lessons+ не активовано. Доступні 20 безкоштовних уроків.";
+
+            await setLanguage(selectedLanguage);
+            return;
+        }
+
+        const lessonsResponse = await fetch(
+            API_URL+"/python-lessons",
+            {
+                method:"GET",
+                headers:{
+                    Authorization:"Bearer "+token
+                },
+                cache:"no-store"
+            }
+        );
+
+        const lessonsData = await lessonsResponse.json();
+
+        if(currentRun!==authCheckRun){
+            return;
+        }
+
+        if(
+            !lessonsResponse.ok ||
+            lessonsData.access!==true ||
+            lessonsData.course!=="python" ||
+            !Array.isArray(lessonsData.lessons)
+        ){
+            throw new Error("Не вдалося отримати уроки Lessons+");
+        }
+
+        plusLessons = lessonsData.lessons;
+
+        plusStatusElement.textContent =
+            "Lessons+ активовано! Додаткові уроки відкриті.";
+
+        await setLanguage(selectedLanguage);
+
+    }catch(error){
+
+        if(currentRun!==authCheckRun){
+            return;
+        }
+
+        console.error("Lessons+ error:",error);
+
+        plusStatusElement.textContent =
+            "Не вдалося перевірити Lessons+. Перевір інтернет і спробуй оновити сторінку.";
+    }
+});
 
 /* =====================================
    INITIAL START
