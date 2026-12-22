@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="uk" dir="ltr">
 <head>
@@ -12,50 +13,245 @@
     <style>
         *{box-sizing:border-box}
         html{scroll-behavior:smooth}
-        .language-picker{position:relative;margin-left:15px;flex-shrink:0;z-index:1000}
-        .language-button{display:flex;align-items:center;gap:10px;padding:9px 12px;border:1px solid rgba(255,255,255,.25);border-radius:10px;background:rgba(255,255,255,.13);color:white;font-size:14px;cursor:pointer}
-        .language-button:hover{background:rgba(255,255,255,.22)}
-        .language-arrow{font-size:11px;transition:transform .2s}
-        .language-picker.open .language-arrow{transform:rotate(180deg)}
-        .language-dropdown{display:none;position:absolute;top:calc(100% + 10px);right:0;width:270px;max-height:370px;padding:12px;border:1px solid #e5eaff;border-radius:14px;background:#f8faff;box-shadow:0 12px 35px rgba(30,50,100,.14)}
-        .language-picker.open .language-dropdown{display:block}
-        .language-search{width:100%;padding:10px 12px;margin-bottom:10px;border:1px solid #dce2f0;border-radius:9px;outline:none;background:white;color:#202944;font-size:14px}
-        .language-search:focus{border-color:#6474e8}
-        .language-list{max-height:275px;overflow-y:auto}
-        .language-option{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 10px;border:0;border-radius:8px;background:transparent;color:#303b5c;text-align:left;font-size:14px;cursor:pointer}
-        .language-option:hover:not(:disabled){background:#e9ecff}
-        .language-option.selected{background:#e3e7ff;color:#5145b5;font-weight:bold}
-        .language-option:disabled{color:#a0a7b8;cursor:not-allowed}
-        .language-status{font-size:11px;color:#929bb0;white-space:nowrap}
-        .language-empty{padding:12px;text-align:center;color:#8992a8;font-size:13px}
-        .plus-container{width:min(1050px,94%);margin:45px auto;padding:20px}
-        .plus-intro{text-align:center;background:linear-gradient(135deg,#172554,#2563eb);color:white;padding:45px 25px;border-radius:18px;margin-bottom:35px}
-        .plus-intro h2{font-size:32px;margin:0 0 15px}
-        .plus-intro p{line-height:1.7}
-        .plus-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;margin:30px 0}
-        .plus-card{background:white;padding:25px;border-radius:14px;box-shadow:0 4px 15px rgba(0,0,0,.07)}
-        .plus-card h3{color:#2563eb;margin-bottom:12px}
-        .plus-card p{line-height:1.6}
-        .plus-price{text-align:center;padding:30px;background:#eff6ff;border-radius:15px;margin-top:30px}
-        .plus-price h2{color:#1d4ed8;margin-bottom:15px}
-        .plus-price p{line-height:1.7}
-        .plus-warning{margin-top:20px;padding:18px;background:#fff7ed;border-radius:10px;color:#9a3412;line-height:1.6}
-        .plus-warning strong{margin-right:4px}
-        .plus-price .btn{display:inline-block;margin-top:12px}
-        [dir="rtl"] .language-picker{margin-left:0;margin-right:15px}
-        [dir="rtl"] .language-dropdown{right:auto;left:0}
-        [dir="rtl"] .language-option{text-align:right}
-        [dir="rtl"] .language-status{margin-left:0;margin-right:8px}
-        [dir="rtl"] .plus-container{text-align:right}
-        [dir="rtl"] .plus-intro,[dir="rtl"] .plus-price{text-align:center}
-        [dir="rtl"] .plus-card{text-align:right}
-        @media(max-width:850px){.navbar{justify-content:center}}
+
+        .language-picker{
+            position:relative;
+            margin-left:15px;
+            flex-shrink:0;
+            z-index:1000
+        }
+
+        .language-button{
+            display:flex;
+            align-items:center;
+            gap:10px;
+            padding:9px 12px;
+            border:1px solid rgba(255,255,255,.25);
+            border-radius:10px;
+            background:rgba(255,255,255,.13);
+            color:white;
+            font-size:14px;
+            cursor:pointer
+        }
+
+        .language-button:hover{
+            background:rgba(255,255,255,.22)
+        }
+
+        .language-arrow{
+            font-size:11px;
+            transition:transform .2s
+        }
+
+        .language-picker.open .language-arrow{
+            transform:rotate(180deg)
+        }
+
+        .language-dropdown{
+            display:none;
+            position:absolute;
+            top:calc(100% + 10px);
+            right:0;
+            width:270px;
+            max-height:370px;
+            padding:12px;
+            border:1px solid #e5eaff;
+            border-radius:14px;
+            background:#f8faff;
+            box-shadow:0 12px 35px rgba(30,50,100,.14)
+        }
+
+        .language-picker.open .language-dropdown{
+            display:block
+        }
+
+        .language-search{
+            width:100%;
+            padding:10px 12px;
+            margin-bottom:10px;
+            border:1px solid #dce2f0;
+            border-radius:9px;
+            outline:none;
+            background:white;
+            color:#202944;
+            font-size:14px
+        }
+
+        .language-search:focus{
+            border-color:#6474e8
+        }
+
+        .language-list{
+            max-height:275px;
+            overflow-y:auto
+        }
+
+        .language-option{
+            width:100%;
+            display:block;
+            padding:9px 10px;
+            border:0;
+            border-radius:8px;
+            background:transparent;
+            color:#303b5c;
+            text-align:left;
+            font-size:14px;
+            cursor:pointer
+        }
+
+        .language-option:hover{
+            background:#e9ecff
+        }
+
+        .language-option.selected{
+            background:#e3e7ff;
+            color:#5145b5;
+            font-weight:bold
+        }
+
+        .language-empty{
+            padding:12px;
+            text-align:center;
+            color:#8992a8;
+            font-size:13px
+        }
+
+        .plus-container{
+            width:min(1050px,94%);
+            margin:45px auto;
+            padding:20px
+        }
+
+        .plus-intro{
+            text-align:center;
+            background:linear-gradient(135deg,#172554,#2563eb);
+            color:white;
+            padding:45px 25px;
+            border-radius:18px;
+            margin-bottom:35px
+        }
+
+        .plus-intro h2{
+            font-size:32px;
+            margin:0 0 15px
+        }
+
+        .plus-intro p{
+            line-height:1.7
+        }
+
+        .plus-grid{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+            gap:20px;
+            margin:30px 0
+        }
+
+        .plus-card{
+            background:white;
+            padding:25px;
+            border-radius:14px;
+            box-shadow:0 4px 15px rgba(0,0,0,.07)
+        }
+
+        .plus-card h3{
+            color:#2563eb;
+            margin-bottom:12px
+        }
+
+        .plus-card p{
+            line-height:1.6
+        }
+
+        .plus-price{
+            text-align:center;
+            padding:30px;
+            background:#eff6ff;
+            border-radius:15px;
+            margin-top:30px
+        }
+
+        .plus-price h2{
+            color:#1d4ed8;
+            margin-bottom:15px
+        }
+
+        .plus-price p{
+            line-height:1.7
+        }
+
+        .plus-warning{
+            margin-top:20px;
+            padding:18px;
+            background:#fff7ed;
+            border-radius:10px;
+            color:#9a3412;
+            line-height:1.6
+        }
+
+        .plus-warning strong{
+            margin-right:4px
+        }
+
+        .plus-price .btn{
+            display:inline-block;
+            margin-top:12px
+        }
+
+        [dir="rtl"] .language-picker{
+            margin-left:0;
+            margin-right:15px
+        }
+
+        [dir="rtl"] .language-dropdown{
+            right:auto;
+            left:0
+        }
+
+        [dir="rtl"] .language-option{
+            text-align:right
+        }
+
+        [dir="rtl"] .plus-container{
+            text-align:right
+        }
+
+        [dir="rtl"] .plus-intro,
+        [dir="rtl"] .plus-price{
+            text-align:center
+        }
+
+        [dir="rtl"] .plus-card{
+            text-align:right
+        }
+
+        @media(max-width:850px){
+            .navbar{
+                justify-content:center
+            }
+        }
+
         @media(max-width:600px){
-            .language-picker{margin-left:0}
-            .language-dropdown{right:-5px;width:min(270px,88vw)}
-            .plus-intro{padding:32px 18px}
-            .plus-intro h2{font-size:26px}
-            .plus-container{padding:10px}
+            .language-picker{
+                margin-left:0
+            }
+
+            .language-dropdown{
+                right:-5px;
+                width:min(270px,88vw)
+            }
+
+            .plus-intro{
+                padding:32px 18px
+            }
+
+            .plus-intro h2{
+                font-size:26px
+            }
+
+            .plus-container{
+                padding:10px
+            }
         }
     </style>
 </head>
@@ -64,35 +260,61 @@
 
 <header class="header">
     <div class="navbar">
+
         <a href="index.html" class="logo">LessonsCode</a>
 
         <nav aria-label="Головна навігація">
-            <a href="index.html" data-i18n="home">Головна</a>
-            <a href="index.html#courses" data-i18n="courses">Курси</a>
-            <a href="index.html#about" data-i18n="about">Про нас</a>
-            <a href="tasks.html" data-i18n="tasks">Завдання</a>
-            <a href="login.html" data-i18n="account">Акаунт</a>
+            <a href="index.html">Головна</a>
+            <a href="index.html#courses">Курси</a>
+            <a href="index.html#about">Про нас</a>
+            <a href="tasks.html">Завдання</a>
+            <a href="login.html">Акаунт</a>
             <a href="lessons-plus.html" aria-current="page">⭐ Lessons+</a>
         </nav>
 
         <div class="language-picker" id="language-picker">
-            <button class="language-button" id="language-button" type="button" aria-expanded="false" aria-controls="language-dropdown">
+
+            <button
+                class="language-button"
+                id="language-button"
+                type="button"
+                aria-expanded="false"
+                aria-controls="language-dropdown"
+            >
                 <span id="current-language">Українська</span>
                 <span class="language-arrow" aria-hidden="true">▼</span>
             </button>
 
             <div class="language-dropdown" id="language-dropdown">
-                <input type="search" class="language-search" id="language-search" placeholder="Пошук мови..." autocomplete="off" aria-label="Пошук мови">
-                <div class="language-list" id="language-list" role="listbox" aria-label="Доступні мови"></div>
+
+                <input
+                    type="search"
+                    class="language-search"
+                    id="language-search"
+                    placeholder="Пошук мови..."
+                    autocomplete="off"
+                    aria-label="Пошук мови"
+                >
+
+                <div
+                    class="language-list"
+                    id="language-list"
+                    role="listbox"
+                    aria-label="Доступні мови"
+                ></div>
+
             </div>
         </div>
+
     </div>
 </header>
 
 <section class="hero">
     <div class="hero-content">
         <h1 id="hero-title">⭐ Lessons+</h1>
-        <p id="hero-description">Більше знань, більше практики, більше можливостей!</p>
+        <p id="hero-description">
+            Більше знань, більше практики, більше можливостей!
+        </p>
     </div>
 </section>
 
@@ -100,55 +322,93 @@
 
     <section class="plus-intro">
         <h2 id="intro-title">Відкрий більше можливостей!</h2>
-        <p id="intro-text1">Lessons+ — розширена версія навчання на платформі LessonsCode.</p>
-        <p id="intro-text2">Поглиблені уроки, додаткові завдання та нові навчальні проєкти.</p>
+
+        <p id="intro-text1">
+            Lessons+ — розширена версія навчання на платформі LessonsCode.
+        </p>
+
+        <p id="intro-text2">
+            Поглиблені уроки, додаткові завдання та нові навчальні проєкти.
+        </p>
     </section>
 
-    <h2 class="section-title" id="features-title">Що планується у Lessons+?</h2>
-    <p class="section-description" id="features-description">Розширюй свої знання та створюй власні проєкти.</p>
+    <h2 class="section-title" id="features-title">
+        Що планується у Lessons+?
+    </h2>
+
+    <p class="section-description" id="features-description">
+        Розширюй свої знання та створюй власні проєкти.
+    </p>
 
     <div class="plus-grid">
+
         <article class="plus-card">
             <h3 id="card-title1">📚 100 уроків</h3>
-            <p id="card-text1">Розширені навчальні матеріали з Python, HTML, CSS та JavaScript.</p>
+            <p id="card-text1">
+                Розширені навчальні матеріали з Python, HTML, CSS та JavaScript.
+            </p>
         </article>
 
         <article class="plus-card">
             <h3 id="card-title2">💻 Більше практики</h3>
-            <p id="card-text2">Додаткові завдання для закріплення знань і розвитку навичок.</p>
+            <p id="card-text2">
+                Додаткові завдання для закріплення знань і розвитку навичок.
+            </p>
         </article>
 
         <article class="plus-card">
             <h3 id="card-title3">🚀 Проєкти</h3>
-            <p id="card-text3">Створюй власні сайти, програми та невеликі ігри.</p>
+            <p id="card-text3">
+                Створюй власні сайти, програми та невеликі ігри.
+            </p>
         </article>
 
         <article class="plus-card">
             <h3 id="card-title4">🏆 Перевірка знань</h3>
-            <p id="card-text4">Додаткові тести та навчальні випробування.</p>
+            <p id="card-text4">
+                Додаткові тести та навчальні випробування.
+            </p>
         </article>
 
         <article class="plus-card">
             <h3 id="card-title5">⭐ Нові матеріали</h3>
-            <p id="card-text5">Поступове додавання нових уроків і корисних матеріалів.</p>
+            <p id="card-text5">
+                Поступове додавання нових уроків і корисних матеріалів.
+            </p>
         </article>
+
     </div>
 
     <section class="plus-price">
         <h2 id="subscription-title">Підписка Lessons+</h2>
-        <p id="subscription-text1">Вартість та умови підписки будуть оголошені після запуску платіжної системи.</p>
-        <p id="subscription-text2">Зараз Lessons+ перебуває в розробці.</p>
+
+        <p id="subscription-text1">
+            Вартість та умови підписки будуть оголошені після запуску платіжної системи.
+        </p>
+
+        <p id="subscription-text2">
+            Зараз Lessons+ перебуває в розробці.
+        </p>
     </section>
 
     <div class="plus-warning" role="note">
         <strong id="warning-title">Важливо:</strong>
-        <span id="warning-text">ця сторінка поки що інформаційна. Оплата та автоматичне відкриття доступу ще не підключені.</span>
+
+        <span id="warning-text">
+            ця сторінка поки що інформаційна. Оплата та автоматичне відкриття доступу ще не підключені.
+        </span>
     </div>
 
     <section class="plus-price">
         <h2 id="start-title">Почни навчатися вже зараз!</h2>
-        <p id="start-text">Основні курси LessonsCode доступні без Lessons+.</p>
-        <a href="index.html#courses" class="btn" id="courses-button">Переглянути курси</a>
+
+        <p id="start-text">
+            Основні курси LessonsCode доступні без Lessons+.
+        </p>
+
+        <a href="index.html#courses" class="btn" id="courses-button">
+            Переглянути курси
+        </a>
     </section>
 
 </main>
@@ -156,391 +416,639 @@
 <footer class="footer">
     <div class="container">
         <h2>LessonsCode</h2>
-        <p id="footer-slogan">Навчайся. Практикуйся. Створюй!</p>
-        <p id="footer-copyright">© 2026 LessonsCode. Усі права захищені.</p>
+
+        <p id="footer-slogan">
+            Навчайся. Практикуйся. Створюй!
+        </p>
+
+        <p id="footer-copyright">
+            © 2026 LessonsCode. Усі права захищені.
+        </p>
     </div>
 </footer>
 
 <script>
 "use strict";
 
-const LANGUAGE_STORAGE_KEY = "lessonsCodeLanguage";
+/* =================================
+   НАСТРОЙКИ
+================================= */
+
+const STORAGE_KEY = "lessonsCodeLanguage";
 
 const languages = [
-["Українська","uk"],["Русский","ru"],["English","en"],["Polski","pl"],
-["Deutsch","de"],["Français","fr"],["Español","es"],["العربية","ar"],
-["Português (Brasil)","pt-BR"],["Türkçe","tr"],["English (Canada)","en-CA"],
-["العربية (مصر)","ar-EG"],["Suomi","fi"],
-["Afrikaans","af"],["Shqip","sq"],["አማርኛ","am"],["Azərbaycanca","az"],
-["Euskara","eu"],["Беларуская","be"],["বাংলা","bn"],["Bosanski","bs"],
-["Български","bg"],["မြန်မာ","my"],["Català","ca"],["Čeština","cs"],
-["Cymraeg","cy"],["Dansk","da"],["Ελληνικά","el"],["Eesti","et"],
-["فارسی","fa"],["Filipino","fil"],["Gaeilge","ga"],["ગુજરાતી","gu"],
-["עברית","he"],["हिन्दी","hi"],["Hrvatski","hr"],["Magyar","hu"],
-["Հայերեն","hy"],["Bahasa Indonesia","id"],["Íslenska","is"],
-["Italiano","it"],["日本語","ja"],["ქართული","ka"],["Қазақша","kk"],
-["ភាសាខ្មែរ","km"],["ಕನ್ನಡ","kn"],["한국어","ko"],["Кыргызча","ky"],
-["Lietuvių","lt"],["Latviešu","lv"],["Македонски","mk"],
-["മലയാളം","ml"],["Монгол","mn"],["मराठी","mr"],["Bahasa Melayu","ms"],
-["Malti","mt"],["Nederlands","nl"],["Norsk","no"],["नेपाली","ne"],
-["پښتو","ps"],["Română","ro"],["Српски","sr"],["Slovenčina","sk"],
-["Slovenščina","sl"],["Svenska","sv"],["Kiswahili","sw"],
-["தமிழ்","ta"],["తెలుగు","te"],["ไทย","th"],["Татарча","tt"],
-["اردو","ur"],["Oʻzbekcha","uz"],["Tiếng Việt","vi"],["中文","zh"],
-["中文（繁體）","zh-TW"],["ייִדיש","yi"],["Esperanto","eo"],
-["Latin","la"],["অসমীয়া","as"],["ລາວ","lo"],["සිංහල","si"],
-["Kinyarwanda","rw"],["ਪੰਜਾਬੀ","pa"],["سنڌي","sd"],["བོད་སྐད","bo"],
-["Føroyskt","fo"],["Galego","gl"],["Kurdî","ku"],
-["Lëtzebuergesch","lb"],["Māori","mi"],["Samoan","sm"],
-["isiZulu","zu"],["isiXhosa","xh"],["Hausa","ha"],["Yorùbá","yo"],
-["Igbo","ig"],["Frysk","fy"],["Corsu","co"],["Occitan","oc"],
-["Brezhoneg","br"],["Interlingua","ia"],["Kreyòl ayisyen","ht"]
+["af","Afrikaans"],["sq","Shqip"],["am","አማርኛ"],["ar","العربية"],
+["ar-EG","العربية (مصر)"],["hy","Հայերեն"],["az","Azərbaycan"],
+["eu","Euskara"],["be","Беларуская"],["bn","বাংলা"],["bs","Bosanski"],
+["bg","Български"],["my","မြန်မာ"],["ca","Català"],["zh","简体中文"],
+["hr","Hrvatski"],["cs","Čeština"],["da","Dansk"],["nl","Nederlands"],
+["en","English"],["en-CA","English (Canada)"],["et","Eesti"],
+["tl","Filipino"],["fi","Suomi"],["fr","Français"],["gl","Galego"],
+["ka","ქართული"],["de","Deutsch"],["de-AT","Deutsch (Österreich)"],
+["de-CH","Deutsch (Schweiz)"],["el","Ελληνικά"],["gu","ગુજરાતી"],
+["ht","Kreyòl ayisyen"],["ha","Hausa"],["he","עברית"],["hi","हिन्दी"],
+["hu","Magyar"],["is","Íslenska"],["ig","Igbo"],["id","Bahasa Indonesia"],
+["ga","Gaeilge"],["it","Italiano"],["ja","日本語"],["jv","Basa Jawa"],
+["kn","ಕನ್ನಡ"],["kk","Қазақша"],["km","ខ្មែរ"],["ko","한국어"],
+["ku","Kurdî"],["ky","Кыргызча"],["lo","ລາວ"],["la","Latina"],
+["lv","Latviešu"],["lt","Lietuvių"],["lb","Lëtzebuergesch"],
+["mk","Македонски"],["mg","Malagasy"],["ms","Bahasa Melayu"],
+["ml","മലയാളം"],["mt","Malti"],["mi","Māori"],["mr","मराठी"],
+["mn","Монгол"],["ne","नेपाली"],["no","Norsk"],["ny","Chichewa"],
+["or","ଓଡ଼ିଆ"],["ps","پښتو"],["fa","فارسی"],["pl","Polski"],
+["pt","Português"],["pt-BR","Português (Brasil)"],["pa","ਪੰਜਾਬੀ"],
+["ro","Română"],["ro-MD","Română (Moldova)"],["ru","Русский"],
+["sm","Gagana Samoa"],["gd","Gàidhlig"],["sr","Српски"],
+["st","Sesotho"],["sn","Shona"],["sd","سنڌي"],["si","සිංහල"],
+["sk","Slovenčina"],["sl","Slovenščina"],["so","Soomaali"],
+["es","Español"],["su","Basa Sunda"],["sw","Kiswahili"],
+["sv","Svenska"],["tg","Тоҷикӣ"],["ta","தமிழ்"],["tt","Татарча"],
+["te","తెలుగు"],["th","ไทย"],["tr","Türkçe"],["tk","Türkmençe"],
+["uk","Українська"],["ur","اردو"],["uz","O‘zbekcha"],
+["vi","Tiếng Việt"],["cy","Cymraeg"],["xh","isiXhosa"],
+["yi","ייִדיש"],["yo","Yorùbá"],["zu","isiZulu"]
 ];
 
-/* Мови, для яких увімкнений переклад */
-const supportedLanguages = [
-"uk","ru","en","pl","de","fr","es","ar","pt-BR","tr",
-"en-CA","ar-EG","fi","af","sq","am","az","eu","be","bn","bs","bg","my"
+const supportedLanguages = new Set(
+    languages.map(([code]) => code)
+);
+
+const languageTargets = {
+    "en-CA":"en",
+    "pt-BR":"pt",
+    "ar-EG":"ar",
+    "de-AT":"de",
+    "de-CH":"de",
+    "ro-MD":"ro",
+    "zh":"zh-CN",
+    "tl":"fil"
+};
+
+const rtlLanguages = [
+    "ar","ar-EG","he","fa","ur","ps","sd","yi"
 ];
 
-const translations = {
-uk:{
-name:"Українська",home:"Головна",courses:"Курси",about:"Про нас",tasks:"Завдання",account:"Акаунт",
-heroDescription:"Більше знань, більше практики, більше можливостей!",
-introTitle:"Відкрий більше можливостей!",
-introText1:"Lessons+ — розширена версія навчання на платформі LessonsCode.",
-introText2:"Поглиблені уроки, додаткові завдання та нові навчальні проєкти.",
-featuresTitle:"Що планується у Lessons+?",
-featuresDescription:"Розширюй свої знання та створюй власні проєкти.",
-cardTitles:["📚 100 уроків","💻 Більше практики","🚀 Проєкти","🏆 Перевірка знань","⭐ Нові матеріали"],
-cardTexts:["Розширені навчальні матеріали з Python, HTML, CSS та JavaScript.","Додаткові завдання для закріплення знань і розвитку навичок.","Створюй власні сайти, програми та невеликі ігри.","Додаткові тести та навчальні випробування.","Поступове додавання нових уроків і корисних матеріалів."],
-subscriptionTitle:"Підписка Lessons+",subscriptionText1:"Вартість та умови підписки будуть оголошені після запуску платіжної системи.",subscriptionText2:"Зараз Lessons+ перебуває в розробці.",
-warningTitle:"Важливо:",warningText:"ця сторінка поки що інформаційна. Оплата та автоматичне відкриття доступу ще не підключені.",
-startTitle:"Почни навчатися вже зараз!",startText:"Основні курси LessonsCode доступні без Lessons+.",coursesButton:"Переглянути курси",
-footerSlogan:"Навчайся. Практикуйся. Створюй!",footerCopyright:"© 2026 LessonsCode. Усі права захищені.",
-search:"Пошук мови...",soon:"Скоро",empty:"Мову не знайдено"
-},
-ru:{
-name:"Русский",home:"Главная",courses:"Курсы",about:"О нас",tasks:"Задания",account:"Аккаунт",
-heroDescription:"Больше знаний, больше практики, больше возможностей!",
-introTitle:"Открой больше возможностей!",
-introText1:"Lessons+ — расширенная версия обучения на платформе LessonsCode.",
-introText2:"Углублённые уроки, дополнительные задания и новые учебные проекты.",
-featuresTitle:"Что планируется в Lessons+?",featuresDescription:"Расширяй свои знания и создавай собственные проекты.",
-cardTitles:["📚 100 уроков","💻 Больше практики","🚀 Проекты","🏆 Проверка знаний","⭐ Новые материалы"],
-cardTexts:["Расширенные учебные материалы по Python, HTML, CSS и JavaScript.","Дополнительные задания для закрепления знаний и развития навыков.","Создавай собственные сайты, программы и небольшие игры.","Дополнительные тесты и учебные испытания.","Постепенное добавление новых уроков и полезных материалов."],
-subscriptionTitle:"Подписка Lessons+",subscriptionText1:"Стоимость и условия подписки будут объявлены после запуска платёжной системы.",subscriptionText2:"Сейчас Lessons+ находится в разработке.",
-warningTitle:"Важно:",warningText:"Эта страница пока информационная. Оплата и автоматическое открытие доступа ещё не подключены.",
-startTitle:"Начни учиться уже сейчас!",startText:"Основные курсы LessonsCode доступны без Lessons+.",coursesButton:"Посмотреть курсы",
-footerSlogan:"Учись. Практикуйся. Создавай!",footerCopyright:"© 2026 LessonsCode. Все права защищены.",
-search:"Поиск языка...",soon:"Скоро",empty:"Язык не найден"
-},
-en:{
-name:"English",home:"Home",courses:"Courses",about:"About us",tasks:"Tasks",account:"Account",
-heroDescription:"More knowledge, more practice, more opportunities!",
-introTitle:"Discover more opportunities!",
-introText1:"Lessons+ is an extended learning version of the LessonsCode platform.",
-introText2:"Advanced lessons, extra tasks, and new learning projects.",
-featuresTitle:"What's planned for Lessons+?",featuresDescription:"Expand your knowledge and create your own projects.",
-cardTitles:["📚 100 lessons","💻 More practice","🚀 Projects","🏆 Knowledge checks","⭐ New materials"],
-cardTexts:["Extended learning materials for Python, HTML, CSS, and JavaScript.","Extra tasks to reinforce knowledge and develop skills.","Create your own websites, programs, and small games.","Additional tests and learning challenges.","New lessons and useful materials will be added gradually."],
-subscriptionTitle:"Lessons+ Subscription",subscriptionText1:"The price and subscription terms will be announced after the payment system launches.",subscriptionText2:"Lessons+ is currently under development.",
-warningTitle:"Important:",warningText:"This page is currently informational. Payments and automatic access activation are not connected yet.",
-startTitle:"Start learning right now!",startText:"The main LessonsCode courses are available without Lessons+.",coursesButton:"View courses",
-footerSlogan:"Learn. Practice. Create!",footerCopyright:"© 2026 LessonsCode. All rights reserved.",
-search:"Search language...",soon:"Coming soon",empty:"Language not found"
+const MAX_CONCURRENT_REQUESTS = 3;
+const REQUEST_TIMEOUT = 8000;
+const MAX_ATTEMPTS = 2;
+
+/* =================================
+   ЭЛЕМЕНТЫ
+================================= */
+
+const languagePicker = document.getElementById("language-picker");
+const languageButton = document.getElementById("language-button");
+const languageDropdown = document.getElementById("language-dropdown");
+const languageSearch = document.getElementById("language-search");
+const languageList = document.getElementById("language-list");
+const currentLanguage = document.getElementById("current-language");
+
+const originalTitle = document.title;
+
+const translatableNodes = [];
+
+const walker = document.createTreeWalker(
+    document.body,
+    NodeFilter.SHOW_TEXT,
+    {
+        acceptNode(node) {
+            const parent = node.parentElement;
+
+            if (!parent || !node.nodeValue.trim()) {
+                return NodeFilter.FILTER_REJECT;
+            }
+
+            if (
+                parent.closest(
+                    "script,style,noscript,textarea,input,select,option"
+                )
+            ) {
+                return NodeFilter.FILTER_REJECT;
+            }
+
+            if (parent.closest(".language-picker")) {
+                return NodeFilter.FILTER_REJECT;
+            }
+
+            return NodeFilter.FILTER_ACCEPT;
+        }
+    }
+);
+
+let node;
+
+while ((node = walker.nextNode())) {
+    translatableNodes.push({
+        node,
+        original:node.nodeValue
+    });
 }
-};
 
-const elements = {
-picker:document.getElementById("language-picker"),
-button:document.getElementById("language-button"),
-current:document.getElementById("current-language"),
-search:document.getElementById("language-search"),
-list:document.getElementById("language-list")
-};
+/* =================================
+   ВЫБРАННЫЙ ЯЗЫК
+================================= */
 
-let currentLang = "uk";
+function getSavedLanguage() {
+    try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+
+        if (saved && supportedLanguages.has(saved)) {
+            return saved;
+        }
+    } catch (error) {
+        console.warn("Language storage unavailable:",error);
+    }
+
+    return "uk";
+}
+
+function saveLanguage(language) {
+    try {
+        localStorage.setItem(STORAGE_KEY,language);
+    } catch (error) {
+        console.warn("Could not save language:",error);
+    }
+}
+
+let selectedLanguage = getSavedLanguage();
+
 let translationRun = 0;
+let activeController = null;
 
-const originalTexts = new Map();
+/* =================================
+   СООБЩЕНИЯ ИНТЕРФЕЙСА
+================================= */
+
+const interfaceMessages = {
+    uk:{
+        search:"Пошук мови...",
+        empty:"Мову не знайдено"
+    },
+    ru:{
+        search:"Поиск языка...",
+        empty:"Язык не найден"
+    },
+    en:{
+        search:"Search languages...",
+        empty:"Language not found"
+    },
+    pl:{
+        search:"Szukaj języka...",
+        empty:"Nie znaleziono języka"
+    },
+    de:{
+        search:"Sprache suchen...",
+        empty:"Sprache nicht gefunden"
+    },
+    fr:{
+        search:"Rechercher une langue...",
+        empty:"Langue introuvable"
+    },
+    es:{
+        search:"Buscar idioma...",
+        empty:"No se encontró el idioma"
+    },
+    ar:{
+        search:"ابحث عن لغة...",
+        empty:"لم يتم العثور على اللغة"
+    },
+    tr:{
+        search:"Dil ara...",
+        empty:"Dil bulunamadı"
+    },
+    fi:{
+        search:"Hae kieltä...",
+        empty:"Kieltä ei löytynyt"
+    }
+};
+
+function getBaseLanguage(language) {
+    if (language === "ar-EG") return "ar";
+    if (["de-AT","de-CH"].includes(language)) return "de";
+    if (language === "pt-BR") return "pt";
+    if (language === "en-CA") return "en";
+    if (language === "ro-MD") return "ro";
+
+    return language;
+}
+
+function getInterfaceMessages(language) {
+    return interfaceMessages[getBaseLanguage(language)] ||
+        interfaceMessages.en;
+}
+
+/* =================================
+   КЭШ ПЕРЕВОДОВ
+================================= */
+
 const translationCache = new Map();
 
-function getSavedLanguage(){
-    try{
-        const saved = localStorage.getItem(LANGUAGE_STORAGE_KEY);
-        return supportedLanguages.includes(saved) ? saved : "uk";
-    }catch(error){
-        return "uk";
+/* =================================
+   ОТМЕНА ПРЕДЫДУЩЕГО ПЕРЕВОДА
+================================= */
+
+function cancelPreviousTranslation() {
+    if (activeController) {
+        activeController.abort();
     }
+
+    activeController = new AbortController();
 }
 
-function saveLanguage(language){
-    try{
-        localStorage.setItem(LANGUAGE_STORAGE_KEY,language);
-    }catch(error){
-        console.warn("Не вдалося зберегти мову.");
+/* =================================
+   ПЕРЕВОДЧИК
+================================= */
+
+async function requestTranslation(text,target,run) {
+    const cacheKey = target + "|" + text;
+
+    if (translationCache.has(cacheKey)) {
+        return {
+            text:translationCache.get(cacheKey),
+            failed:false
+        };
     }
-}
 
-function setText(id,value){
-    const element = document.getElementById(id);
-    if(element) element.textContent = value;
-}
-
-function rememberOriginalTexts(){
-    const walker = document.createTreeWalker(
-        document.body,
-        NodeFilter.SHOW_TEXT,
-        {
-            acceptNode(node){
-                const parent = node.parentElement;
-                if(!parent || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
-
-                if(parent.closest("script,style,noscript,textarea,input,select,option")) {
-                    return NodeFilter.FILTER_REJECT;
-                }
-
-                return NodeFilter.FILTER_ACCEPT;
-            }
+    for (let attempt = 0; attempt < MAX_ATTEMPTS; attempt++) {
+        if (run !== translationRun) {
+            return {text,failed:false};
         }
-    );
 
-    let node;
-    while(node = walker.nextNode()){
-        originalTexts.set(node,node.nodeValue);
-    }
-}
+        const parentController = activeController;
 
-function applyTranslation(t,language){
-    currentLang = language;
-    document.documentElement.lang = language;
-    document.documentElement.dir = language.startsWith("ar") || language === "he" || language === "fa" || language === "ur" ? "rtl" : "ltr";
+        if (!parentController || parentController.signal.aborted) {
+            return {text,failed:false};
+        }
 
-    const meta = document.querySelector('meta[name="description"]');
-    if(meta) meta.content = t.introText1 + " " + t.introText2;
+        const controller = new AbortController();
 
-    document.querySelectorAll("[data-i18n]").forEach(element=>{
-        const key = element.dataset.i18n;
-        if(t[key]) element.textContent = t[key];
-    });
+        const abortFromParent = () => controller.abort();
 
-    setText("hero-description",t.heroDescription);
-    setText("intro-title",t.introTitle);
-    setText("intro-text1",t.introText1);
-    setText("intro-text2",t.introText2);
-    setText("features-title",t.featuresTitle);
-    setText("features-description",t.featuresDescription);
+        parentController.signal.addEventListener(
+            "abort",
+            abortFromParent,
+            {once:true}
+        );
 
-    for(let i=0;i<5;i++){
-        setText("card-title"+(i+1),t.cardTitles[i]);
-        setText("card-text"+(i+1),t.cardTexts[i]);
-    }
+        const timeout = setTimeout(
+            () => controller.abort(),
+            REQUEST_TIMEOUT
+        );
 
-    setText("subscription-title",t.subscriptionTitle);
-    setText("subscription-text1",t.subscriptionText1);
-    setText("subscription-text2",t.subscriptionText2);
-    setText("warning-title",t.warningTitle);
-    setText("warning-text",t.warningText);
-    setText("start-title",t.startTitle);
-    setText("start-text",t.startText);
-    setText("courses-button",t.coursesButton);
-    setText("footer-slogan",t.footerSlogan);
-    setText("footer-copyright",t.footerCopyright);
-
-    elements.current.textContent = t.name;
-    elements.search.placeholder = t.search;
-    renderLanguages(elements.search.value);
-}
-
-async function translateText(text,targetLanguage,signal){
-    const key = targetLanguage + "|" + text;
-
-    if(translationCache.has(key)){
-        return translationCache.get(key);
-    }
-
-    const url = "https://translate.googleapis.com/translate_a/single?client=gtx&sl=uk&tl=" +
-        encodeURIComponent(targetLanguage) + "&dt=t&q=" + encodeURIComponent(text);
-
-    const response = await fetch(url,{signal});
-
-    if(!response.ok) throw new Error("Translation request failed");
-
-    const data = await response.json();
-    const result = data[0].map(part=>part[0]).join("");
-
-    if(result){
-        translationCache.set(key,result);
-    }
-
-    return result || text;
-}
-
-async function translateAutomatically(language){
-    const token = ++translationRun;
-
-    currentLang = language;
-    document.documentElement.lang = language;
-    document.documentElement.dir = language.startsWith("ar") || language === "he" || language === "fa" || language === "ur" ? "rtl" : "ltr";
-
-    const info = languages.find(item=>item[1] === language);
-    elements.current.textContent = info ? info[0] : language;
-    elements.search.placeholder = "Search language...";
-    renderLanguages(elements.search.value);
-
-    const entries = Array.from(originalTexts.entries());
-    const batchSize = 5;
-
-    for(let i=0;i<entries.length;i+=batchSize){
-        if(token !== translationRun) return;
-
-        const batch = entries.slice(i,i+batchSize);
-
-        await Promise.all(batch.map(async([node,original])=>{
-            if(!node.isConnected) return;
-
-            const controller = new AbortController();
-            const timeout = setTimeout(()=>controller.abort(),7000);
-
-            try{
-                const translated = await translateText(original,language,controller.signal);
-
-                if(token === translationRun && node.isConnected){
-                    node.nodeValue = translated;
-                }
-            }catch(error){
-                if(error.name !== "AbortError"){
-                    console.warn("Не вдалося перекласти текст:",original);
-                }
-            }finally{
-                clearTimeout(timeout);
-            }
-        }));
-    }
-
-    if(token !== translationRun) return;
-
-    const meta = document.querySelector('meta[name="description"]');
-    if(meta){
-        try{
-            meta.content = await translateText(
-                "Lessons+ — розширене навчання програмуванню на LessonsCode.",
-                language,
-                AbortSignal.timeout(7000)
+        try {
+            const url = new URL(
+                "https://translate.googleapis.com/translate_a/single"
             );
-        }catch(error){}
+
+            url.searchParams.set("client","gtx");
+            url.searchParams.set("sl","uk");
+            url.searchParams.set("tl",target);
+            url.searchParams.set("dt","t");
+            url.searchParams.set("q",text);
+
+            const response = await fetch(url.toString(),{
+                method:"GET",
+                signal:controller.signal
+            });
+
+            if (!response.ok) {
+                throw new Error("HTTP " + response.status);
+            }
+
+            const data = await response.json();
+
+            if (!Array.isArray(data) || !Array.isArray(data[0])) {
+                throw new Error("Invalid translation response");
+            }
+
+            const translated = data[0]
+                .map(part => part && part[0] ? part[0] : "")
+                .join("")
+                .trim();
+
+            if (!translated) {
+                throw new Error("Empty translation");
+            }
+
+            if (run !== translationRun) {
+                return {text,failed:false};
+            }
+
+            translationCache.set(cacheKey,translated);
+
+            return {
+                text:translated,
+                failed:false
+            };
+
+        } catch (error) {
+            if (run !== translationRun) {
+                return {text,failed:false};
+            }
+
+            if (attempt + 1 < MAX_ATTEMPTS) {
+                await new Promise(resolve => setTimeout(resolve,350));
+            }
+
+        } finally {
+            clearTimeout(timeout);
+
+            parentController.signal.removeEventListener(
+                "abort",
+                abortFromParent
+            );
+        }
     }
 
-    if(token === translationRun){
-        elements.current.textContent = info ? info[0] : language;
-    }
+    return {
+        text,
+        failed:true
+    };
 }
 
-function translatePage(language){
-    if(!supportedLanguages.includes(language)) return;
+/* =================================
+   ПЕРЕВОД ОДНОГО ТЕКСТА
+================================= */
 
-    translationRun++;
-
-    if(translations[language]){
-        applyTranslation(translations[language],language);
-    }else{
-        translateAutomatically(language);
+async function translateText(text,language,run) {
+    if (!text || language === "uk") {
+        return {
+            text,
+            failed:false
+        };
     }
+
+    const target = languageTargets[language] || language;
+
+    return requestTranslation(text,target,run);
 }
 
-function renderLanguages(filter=""){
-    elements.list.innerHTML = "";
+/* =================================
+   ВОССТАНОВЛЕНИЕ ОРИГИНАЛА
+================================= */
 
-    const query = filter.trim().toLowerCase();
+function restoreOriginalTexts() {
+    translatableNodes.forEach(item => {
+        if (item.node.isConnected) {
+            item.node.nodeValue = item.original;
+        }
+    });
+}
 
-    const filtered = languages.filter(item=>
-        item[0].toLowerCase().includes(query) ||
-        item[1].toLowerCase().includes(query)
-    );
+/* =================================
+   ПЕРЕВОД СТРАНИЦЫ
+================================= */
 
-    if(!filtered.length){
-        const empty = document.createElement("div");
-        empty.className = "language-empty";
-        empty.textContent = translations[currentLang]?.empty || "Language not found";
-        elements.list.appendChild(empty);
+async function translatePage(language) {
+    if (!supportedLanguages.has(language)) {
         return;
     }
 
-    filtered.forEach(([name,code])=>{
-        const available = supportedLanguages.includes(code);
+    const run = ++translationRun;
 
-        const button = document.createElement("button");
-        button.type = "button";
-        button.className = "language-option";
-        button.disabled = !available;
-        button.setAttribute("role","option");
-        button.setAttribute("aria-selected",String(code === currentLang));
+    cancelPreviousTranslation();
 
-        if(code === currentLang) button.classList.add("selected");
+    selectedLanguage = language;
 
-        const label = document.createElement("span");
-        label.textContent = name;
-        button.appendChild(label);
+    const languageName =
+        languages.find(item => item[0] === language)?.[1] || language;
 
-        if(!available){
-            const status = document.createElement("span");
-            status.className = "language-status";
-            status.textContent = translations[currentLang]?.soon || "Soon";
-            button.appendChild(status);
-        }else{
-            button.addEventListener("click",()=>{
-                saveLanguage(code);
-                translatePage(code);
-                elements.search.value = "";
-                closeLanguagePicker();
-            });
+    currentLanguage.textContent = languageName;
+
+    document.documentElement.lang = language;
+
+    document.documentElement.dir =
+        rtlLanguages.includes(language) ? "rtl" : "ltr";
+
+    languageSearch.placeholder =
+        getInterfaceMessages(language).search;
+
+    renderLanguages(languageSearch.value);
+
+    if (language === "uk") {
+        restoreOriginalTexts();
+        document.title = originalTitle;
+        return;
+    }
+
+    const uniqueTexts = [
+        ...new Set(
+            translatableNodes
+                .map(item => item.original.trim())
+                .filter(Boolean)
+        )
+    ];
+
+    const translatedTexts = new Map();
+
+    let nextIndex = 0;
+    let failedCount = 0;
+
+    async function worker() {
+        while (run === translationRun) {
+            const index = nextIndex++;
+
+            if (index >= uniqueTexts.length) {
+                return;
+            }
+
+            const original = uniqueTexts[index];
+
+            const result = await translateText(
+                original,
+                language,
+                run
+            );
+
+            if (run !== translationRun) {
+                return;
+            }
+
+            translatedTexts.set(original,result.text);
+
+            if (result.failed) {
+                failedCount++;
+            }
+        }
+    }
+
+    const workerCount = Math.min(
+        MAX_CONCURRENT_REQUESTS,
+        uniqueTexts.length
+    );
+
+    await Promise.all(
+        Array.from(
+            {length:workerCount},
+            () => worker()
+        )
+    );
+
+    if (run !== translationRun) {
+        return;
+    }
+
+    translatableNodes.forEach(item => {
+        if (!item.node.isConnected) {
+            return;
         }
 
-        elements.list.appendChild(button);
+        const original = item.original;
+
+        const leadingWhitespace =
+            original.match(/^\s*/)?.[0] || "";
+
+        const trailingWhitespace =
+            original.match(/\s*$/)?.[0] || "";
+
+        const trimmed = original.trim();
+
+        const translated = translatedTexts.get(trimmed);
+
+        item.node.nodeValue = translated
+            ? leadingWhitespace + translated + trailingWhitespace
+            : original;
+    });
+
+    if (failedCount > 0) {
+        console.warn(
+            "Some texts could not be translated:",
+            failedCount
+        );
+    }
+
+    if (run === translationRun) {
+        document.title =
+            translatedTexts.get(originalTitle) || originalTitle;
+    }
+}
+
+/* =================================
+   СПИСОК ЯЗЫКОВ
+================================= */
+
+function renderLanguages(query = "") {
+    languageList.replaceChildren();
+
+    const normalized = query.trim().toLocaleLowerCase();
+
+    const filtered = languages.filter(([code,name]) =>
+        name.toLocaleLowerCase().includes(normalized) ||
+        code.toLowerCase().includes(normalized)
+    );
+
+    if (!filtered.length) {
+        const empty = document.createElement("div");
+
+        empty.className = "language-empty";
+        empty.textContent =
+            getInterfaceMessages(selectedLanguage).empty;
+
+        languageList.appendChild(empty);
+        return;
+    }
+
+    filtered.forEach(([code,name]) => {
+        const option = document.createElement("button");
+
+        option.type = "button";
+        option.className = "language-option";
+        option.textContent = name;
+
+        option.setAttribute("role","option");
+        option.setAttribute(
+            "aria-selected",
+            String(code === selectedLanguage)
+        );
+
+        if (code === selectedLanguage) {
+            option.classList.add("selected");
+        }
+
+        option.addEventListener("click",async () => {
+            selectedLanguage = code;
+
+            saveLanguage(code);
+
+            languageSearch.value = "";
+
+            closeLanguagePicker();
+
+            await translatePage(code);
+        });
+
+        languageList.appendChild(option);
     });
 }
 
-function openLanguagePicker(){
-    elements.picker.classList.add("open");
-    elements.button.setAttribute("aria-expanded","true");
-    elements.search.focus();
+/* =================================
+   ОТКРЫТИЕ И ЗАКРЫТИЕ СПИСКА
+================================= */
+
+function openLanguagePicker() {
+    languagePicker.classList.add("open");
+
+    languageButton.setAttribute(
+        "aria-expanded",
+        "true"
+    );
+
+    renderLanguages(languageSearch.value);
+
+    languageSearch.focus();
 }
 
-function closeLanguagePicker(){
-    elements.picker.classList.remove("open");
-    elements.button.setAttribute("aria-expanded","false");
+function closeLanguagePicker() {
+    languagePicker.classList.remove("open");
+
+    languageButton.setAttribute(
+        "aria-expanded",
+        "false"
+    );
 }
 
-elements.button.addEventListener("click",()=>{
-    if(elements.picker.classList.contains("open")){
+languageButton.addEventListener("click",() => {
+    if (languagePicker.classList.contains("open")) {
         closeLanguagePicker();
-    }else{
+    } else {
         openLanguagePicker();
     }
 });
 
-elements.search.addEventListener("input",()=>{
-    renderLanguages(elements.search.value);
+/* =================================
+   ПОИСК ЯЗЫКА
+================================= */
+
+languageSearch.addEventListener("input",() => {
+    renderLanguages(languageSearch.value);
 });
 
-document.addEventListener("click",event=>{
-    if(!elements.picker.contains(event.target)){
+/* =================================
+   ЗАКРЫТИЕ ПРИ КЛИКЕ СНАРУЖИ
+================================= */
+
+document.addEventListener("click",event => {
+    if (!languagePicker.contains(event.target)) {
         closeLanguagePicker();
     }
 });
 
-document.addEventListener("keydown",event=>{
-    if(event.key === "Escape"){
+/* =================================
+   КЛАВИША ESCAPE
+================================= */
+
+document.addEventListener("keydown",event => {
+    if (event.key === "Escape") {
         closeLanguagePicker();
-        elements.button.focus();
     }
 });
 
-/* Запуск сторінки */
-rememberOriginalTexts();
-currentLang = getSavedLanguage();
-translatePage(currentLang);
+/* =================================
+   ЗАПУСК
+================================= */
+
+renderLanguages();
+translatePage(selectedLanguage);
 
 </script>
 
