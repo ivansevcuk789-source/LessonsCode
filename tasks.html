@@ -228,7 +228,10 @@ background:linear-gradient(120deg,#5267e8,#8254d6);
 color:white;
 text-decoration:none;
 font-weight:bold;
-transition:.2s
+transition:.2s;
+border:none;
+cursor:pointer;
+font-size:15px
 }
 
 .task-button:hover{transform:translateY(-2px);opacity:.9}
@@ -243,7 +246,104 @@ color:white
 }
 
 .test-section p{color:#e0e4ff}
-.test-section .task-button{background:white;color:#5145b5}
+
+.test-section .task-button{
+background:white;
+color:#5145b5
+}
+
+.test-settings{
+width:min(650px,100%);
+margin:28px auto 0;
+padding:25px;
+border-radius:16px;
+background:rgba(255,255,255,.09);
+border:1px solid rgba(255,255,255,.18);
+text-align:left
+}
+
+.test-settings label{
+display:block;
+margin-bottom:8px;
+color:white;
+font-weight:bold
+}
+
+.test-settings select{
+width:100%;
+padding:12px;
+margin-bottom:20px;
+border:1px solid #dce2ff;
+border-radius:9px;
+background:white;
+color:#26334d;
+font-size:15px;
+outline:none
+}
+
+.test-mode-options{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px;
+margin-bottom:22px
+}
+
+.test-mode-option{
+display:flex;
+align-items:center;
+gap:9px;
+padding:14px;
+border:1px solid rgba(255,255,255,.25);
+border-radius:10px;
+background:rgba(255,255,255,.08);
+color:white;
+cursor:pointer;
+font-weight:bold
+}
+
+.test-mode-option input{
+width:17px;
+height:17px;
+accent-color:#a99aff
+}
+
+.test-mode-option:has(input:checked){
+background:rgba(255,255,255,.2);
+border-color:#c2b5ff
+}
+
+#plus-settings{
+display:none;
+padding-top:5px
+}
+
+#plus-settings.visible{display:block}
+
+.test-note{
+font-size:13px;
+color:#d8ddff;
+margin:0 0 18px
+}
+
+.test-start-button{
+display:inline-block;
+margin-top:12px;
+padding:13px 28px;
+border-radius:10px;
+background:white;
+color:#5145b5;
+text-decoration:none;
+font-weight:bold;
+border:none;
+font-size:16px;
+cursor:pointer;
+transition:.2s
+}
+
+.test-start-button:hover{
+transform:translateY(-2px);
+opacity:.9
+}
 
 footer{
 margin-top:60px;
@@ -258,6 +358,7 @@ text-align:center
 [dir="rtl"] .language-option{text-align:right}
 [dir="rtl"] .language-picker{margin-left:0;margin-right:15px}
 [dir="rtl"] .language-search{text-align:right}
+[dir="rtl"] .test-settings{text-align:right}
 
 @media(max-width:850px){
 .language-picker{margin-left:auto;margin-right:10px}
@@ -268,11 +369,13 @@ header{justify-content:center}
 header nav{justify-content:center;gap:14px}
 .hero{padding:55px 18px}
 .container{margin:35px auto}
+.test-settings{padding:18px}
 }
 
 @media(max-width:480px){
 .language-button{padding:8px;font-size:12px}
 .language-dropdown{width:min(260px,85vw)}
+.test-mode-options{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -352,8 +455,70 @@ header nav{justify-content:center;gap:14px}
 
 <section class="test-section">
 <h2 data-i18n="testTitle">Готовий перевірити свої знання?</h2>
-<p data-i18n="testDescription">Пройди тест з Python та перевір, наскільки добре ти засвоїв матеріал.</p>
-<a href="test-python.html" class="task-button" data-i18n="testButton">Почати тест</a>
+<p data-i18n="testDescription">Обери предмет і налаштуй тест перед початком.</p>
+
+<div class="test-settings">
+
+<label for="test-subject">Предмет</label>
+<select id="test-subject">
+<option value="python">Python</option>
+<option value="html">HTML</option>
+<option value="css">CSS</option>
+<option value="javascript">JavaScript</option>
+</select>
+
+<label>Тип тесту</label>
+
+<div class="test-mode-options">
+<label class="test-mode-option">
+<input type="radio" name="test-mode" value="free" checked>
+Безкоштовний
+</label>
+
+<label class="test-mode-option">
+<input type="radio" name="test-mode" value="plus">
+Lessons+
+</label>
+</div>
+
+<p class="test-note" id="free-note">
+Безкоштовний тест містить 20 запитань стандартної складності.
+</p>
+
+<div id="plus-settings">
+
+<label for="test-difficulty">Складність</label>
+<select id="test-difficulty">
+<option value="easy">Легка</option>
+<option value="medium" selected>Середня</option>
+<option value="hard">Складна</option>
+</select>
+
+<label for="test-count">Кількість запитань</label>
+<select id="test-count">
+<option value="10">10 запитань</option>
+<option value="20">20 запитань</option>
+<option value="30">30 запитань</option>
+<option value="40">40 запитань</option>
+<option value="50">50 запитань</option>
+<option value="60">60 запитань</option>
+<option value="70">70 запитань</option>
+<option value="80">80 запитань</option>
+<option value="90">90 запитань</option>
+<option value="100">100 запитань</option>
+</select>
+
+<p class="test-note">
+Налаштування Lessons+ доступні лише користувачам із активним доступом.
+</p>
+
+</div>
+
+<button type="button" class="test-start-button" id="start-test">
+Почати тест
+</button>
+
+</div>
 </section>
 
 </main>
@@ -861,10 +1026,82 @@ document.addEventListener("keydown",event => {
     }
 });
 
+/* НАСТРОЙКИ ТЕСТА */
+
+const testModeInputs = document.querySelectorAll(
+    'input[name="test-mode"]'
+);
+
+const plusSettings = document.getElementById("plus-settings");
+const freeNote = document.getElementById("free-note");
+const startTestButton = document.getElementById("start-test");
+
+function getTestMode() {
+    return document.querySelector(
+        'input[name="test-mode"]:checked'
+    ).value;
+}
+
+function updateTestSettings() {
+    const mode = getTestMode();
+
+    if (mode === "plus") {
+        plusSettings.classList.add("visible");
+        freeNote.style.display = "none";
+    } else {
+        plusSettings.classList.remove("visible");
+        freeNote.style.display = "block";
+    }
+}
+
+testModeInputs.forEach(input => {
+    input.addEventListener("change",updateTestSettings);
+});
+
+/* ЗАПУСК ТЕСТА */
+
+startTestButton.addEventListener("click",() => {
+    const subject = document.getElementById("test-subject").value;
+    const mode = getTestMode();
+
+    let count = 20;
+    let difficulty = "standard";
+
+    if (mode === "plus") {
+        count = Number(
+            document.getElementById("test-count").value
+        );
+
+        difficulty = document.getElementById(
+            "test-difficulty"
+        ).value;
+    }
+
+    const allowedCounts = [
+        10,20,30,40,50,60,70,80,90,100
+    ];
+
+    if (mode === "plus" && !allowedCounts.includes(count)) {
+        alert("Оберіть правильну кількість запитань.");
+        return;
+    }
+
+    const params = new URLSearchParams({
+        subject:subject,
+        mode:mode,
+        count:String(count),
+        difficulty:difficulty
+    });
+
+    window.location.href =
+        "test-python.html?" + params.toString();
+});
+
 /* ЗАПУСК */
 
 renderLanguages();
 translatePage(selectedLanguage);
+updateTestSettings();
 
 </script>
 
