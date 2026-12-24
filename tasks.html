@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="uk" dir="ltr">
 <head>
@@ -11,380 +10,72 @@
 
 <style>
 *{box-sizing:border-box}
-
-body{
-margin:0;
-background:#f4f6fc;
-color:#202944;
-font-family:Arial,sans-serif;
-line-height:1.6
-}
-
-header{
-background:#10152b;
-color:white;
-padding:18px 7%;
-display:flex;
-justify-content:space-between;
-align-items:center;
-flex-wrap:wrap;
-gap:15px
-}
-
-.logo{
-color:white;
-font-size:25px;
-font-weight:bold;
-text-decoration:none
-}
-
-header nav{
-display:flex;
-gap:22px;
-flex-wrap:wrap
-}
-
-header nav a{
-color:#dce2ff;
-text-decoration:none;
-font-weight:bold;
-transition:.2s
-}
-
+body{margin:0;background:#f4f6fc;color:#202944;font-family:Arial,sans-serif;line-height:1.6}
+header{background:#10152b;color:white;padding:18px 7%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
+.logo{color:white;font-size:25px;font-weight:bold;text-decoration:none}
+header nav{display:flex;gap:22px;flex-wrap:wrap}
+header nav a{color:#dce2ff;text-decoration:none;font-weight:bold;transition:.2s}
 header nav a:hover{color:#9c8cff}
-
-.language-picker{
-position:relative;
-margin-left:15px;
-flex-shrink:0;
-z-index:1000
-}
-
-.language-button{
-display:flex;
-align-items:center;
-gap:7px;
-padding:9px 12px;
-border:1px solid rgba(255,255,255,.3);
-border-radius:10px;
-background:rgba(255,255,255,.13);
-color:white;
-font:inherit;
-cursor:pointer;
-white-space:nowrap
-}
-
+.language-picker{position:relative;margin-left:15px;flex-shrink:0;z-index:1000}
+.language-button{display:flex;align-items:center;gap:7px;padding:9px 12px;border:1px solid rgba(255,255,255,.3);border-radius:10px;background:rgba(255,255,255,.13);color:white;font:inherit;cursor:pointer;white-space:nowrap}
 .language-button:hover{background:rgba(255,255,255,.22)}
 .language-arrow{font-size:11px}
-
-.language-dropdown{
-display:none;
-position:absolute;
-top:calc(100% + 10px);
-right:0;
-width:260px;
-max-height:360px;
-padding:12px;
-overflow:hidden;
-border:1px solid #e5eaff;
-border-radius:14px;
-background:#f8faff;
-color:#26334d;
-box-shadow:0 12px 35px rgba(30,50,100,.14)
-}
-
+.language-dropdown{display:none;position:absolute;top:calc(100% + 10px);right:0;width:260px;max-height:360px;padding:12px;overflow:hidden;border:1px solid #e5eaff;border-radius:14px;background:#f8faff;color:#26334d;box-shadow:0 12px 35px rgba(30,50,100,.14)}
 .language-dropdown.open{display:block}
-
-.language-search{
-width:100%;
-padding:11px;
-margin-bottom:8px;
-border:1px solid #dce5f5;
-border-radius:9px;
-outline:none;
-background:white;
-color:#26334d;
-font-size:14px
-}
-
-.language-search:focus{
-border-color:#8295ff;
-box-shadow:0 0 0 3px rgba(130,149,255,.12)
-}
-
-.language-list{
-max-height:280px;
-overflow-y:auto
-}
-
-.language-option{
-display:block;
-width:100%;
-padding:10px;
-border:none;
-border-radius:8px;
-background:transparent;
-color:#34415c;
-text-align:left;
-font-size:14px;
-cursor:pointer
-}
-
-.language-option:hover{
-background:#edf2ff;
-color:#4d5fe0
-}
-
-.language-option.selected{
-background:#e2eaff;
-color:#4055d6;
-font-weight:600
-}
-
-.language-empty{
-padding:12px;
-color:#737f96;
-font-size:13px;
-text-align:center
-}
-
-.hero{
-padding:75px 20px;
-text-align:center;
-color:white;
-background:linear-gradient(120deg,#18264d,#5742a8)
-}
-
-.hero h1{
-font-size:clamp(32px,5vw,48px);
-margin:0 0 15px
-}
-
-.hero p{
-max-width:650px;
-margin:auto;
-color:#e1e5ff;
-font-size:17px
-}
-
-.container{
-width:min(1100px,90%);
-margin:55px auto
-}
-
-.section-title{
-text-align:center;
-font-size:30px;
-margin-bottom:12px
-}
-
-.section-description{
-text-align:center;
-color:#68738d;
-margin-bottom:35px
-}
-
-.tasks-grid{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
-gap:22px
-}
-
-.task-card{
-background:white;
-padding:25px;
-border-radius:18px;
-box-shadow:0 8px 28px rgba(30,40,80,.07);
-border:1px solid #e9ecf5;
-transition:.25s
-}
-
-.task-card:hover{
-transform:translateY(-5px);
-box-shadow:0 14px 35px rgba(55,60,120,.13)
-}
-
+.language-search{width:100%;padding:11px;margin-bottom:8px;border:1px solid #dce5f5;border-radius:9px;outline:none;background:white;color:#26334d;font-size:14px}
+.language-search:focus{border-color:#8295ff;box-shadow:0 0 0 3px rgba(130,149,255,.12)}
+.language-list{max-height:280px;overflow-y:auto}
+.language-option{display:block;width:100%;padding:10px;border:none;border-radius:8px;background:transparent;color:#34415c;text-align:left;font-size:14px;cursor:pointer}
+.language-option:hover{background:#edf2ff;color:#4d5fe0}
+.language-option.selected{background:#e2eaff;color:#4055d6;font-weight:600}
+.language-empty{padding:12px;color:#737f96;font-size:13px;text-align:center}
+.hero{padding:75px 20px;text-align:center;color:white;background:linear-gradient(120deg,#18264d,#5742a8)}
+.hero h1{font-size:clamp(32px,5vw,48px);margin:0 0 15px}
+.hero p{max-width:650px;margin:auto;color:#e1e5ff;font-size:17px}
+.container{width:min(1100px,90%);margin:55px auto}
+.section-title{text-align:center;font-size:30px;margin-bottom:12px}
+.section-description{text-align:center;color:#68738d;margin-bottom:35px}
+.tasks-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
+.task-card{background:white;padding:25px;border-radius:18px;box-shadow:0 8px 28px rgba(30,40,80,.07);border:1px solid #e9ecf5;transition:.25s}
+.task-card:hover{transform:translateY(-5px);box-shadow:0 14px 35px rgba(55,60,120,.13)}
 .task-icon{font-size:35px;margin-bottom:10px}
 .task-card h3{margin:5px 0 12px;font-size:22px}
 .task-card p{color:#68738d;min-height:75px}
-
-.level{
-display:inline-block;
-padding:5px 12px;
-border-radius:20px;
-background:#eeeaff;
-color:#6548c5;
-font-size:13px;
-font-weight:bold;
-margin-bottom:12px
-}
-
-.task-button{
-display:inline-block;
-margin-top:10px;
-padding:11px 18px;
-border-radius:10px;
-background:linear-gradient(120deg,#5267e8,#8254d6);
-color:white;
-text-decoration:none;
-font-weight:bold;
-transition:.2s;
-border:none;
-cursor:pointer;
-font-size:15px
-}
-
+.level{display:inline-block;padding:5px 12px;border-radius:20px;background:#eeeaff;color:#6548c5;font-size:13px;font-weight:bold;margin-bottom:12px}
+.task-button{display:inline-block;margin-top:10px;padding:11px 18px;border-radius:10px;background:linear-gradient(120deg,#5267e8,#8254d6);color:white;text-decoration:none;font-weight:bold;transition:.2s;border:none;cursor:pointer;font-size:15px}
 .task-button:hover{transform:translateY(-2px);opacity:.9}
-
-.test-section{
-margin-top:55px;
-padding:40px 25px;
-border-radius:20px;
-text-align:center;
-background:linear-gradient(120deg,#17234b,#493b91);
-color:white
-}
-
+.test-section{margin-top:55px;padding:40px 25px;border-radius:20px;text-align:center;background:linear-gradient(120deg,#17234b,#493b91);color:white}
 .test-section p{color:#e0e4ff}
-
-.test-section .task-button{
-background:white;
-color:#5145b5
-}
-
-.test-settings{
-width:min(650px,100%);
-margin:28px auto 0;
-padding:25px;
-border-radius:16px;
-background:rgba(255,255,255,.09);
-border:1px solid rgba(255,255,255,.18);
-text-align:left
-}
-
-.test-settings label{
-display:block;
-margin-bottom:8px;
-color:white;
-font-weight:bold
-}
-
-.test-settings select{
-width:100%;
-padding:12px;
-margin-bottom:20px;
-border:1px solid #dce2ff;
-border-radius:9px;
-background:white;
-color:#26334d;
-font-size:15px;
-outline:none
-}
-
-.test-mode-options{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:12px;
-margin-bottom:22px
-}
-
-.test-mode-option{
-display:flex;
-align-items:center;
-gap:9px;
-padding:14px;
-border:1px solid rgba(255,255,255,.25);
-border-radius:10px;
-background:rgba(255,255,255,.08);
-color:white;
-cursor:pointer;
-font-weight:bold
-}
-
-.test-mode-option input{
-width:17px;
-height:17px;
-accent-color:#a99aff
-}
-
-.test-mode-option:has(input:checked){
-background:rgba(255,255,255,.2);
-border-color:#c2b5ff
-}
-
-#plus-settings{
-display:none;
-padding-top:5px
-}
-
+.test-section .task-button{background:white;color:#5145b5}
+.test-settings{width:min(650px,100%);margin:28px auto 0;padding:25px;border-radius:16px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);text-align:left}
+.test-settings label{display:block;margin-bottom:8px;color:white;font-weight:bold}
+.test-settings select{width:100%;padding:12px;margin-bottom:20px;border:1px solid #dce2ff;border-radius:9px;background:white;color:#26334d;font-size:15px;outline:none}
+.test-mode-options{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:22px}
+.test-mode-option{display:flex;align-items:center;gap:9px;padding:14px;border:1px solid rgba(255,255,255,.25);border-radius:10px;background:rgba(255,255,255,.08);color:white;cursor:pointer;font-weight:bold}
+.test-mode-option input{width:17px;height:17px;accent-color:#a99aff}
+.test-mode-option:has(input:checked){background:rgba(255,255,255,.2);border-color:#c2b5ff}
+#plus-settings{display:none;padding-top:5px}
 #plus-settings.visible{display:block}
-
-.test-note{
-font-size:13px;
-color:#d8ddff;
-margin:0 0 18px
-}
-
-.test-start-button{
-display:inline-block;
-margin-top:12px;
-padding:13px 28px;
-border-radius:10px;
-background:white;
-color:#5145b5;
-text-decoration:none;
-font-weight:bold;
-border:none;
-font-size:16px;
-cursor:pointer;
-transition:.2s
-}
-
-.test-start-button:hover{
-transform:translateY(-2px);
-opacity:.9
-}
-
-footer{
-margin-top:60px;
-padding:25px;
-background:#10152b;
-color:#bfc7e8;
-text-align:center
-}
-
+.test-note{font-size:13px;color:#d8ddff;margin:0 0 18px}
+.test-start-button{display:inline-block;margin-top:12px;padding:13px 28px;border-radius:10px;background:white;color:#5145b5;text-decoration:none;font-weight:bold;border:none;font-size:16px;cursor:pointer;transition:.2s}
+.test-start-button:hover{transform:translateY(-2px);opacity:.9}
+.test-start-button:disabled{opacity:.6;cursor:wait}
+footer{margin-top:60px;padding:25px;background:#10152b;color:#bfc7e8;text-align:center}
 [dir="rtl"] header nav{direction:rtl}
 [dir="rtl"] .language-dropdown{right:auto;left:0}
 [dir="rtl"] .language-option{text-align:right}
 [dir="rtl"] .language-picker{margin-left:0;margin-right:15px}
 [dir="rtl"] .language-search{text-align:right}
 [dir="rtl"] .test-settings{text-align:right}
-
-@media(max-width:850px){
-.language-picker{margin-left:auto;margin-right:10px}
-}
-
-@media(max-width:650px){
-header{justify-content:center}
-header nav{justify-content:center;gap:14px}
-.hero{padding:55px 18px}
-.container{margin:35px auto}
-.test-settings{padding:18px}
-}
-
-@media(max-width:480px){
-.language-button{padding:8px;font-size:12px}
-.language-dropdown{width:min(260px,85vw)}
-.test-mode-options{grid-template-columns:1fr}
-}
+@media(max-width:850px){.language-picker{margin-left:auto;margin-right:10px}}
+@media(max-width:650px){header{justify-content:center}header nav{justify-content:center;gap:14px}.hero{padding:55px 18px}.container{margin:35px auto}.test-settings{padding:18px}}
+@media(max-width:480px){.language-button{padding:8px;font-size:12px}.language-dropdown{width:min(260px,85vw)}.test-mode-options{grid-template-columns:1fr}}
 </style>
 </head>
 
 <body>
-
 <header>
 <a href="index.html" class="logo">LessonsCode</a>
-
 <nav>
 <a href="index.html" data-i18n="home">Головна</a>
 <a href="index.html#courses" data-i18n="courses">Курси</a>
@@ -393,13 +84,11 @@ header nav{justify-content:center;gap:14px}
 <a href="login.html" data-i18n="account">Акаунт</a>
 <a href="lessons-plus.html">Lessons+</a>
 </nav>
-
 <div class="language-picker">
 <button class="language-button" id="language-button" type="button" aria-expanded="false" aria-controls="language-dropdown">
 <span id="current-language">Українська</span>
 <span class="language-arrow">▼</span>
 </button>
-
 <div class="language-dropdown" id="language-dropdown">
 <input type="search" class="language-search" id="language-search" placeholder="Пошук мови..." autocomplete="off">
 <div class="language-list" id="language-list"></div>
@@ -413,12 +102,10 @@ header nav{justify-content:center;gap:14px}
 </section>
 
 <main class="container">
-
 <h2 class="section-title" data-i18n="sectionTitle">Обери напрям навчання</h2>
 <p class="section-description" data-i18n="sectionDescription">Почни з простих завдань і поступово переходь до складніших.</p>
 
 <div class="tasks-grid">
-
 <article class="task-card">
 <div class="task-icon">🐍</div>
 <span class="level" data-i18n="beginner">Початковий рівень</span>
@@ -426,7 +113,6 @@ header nav{justify-content:center;gap:14px}
 <p data-i18n="pythonDescription">Створи програму, яка запитує ім'я користувача та вітає його за допомогою print().</p>
 <a href="python.html" class="task-button" data-i18n="pythonButton">Вивчати Python</a>
 </article>
-
 <article class="task-card">
 <div class="task-icon">🌐</div>
 <span class="level" data-i18n="beginner">Початковий рівень</span>
@@ -434,7 +120,6 @@ header nav{justify-content:center;gap:14px}
 <p data-i18n="htmlDescription">Створи просту вебсторінку із заголовком «Мій сайт» та абзацом тексту.</p>
 <a href="html.html" class="task-button" data-i18n="htmlButton">Вивчати HTML</a>
 </article>
-
 <article class="task-card">
 <div class="task-icon">🎨</div>
 <span class="level" data-i18n="beginner">Початковий рівень</span>
@@ -442,7 +127,6 @@ header nav{justify-content:center;gap:14px}
 <p data-i18n="cssDescription">Зміни колір заголовка на синій, додай фон та налаштуй розмір тексту.</p>
 <a href="css.html" class="task-button" data-i18n="cssButton">Вивчати CSS</a>
 </article>
-
 <article class="task-card">
 <div class="task-icon">⚡</div>
 <span class="level" data-i18n="beginner">Початковий рівень</span>
@@ -450,15 +134,12 @@ header nav{justify-content:center;gap:14px}
 <p data-i18n="jsDescription">Створи повідомлення за допомогою alert() та спробуй додати кнопку на сторінку.</p>
 <a href="javascript.html" class="task-button" data-i18n="jsButton">Вивчати JavaScript</a>
 </article>
-
 </div>
 
 <section class="test-section">
 <h2 data-i18n="testTitle">Готовий перевірити свої знання?</h2>
 <p data-i18n="testDescription">Обери предмет і налаштуй тест перед початком.</p>
-
 <div class="test-settings">
-
 <label for="test-subject">Предмет</label>
 <select id="test-subject">
 <option value="python">Python</option>
@@ -466,34 +147,25 @@ header nav{justify-content:center;gap:14px}
 <option value="css">CSS</option>
 <option value="javascript">JavaScript</option>
 </select>
-
 <label>Тип тесту</label>
-
 <div class="test-mode-options">
 <label class="test-mode-option">
 <input type="radio" name="test-mode" value="free" checked>
 Безкоштовний
 </label>
-
 <label class="test-mode-option">
 <input type="radio" name="test-mode" value="plus">
 Lessons+
 </label>
 </div>
-
-<p class="test-note" id="free-note">
-Безкоштовний тест містить 20 запитань стандартної складності.
-</p>
-
+<p class="test-note" id="free-note">Безкоштовний тест містить 20 запитань стандартної складності.</p>
 <div id="plus-settings">
-
 <label for="test-difficulty">Складність</label>
 <select id="test-difficulty">
 <option value="easy">Легка</option>
 <option value="medium" selected>Середня</option>
 <option value="hard">Складна</option>
 </select>
-
 <label for="test-count">Кількість запитань</label>
 <select id="test-count">
 <option value="10">10 запитань</option>
@@ -507,20 +179,11 @@ Lessons+
 <option value="90">90 запитань</option>
 <option value="100">100 запитань</option>
 </select>
-
-<p class="test-note">
-Налаштування Lessons+ доступні лише користувачам із активним доступом.
-</p>
-
+<p class="test-note">Налаштування Lessons+ доступні лише користувачам із активним доступом.</p>
 </div>
-
-<button type="button" class="test-start-button" id="start-test">
-Почати тест
-</button>
-
+<button type="button" class="test-start-button" id="start-test">Почати тест</button>
 </div>
 </section>
-
 </main>
 
 <footer>
@@ -529,8 +192,6 @@ Lessons+
 
 <script>
 "use strict";
-
-/* НАСТРОЙКИ */
 
 const STORAGE_KEY = "lessonsCodeLanguage";
 
@@ -568,25 +229,14 @@ const languages = [
 ];
 
 const languageTargets = {
-"en-CA":"en",
-"pt-BR":"pt",
-"ar-EG":"ar",
-"de-AT":"de",
-"de-CH":"de",
-"ro-MD":"ro",
-"zh":"zh-CN",
-"tl":"fil"
+"en-CA":"en","pt-BR":"pt","ar-EG":"ar","de-AT":"de",
+"de-CH":"de","ro-MD":"ro","zh":"zh-CN","tl":"fil"
 };
 
-const rtlLanguages = [
-"ar","ar-EG","he","fa","ur","ps","sd","yi"
-];
-
+const rtlLanguages = ["ar","ar-EG","he","fa","ur","ps","sd","yi"];
 const MAX_CONCURRENT_REQUESTS = 3;
 const REQUEST_TIMEOUT = 8000;
 const MAX_ATTEMPTS = 2;
-
-/* ЭЛЕМЕНТЫ */
 
 const languageButton = document.getElementById("language-button");
 const languageDropdown = document.getElementById("language-dropdown");
@@ -594,27 +244,19 @@ const languageSearch = document.getElementById("language-search");
 const languageList = document.getElementById("language-list");
 const currentLanguage = document.getElementById("current-language");
 
-const translatableElements = [
-    ...document.querySelectorAll("[data-i18n]")
-];
+const translatableElements = [...document.querySelectorAll("[data-i18n]")];
 
 translatableElements.forEach(element => {
     element.dataset.originalText = element.textContent.trim();
 });
 
-/* ВЫБРАННЫЙ ЯЗЫК */
-
 function readSavedLanguage() {
     try {
         const saved = localStorage.getItem(STORAGE_KEY);
-
-        if (saved && languages.some(item => item[0] === saved)) {
-            return saved;
-        }
+        if (saved && languages.some(item => item[0] === saved)) return saved;
     } catch (error) {
         console.warn("Language storage unavailable:", error);
     }
-
     return "uk";
 }
 
@@ -630,49 +272,17 @@ let selectedLanguage = readSavedLanguage();
 let translationRun = 0;
 let activeController = null;
 
-/* СООБЩЕНИЯ */
-
 const interfaceMessages = {
-    uk:{
-        search:"Пошук мови...",
-        notFound:"Мову не знайдено"
-    },
-    ru:{
-        search:"Поиск языка...",
-        notFound:"Язык не найден"
-    },
-    en:{
-        search:"Search languages...",
-        notFound:"Language not found"
-    },
-    pl:{
-        search:"Szukaj języka...",
-        notFound:"Nie znaleziono języka"
-    },
-    de:{
-        search:"Sprache suchen...",
-        notFound:"Sprache nicht gefunden"
-    },
-    fr:{
-        search:"Rechercher une langue...",
-        notFound:"Langue introuvable"
-    },
-    es:{
-        search:"Buscar idioma...",
-        notFound:"No se encontró el idioma"
-    },
-    ar:{
-        search:"ابحث عن لغة...",
-        notFound:"لم يتم العثور على اللغة"
-    },
-    tr:{
-        search:"Dil ara...",
-        notFound:"Dil bulunamadı"
-    },
-    fi:{
-        search:"Hae kieltä...",
-        notFound:"Kieltä ei löytynyt"
-    }
+    uk:{search:"Пошук мови...",notFound:"Мову не знайдено"},
+    ru:{search:"Поиск языка...",notFound:"Язык не найден"},
+    en:{search:"Search languages...",notFound:"Language not found"},
+    pl:{search:"Szukaj języka...",notFound:"Nie znaleziono języka"},
+    de:{search:"Sprache suchen...",notFound:"Sprache nicht gefunden"},
+    fr:{search:"Rechercher une langue...",notFound:"Langue introuvable"},
+    es:{search:"Buscar idioma...",notFound:"No se encontró el idioma"},
+    ar:{search:"ابحث عن لغة...",notFound:"لم يتم العثور على اللغة"},
+    tr:{search:"Dil ara...",notFound:"Dil bulunamadı"},
+    fi:{search:"Hae kieltä...",notFound:"Kieltä ei löytynyt"}
 };
 
 function getBaseLanguage(language) {
@@ -681,72 +291,42 @@ function getBaseLanguage(language) {
     if (language === "pt-BR") return "pt";
     if (language === "en-CA") return "en";
     if (language === "ro-MD") return "ro";
-
     return language;
 }
 
 function getMessages(language) {
-    return interfaceMessages[getBaseLanguage(language)] ||
-        interfaceMessages.en;
+    return interfaceMessages[getBaseLanguage(language)] || interfaceMessages.en;
 }
-
-/* КЭШ */
 
 const translationCache = new Map();
 
-/* ОТМЕНА ПЕРЕВОДА */
-
 function cancelPreviousTranslation() {
-    if (activeController) {
-        activeController.abort();
-    }
-
+    if (activeController) activeController.abort();
     activeController = new AbortController();
 }
 
-/* ПЕРЕВОДЧИК */
-
-async function requestTranslation(text, target, run) {
+async function requestTranslation(text,target,run) {
     const cacheKey = target + "|" + text;
-
     if (translationCache.has(cacheKey)) {
-        return {
-            text:translationCache.get(cacheKey),
-            failed:false
-        };
+        return {text:translationCache.get(cacheKey),failed:false};
     }
 
     for (let attempt = 0; attempt < MAX_ATTEMPTS; attempt++) {
-        if (run !== translationRun) {
-            return {text,failed:false};
-        }
+        if (run !== translationRun) return {text,failed:false};
 
         const parentController = activeController;
-
         if (!parentController || parentController.signal.aborted) {
             return {text,failed:false};
         }
 
         const controller = new AbortController();
-
         const abortFromParent = () => controller.abort();
 
-        parentController.signal.addEventListener(
-            "abort",
-            abortFromParent,
-            {once:true}
-        );
-
-        const timeout = setTimeout(
-            () => controller.abort(),
-            REQUEST_TIMEOUT
-        );
+        parentController.signal.addEventListener("abort",abortFromParent,{once:true});
+        const timeout = setTimeout(() => controller.abort(),REQUEST_TIMEOUT);
 
         try {
-            const url = new URL(
-                "https://translate.googleapis.com/translate_a/single"
-            );
-
+            const url = new URL("https://translate.googleapis.com/translate_a/single");
             url.searchParams.set("client","gtx");
             url.searchParams.set("sl","uk");
             url.searchParams.set("tl",target);
@@ -758,12 +338,9 @@ async function requestTranslation(text, target, run) {
                 signal:controller.signal
             });
 
-            if (!response.ok) {
-                throw new Error("HTTP " + response.status);
-            }
+            if (!response.ok) throw new Error("HTTP " + response.status);
 
             const data = await response.json();
-
             if (!Array.isArray(data) || !Array.isArray(data[0])) {
                 throw new Error("Invalid translation response");
             }
@@ -773,159 +350,88 @@ async function requestTranslation(text, target, run) {
                 .join("")
                 .trim();
 
-            if (!translated) {
-                throw new Error("Empty translation");
-            }
+            if (!translated) throw new Error("Empty translation");
+            if (run !== translationRun) return {text,failed:false};
 
-            if (run !== translationRun) {
-                return {text,failed:false};
-            }
-
-            translationCache.set(cacheKey, translated);
-
-            return {
-                text:translated,
-                failed:false
-            };
+            translationCache.set(cacheKey,translated);
+            return {text:translated,failed:false};
 
         } catch (error) {
-            if (run !== translationRun) {
-                return {text,failed:false};
-            }
-
+            if (run !== translationRun) return {text,failed:false};
             if (attempt + 1 < MAX_ATTEMPTS) {
                 await new Promise(resolve => setTimeout(resolve,350));
             }
-
         } finally {
             clearTimeout(timeout);
-
-            parentController.signal.removeEventListener(
-                "abort",
-                abortFromParent
-            );
+            parentController.signal.removeEventListener("abort",abortFromParent);
         }
     }
 
-    return {
-        text,
-        failed:true
-    };
+    return {text,failed:true};
 }
 
-/* ПЕРЕВОД ОДНОГО ТЕКСТА */
-
-async function translateText(text, language, run) {
-    if (!text || language === "uk") {
-        return {text,failed:false};
-    }
-
+async function translateText(text,language,run) {
+    if (!text || language === "uk") return {text,failed:false};
     const target = languageTargets[language] || language;
-
     return requestTranslation(text,target,run);
 }
 
-/* ПЕРЕВОД СТРАНИЦЫ */
-
 async function translatePage(language) {
     const run = ++translationRun;
-
     cancelPreviousTranslation();
 
     currentLanguage.textContent =
         languages.find(item => item[0] === language)?.[1] || language;
 
     document.documentElement.lang = language;
-
-    document.documentElement.dir =
-        rtlLanguages.includes(language) ? "rtl" : "ltr";
-
+    document.documentElement.dir = rtlLanguages.includes(language) ? "rtl" : "ltr";
     languageSearch.placeholder = getMessages(language).search;
 
     if (language === "uk") {
         translatableElements.forEach(element => {
             element.textContent = element.dataset.originalText;
         });
-
         document.title = "Практичні завдання — LessonsCode";
-
         return;
     }
 
-    const uniqueTexts = [
-        ...new Set(
-            translatableElements
-                .map(element => element.dataset.originalText)
-                .filter(Boolean)
-        )
-    ];
+    const uniqueTexts = [...new Set(
+        translatableElements.map(element => element.dataset.originalText).filter(Boolean)
+    )];
 
     const translatedTexts = new Map();
-
     let nextIndex = 0;
     let failedCount = 0;
 
     async function worker() {
         while (run === translationRun) {
             const index = nextIndex++;
-
-            if (index >= uniqueTexts.length) {
-                return;
-            }
+            if (index >= uniqueTexts.length) return;
 
             const original = uniqueTexts[index];
-
-            const result = await translateText(
-                original,
-                language,
-                run
-            );
-
-            if (run !== translationRun) {
-                return;
-            }
+            const result = await translateText(original,language,run);
+            if (run !== translationRun) return;
 
             translatedTexts.set(original,result.text);
-
-            if (result.failed) {
-                failedCount++;
-            }
+            if (result.failed) failedCount++;
         }
     }
 
-    const workerCount = Math.min(
-        MAX_CONCURRENT_REQUESTS,
-        uniqueTexts.length
-    );
+    const workerCount = Math.min(MAX_CONCURRENT_REQUESTS,uniqueTexts.length);
+    await Promise.all(Array.from({length:workerCount},() => worker()));
 
-    await Promise.all(
-        Array.from({length:workerCount},() => worker())
-    );
-
-    if (run !== translationRun) {
-        return;
-    }
+    if (run !== translationRun) return;
 
     translatableElements.forEach(element => {
         const original = element.dataset.originalText;
-
-        element.textContent =
-            translatedTexts.get(original) || original;
+        element.textContent = translatedTexts.get(original) || original;
     });
 
-    if (failedCount > 0) {
-        console.warn(
-            "Some texts could not be translated:",
-            failedCount
-        );
-    }
+    if (failedCount > 0) console.warn("Some texts could not be translated:",failedCount);
 }
-
-/* СПИСОК ЯЗЫКОВ */
 
 function renderLanguages(query = "") {
     languageList.replaceChildren();
-
     const normalized = query.trim().toLocaleLowerCase();
 
     const filtered = languages.filter(([code,name]) =>
@@ -935,17 +441,14 @@ function renderLanguages(query = "") {
 
     if (!filtered.length) {
         const empty = document.createElement("div");
-
         empty.className = "language-empty";
         empty.textContent = getMessages(selectedLanguage).notFound;
-
         languageList.appendChild(empty);
         return;
     }
 
     filtered.forEach(([code,name]) => {
         const option = document.createElement("button");
-
         option.type = "button";
         option.className = "language-option";
         option.textContent = name;
@@ -957,20 +460,11 @@ function renderLanguages(query = "") {
 
         option.addEventListener("click",async () => {
             selectedLanguage = code;
-
             saveLanguage(code);
-
             languageDropdown.classList.remove("open");
-
-            languageButton.setAttribute(
-                "aria-expanded",
-                "false"
-            );
-
+            languageButton.setAttribute("aria-expanded","false");
             languageSearch.value = "";
-
             renderLanguages();
-
             await translatePage(code);
         });
 
@@ -978,15 +472,9 @@ function renderLanguages(query = "") {
     });
 }
 
-/* ОТКРЫТИЕ СПИСКА */
-
 languageButton.addEventListener("click",() => {
     const isOpen = languageDropdown.classList.toggle("open");
-
-    languageButton.setAttribute(
-        "aria-expanded",
-        String(isOpen)
-    );
+    languageButton.setAttribute("aria-expanded",String(isOpen));
 
     if (isOpen) {
         renderLanguages(languageSearch.value);
@@ -994,52 +482,31 @@ languageButton.addEventListener("click",() => {
     }
 });
 
-/* ПОИСК */
-
-languageSearch.addEventListener("input",() => {
-    renderLanguages(languageSearch.value);
-});
-
-/* ЗАКРЫТИЕ ПО КЛИКУ СНАРУЖИ */
+languageSearch.addEventListener("input",() => renderLanguages(languageSearch.value));
 
 document.addEventListener("click",event => {
     if (!event.target.closest(".language-picker")) {
         languageDropdown.classList.remove("open");
-
-        languageButton.setAttribute(
-            "aria-expanded",
-            "false"
-        );
+        languageButton.setAttribute("aria-expanded","false");
     }
 });
-
-/* ESCAPE */
 
 document.addEventListener("keydown",event => {
     if (event.key === "Escape") {
         languageDropdown.classList.remove("open");
-
-        languageButton.setAttribute(
-            "aria-expanded",
-            "false"
-        );
+        languageButton.setAttribute("aria-expanded","false");
     }
 });
 
 /* НАСТРОЙКИ ТЕСТА */
 
-const testModeInputs = document.querySelectorAll(
-    'input[name="test-mode"]'
-);
-
+const testModeInputs = document.querySelectorAll('input[name="test-mode"]');
 const plusSettings = document.getElementById("plus-settings");
 const freeNote = document.getElementById("free-note");
 const startTestButton = document.getElementById("start-test");
 
 function getTestMode() {
-    return document.querySelector(
-        'input[name="test-mode"]:checked'
-    ).value;
+    return document.querySelector('input[name="test-mode"]:checked').value;
 }
 
 function updateTestSettings() {
@@ -1058,9 +525,94 @@ testModeInputs.forEach(input => {
     input.addEventListener("change",updateTestSettings);
 });
 
+/* FIREBASE */
+
+const firebaseConfig = {
+    apiKey: "AIzaSyCxN39uiSTnYNyGnY7AdjhxYTpVN92fMA4",
+    authDomain: "lessonscode-79e10.firebaseapp.com",
+    projectId: "lessonscode-79e10",
+    storageBucket: "lessonscode-79e10.firebasestorage.app",
+    messagingSenderId: "1065135280023",
+    appId: "1:5135280023:web:4e59be5a0666e93ed7fed2",
+    measurementId: "G-GGVMXL5YNC"
+};
+
+const WORKER_URL = "https://lessonscode-api.ivansevcuk789.workers.dev";
+
+let firebaseAuth = null;
+let firebaseReady = null;
+
+async function initializeFirebase() {
+    try {
+        const appModule = await import(
+            "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js"
+        );
+
+        const authModule = await import(
+            "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js"
+        );
+
+        const app = appModule.getApps().length
+            ? appModule.getApp()
+            : appModule.initializeApp(firebaseConfig);
+
+        firebaseAuth = authModule.getAuth(app);
+
+        firebaseReady = new Promise(resolve => {
+            const unsubscribe = authModule.onAuthStateChanged(
+                firebaseAuth,
+                user => {
+                    unsubscribe();
+                    resolve(user);
+                }
+            );
+        });
+
+    } catch (error) {
+        console.error("Firebase initialization error:",error);
+        throw error;
+    }
+}
+
+async function checkLessonsPlusAccess() {
+    if (!firebaseReady || !firebaseAuth) {
+        throw new Error("Firebase не ініціалізовано.");
+    }
+
+    const user = await firebaseReady;
+
+    if (!user) return {status:"login"};
+
+    const token = await user.getIdToken();
+
+    const response = await fetch(WORKER_URL + "/check-access",{
+        method:"GET",
+        headers:{"Authorization":"Bearer " + token},
+        cache:"no-store"
+    });
+
+    let data = {};
+
+    try {
+        data = await response.json();
+    } catch {
+        throw new Error("Некоректна відповідь сервера.");
+    }
+
+    if (response.ok && data.access === true) {
+        return {status:"success"};
+    }
+
+    if (response.status === 401 || response.status === 403) {
+        return {status:"denied"};
+    }
+
+    throw new Error(data.message || "Не вдалося перевірити доступ.");
+}
+
 /* ЗАПУСК ТЕСТА */
 
-startTestButton.addEventListener("click",() => {
+startTestButton.addEventListener("click",async () => {
     const subject = document.getElementById("test-subject").value;
     const mode = getTestMode();
 
@@ -1068,22 +620,42 @@ startTestButton.addEventListener("click",() => {
     let difficulty = "standard";
 
     if (mode === "plus") {
-        count = Number(
-            document.getElementById("test-count").value
-        );
+        count = Number(document.getElementById("test-count").value);
+        difficulty = document.getElementById("test-difficulty").value;
 
-        difficulty = document.getElementById(
-            "test-difficulty"
-        ).value;
-    }
+        const allowedCounts = [10,20,30,40,50,60,70,80,90,100];
 
-    const allowedCounts = [
-        10,20,30,40,50,60,70,80,90,100
-    ];
+        if (!allowedCounts.includes(count)) {
+            alert("Оберіть правильну кількість запитань.");
+            return;
+        }
 
-    if (mode === "plus" && !allowedCounts.includes(count)) {
-        alert("Оберіть правильну кількість запитань.");
-        return;
+        startTestButton.disabled = true;
+        startTestButton.textContent = "Перевірка доступу...";
+
+        try {
+            const result = await checkLessonsPlusAccess();
+
+            if (result.status === "login") {
+                alert("Спочатку увійдіть у свій акаунт LessonsCode.");
+                window.location.href = "login.html";
+                return;
+            }
+
+            if (result.status === "denied") {
+                alert("Для цього тесту потрібна активна підписка Lessons+.");
+                return;
+            }
+
+        } catch (error) {
+            console.error("Lessons+ access check:",error);
+            alert("Не вдалося перевірити Lessons+. Спробуйте пізніше.");
+            return;
+
+        } finally {
+            startTestButton.disabled = false;
+            startTestButton.textContent = "Почати тест";
+        }
     }
 
     const params = new URLSearchParams({
@@ -1093,8 +665,7 @@ startTestButton.addEventListener("click",() => {
         difficulty:difficulty
     });
 
-    window.location.href =
-        "test-python.html?" + params.toString();
+    window.location.href = "test-python.html?" + params.toString();
 });
 
 /* ЗАПУСК */
@@ -1102,8 +673,8 @@ startTestButton.addEventListener("click",() => {
 renderLanguages();
 translatePage(selectedLanguage);
 updateTestSettings();
+initializeFirebase();
 
 </script>
-
 </body>
 </html>
