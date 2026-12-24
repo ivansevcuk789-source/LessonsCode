@@ -1,10 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="uk" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="20 уроків CSS для початківців на LessonsCode.">
+<meta name="description" content="30 уроків CSS: 20 безкоштовних і 10 уроків Lessons+ на LessonsCode.">
 <meta name="theme-color" content="#10152b">
 <title>Уроки CSS — LessonsCode</title>
 <link rel="stylesheet" href="style.css">
@@ -38,6 +37,11 @@ header nav a:hover{color:#8da9ff}
 .lesson{margin-bottom:22px;padding:25px;border-radius:12px;background:white;box-shadow:0 3px 15px rgba(0,0,0,.06);scroll-margin-top:25px}
 .lesson h2{margin-top:0;color:#24449b}
 .lesson p{line-height:1.7}
+.plus-status{max-width:1064px;margin:18px auto;padding:14px 18px;border-radius:10px;background:#eaf0ff;color:#263c80;line-height:1.6}
+.plus-locked{border:1px solid #d8def0}
+.plus-label{display:inline-block;margin-left:8px;padding:4px 8px;border-radius:6px;background:#eee8ff;color:#6841b8;font-size:12px;font-weight:bold}
+.plus-action{display:inline-block;margin-top:8px;padding:10px 15px;border-radius:7px;background:#3157bd;color:white;text-decoration:none;font-weight:bold}
+.plus-action:hover{background:#24449b}
 .lesson pre{overflow-x:auto;padding:18px;border-radius:9px;background:#10152b;color:#b9d5ff;line-height:1.6;font-size:14px;direction:ltr;text-align:left}
 .back-link{display:block;width:fit-content;margin:30px auto;color:#3157bd;text-decoration:none;font-weight:bold}
 footer{padding:22px;text-align:center;background:#10152b;color:white}
@@ -81,7 +85,7 @@ header nav{width:100%}
 
 <section class="hero">
 <h1 id="course-title">Курс CSS</h1>
-<p id="course-description">20 уроків для вивчення дизайну вебсайтів з нуля.</p>
+<p id="course-description">30 уроків: 20 безкоштовних і 10 у Lessons+.</p>
 </section>
 
 <div class="lesson-navigation">
@@ -93,8 +97,23 @@ header nav{width:100%}
 <a href="index.html" class="back-link" id="back-link">← Повернутися на головну</a>
 <footer><p id="footer-text">© 2026 LessonsCode. Навчайся програмувати!</p></footer>
 
-<script>
-"use strict";
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+const firebaseConfig = {
+    apiKey: "AIzaSyCxN39uiSTnYNyGnY7AdjhxYTpVN92fMA4",
+    authDomain: "lessonscode-79e10.firebaseapp.com",
+    projectId: "lessonscode-79e10",
+    storageBucket: "lessonscode-79e10.firebasestorage.app",
+    messagingSenderId: "1065135280023",
+    appId: "1:5135280023:web:4e59be5a0666e93ed7fed2",
+    measurementId: "G-GGVMXL5YNC"
+};
+
+const firebaseApp = initializeApp(firebaseConfig);
+const auth = getAuth(firebaseApp);
+const API_BASE = "https://lessonscode-api.ivansevcuk789.workers.dev";
 
 /* CSS-приклади залишаються без перекладу. */
 const examples = [
@@ -493,9 +512,9 @@ const translationTargets={"pt-BR":"pt","en-CA":"en","ar-EG":"ar","de-AT":"de","d
 const rtlLanguages=["ar","ar-EG","he","fa","ur","ps","sd","yi"];
 
 const ui={
-uk:{name:"Українська",home:"Головна",courses:"Курси",tasks:"Завдання",account:"Акаунт",course:"Курс CSS",description:"20 уроків для вивчення дизайну вебсайтів з нуля.",navigation:"Обери потрібний урок",lesson:"Урок",back:"← Повернутися на головну",footer:"© 2026 LessonsCode. Навчайся програмувати!",search:"Пошук мови...",empty:"Мову не знайдено"},
-ru:{name:"Русский",home:"Главная",courses:"Курсы",tasks:"Задания",account:"Аккаунт",course:"Курс CSS",description:"20 уроков по изучению дизайна сайтов с нуля.",navigation:"Выбери нужный урок",lesson:"Урок",back:"← Вернуться на главную",footer:"© 2026 LessonsCode. Учись программировать!",search:"Поиск языка...",empty:"Язык не найден"},
-en:{name:"English",home:"Home",courses:"Courses",tasks:"Tasks",account:"Account",course:"CSS Course",description:"20 lessons to learn website design from scratch.",navigation:"Choose a lesson",lesson:"Lesson",back:"← Back to home",footer:"© 2026 LessonsCode. Learn to code!",search:"Search languages...",empty:"Language not found"}
+uk:{name:"Українська",home:"Головна",courses:"Курси",tasks:"Завдання",account:"Акаунт",course:"Курс CSS",description:"30 уроків: 20 безкоштовних і 10 у Lessons+.",navigation:"Обери потрібний урок",lesson:"Урок",plusTitle:"Уроки Lessons+",plusLocked:"Цей урок доступний у Lessons+.",plusLoading:"Перевіряємо доступ до Lessons+...",plusLogin:"Увійди в акаунт, щоб перевірити доступ.",plusButton:"Дізнатися про Lessons+",back:"← Повернутися на головну",footer:"© 2026 LessonsCode. Навчайся програмувати!",search:"Пошук мови...",empty:"Мову не знайдено"},
+ru:{name:"Русский",home:"Главная",courses:"Курсы",tasks:"Задания",account:"Аккаунт",course:"Курс CSS",description:"30 уроков: 20 бесплатных и 10 в Lessons+.",navigation:"Выбери нужный урок",lesson:"Урок",plusTitle:"Уроки Lessons+",plusLocked:"Этот урок доступен в Lessons+.",plusLoading:"Проверяем доступ к Lessons+...",plusLogin:"Войди в аккаунт, чтобы проверить доступ.",plusButton:"Подробнее о Lessons+",back:"← Вернуться на главную",footer:"© 2026 LessonsCode. Учись программировать!",search:"Поиск языка...",empty:"Язык не найден"},
+en:{name:"English",home:"Home",courses:"Courses",tasks:"Tasks",account:"Account",course:"CSS Course",description:"30 lessons: 20 free lessons and 10 Lessons+ lessons.",navigation:"Choose a lesson",lesson:"Lesson",plusTitle:"Lessons+ lessons",plusLocked:"This lesson is available with Lessons+.",plusLoading:"Checking Lessons+ access...",plusLogin:"Sign in to check your access.",plusButton:"Learn about Lessons+",back:"← Back to home",footer:"© 2026 LessonsCode. Learn to code!",search:"Search languages...",empty:"Language not found"}
 };
 const baseUI={...ui.en};
 
@@ -511,6 +530,9 @@ let activeLanguage="uk";
 let translationCache=new Map();
 let translationGeneration=0;
 let observer=null;
+let plusLessons=[];
+let plusAccessState="loading";
+const translatedPlusLessons={};
 
 /* Работа с сохранённым языком */
 function savedLanguage(){
@@ -578,13 +600,13 @@ document.addEventListener("keydown",event=>{
 });
 
 /* Перевод с ограничением времени */
-async function translateText(text,targetLanguage){
+async function translateText(text,targetLanguage,sourceLanguage="en"){
     if(!text)return text;
 
     const target=translationTargets[targetLanguage]||targetLanguage;
     if(target==="uk")return text;
 
-    const key=target+"|"+text;
+    const key=sourceLanguage+"|"+target+"|"+text;
     if(translationCache.has(key))return translationCache.get(key);
 
     const controller=new AbortController();
@@ -593,7 +615,7 @@ async function translateText(text,targetLanguage){
     try{
         const url=new URL("https://translate.googleapis.com/translate_a/single");
         url.searchParams.set("client","gtx");
-        url.searchParams.set("sl","en");
+        url.searchParams.set("sl",sourceLanguage);
         url.searchParams.set("tl",target);
         url.searchParams.set("dt","t");
         url.searchParams.set("q",text);
@@ -664,6 +686,38 @@ async function prepareLessons(code,generation){
 
     if(generation===translationGeneration){
         lessonData[code]=result;
+    }
+}
+
+/* Перевод дополнительных уроков. Их исходный язык на Worker — украинский. */
+async function preparePlusLessons(code,generation){
+    if(code==="uk"||!plusLessons.length){
+        translatedPlusLessons[code]=plusLessons;
+        return;
+    }
+
+    const tasks=[];
+    plusLessons.forEach((lesson,index)=>{
+        tasks.push({index,field:"title",text:lesson.title});
+        tasks.push({index,field:"description",text:lesson.description});
+    });
+
+    const translated=await runInBatches(
+        tasks,
+        5,
+        task=>translateText(task.text,code,"uk"),
+        generation
+    );
+
+    if(!translated||generation!==translationGeneration)return;
+
+    const result=plusLessons.map(lesson=>({...lesson}));
+    tasks.forEach((task,index)=>{
+        result[task.index][task.field]=translated[index]||task.text;
+    });
+
+    if(generation===translationGeneration){
+        translatedPlusLessons[code]=result;
     }
 }
 
@@ -745,39 +799,108 @@ function renderLessons(code){
     menu.replaceChildren();
     container.replaceChildren();
 
-    lessons.forEach((lesson,index)=>{
-        const number=index+1;
-        const id="lesson"+number;
-
+    function addNavigation(number,id,label){
         const link=document.createElement("a");
         link.href="#"+id;
-        link.textContent=t.lesson+" "+number;
+        link.textContent=label||t.lesson+" "+number;
         link.addEventListener("click",()=>setActiveLesson(id));
         menu.appendChild(link);
+    }
+
+    function addLesson(number,title,description,example,isPlus=false){
+        const id="lesson"+number;
+        addNavigation(number,id,isPlus?t.lesson+" "+number+" ★":null);
 
         const section=document.createElement("section");
         section.className="lesson";
         section.id=id;
 
         const heading=document.createElement("h2");
-        heading.textContent=t.lesson+" "+number+". "+lesson[0];
+        heading.textContent=t.lesson+" "+number+". "+title;
 
-        const description=document.createElement("p");
-        description.textContent=lesson[1];
+        if(isPlus){
+            const badge=document.createElement("span");
+            badge.className="plus-label";
+            badge.textContent="Lessons+";
+            heading.appendChild(badge);
+        }
 
-        const codeBlock=document.createElement("pre");
-        codeBlock.textContent=examples[index];
+        const descriptionElement=document.createElement("p");
+        descriptionElement.textContent=description;
+        section.append(heading,descriptionElement);
 
-        section.append(heading,description,codeBlock);
+        if(example){
+            const codeBlock=document.createElement("pre");
+            codeBlock.textContent=example;
+            section.appendChild(codeBlock);
+        }
+
         container.appendChild(section);
+    }
+
+    /* 20 бесплатных уроков */
+    lessons.forEach((lesson,index)=>{
+        addLesson(index+1,lesson[0],lesson[1],examples[index]||"");
     });
+
+    /* 10 уроков Lessons+ */
+    if(plusAccessState==="loading"){
+        const status=document.createElement("div");
+        status.className="plus-status";
+        status.textContent=t.plusLoading;
+        container.appendChild(status);
+    }else if(plusLessons.length){
+        const heading=document.createElement("h2");
+        heading.textContent=t.plusTitle;
+        container.appendChild(heading);
+
+        const translated=translatedPlusLessons[code]||plusLessons;
+
+        translated.forEach((lesson,index)=>{
+            const number=Number(lesson.number)||21+index;
+            addLesson(
+                number,
+                lesson.title||"",
+                lesson.description||"",
+                lesson.example||"",
+                true
+            );
+        });
+    }else{
+        for(let number=21;number<=30;number++){
+            const id="lesson"+number;
+
+            addNavigation(number,id,t.lesson+" "+number+" 🔒");
+
+            const section=document.createElement("section");
+            section.className="lesson plus-locked";
+            section.id=id;
+
+            const heading=document.createElement("h2");
+            heading.textContent=t.lesson+" "+number+" 🔒";
+
+            const description=document.createElement("p");
+            description.textContent=t.plusLocked;
+
+            const action=document.createElement("a");
+            action.className="plus-action";
+            action.href=auth.currentUser?"lessons-plus.html":"login.html";
+            action.textContent=auth.currentUser?t.plusButton:t.plusLogin;
+
+            section.append(heading,description,action);
+            container.appendChild(section);
+        }
+    }
 
     setupNavigation();
 
     let target=null;
+
     try{
         if(window.location.hash){
-            target=document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
+            target=document.getElementById(
+                decodeURIComponent(window.location.hash.slice(1))
+            );
         }
     }catch(error){}
 
@@ -785,6 +908,62 @@ function renderLessons(code){
         setActiveLesson(target.id);
     }else{
         setActiveLesson("lesson1");
+    }
+}
+
+/* Получение платных уроков только с защищённого Cloudflare Worker. */
+async function loadPlusLessons(user){
+    plusLessons=[];
+    plusAccessState=user?"loading":"locked";
+    renderLessons(activeLanguage);
+
+    if(!user){
+        plusAccessState="locked";
+        renderLessons(activeLanguage);
+        return;
+    }
+
+    try{
+        const token=await user.getIdToken();
+
+        const response=await fetch(API_BASE+"/css-lessons",{
+            method:"GET",
+            headers:{
+                Authorization:"Bearer "+token
+            },
+            cache:"no-store"
+        });
+
+        const data=await response.json().catch(()=>({}));
+
+        if(!response.ok||data.access!==true||!Array.isArray(data.lessons)){
+            plusAccessState="locked";
+            renderLessons(activeLanguage);
+            return;
+        }
+
+        plusLessons=data.lessons.slice(0,10).map((lesson,index)=>({
+            number:Number(lesson.number)||21+index,
+            title:String(lesson.title||""),
+            description:String(lesson.description||""),
+            example:String(lesson.example||lesson.code||"")
+        })).filter(lesson=>lesson.number>=21&&lesson.number<=30);
+
+        plusAccessState=plusLessons.length?"active":"locked";
+
+        Object.keys(translatedPlusLessons).forEach(key=>{
+            delete translatedPlusLessons[key];
+        });
+
+        const generation=translationGeneration;
+
+        await preparePlusLessons(activeLanguage,generation);
+        renderLessons(activeLanguage);
+
+    }catch(error){
+        console.error("Не удалось загрузить CSS Lessons+:",error);
+        plusAccessState="locked";
+        renderLessons(activeLanguage);
     }
 }
 
@@ -809,7 +988,8 @@ async function applyLanguage(code){
 
     await Promise.all([
         prepareUI(code,generation),
-        prepareLessons(code,generation)
+        prepareLessons(code,generation),
+        preparePlusLessons(code,generation)
     ]);
 
     if(generation!==translationGeneration)return;
@@ -823,6 +1003,7 @@ async function applyLanguage(code){
 
     document.querySelectorAll("[data-i18n]").forEach(element=>{
         const key=element.dataset.i18n;
+
         if(Object.prototype.hasOwnProperty.call(t,key)){
             element.textContent=t[key];
         }
@@ -843,6 +1024,7 @@ async function applyLanguage(code){
 
 function changeLanguage(code){
     if(!supportedLanguages.includes(code))return;
+
     saveLanguage(code);
     search.value="";
     applyLanguage(code);
@@ -852,6 +1034,9 @@ function changeLanguage(code){
 renderLanguages();
 applyLanguage(savedLanguage());
 
+onAuthStateChanged(auth,user=>{
+    loadPlusLessons(user);
+});
 </script>
 </body>
 </html>
