@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Lessons+ — розширене навчання програмуванню на LessonsCode.">
+    <meta name="description" content="Lessons+ — додаткові 10 уроків програмування на LessonsCode.">
     <meta name="theme-color" content="#10152b">
     <title>Lessons+ — LessonsCode</title>
     <link rel="canonical" href="https://ivansevcuk789-source.github.io/LessonsCode/lessons-plus.html">
@@ -328,24 +328,24 @@
         </p>
 
         <p id="intro-text2">
-            Поглиблені уроки, додаткові завдання та нові навчальні проєкти.
+            Додаткові уроки, практичні завдання та нові навчальні матеріали.
         </p>
     </section>
 
     <h2 class="section-title" id="features-title">
-        Що планується у Lessons+?
+        Що входить у Lessons+?
     </h2>
 
     <p class="section-description" id="features-description">
-        Розширюй свої знання та створюй власні проєкти.
+        Отримуй більше навчальних матеріалів і розвивай навички програмування.
     </p>
 
     <div class="plus-grid">
 
         <article class="plus-card">
-            <h3 id="card-title1">📚 100 уроків</h3>
+            <h3 id="card-title1">📚 +10 уроків</h3>
             <p id="card-text1">
-                Розширені навчальні матеріали з Python, HTML, CSS та JavaScript.
+                Додаткові уроки з програмування, які доповнюють основні безкоштовні курси.
             </p>
         </article>
 
@@ -357,23 +357,23 @@
         </article>
 
         <article class="plus-card">
-            <h3 id="card-title3">🚀 Проєкти</h3>
+            <h3 id="card-title3">🚀 Навчальні проєкти</h3>
             <p id="card-text3">
-                Створюй власні сайти, програми та невеликі ігри.
+                Практикуйся у створенні власних сайтів, програм та ігор.
             </p>
         </article>
 
         <article class="plus-card">
             <h3 id="card-title4">🏆 Перевірка знань</h3>
             <p id="card-text4">
-                Додаткові тести та навчальні випробування.
+                Навчайся застосовувати отримані знання на практиці.
             </p>
         </article>
 
         <article class="plus-card">
             <h3 id="card-title5">⭐ Нові матеріали</h3>
             <p id="card-text5">
-                Поступове додавання нових уроків і корисних матеріалів.
+                Додаткові навчальні матеріали та поступове розширення платформи.
             </p>
         </article>
 
@@ -403,7 +403,7 @@
         <h2 id="start-title">Почни навчатися вже зараз!</h2>
 
         <p id="start-text">
-            Основні курси LessonsCode доступні без Lessons+.
+            Основні курси LessonsCode доступні безкоштовно. Lessons+ пропонує додаткові матеріали.
         </p>
 
         <a href="index.html#courses" class="btn" id="courses-button">
@@ -429,10 +429,6 @@
 
 <script>
 "use strict";
-
-/* =================================
-   НАСТРОЙКИ
-================================= */
 
 const STORAGE_KEY = "lessonsCodeLanguage";
 
@@ -492,13 +488,8 @@ const MAX_CONCURRENT_REQUESTS = 3;
 const REQUEST_TIMEOUT = 8000;
 const MAX_ATTEMPTS = 2;
 
-/* =================================
-   ЭЛЕМЕНТЫ
-================================= */
-
 const languagePicker = document.getElementById("language-picker");
 const languageButton = document.getElementById("language-button");
-const languageDropdown = document.getElementById("language-dropdown");
 const languageSearch = document.getElementById("language-search");
 const languageList = document.getElementById("language-list");
 const currentLanguage = document.getElementById("current-language");
@@ -544,10 +535,6 @@ while ((node = walker.nextNode())) {
     });
 }
 
-/* =================================
-   ВЫБРАННЫЙ ЯЗЫК
-================================= */
-
 function getSavedLanguage() {
     try {
         const saved = localStorage.getItem(STORAGE_KEY);
@@ -571,13 +558,8 @@ function saveLanguage(language) {
 }
 
 let selectedLanguage = getSavedLanguage();
-
 let translationRun = 0;
 let activeController = null;
-
-/* =================================
-   СООБЩЕНИЯ ИНТЕРФЕЙСА
-================================= */
 
 const interfaceMessages = {
     uk:{
@@ -637,15 +619,7 @@ function getInterfaceMessages(language) {
         interfaceMessages.en;
 }
 
-/* =================================
-   КЭШ ПЕРЕВОДОВ
-================================= */
-
 const translationCache = new Map();
-
-/* =================================
-   ОТМЕНА ПРЕДЫДУЩЕГО ПЕРЕВОДА
-================================= */
 
 function cancelPreviousTranslation() {
     if (activeController) {
@@ -654,10 +628,6 @@ function cancelPreviousTranslation() {
 
     activeController = new AbortController();
 }
-
-/* =================================
-   ПЕРЕВОДЧИК
-================================= */
 
 async function requestTranslation(text,target,run) {
     const cacheKey = target + "|" + text;
@@ -766,10 +736,6 @@ async function requestTranslation(text,target,run) {
     };
 }
 
-/* =================================
-   ПЕРЕВОД ОДНОГО ТЕКСТА
-================================= */
-
 async function translateText(text,language,run) {
     if (!text || language === "uk") {
         return {
@@ -783,10 +749,6 @@ async function translateText(text,language,run) {
     return requestTranslation(text,target,run);
 }
 
-/* =================================
-   ВОССТАНОВЛЕНИЕ ОРИГИНАЛА
-================================= */
-
 function restoreOriginalTexts() {
     translatableNodes.forEach(item => {
         if (item.node.isConnected) {
@@ -794,10 +756,6 @@ function restoreOriginalTexts() {
         }
     });
 }
-
-/* =================================
-   ПЕРЕВОД СТРАНИЦЫ
-================================= */
 
 async function translatePage(language) {
     if (!supportedLanguages.has(language)) {
@@ -923,10 +881,6 @@ async function translatePage(language) {
     }
 }
 
-/* =================================
-   СПИСОК ЯЗЫКОВ
-================================= */
-
 function renderLanguages(query = "") {
     languageList.replaceChildren();
 
@@ -981,10 +935,6 @@ function renderLanguages(query = "") {
     });
 }
 
-/* =================================
-   ОТКРЫТИЕ И ЗАКРЫТИЕ СПИСКА
-================================= */
-
 function openLanguagePicker() {
     languagePicker.classList.add("open");
 
@@ -1015,17 +965,9 @@ languageButton.addEventListener("click",() => {
     }
 });
 
-/* =================================
-   ПОИСК ЯЗЫКА
-================================= */
-
 languageSearch.addEventListener("input",() => {
     renderLanguages(languageSearch.value);
 });
-
-/* =================================
-   ЗАКРЫТИЕ ПРИ КЛИКЕ СНАРУЖИ
-================================= */
 
 document.addEventListener("click",event => {
     if (!languagePicker.contains(event.target)) {
@@ -1033,19 +975,11 @@ document.addEventListener("click",event => {
     }
 });
 
-/* =================================
-   КЛАВИША ESCAPE
-================================= */
-
 document.addEventListener("keydown",event => {
     if (event.key === "Escape") {
         closeLanguagePicker();
     }
 });
-
-/* =================================
-   ЗАПУСК
-================================= */
 
 renderLanguages();
 translatePage(selectedLanguage);
