@@ -1,232 +1,159 @@
-
 <!DOCTYPE html>
 <html lang="uk">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Перевір свої знання Python на LessonsCode.">
-    <meta name="theme-color" content="#10152b">
-    <title>Тест Python — LessonsCode</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Перевір свої знання з програмування на LessonsCode.">
+<meta name="theme-color" content="#10152b">
+<title>Тест — LessonsCode</title>
+<link rel="stylesheet" href="style.css">
 
-    <style>
-        * {
-            box-sizing: border-box;
-        }
+<style>
+* { box-sizing: border-box; }
 
-        .language-picker {
-            position: relative;
-            margin-left: 15px;
-            flex-shrink: 0;
-            z-index: 1000;
-        }
+.language-picker {
+    position: relative;
+    margin-left: 15px;
+    flex-shrink: 0;
+    z-index: 1000;
+}
+.language-button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 12px;
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 10px;
+    background: rgba(255,255,255,.13);
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+}
+.language-button:hover { background: rgba(255,255,255,.22); }
+.language-arrow { font-size: 11px; transition: transform .2s; }
+.language-picker.open .language-arrow { transform: rotate(180deg); }
 
-        .language-button {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            padding: 9px 12px;
-            border: 1px solid rgba(255,255,255,0.25);
-            border-radius: 10px;
-            background: rgba(255,255,255,0.13);
-            color: white;
-            font-size: 14px;
-            cursor: pointer;
-        }
+.language-dropdown {
+    display: none;
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    width: 260px;
+    max-height: 360px;
+    padding: 12px;
+    border: 1px solid #e5eaff;
+    border-radius: 14px;
+    background: #f8faff;
+    box-shadow: 0 12px 35px rgba(30,50,100,.14);
+}
+.language-picker.open .language-dropdown { display: block; }
 
-        .language-button:hover {
-            background: rgba(255,255,255,0.22);
-        }
+.language-search {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #dce2f0;
+    border-radius: 9px;
+    outline: none;
+    background: white;
+    color: #202944;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+.language-list { max-height: 270px; overflow-y: auto; }
+.language-option {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 9px 10px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: #303b5c;
+    text-align: left;
+    font-size: 14px;
+    cursor: pointer;
+}
+.language-option:hover:not(:disabled) { background: #e9ecff; }
+.language-option.selected {
+    background: #e3e7ff;
+    color: #5145b5;
+    font-weight: bold;
+}
+.language-option:disabled { color: #a0a7b8; cursor: not-allowed; }
+.language-status { font-size: 11px; color: #929bb0; margin-left: 8px; }
+.language-empty { padding: 12px; text-align: center; color: #8992a8; }
 
-        .language-arrow {
-            font-size: 11px;
-            transition: transform 0.2s;
-        }
-
-        .language-picker.open .language-arrow {
-            transform: rotate(180deg);
-        }
-
-        .language-dropdown {
-            display: none;
-            position: absolute;
-            top: calc(100% + 10px);
-            right: 0;
-            width: 260px;
-            max-height: 360px;
-            padding: 12px;
-            border: 1px solid #e5eaff;
-            border-radius: 14px;
-            background: #f8faff;
-            box-shadow: 0 12px 35px rgba(30,50,100,0.14);
-        }
-
-        .language-picker.open .language-dropdown {
-            display: block;
-        }
-
-        .language-search {
-            width: 100%;
-            padding: 10px 12px;
-            border: 1px solid #dce2f0;
-            border-radius: 9px;
-            outline: none;
-            background: white;
-            color: #202944;
-            font-size: 14px;
-            margin-bottom: 10px;
-        }
-
-        .language-search:focus {
-            border-color: #6474e8;
-        }
-
-        .language-list {
-            max-height: 270px;
-            overflow-y: auto;
-        }
-
-        .language-option {
-            width: 100%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 9px 10px;
-            border: none;
-            border-radius: 8px;
-            background: transparent;
-            color: #303b5c;
-            text-align: left;
-            font-size: 14px;
-            cursor: pointer;
-        }
-
-        .language-option:hover:not(:disabled) {
-            background: #e9ecff;
-        }
-
-        .language-option.selected {
-            background: #e3e7ff;
-            color: #5145b5;
-            font-weight: bold;
-        }
-
-        .language-option:disabled {
-            color: #a0a7b8;
-            cursor: not-allowed;
-        }
-
-        .language-status {
-            font-size: 11px;
-            color: #929bb0;
-            margin-left: 8px;
-            white-space: nowrap;
-        }
-
-        .language-empty {
-            padding: 12px;
-            text-align: center;
-            color: #8992a8;
-            font-size: 13px;
-        }
-
-        .test-container {
-            max-width: 850px;
-            margin: 40px auto;
-            padding: 20px;
-        }
-
-        .question {
-            background: white;
-            padding: 22px;
-            margin-bottom: 18px;
-            border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0,0,0,.06);
-        }
-
-        .question h3 {
-            margin-bottom: 15px;
-            color: #2563eb;
-        }
-
-        .option {
-            display: block;
-            padding: 12px;
-            margin: 8px 0;
-            border: 1px solid #dbeafe;
-            border-radius: 8px;
-            cursor: pointer;
-        }
-
-        .option:hover {
-            background: #eff6ff;
-        }
-
-        .option input {
-            margin-right: 8px;
-        }
-
-        .submit-test {
-            padding: 13px 25px;
-            border: none;
-            border-radius: 8px;
-            background: #2563eb;
-            color: white;
-            font-size: 16px;
-            cursor: pointer;
-        }
-
-        .submit-test:hover {
-            background: #1d4ed8;
-        }
-
-        #result {
-            display: none;
-            margin-top: 25px;
-            padding: 22px;
-            border-radius: 12px;
-            background: #eff6ff;
-            line-height: 1.8;
-        }
-
-        .progress {
-            height: 10px;
-            background: #e5e7eb;
-            border-radius: 20px;
-            overflow: hidden;
-            margin: 20px 0;
-        }
-
-        .progress-bar {
-            height: 100%;
-            width: 0;
-            background: #2563eb;
-            transition: width .3s;
-        }
-
-        @media (max-width: 850px) {
-            .navbar {
-                justify-content: center;
-            }
-        }
-
-        @media (max-width: 600px) {
-            .language-picker {
-                margin-left: 0;
-            }
-
-            .test-container {
-                padding: 14px;
-            }
-
-            .question {
-                padding: 17px;
-            }
-        }
-    </style>
-
-
-
+.test-container {
+    max-width: 850px;
+    margin: 40px auto;
+    padding: 20px;
+}
+.test-info {
+    padding: 15px 18px;
+    margin: 20px 0;
+    border-radius: 12px;
+    background: #eef2ff;
+    color: #26345b;
+}
+.question {
+    background: white;
+    padding: 22px;
+    margin-bottom: 18px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,.06);
+}
+.question h3 { margin-bottom: 15px; color: #2563eb; }
+.option {
+    display: block;
+    padding: 12px;
+    margin: 8px 0;
+    border: 1px solid #dbeafe;
+    border-radius: 8px;
+    cursor: pointer;
+}
+.option:hover { background: #eff6ff; }
+.option input { margin-right: 8px; }
+.submit-test {
+    padding: 13px 25px;
+    border: none;
+    border-radius: 8px;
+    background: #2563eb;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+.submit-test:hover { background: #1d4ed8; }
+#result {
+    display: none;
+    margin-top: 25px;
+    padding: 22px;
+    border-radius: 12px;
+    background: #eff6ff;
+    line-height: 1.8;
+}
+.progress {
+    height: 10px;
+    background: #e5e7eb;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 20px 0;
+}
+.progress-bar {
+    height: 100%;
+    width: 0;
+    background: #2563eb;
+    transition: width .3s;
+}
+@media(max-width:850px) {
+    .navbar { justify-content: center; }
+}
+@media(max-width:600px) {
+    .language-picker { margin-left: 0; }
+    .test-container { padding: 14px; }
+    .question { padding: 17px; }
+}
+</style>
 </head>
 
 <body>
@@ -234,7 +161,6 @@
 <header class="header">
     <div class="navbar">
         <a href="index.html" class="logo">LessonsCode</a>
-
         <nav>
             <a href="index.html" data-i18n="home">Головна</a>
             <a href="index.html#courses" data-i18n="courses">Курси</a>
@@ -245,19 +171,13 @@
         </nav>
 
         <div class="language-picker" id="language-picker">
-            <button class="language-button" id="language-button"
-                    type="button" aria-expanded="false">
+            <button class="language-button" id="language-button" type="button" aria-expanded="false">
                 <span id="current-language">Українська</span>
                 <span class="language-arrow">▼</span>
             </button>
-
             <div class="language-dropdown" id="language-dropdown">
-                <input type="search"
-                       class="language-search"
-                       id="language-search"
-                       placeholder="Пошук мови..."
-                       autocomplete="off">
-
+                <input type="search" class="language-search" id="language-search"
+                       placeholder="Пошук мови..." autocomplete="off">
                 <div class="language-list" id="language-list"></div>
             </div>
         </div>
@@ -266,23 +186,24 @@
 
 <section class="hero">
     <div class="hero-content">
-        <h1 id="hero-title">Тест з Python</h1>
-        <p id="hero-description">Перевір, наскільки добре ти засвоїв основи Python!</p>
+        <h1 id="hero-title">Тест</h1>
+        <p id="hero-description">Перевір свої знання!</p>
     </div>
 </section>
 
 <main class="test-container">
-
-    <h2 class="section-title" id="test-title">Тест: 15 запитань</h2>
+    <h2 class="section-title" id="test-title">Тест</h2>
     <p class="section-description" id="test-description">
         Обери одну правильну відповідь у кожному запитанні.
     </p>
+
+    <div class="test-info" id="test-info"></div>
 
     <div class="progress">
         <div class="progress-bar" id="progressBar"></div>
     </div>
 
-    <form id="pythonTest">
+    <form id="testForm">
         <div id="questions"></div>
         <button type="submit" class="submit-test" id="submit-button">
             Завершити тест
@@ -290,7 +211,6 @@
     </form>
 
     <div id="result"></div>
-
 </main>
 
 <footer class="footer">
@@ -302,320 +222,274 @@
 </footer>
 
 <script>
-const languages = [
-    ["Українська", "uk"],
-    ["Русский", "ru"],
-    ["English", "en"],
-    ["العربية", "ar"],
-    ["Azərbaycanca", "az"],
-    ["Afrikaans", "af"],
-    ["አማርኛ", "am"],
-    ["Беларуская", "be"],
-    ["Български", "bg"],
-    ["বাংলা", "bn"],
-    ["Bosanski", "bs"],
-    ["Català", "ca"],
-    ["Čeština", "cs"],
-    ["Cymraeg", "cy"],
-    ["Dansk", "da"],
-    ["Deutsch", "de"],
-    ["Ελληνικά", "el"],
-    ["Español", "es"],
-    ["Eesti", "et"],
-    ["فارسی", "fa"],
-    ["Suomi", "fi"],
-    ["Filipino", "fil"],
-    ["Français", "fr"],
-    ["Gaeilge", "ga"],
-    ["ગુજરાતી", "gu"],
-    ["עברית", "he"],
-    ["हिन्दी", "hi"],
-    ["Hrvatski", "hr"],
-    ["Magyar", "hu"],
-    ["Հայերեն", "hy"],
-    ["Bahasa Indonesia", "id"],
-    ["Íslenska", "is"],
-    ["Italiano", "it"],
-    ["日本語", "ja"],
-    ["ქართული", "ka"],
-    ["Қазақша", "kk"],
-    ["ភាសាខ្មែរ", "km"],
-    ["ಕನ್ನಡ", "kn"],
-    ["한국어", "ko"],
-    ["Кыргызча", "ky"],
-    ["Lietuvių", "lt"],
-    ["Latviešu", "lv"],
-    ["Македонски", "mk"],
-    ["മലയാളം", "ml"],
-    ["Монгол", "mn"],
-    ["मराठी", "mr"],
-    ["Bahasa Melayu", "ms"],
-    ["Malti", "mt"],
-    ["မြန်မာ", "my"],
-    ["Nederlands", "nl"],
-    ["Norsk", "no"],
-    ["नेपाली", "ne"],
-    ["Polski", "pl"],
-    ["پښتو", "ps"],
-    ["Português", "pt"],
-    ["Română", "ro"],
-    ["Српски", "sr"],
-    ["Slovenčina", "sk"],
-    ["Slovenščina", "sl"],
-    ["Shqip", "sq"],
-    ["Svenska", "sv"],
-    ["Kiswahili", "sw"],
-    ["தமிழ்", "ta"],
-    ["తెలుగు", "te"],
-    ["ไทย", "th"],
-    ["Türkçe", "tr"],
-    ["Татарча", "tt"],
-    ["اردو", "ur"],
-    ["Oʻzbekcha", "uz"],
-    ["Tiếng Việt", "vi"],
-    ["中文", "zh"],
-    ["中文（繁體）", "zh-TW"],
-    ["ייִדיש", "yi"],
-    ["Esperanto", "eo"],
-    ["Latin", "la"],
-    ["অসমীয়া", "as"],
-    ["ລາວ", "lo"],
-    ["සිංහල", "si"],
-    ["Kinyarwanda", "rw"],
-    ["Oromoo", "om"],
-    ["ਪੰਜਾਬੀ", "pa"],
-    ["سنڌي", "sd"],
-    ["བོད་སྐད", "bo"],
-    ["Føroyskt", "fo"],
-    ["Galego", "gl"],
-    ["Kurdî", "ku"],
-    ["Lëtzebuergesch", "lb"],
-    ["Māori", "mi"],
-    ["Samoan", "sm"],
-    ["isiZulu", "zu"],
-    ["isiXhosa", "xh"],
-    ["Hausa", "ha"],
-    ["Yorùbá", "yo"],
-    ["Igbo", "ig"],
-    ["አፋር", "aa"],
-    ["Беларуская (тарашкевіца)", "be-tarask"],
-    ["Frysk", "fy"],
-    ["Corsu", "co"],
-    ["Occitan", "oc"],
-    ["Brezhoneg", "br"],
-    ["Interlingua", "ia"],
-    ["Kreyòl ayisyen", "ht"]
-];
+const params = new URLSearchParams(location.search);
 
-const translations = {
-    uk: {
-        home: "Головна",
-        courses: "Курси",
-        about: "Про нас",
-        tasks: "Завдання",
-        account: "Акаунт",
-        heroTitle: "Тест з Python",
-        heroDescription: "Перевір, наскільки добре ти засвоїв основи Python!",
-        testTitle: "Тест: 15 запитань",
-        testDescription: "Обери одну правильну відповідь у кожному запитанні.",
-        submit: "Завершити тест",
-        footerSlogan: "Навчайся. Практикуйся. Створюй!",
-        footerCopyright: "© 2026 LessonsCode. Усі права захищені.",
-        search: "Пошук мови...",
-        soon: "Скоро",
-        empty: "Мову не знайдено",
-        incomplete: "Ти відповів не на всі запитання. Залишилося: ",
-        resultTitle: "Результат тесту",
-        scoreText: "Правильних відповідей:",
-        outOf: "із 15",
-        retry: "Пройти ще раз",
-        messages: [
-            "Чудовий результат! Ти добре знаєш Python.",
-            "Гарна робота! Ще трохи практики — і буде ще краще.",
-            "Непогано! Повтори уроки та спробуй ще раз.",
-            "Рекомендуємо повторити курс Python і пройти тест знову."
-        ],
-        questions: [
-            ["Для чого використовують Python?", ["Для програмування", "Тільки для малювання", "Тільки для музики"]],
-            ["Яка команда виводить текст?", ["input()", "print()", "writeText()"]],
-            ["Як створити змінну?", ['name = "Іван"', "variable name", "create name"]],
-            ["Який тип даних зберігає ціле число?", ["str", "int", "bool"]],
-            ["Який оператор означає додавання?", ["*", "-", "+"]],
-            ["Для чого потрібен input()?", ["Для отримання введення користувача", "Для створення циклу", "Для завершення програми"]],
-            ["Яке слово використовується для умови?", ["loop", "if", "print"]],
-            ["Який цикл можна використати для повторення?", ["for", "text", "color"]],
-            ["Як створити список?", ["(1, 2, 3)", "[1, 2, 3]", "{1; 2; 3}"]],
-            ["Який результат має 5 * 3?", ["8", "15", "2"]],
-            ["Як створити функцію?", ["function", "def", "create"]],
-            ["Яке значення має True?", ["Істина", "Хибність", "Текст"]],
-            ["Для чого потрібен len()?", ["Для видалення даних", "Для визначення довжини", "Для створення змінної"]],
-            ["Як записати коментар?", ["// Коментар", "# Коментар", "<!-- Коментар -->"]],
-            ["Що робить команда break?", ["Зупиняє цикл", "Створює список", "Виводить текст"]]
-        ]
+const subject = params.get("subject") || "python";
+const mode = params.get("mode") || "free";
+const requestedCount = Number(params.get("count")) || 20;
+const difficulty = params.get("difficulty") || "easy";
+
+const subjects = {
+    python: {
+        uk: "Python",
+        ru: "Python",
+        en: "Python"
     },
-
-    ru: {
-        home: "Главная",
-        courses: "Курсы",
-        about: "О нас",
-        tasks: "Задания",
-        account: "Аккаунт",
-        heroTitle: "Тест по Python",
-        heroDescription: "Проверь, насколько хорошо ты усвоил основы Python!",
-        testTitle: "Тест: 15 вопросов",
-        testDescription: "Выбери один правильный ответ в каждом вопросе.",
-        submit: "Завершить тест",
-        footerSlogan: "Учись. Практикуйся. Создавай!",
-        footerCopyright: "© 2026 LessonsCode. Все права защищены.",
-        search: "Поиск языка...",
-        soon: "Скоро",
-        empty: "Язык не найден",
-        incomplete: "Ты ответил не на все вопросы. Осталось: ",
-        resultTitle: "Результат теста",
-        scoreText: "Правильных ответов:",
-        outOf: "из 15",
-        retry: "Пройти ещё раз",
-        messages: [
-            "Отличный результат! Ты хорошо знаешь Python.",
-            "Хорошая работа! Ещё немного практики — и будет ещё лучше.",
-            "Неплохо! Повтори уроки и попробуй ещё раз.",
-            "Рекомендуем повторить курс Python и пройти тест снова."
-        ],
-        questions: [
-            ["Для чего используют Python?", ["Для программирования", "Только для рисования", "Только для музыки"]],
-            ["Какая команда выводит текст?", ["input()", "print()", "writeText()"]],
-            ["Как создать переменную?", ['name = "Иван"', "variable name", "create name"]],
-            ["Какой тип данных хранит целое число?", ["str", "int", "bool"]],
-            ["Какой оператор означает сложение?", ["*", "-", "+"]],
-            ["Для чего нужен input()?", ["Для получения ввода пользователя", "Для создания цикла", "Для завершения программы"]],
-            ["Какое слово используется для условия?", ["loop", "if", "print"]],
-            ["Какой цикл можно использовать для повторения?", ["for", "text", "color"]],
-            ["Как создать список?", ["(1, 2, 3)", "[1, 2, 3]", "{1; 2; 3}"]],
-            ["Какой результат у 5 * 3?", ["8", "15", "2"]],
-            ["Как создать функцию?", ["function", "def", "create"]],
-            ["Какое значение имеет True?", ["Истина", "Ложь", "Текст"]],
-            ["Для чего нужен len()?", ["Для удаления данных", "Для определения длины", "Для создания переменной"]],
-            ["Как записать комментарий?", ["// Комментарий", "# Комментарий", "<!-- Комментарий -->"]],
-            ["Что делает команда break?", ["Останавливает цикл", "Создаёт список", "Выводит текст"]]
-        ]
+    html: {
+        uk: "HTML",
+        ru: "HTML",
+        en: "HTML"
     },
-
-    en: {
-        home: "Home",
-        courses: "Courses",
-        about: "About us",
-        tasks: "Tasks",
-        account: "Account",
-        heroTitle: "Python Test",
-        heroDescription: "Check how well you have learned the basics of Python!",
-        testTitle: "Test: 15 questions",
-        testDescription: "Choose one correct answer for each question.",
-        submit: "Finish test",
-        footerSlogan: "Learn. Practice. Create!",
-        footerCopyright: "© 2026 LessonsCode. All rights reserved.",
-        search: "Search language...",
-        soon: "Coming soon",
-        empty: "Language not found",
-        incomplete: "You have not answered all questions. Remaining: ",
-        resultTitle: "Test result",
-        scoreText: "Correct answers:",
-        outOf: "out of 15",
-        retry: "Try again",
-        messages: [
-            "Excellent result! You know Python well.",
-            "Good work! A little more practice will make it even better.",
-            "Not bad! Review the lessons and try again.",
-            "We recommend reviewing the Python course and taking the test again."
-        ],
-        questions: [
-            ["What is Python used for?", ["For programming", "Only for drawing", "Only for music"]],
-            ["Which command outputs text?", ["input()", "print()", "writeText()"]],
-            ["How do you create a variable?", ['name = "Ivan"', "variable name", "create name"]],
-            ["Which data type stores an integer?", ["str", "int", "bool"]],
-            ["Which operator means addition?", ["*", "-", "+"]],
-            ["What is input() used for?", ["To receive user input", "To create a loop", "To end a program"]],
-            ["Which word is used for a condition?", ["loop", "if", "print"]],
-            ["Which loop can be used for repetition?", ["for", "text", "color"]],
-            ["How do you create a list?", ["(1, 2, 3)", "[1, 2, 3]", "{1; 2; 3}"]],
-            ["What is the result of 5 * 3?", ["8", "15", "2"]],
-            ["How do you create a function?", ["function", "def", "create"]],
-            ["What value does True represent?", ["True", "False", "Text"]],
-            ["What is len() used for?", ["To delete data", "To determine length", "To create a variable"]],
-            ["How do you write a comment?", ["// Comment", "# Comment", "<!-- Comment -->"]],
-            ["What does the break command do?", ["Stops a loop", "Creates a list", "Outputs text"]]
-        ]
+    css: {
+        uk: "CSS",
+        ru: "CSS",
+        en: "CSS"
+    },
+    javascript: {
+        uk: "JavaScript",
+        ru: "JavaScript",
+        en: "JavaScript"
     }
 };
 
-const answers = {
-    q1: "a",
-    q2: "b",
-    q3: "a",
-    q4: "b",
-    q5: "c",
-    q6: "a",
-    q7: "b",
-    q8: "a",
-    q9: "b",
-    q10: "b",
-    q11: "b",
-    q12: "a",
-    q13: "b",
-    q14: "b",
-    q15: "a"
+const translations = {
+    uk: {
+        home:"Головна", courses:"Курси", about:"Про нас",
+        tasks:"Завдання", account:"Акаунт",
+        description:"Перевір свої знання з програмування!",
+        choose:"Обери одну правильну відповідь у кожному запитанні.",
+        free:"Безкоштовний тест",
+        plus:"Тест Lessons+",
+        easy:"Легкий рівень",
+        medium:"Середній рівень",
+        hard:"Складний рівень",
+        questions:"запитань",
+        submit:"Завершити тест",
+        result:"Результат тесту",
+        score:"Правильних відповідей:",
+        retry:"Пройти ще раз",
+        incomplete:"Ти відповів не на всі запитання. Залишилося: ",
+        messages:["Чудовий результат!","Гарна робота!","Непогано! Повтори матеріал.","Рекомендуємо повторити навчальні матеріали."],
+        slogan:"Навчайся. Практикуйся. Створюй!",
+        copyright:"© 2026 LessonsCode. Усі права захищені.",
+        search:"Пошук мови...", soon:"Скоро", empty:"Мову не знайдено"
+    },
+    ru: {
+        home:"Главная", courses:"Курсы", about:"О нас",
+        tasks:"Задания", account:"Аккаунт",
+        description:"Проверь свои знания программирования!",
+        choose:"Выбери один правильный ответ в каждом вопросе.",
+        free:"Бесплатный тест",
+        plus:"Тест Lessons+",
+        easy:"Лёгкий уровень",
+        medium:"Средний уровень",
+        hard:"Сложный уровень",
+        questions:"вопросов",
+        submit:"Завершить тест",
+        result:"Результат теста",
+        score:"Правильных ответов:",
+        retry:"Пройти ещё раз",
+        incomplete:"Ты ответил не на все вопросы. Осталось: ",
+        messages:["Отличный результат!","Хорошая работа!","Неплохо! Повтори материал.","Рекомендуем повторить учебные материалы."],
+        slogan:"Учись. Практикуйся. Создавай!",
+        copyright:"© 2026 LessonsCode. Все права защищены.",
+        search:"Поиск языка...", soon:"Скоро", empty:"Язык не найден"
+    },
+    en: {
+        home:"Home", courses:"Courses", about:"About us",
+        tasks:"Tasks", account:"Account",
+        description:"Test your programming knowledge!",
+        choose:"Choose one correct answer for each question.",
+        free:"Free test",
+        plus:"Lessons+ test",
+        easy:"Easy level",
+        medium:"Medium level",
+        hard:"Hard level",
+        questions:"questions",
+        submit:"Finish test",
+        result:"Test result",
+        score:"Correct answers:",
+        retry:"Try again",
+        incomplete:"You have not answered all questions. Remaining: ",
+        messages:["Excellent result!","Good work!","Not bad! Review the material.","We recommend reviewing the learning material."],
+        slogan:"Learn. Practice. Create!",
+        copyright:"© 2026 LessonsCode. All rights reserved.",
+        search:"Search language...", soon:"Coming soon", empty:"Language not found"
+    }
 };
 
-const form = document.getElementById("pythonTest");
+/*
+  База вопросов.
+  Формат: [вопрос, [варианты], номер правильного варианта]
+  Нумерация вариантов начинается с 0.
+*/
+
+const questionBank = {
+python: [
+["Для чого використовують Python?",["Для програмування","Тільки для малювання","Тільки для музики"],0],
+["Яка команда виводить текст?",["input()","print()","writeText()"],1],
+["Як створити змінну?",['name = "Іван"',"variable name","create name"],0],
+["Який тип даних зберігає ціле число?",["str","int","bool"],1],
+["Який оператор означає додавання?",["*","-","+"],2],
+["Для чого потрібен input()?",["Для отримання введення користувача","Для створення циклу","Для завершення програми"],0],
+["Яке слово використовується для умови?",["loop","if","print"],1],
+["Який цикл можна використати для повторення?",["for","text","color"],0],
+["Як створити список?",["(1, 2, 3)","[1, 2, 3]","{1; 2; 3}"],1],
+["Який результат має 5 * 3?",["8","15","2"],1],
+["Як створити функцію?",["function","def","create"],1],
+["Яке значення має True?",["Істина","Хибність","Текст"],0],
+["Для чого потрібен len()?",["Для видалення даних","Для визначення довжини","Для створення змінної"],1],
+["Як записати коментар?",["// Коментар","# Коментар","<!-- Коментар -->"],1],
+["Що робить break?",["Зупиняє цикл","Створює список","Виводить текст"],0],
+["Який тип даних зберігає текст?",["int","str","float"],1],
+["Який оператор перевіряє рівність?",["=","==","!="],1],
+["Що повертає 10 // 3?",["3","3.33","1"],0],
+["Яка команда додає елемент до списку?",["add()","append()","insertText()"],1],
+["Що таке elif?",["Додаткова умова","Цикл","Тип даних"],0]
+],
+
+html: [
+["Для чого використовують HTML?",["Для створення структури вебсторінки","Для обробки зображень","Для керування сервером"],0],
+["Який тег створює заголовок першого рівня?",["<h1>","<p>","<head>"],0],
+["Який тег створює абзац?",["<div>","<p>","<a>"],1],
+["Який тег додає посилання?",["<img>","<a>","<linktext>"],1],
+["Який атрибут задає адресу посилання?",["src","href","alt"],1],
+["Який тег додає зображення?",["<image>","<picture>","<img>"],2],
+["Який атрибут містить адресу зображення?",["href","src","title"],1],
+["Який тег створює список із маркерами?",["<ul>","<ol>","<li>"],0],
+["Який тег створює елемент списку?",["<list>","<li>","<item>"],1],
+["Який тег створює таблицю?",["<table>","<tab>","<tr>"],0],
+["Який тег задає рядок таблиці?",["<td>","<tr>","<th>"],1],
+["Який тег задає комірку таблиці?",["<tr>","<table>","<td>"],2],
+["Де розміщують видимий вміст сторінки?",["<body>","<head>","<meta>"],0],
+["Де задають назву вкладки?",["У <footer>","У <title>","У <main>"],1],
+["Який тег підключає CSS-файл?",["<style src>","<css>","<link>"],2],
+["Який атрибут задає альтернативний текст зображення?",["alt","href","class"],0],
+["Який тег створює поле введення?",["<input>","<enter>","<text>"],0],
+["Який тег створює кнопку?",["<button>","<click>","<press>"],0],
+["Для чого потрібен атрибут class?",["Для створення посилання","Для призначення класу елементу","Для зміни мови"],1],
+["Який тег позначає основний вміст?",["<main>","<head>","<meta>"],0]
+],
+
+css: [
+["Для чого використовують CSS?",["Для оформлення сторінок","Для створення баз даних","Для написання серверів"],0],
+["Яка властивість змінює колір тексту?",["background","color","font-size"],1],
+["Яка властивість змінює фон?",["background-color","text-align","padding"],0],
+["Як вибрати елемент за класом?",["#name",".name","name()"],1],
+["Як вибрати елемент за id?",[".name","#name","*name"],1],
+["Яка властивість змінює розмір тексту?",["font-size","font-weight","text-style"],0],
+["Яка властивість робить текст жирним?",["font-size","font-weight","line-height"],1],
+["Для чого потрібен margin?",["Зовнішній відступ","Внутрішній відступ","Колір рамки"],0],
+["Для чого потрібен padding?",["Зовнішній відступ","Внутрішній відступ","Розмір шрифту"],1],
+["Яка властивість округлює кути?",["border-radius","border-color","corner"],0],
+["Яке значення display створює flex-контейнер?",["block","flex","inline"],1],
+["Яка властивість вирівнює елементи по головній осі Flexbox?",["justify-content","font-style","overflow"],0],
+["Яка властивість задає ширину?",["height","width","size"],1],
+["Яка властивість задає висоту?",["height","width","length"],0],
+["Що означає :hover?",["Стан наведення курсора","Стан натискання клавіші","Стан завантаження"],0],
+["Яка властивість задає тінь блоку?",["box-shadow","text-shadow","shadow-box"],0],
+["Для чого використовують @media?",["Для адаптивних стилів","Для імпорту HTML","Для запуску JavaScript"],0],
+["Що означає 100% ширини?",["Фіксована ширина","Уся доступна ширина батьківського елемента","Нульова ширина"],1],
+["Яка властивість керує прозорістю?",["opacity","visibility","display"],0],
+["Яке значення position закріплює елемент відносно вікна?",["static","fixed","relative"],1]
+],
+
+javascript: [
+["Для чого використовують JavaScript?",["Для інтерактивності вебсторінок","Тільки для стилів","Для створення HTML-файлів"],0],
+["Як оголосити змінну, значення якої можна змінювати?",["const","let","fixed"],1],
+["Як оголосити змінну, яку не можна переприсвоїти?",["const","let","varname"],0],
+["Яка команда виводить повідомлення в консоль?",["print()","console.log()","show()"],1],
+["Який оператор означає додавання?",["*","-","+"],2],
+["Який тип даних означає істину або хибність?",["string","boolean","number"],1],
+["Як записати умову?",["if","for","function"],0],
+["Який цикл повторює код?",["for","const","return"],0],
+["Як створити функцію?",["function myFunc() {}","new function","make myFunc"],0],
+["Як отримати елемент за id?",["document.getElementById()","document.getClass()","window.getId()"],0],
+["Який метод додає елемент у кінець масиву?",["push()","pop()","shift()"],0],
+["Який метод видаляє останній елемент масиву?",["push()","pop()","join()"],1],
+["Що повертає typeof 10?",["string","number","boolean"],1],
+["Який оператор порівнює значення і тип?",["=","==","==="],2],
+["Для чого потрібен addEventListener()?",["Для обробки подій","Для створення змінної","Для зміни шрифту"],0],
+["Який символ починає однорядковий коментар?",["//","#","<!--"],0],
+["Що таке масив?",["Набір значень","Одна функція","HTML-тег"],0],
+["Що робить return?",["Повертає значення з функції","Запускає цикл","Видаляє змінну"],0],
+["Як перевірити довжину рядка text?",["text.size","text.length","text.count"],1],
+["Який метод перетворює JSON-текст на об'єкт?",["JSON.parse()","JSON.stringify()","JSON.open()"],0]
+]
+};
+
+const form = document.getElementById("testForm");
 const result = document.getElementById("result");
 const progressBar = document.getElementById("progressBar");
 const questionsContainer = document.getElementById("questions");
 
 let currentLang = localStorage.getItem("lessonsCodeLanguage") || "uk";
+if (!translations[currentLang]) currentLang = "uk";
 
-if (!translations[currentLang]) {
-    currentLang = "uk";
-}
-
+let selectedQuestions = [];
 let lastScore = null;
 let lastUnanswered = null;
+let submitted = false;
+
+function shuffle(array) {
+    const copy = [...array];
+    for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+}
+
+function getDifficultyText() {
+    const t = translations[currentLang];
+    if (difficulty === "medium") return t.medium;
+    if (difficulty === "hard") return t.hard;
+    return t.easy;
+}
+
+function prepareQuestions() {
+    const bank = questionBank[subject] || questionBank.python;
+    const count = mode === "free" ? 20 : Math.min(100, Math.max(10, requestedCount));
+
+    const shuffled = shuffle(bank);
+    selectedQuestions = [];
+
+    while (selectedQuestions.length < count) {
+        const remaining = count - selectedQuestions.length;
+        selectedQuestions.push(...shuffle(bank).slice(0, Math.min(remaining, bank.length)));
+    }
+
+    selectedQuestions = selectedQuestions.slice(0, count);
+}
 
 function renderQuestions() {
-    const t = translations[currentLang];
-
     questionsContainer.innerHTML = "";
+    result.style.display = "none";
+    submitted = false;
 
-    t.questions.forEach((question, index) => {
-        const number = index + 1;
-        const questionBox = document.createElement("div");
-        questionBox.className = "question";
+    selectedQuestions.forEach((question, index) => {
+        const box = document.createElement("div");
+        box.className = "question";
 
         const heading = document.createElement("h3");
-        heading.textContent = number + ". " + question[0];
-        questionBox.appendChild(heading);
+        heading.textContent = `${index + 1}. ${question[0]}`;
+        box.appendChild(heading);
 
-        ["a", "b", "c"].forEach((value, optionIndex) => {
+        question[1].forEach((option, optionIndex) => {
             const label = document.createElement("label");
             label.className = "option";
 
             const input = document.createElement("input");
             input.type = "radio";
-            input.name = "q" + number;
-            input.value = value;
-
-            const savedAnswer = form.querySelector(
-                `input[name="q${number}"]:checked`
-            );
-
-            if (savedAnswer && savedAnswer.value === value) {
-                input.checked = true;
-            }
+            input.name = "q" + index;
+            input.value = optionIndex;
 
             label.appendChild(input);
-            label.appendChild(document.createTextNode(" " + question[1][optionIndex]));
-            questionBox.appendChild(label);
+            label.appendChild(document.createTextNode(" " + option));
+            box.appendChild(label);
         });
 
-        questionsContainer.appendChild(questionBox);
+        questionsContainer.appendChild(box);
     });
 
     updateProgress();
@@ -624,13 +498,14 @@ function renderQuestions() {
 function updateProgress() {
     let completed = 0;
 
-    for (let i = 1; i <= 15; i++) {
-        if (form.querySelector(`input[name="q${i}"]:checked`)) {
+    selectedQuestions.forEach((_, index) => {
+        if (form.querySelector(`input[name="q${index}"]:checked`)) {
             completed++;
         }
-    }
+    });
 
-    progressBar.style.width = (completed / 15 * 100) + "%";
+    progressBar.style.width =
+        (selectedQuestions.length ? completed / selectedQuestions.length * 100 : 0) + "%";
 }
 
 function renderResult() {
@@ -647,44 +522,75 @@ function renderResult() {
         return;
     }
 
+    const percent = lastScore / selectedQuestions.length * 100;
     let message;
 
-    if (lastScore >= 13) {
-        message = t.messages[0];
-    } else if (lastScore >= 10) {
-        message = t.messages[1];
-    } else if (lastScore >= 7) {
-        message = t.messages[2];
-    } else {
-        message = t.messages[3];
-    }
+    if (percent >= 85) message = t.messages[0];
+    else if (percent >= 65) message = t.messages[1];
+    else if (percent >= 40) message = t.messages[2];
+    else message = t.messages[3];
 
-    result.style.display = "block";
     result.replaceChildren();
+    result.style.display = "block";
 
     const heading = document.createElement("h2");
-    heading.textContent = t.resultTitle;
+    heading.textContent = t.result;
 
-    const scoreParagraph = document.createElement("p");
-    scoreParagraph.textContent = t.scoreText + " ";
+    const score = document.createElement("p");
+    score.textContent = t.score + " " + lastScore + " / " + selectedQuestions.length;
 
-    const strong = document.createElement("strong");
-    strong.textContent = lastScore + " " + t.outOf;
-    scoreParagraph.appendChild(strong);
+    const percentage = document.createElement("p");
+    percentage.textContent = Math.round(percent) + "%";
 
     const messageParagraph = document.createElement("p");
     messageParagraph.textContent = message;
 
-    const retryButton = document.createElement("button");
-    retryButton.className = "submit-test";
-    retryButton.type = "button";
-    retryButton.textContent = t.retry;
-    retryButton.addEventListener("click", () => location.reload());
+    const retry = document.createElement("button");
+    retry.type = "button";
+    retry.className = "submit-test";
+    retry.textContent = t.retry;
+    retry.addEventListener("click", () => location.reload());
 
-    result.appendChild(heading);
-    result.appendChild(scoreParagraph);
-    result.appendChild(messageParagraph);
-    result.appendChild(retryButton);
+    result.append(heading, score, percentage, messageParagraph, retry);
+}
+
+function updatePageLanguage() {
+    const t = translations[currentLang];
+    const subjectName = subjects[subject] || subjects.python;
+    const name = subjectName[currentLang] || subjectName.uk;
+    const count = selectedQuestions.length;
+
+    document.documentElement.lang = currentLang;
+    document.title = `${t.heroTitle || "Тест"} ${name} — LessonsCode`;
+
+    document.querySelectorAll("[data-i18n]").forEach(element => {
+        const key = element.dataset.i18n;
+        if (t[key]) element.textContent = t[key];
+    });
+
+    document.getElementById("hero-title").textContent =
+        currentLang === "ru" ? "Тест по " + name :
+        currentLang === "en" ? name + " test" : "Тест з " + name;
+
+    document.getElementById("hero-description").textContent = t.description;
+    document.getElementById("test-title").textContent =
+        name + ": " + count + " " + t.questions;
+    document.getElementById("test-description").textContent = t.choose;
+    document.getElementById("submit-button").textContent = t.submit;
+    document.getElementById("footer-slogan").textContent = t.slogan;
+    document.getElementById("footer-copyright").textContent = t.copyright;
+
+    document.getElementById("test-info").textContent =
+        (mode === "plus" ? t.plus : t.free) +
+        (mode === "plus" ? " • " + getDifficultyText() : "");
+
+    document.getElementById("current-language").textContent =
+        currentLang === "uk" ? "Українська" :
+        currentLang === "ru" ? "Русский" : "English";
+
+    document.getElementById("language-search").placeholder = t.search;
+
+    renderResult();
 }
 
 function setLanguage(lang) {
@@ -693,37 +599,27 @@ function setLanguage(lang) {
     currentLang = lang;
     localStorage.setItem("lessonsCodeLanguage", lang);
 
-    const t = translations[lang];
-
-    document.documentElement.lang = lang;
-    document.title = lang === "uk"
-        ? "Тест Python — LessonsCode"
-        : lang === "ru"
-            ? "Тест Python — LessonsCode"
-            : "Python Test — LessonsCode";
-
-    document.querySelectorAll("[data-i18n]").forEach(element => {
-        const key = element.dataset.i18n;
-        if (t[key]) element.textContent = t[key];
-    });
-
-    document.getElementById("hero-title").textContent = t.heroTitle;
-    document.getElementById("hero-description").textContent = t.heroDescription;
-    document.getElementById("test-title").textContent = t.testTitle;
-    document.getElementById("test-description").textContent = t.testDescription;
-    document.getElementById("submit-button").textContent = t.submit;
-    document.getElementById("footer-slogan").textContent = t.footerSlogan;
-    document.getElementById("footer-copyright").textContent = t.footerCopyright;
-
-    document.getElementById("current-language").textContent =
-        lang === "uk" ? "Українська" :
-        lang === "ru" ? "Русский" : "English";
-
-    document.getElementById("language-search").placeholder = t.search;
-
-    renderQuestions();
-    renderResult();
+    updatePageLanguage();
 }
+
+const languages = [
+    ["Українська","uk"],["Русский","ru"],["English","en"],
+    ["العربية","ar"],["Azərbaycanca","az"],["Afrikaans","af"],
+    ["Беларуская","be"],["Български","bg"],["বাংলা","bn"],
+    ["Bosanski","bs"],["Català","ca"],["Čeština","cs"],
+    ["Dansk","da"],["Deutsch","de"],["Ελληνικά","el"],
+    ["Español","es"],["فارسی","fa"],["Suomi","fi"],
+    ["Français","fr"],["עברית","he"],["हिन्दी","hi"],
+    ["Hrvatski","hr"],["Magyar","hu"],["Bahasa Indonesia","id"],
+    ["Italiano","it"],["日本語","ja"],["ქართული","ka"],
+    ["Қазақша","kk"],["한국어","ko"],["Кыргызча","ky"],
+    ["Lietuvių","lt"],["Latviešu","lv"],["Македонски","mk"],
+    ["Nederlands","nl"],["Norsk","no"],["Polski","pl"],
+    ["Português","pt"],["Română","ro"],["Српски","sr"],
+    ["Slovenčina","sk"],["Slovenščina","sl"],["Svenska","sv"],
+    ["Türkçe","tr"],["Oʻzbekcha","uz"],["Tiếng Việt","vi"],
+    ["中文","zh"],["中文（繁體）","zh-TW"]
+];
 
 const languagePicker = document.getElementById("language-picker");
 const languageButton = document.getElementById("language-button");
@@ -737,7 +633,7 @@ function renderLanguages(filter = "") {
         name.toLowerCase().includes(filter.toLowerCase())
     );
 
-    if (filtered.length === 0) {
+    if (!filtered.length) {
         const empty = document.createElement("div");
         empty.className = "language-empty";
         empty.textContent = translations[currentLang].empty;
@@ -750,12 +646,8 @@ function renderLanguages(filter = "") {
         button.type = "button";
         button.className = "language-option";
 
-        const available = ["uk", "ru", "en"].includes(code);
-
-        if (code === currentLang) {
-            button.classList.add("selected");
-        }
-
+        const available = ["uk","ru","en"].includes(code);
+        if (code === currentLang) button.classList.add("selected");
         button.disabled = !available;
 
         const nameSpan = document.createElement("span");
@@ -784,12 +676,9 @@ function renderLanguages(filter = "") {
 }
 
 languageButton.addEventListener("click", () => {
-    const isOpen = languagePicker.classList.toggle("open");
-    languageButton.setAttribute("aria-expanded", String(isOpen));
-
-    if (isOpen) {
-        languageSearch.focus();
-    }
+    const open = languagePicker.classList.toggle("open");
+    languageButton.setAttribute("aria-expanded", String(open));
+    if (open) languageSearch.focus();
 });
 
 languageSearch.addEventListener("input", () => {
@@ -811,15 +700,15 @@ form.addEventListener("submit", event => {
     let score = 0;
     let unanswered = 0;
 
-    for (let i = 1; i <= 15; i++) {
-        const selected = form.querySelector(`input[name="q${i}"]:checked`);
+    selectedQuestions.forEach((question, index) => {
+        const selected = form.querySelector(`input[name="q${index}"]:checked`);
 
         if (!selected) {
             unanswered++;
-        } else if (selected.value === answers["q" + i]) {
+        } else if (Number(selected.value) === question[2]) {
             score++;
         }
-    }
+    });
 
     if (unanswered > 0) {
         lastScore = null;
@@ -831,13 +720,16 @@ form.addEventListener("submit", event => {
 
     lastUnanswered = null;
     lastScore = score;
+    submitted = true;
 
     renderResult();
     result.scrollIntoView({ behavior: "smooth" });
 });
 
+prepareQuestions();
+renderQuestions();
 renderLanguages();
-setLanguage(currentLang);
+updatePageLanguage();
 </script>
 
 </body>
