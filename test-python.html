@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="uk">
+<html lang="uk" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,150 +9,39 @@
 <link rel="stylesheet" href="style.css">
 
 <style>
-* { box-sizing: border-box; }
-
-.language-picker {
-    position: relative;
-    margin-left: 15px;
-    flex-shrink: 0;
-    z-index: 1000;
-}
-.language-button {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 9px 12px;
-    border: 1px solid rgba(255,255,255,.25);
-    border-radius: 10px;
-    background: rgba(255,255,255,.13);
-    color: white;
-    font-size: 14px;
-    cursor: pointer;
-}
-.language-button:hover { background: rgba(255,255,255,.22); }
-.language-arrow { font-size: 11px; transition: transform .2s; }
-.language-picker.open .language-arrow { transform: rotate(180deg); }
-
-.language-dropdown {
-    display: none;
-    position: absolute;
-    top: calc(100% + 10px);
-    right: 0;
-    width: 260px;
-    max-height: 360px;
-    padding: 12px;
-    border: 1px solid #e5eaff;
-    border-radius: 14px;
-    background: #f8faff;
-    box-shadow: 0 12px 35px rgba(30,50,100,.14);
-}
-.language-picker.open .language-dropdown { display: block; }
-
-.language-search {
-    width: 100%;
-    padding: 10px 12px;
-    border: 1px solid #dce2f0;
-    border-radius: 9px;
-    outline: none;
-    background: white;
-    color: #202944;
-    font-size: 14px;
-    margin-bottom: 10px;
-}
-.language-list { max-height: 270px; overflow-y: auto; }
-.language-option {
-    width: 100%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 9px 10px;
-    border: none;
-    border-radius: 8px;
-    background: transparent;
-    color: #303b5c;
-    text-align: left;
-    font-size: 14px;
-    cursor: pointer;
-}
-.language-option:hover:not(:disabled) { background: #e9ecff; }
-.language-option.selected {
-    background: #e3e7ff;
-    color: #5145b5;
-    font-weight: bold;
-}
-.language-option:disabled { color: #a0a7b8; cursor: not-allowed; }
-.language-status { font-size: 11px; color: #929bb0; margin-left: 8px; }
-.language-empty { padding: 12px; text-align: center; color: #8992a8; }
-
-.test-container {
-    max-width: 850px;
-    margin: 40px auto;
-    padding: 20px;
-}
-.test-info {
-    padding: 15px 18px;
-    margin: 20px 0;
-    border-radius: 12px;
-    background: #eef2ff;
-    color: #26345b;
-}
-.question {
-    background: white;
-    padding: 22px;
-    margin-bottom: 18px;
-    border-radius: 12px;
-    box-shadow: 0 4px 15px rgba(0,0,0,.06);
-}
-.question h3 { margin-bottom: 15px; color: #2563eb; }
-.option {
-    display: block;
-    padding: 12px;
-    margin: 8px 0;
-    border: 1px solid #dbeafe;
-    border-radius: 8px;
-    cursor: pointer;
-}
-.option:hover { background: #eff6ff; }
-.option input { margin-right: 8px; }
-.submit-test {
-    padding: 13px 25px;
-    border: none;
-    border-radius: 8px;
-    background: #2563eb;
-    color: white;
-    font-size: 16px;
-    cursor: pointer;
-}
-.submit-test:hover { background: #1d4ed8; }
-#result {
-    display: none;
-    margin-top: 25px;
-    padding: 22px;
-    border-radius: 12px;
-    background: #eff6ff;
-    line-height: 1.8;
-}
-.progress {
-    height: 10px;
-    background: #e5e7eb;
-    border-radius: 20px;
-    overflow: hidden;
-    margin: 20px 0;
-}
-.progress-bar {
-    height: 100%;
-    width: 0;
-    background: #2563eb;
-    transition: width .3s;
-}
-@media(max-width:850px) {
-    .navbar { justify-content: center; }
-}
-@media(max-width:600px) {
-    .language-picker { margin-left: 0; }
-    .test-container { padding: 14px; }
-    .question { padding: 17px; }
-}
+*{box-sizing:border-box}
+.language-picker{position:relative;margin-left:15px;flex-shrink:0;z-index:1000}
+.language-button{display:flex;align-items:center;gap:10px;padding:9px 12px;border:1px solid rgba(255,255,255,.25);border-radius:10px;background:rgba(255,255,255,.13);color:white;font-size:14px;cursor:pointer}
+.language-button:hover{background:rgba(255,255,255,.22)}
+.language-arrow{font-size:11px;transition:transform .2s}
+.language-picker.open .language-arrow{transform:rotate(180deg)}
+.language-dropdown{display:none;position:absolute;top:calc(100% + 10px);right:0;width:260px;max-height:360px;padding:12px;border:1px solid #e5eaff;border-radius:14px;background:#f8faff;box-shadow:0 12px 35px rgba(30,50,100,.14)}
+.language-picker.open .language-dropdown{display:block}
+.language-search{width:100%;padding:10px 12px;border:1px solid #dce2f0;border-radius:9px;outline:none;background:white;color:#202944;font-size:14px;margin-bottom:10px}
+.language-list{max-height:270px;overflow-y:auto}
+.language-option{width:100%;display:flex;justify-content:space-between;align-items:center;padding:9px 10px;border:none;border-radius:8px;background:transparent;color:#303b5c;text-align:left;font-size:14px;cursor:pointer}
+.language-option:hover{background:#e9ecff}
+.language-option.selected{background:#e3e7ff;color:#5145b5;font-weight:bold}
+.language-empty{padding:12px;text-align:center;color:#8992a8}
+.test-container{max-width:850px;margin:40px auto;padding:20px}
+.test-info{padding:15px 18px;margin:20px 0;border-radius:12px;background:#eef2ff;color:#26345b}
+.question{background:white;padding:22px;margin-bottom:18px;border-radius:12px;box-shadow:0 4px 15px rgba(0,0,0,.06)}
+.question h3{margin-bottom:15px;color:#2563eb}
+.option{display:block;padding:12px;margin:8px 0;border:1px solid #dbeafe;border-radius:8px;cursor:pointer}
+.option:hover{background:#eff6ff}
+.option input{margin-right:8px}
+.submit-test{padding:13px 25px;border:none;border-radius:8px;background:#2563eb;color:white;font-size:16px;cursor:pointer}
+.submit-test:hover{background:#1d4ed8}
+#result{display:none;margin-top:25px;padding:22px;border-radius:12px;background:#eff6ff;line-height:1.8}
+.progress{height:10px;background:#e5e7eb;border-radius:20px;overflow:hidden;margin:20px 0}
+.progress-bar{height:100%;width:0;background:#2563eb;transition:width .3s}
+.translation-status{font-size:12px;color:#64748b;margin-top:8px}
+[dir="rtl"] .language-dropdown{right:auto;left:0}
+[dir="rtl"] .language-option{text-align:right}
+[dir="rtl"] .language-picker{margin-left:0;margin-right:15px}
+[dir="rtl"] .language-search{text-align:right}
+@media(max-width:850px){.navbar{justify-content:center}}
+@media(max-width:600px){.language-picker{margin-left:0}.test-container{padding:14px}.question{padding:17px}}
 </style>
 </head>
 
@@ -211,6 +100,7 @@
     </form>
 
     <div id="result"></div>
+    <p class="translation-status" id="translation-status"></p>
 </main>
 
 <footer class="footer">
@@ -222,6 +112,10 @@
 </footer>
 
 <script>
+"use strict";
+
+/* ПАРАМЕТРИ ТЕСТУ */
+
 const params = new URLSearchParams(location.search);
 
 const subject = params.get("subject") || "python";
@@ -229,100 +123,16 @@ const mode = params.get("mode") || "free";
 const requestedCount = Number(params.get("count")) || 20;
 const difficulty = params.get("difficulty") || "easy";
 
-const subjects = {
-    python: {
-        uk: "Python",
-        ru: "Python",
-        en: "Python"
-    },
-    html: {
-        uk: "HTML",
-        ru: "HTML",
-        en: "HTML"
-    },
-    css: {
-        uk: "CSS",
-        ru: "CSS",
-        en: "CSS"
-    },
-    javascript: {
-        uk: "JavaScript",
-        ru: "JavaScript",
-        en: "JavaScript"
-    }
+const subjectNames = {
+    python:"Python",
+    html:"HTML",
+    css:"CSS",
+    javascript:"JavaScript"
 };
 
-const translations = {
-    uk: {
-        home:"Головна", courses:"Курси", about:"Про нас",
-        tasks:"Завдання", account:"Акаунт",
-        description:"Перевір свої знання з програмування!",
-        choose:"Обери одну правильну відповідь у кожному запитанні.",
-        free:"Безкоштовний тест",
-        plus:"Тест Lessons+",
-        easy:"Легкий рівень",
-        medium:"Середній рівень",
-        hard:"Складний рівень",
-        questions:"запитань",
-        submit:"Завершити тест",
-        result:"Результат тесту",
-        score:"Правильних відповідей:",
-        retry:"Пройти ще раз",
-        incomplete:"Ти відповів не на всі запитання. Залишилося: ",
-        messages:["Чудовий результат!","Гарна робота!","Непогано! Повтори матеріал.","Рекомендуємо повторити навчальні матеріали."],
-        slogan:"Навчайся. Практикуйся. Створюй!",
-        copyright:"© 2026 LessonsCode. Усі права захищені.",
-        search:"Пошук мови...", soon:"Скоро", empty:"Мову не знайдено"
-    },
-    ru: {
-        home:"Главная", courses:"Курсы", about:"О нас",
-        tasks:"Задания", account:"Аккаунт",
-        description:"Проверь свои знания программирования!",
-        choose:"Выбери один правильный ответ в каждом вопросе.",
-        free:"Бесплатный тест",
-        plus:"Тест Lessons+",
-        easy:"Лёгкий уровень",
-        medium:"Средний уровень",
-        hard:"Сложный уровень",
-        questions:"вопросов",
-        submit:"Завершить тест",
-        result:"Результат теста",
-        score:"Правильных ответов:",
-        retry:"Пройти ещё раз",
-        incomplete:"Ты ответил не на все вопросы. Осталось: ",
-        messages:["Отличный результат!","Хорошая работа!","Неплохо! Повтори материал.","Рекомендуем повторить учебные материалы."],
-        slogan:"Учись. Практикуйся. Создавай!",
-        copyright:"© 2026 LessonsCode. Все права защищены.",
-        search:"Поиск языка...", soon:"Скоро", empty:"Язык не найден"
-    },
-    en: {
-        home:"Home", courses:"Courses", about:"About us",
-        tasks:"Tasks", account:"Account",
-        description:"Test your programming knowledge!",
-        choose:"Choose one correct answer for each question.",
-        free:"Free test",
-        plus:"Lessons+ test",
-        easy:"Easy level",
-        medium:"Medium level",
-        hard:"Hard level",
-        questions:"questions",
-        submit:"Finish test",
-        result:"Test result",
-        score:"Correct answers:",
-        retry:"Try again",
-        incomplete:"You have not answered all questions. Remaining: ",
-        messages:["Excellent result!","Good work!","Not bad! Review the material.","We recommend reviewing the learning material."],
-        slogan:"Learn. Practice. Create!",
-        copyright:"© 2026 LessonsCode. All rights reserved.",
-        search:"Search language...", soon:"Coming soon", empty:"Language not found"
-    }
-};
+const subjectName = subjectNames[subject] || "Python";
 
-/*
-  База вопросов.
-  Формат: [вопрос, [варианты], номер правильного варианта]
-  Нумерация вариантов начинается с 0.
-*/
+/* БАНК ПИТАНЬ */
 
 const questionBank = {
 python: [
@@ -418,13 +228,12 @@ javascript: [
 ]
 };
 
+/* ВЫБОР ВОПРОСОВ */
+
 const form = document.getElementById("testForm");
 const result = document.getElementById("result");
 const progressBar = document.getElementById("progressBar");
 const questionsContainer = document.getElementById("questions");
-
-let currentLang = localStorage.getItem("lessonsCodeLanguage") || "uk";
-if (!translations[currentLang]) currentLang = "uk";
 
 let selectedQuestions = [];
 let lastScore = null;
@@ -433,59 +242,443 @@ let submitted = false;
 
 function shuffle(array) {
     const copy = [...array];
+
     for (let i = copy.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         [copy[i], copy[j]] = [copy[j], copy[i]];
     }
-    return copy;
-}
 
-function getDifficultyText() {
-    const t = translations[currentLang];
-    if (difficulty === "medium") return t.medium;
-    if (difficulty === "hard") return t.hard;
-    return t.easy;
+    return copy;
 }
 
 function prepareQuestions() {
     const bank = questionBank[subject] || questionBank.python;
-    const count = mode === "free" ? 20 : Math.min(100, Math.max(10, requestedCount));
+    const count = mode === "free"
+        ? 20
+        : Math.min(100, Math.max(10, requestedCount));
 
-    const shuffled = shuffle(bank);
     selectedQuestions = [];
 
     while (selectedQuestions.length < count) {
         const remaining = count - selectedQuestions.length;
-        selectedQuestions.push(...shuffle(bank).slice(0, Math.min(remaining, bank.length)));
+
+        selectedQuestions.push(
+            ...shuffle(bank).slice(0, Math.min(remaining, bank.length))
+        );
     }
 
     selectedQuestions = selectedQuestions.slice(0, count);
 }
 
-function renderQuestions() {
-    questionsContainer.innerHTML = "";
-    result.style.display = "none";
-    submitted = false;
+/* ЯЗЫКИ — СПИСОК ИЗ TASKS.HTML */
 
-    selectedQuestions.forEach((question, index) => {
+const STORAGE_KEY = "lessonsCodeLanguage";
+
+const languages = [
+["af","Afrikaans"],["sq","Shqip"],["am","አማርኛ"],["ar","العربية"],
+["ar-EG","العربية (مصر)"],["hy","Հայերեն"],["az","Azərbaycan"],
+["eu","Euskara"],["be","Беларуская"],["bn","বাংলা"],["bs","Bosanski"],
+["bg","Български"],["my","မြန်မာ"],["ca","Català"],["zh","简体中文"],
+["hr","Hrvatski"],["cs","Čeština"],["da","Dansk"],["nl","Nederlands"],
+["en","English"],["en-CA","English (Canada)"],["et","Eesti"],
+["tl","Filipino"],["fi","Suomi"],["fr","Français"],["gl","Galego"],
+["ka","ქართული"],["de","Deutsch"],["de-AT","Deutsch (Österreich)"],
+["de-CH","Deutsch (Schweiz)"],["el","Ελληνικά"],["gu","ગુજરાતી"],
+["ht","Kreyòl ayisyen"],["ha","Hausa"],["he","עברית"],["hi","हिन्दी"],
+["hu","Magyar"],["is","Íslenska"],["ig","Igbo"],["id","Bahasa Indonesia"],
+["ga","Gaeilge"],["it","Italiano"],["ja","日本語"],["jv","Basa Jawa"],
+["kn","ಕನ್ನಡ"],["kk","Қазақша"],["km","ខ្មែរ"],["ko","한국어"],
+["ku","Kurdî"],["ky","Кыргызча"],["lo","ລາວ"],["la","Latina"],
+["lv","Latviešu"],["lt","Lietuvių"],["lb","Lëtzebuergesch"],
+["mk","Македонски"],["mg","Malagasy"],["ms","Bahasa Melayu"],
+["ml","മലയാളം"],["mt","Malti"],["mi","Māori"],["mr","मराठी"],
+["mn","Монгол"],["ne","नेपाली"],["no","Norsk"],["ny","Chichewa"],
+["or","ଓଡ଼ିଆ"],["ps","پښتو"],["fa","فارسی"],["pl","Polski"],
+["pt","Português"],["pt-BR","Português (Brasil)"],["pa","ਪੰਜਾਬੀ"],
+["ro","Română"],["ro-MD","Română (Moldova)"],["ru","Русский"],
+["sm","Gagana Samoa"],["gd","Gàidhlig"],["sr","Српски"],
+["st","Sesotho"],["sn","Shona"],["sd","سنڌي"],["si","සිංහල"],
+["sk","Slovenčina"],["sl","Slovenščina"],["so","Soomaali"],
+["es","Español"],["su","Basa Sunda"],["sw","Kiswahili"],
+["sv","Svenska"],["tg","Тоҷикӣ"],["ta","தமிழ்"],["tt","Татарча"],
+["te","తెలుగు"],["th","ไทย"],["tr","Türkçe"],["tk","Türkmençe"],
+["uk","Українська"],["ur","اردو"],["uz","O‘zbekcha"],
+["vi","Tiếng Việt"],["cy","Cymraeg"],["xh","isiXhosa"],
+["yi","ייִדיש"],["yo","Yorùbá"],["zu","isiZulu"]
+];
+
+const languageTargets = {
+    "en-CA":"en",
+    "pt-BR":"pt",
+    "ar-EG":"ar",
+    "de-AT":"de",
+    "de-CH":"de",
+    "ro-MD":"ro",
+    "zh":"zh-CN",
+    "tl":"fil"
+};
+
+const rtlLanguages = ["ar","ar-EG","he","fa","ur","ps","sd","yi"];
+
+const interfaceMessages = {
+    uk:{search:"Пошук мови...",notFound:"Мову не знайдено",loading:"Переклад...",failed:"Не вдалося перекласти деякі тексти."},
+    ru:{search:"Поиск языка...",notFound:"Язык не найден",loading:"Перевод...",failed:"Не удалось перевести некоторые тексты."},
+    en:{search:"Search languages...",notFound:"Language not found",loading:"Translating...",failed:"Some texts could not be translated."},
+    pl:{search:"Szukaj języka...",notFound:"Nie znaleziono języka",loading:"Tłumaczenie...",failed:"Nie udało się przetłumaczyć części tekstów."},
+    de:{search:"Sprache suchen...",notFound:"Sprache nicht gefunden",loading:"Übersetzung...",failed:"Einige Texte konnten nicht übersetzt werden."},
+    fr:{search:"Rechercher une langue...",notFound:"Langue introuvable",loading:"Traduction...",failed:"Certains textes n'ont pas pu être traduits."},
+    es:{search:"Buscar idioma...",notFound:"No se encontró el idioma",loading:"Traduciendo...",failed:"Algunos textos no se pudieron traducir."},
+    ar:{search:"ابحث عن لغة...",notFound:"لم يتم العثور على اللغة",loading:"جارٍ الترجمة...",failed:"تعذرت ترجمة بعض النصوص."},
+    tr:{search:"Dil ara...",notFound:"Dil bulunamadı",loading:"Çevriliyor...",failed:"Bazı metinler çevrilemedi."},
+    fi:{search:"Hae kieltä...",notFound:"Kieltä ei löytynyt",loading:"Käännetään...",failed:"Joitakin tekstejä ei voitu kääntää."}
+};
+
+function getBaseLanguage(language) {
+    if (language === "ar-EG") return "ar";
+    if (["de-AT","de-CH"].includes(language)) return "de";
+    if (language === "pt-BR") return "pt";
+    if (language === "en-CA") return "en";
+    if (language === "ro-MD") return "ro";
+    return language;
+}
+
+function getMessages(language) {
+    return interfaceMessages[getBaseLanguage(language)] || interfaceMessages.en;
+}
+
+function readSavedLanguage() {
+    try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+
+        if (saved && languages.some(item => item[0] === saved)) {
+            return saved;
+        }
+    } catch (error) {
+        console.warn("Language storage unavailable:", error);
+    }
+
+    return "uk";
+}
+
+function saveLanguage(language) {
+    try {
+        localStorage.setItem(STORAGE_KEY, language);
+    } catch (error) {
+        console.warn("Could not save language:", error);
+    }
+}
+
+let currentLang = readSavedLanguage();
+let translationRun = 0;
+let activeController = null;
+
+const translationCache = new Map();
+const translatedTexts = new Map();
+
+const MAX_CONCURRENT_REQUESTS = 3;
+const REQUEST_TIMEOUT = 8000;
+const MAX_ATTEMPTS = 2;
+
+const languagePicker = document.getElementById("language-picker");
+const languageButton = document.getElementById("language-button");
+const languageDropdown = document.getElementById("language-dropdown");
+const languageSearch = document.getElementById("language-search");
+const languageList = document.getElementById("language-list");
+const currentLanguage = document.getElementById("current-language");
+const translationStatus = document.getElementById("translation-status");
+
+function cancelPreviousTranslation() {
+    if (activeController) activeController.abort();
+    activeController = new AbortController();
+}
+
+/* ПЕРЕВОД ТЕКСТА */
+
+async function requestTranslation(text, target, run) {
+    const cacheKey = target + "|" + text;
+
+    if (translationCache.has(cacheKey)) {
+        return {
+            text:translationCache.get(cacheKey),
+            failed:false
+        };
+    }
+
+    for (let attempt = 0; attempt < MAX_ATTEMPTS; attempt++) {
+        if (run !== translationRun) {
+            return {text,failed:false};
+        }
+
+        const parentController = activeController;
+
+        if (!parentController || parentController.signal.aborted) {
+            return {text,failed:false};
+        }
+
+        const controller = new AbortController();
+
+        const abortFromParent = () => controller.abort();
+
+        parentController.signal.addEventListener(
+            "abort",
+            abortFromParent,
+            {once:true}
+        );
+
+        const timeout = setTimeout(
+            () => controller.abort(),
+            REQUEST_TIMEOUT
+        );
+
+        try {
+            const url = new URL(
+                "https://translate.googleapis.com/translate_a/single"
+            );
+
+            url.searchParams.set("client","gtx");
+            url.searchParams.set("sl","uk");
+            url.searchParams.set("tl",target);
+            url.searchParams.set("dt","t");
+            url.searchParams.set("q",text);
+
+            const response = await fetch(url.toString(), {
+                method:"GET",
+                signal:controller.signal
+            });
+
+            if (!response.ok) {
+                throw new Error("HTTP " + response.status);
+            }
+
+            const data = await response.json();
+
+            if (!Array.isArray(data) || !Array.isArray(data[0])) {
+                throw new Error("Invalid translation response");
+            }
+
+            const translated = data[0]
+                .map(part => part && part[0] ? part[0] : "")
+                .join("")
+                .trim();
+
+            if (!translated) {
+                throw new Error("Empty translation");
+            }
+
+            if (run !== translationRun) {
+                return {text,failed:false};
+            }
+
+            translationCache.set(cacheKey,translated);
+
+            return {
+                text:translated,
+                failed:false
+            };
+
+        } catch (error) {
+            if (run !== translationRun) {
+                return {text,failed:false};
+            }
+
+            if (attempt + 1 < MAX_ATTEMPTS) {
+                await new Promise(resolve => setTimeout(resolve,350));
+            }
+
+        } finally {
+            clearTimeout(timeout);
+
+            parentController.signal.removeEventListener(
+                "abort",
+                abortFromParent
+            );
+        }
+    }
+
+    return {text,failed:true};
+}
+
+async function translateText(text, language, run) {
+    if (!text || language === "uk") {
+        return {text,failed:false};
+    }
+
+    const target = languageTargets[language] || language;
+
+    return requestTranslation(text,target,run);
+}
+
+async function translateBatch(texts, language, run) {
+    if (language === "uk") {
+        const map = new Map();
+
+        texts.forEach(text => map.set(text,text));
+
+        return {
+            map,
+            failedCount:0
+        };
+    }
+
+    const uniqueTexts = [...new Set(texts.filter(Boolean))];
+    const map = new Map();
+
+    let nextIndex = 0;
+    let failedCount = 0;
+
+    async function worker() {
+        while (run === translationRun) {
+            const index = nextIndex++;
+
+            if (index >= uniqueTexts.length) return;
+
+            const original = uniqueTexts[index];
+            const translated = await translateText(
+                original,
+                language,
+                run
+            );
+
+            if (run !== translationRun) return;
+
+            map.set(original,translated.text);
+
+            if (translated.failed) {
+                failedCount++;
+            }
+        }
+    }
+
+    const workerCount = Math.min(
+        MAX_CONCURRENT_REQUESTS,
+        uniqueTexts.length
+    );
+
+    await Promise.all(
+        Array.from({length:workerCount},() => worker())
+    );
+
+    return {
+        map,
+        failedCount
+    };
+}
+
+/* ТЕКСТЫ ИНТЕРФЕЙСА */
+
+const originalTexts = {
+    home:"Головна",
+    courses:"Курси",
+    about:"Про нас",
+    tasks:"Завдання",
+    account:"Акаунт",
+    description:"Перевір свої знання з програмування!",
+    choose:"Обери одну правильну відповідь у кожному запитанні.",
+    free:"Безкоштовний тест",
+    plus:"Тест Lessons+",
+    easy:"Легкий рівень",
+    medium:"Середній рівень",
+    hard:"Складний рівень",
+    questions:"запитань",
+    submit:"Завершити тест",
+    result:"Результат тесту",
+    score:"Правильних відповідей:",
+    retry:"Пройти ще раз",
+    incomplete:"Ти відповів не на всі запитання. Залишилося: ",
+    message1:"Чудовий результат!",
+    message2:"Гарна робота!",
+    message3:"Непогано! Повтори матеріал.",
+    message4:"Рекомендуємо повторити навчальні матеріали.",
+    slogan:"Навчайся. Практикуйся. Створюй!",
+    copyright:"© 2026 LessonsCode. Усі права захищені.",
+    heroTitle:"Тест",
+    heroDescription:"Перевір свої знання!"
+};
+
+const staticElements = {
+    home:document.querySelector('[data-i18n="home"]'),
+    courses:document.querySelector('[data-i18n="courses"]'),
+    about:document.querySelector('[data-i18n="about"]'),
+    tasks:document.querySelector('[data-i18n="tasks"]'),
+    account:document.querySelector('[data-i18n="account"]')
+};
+
+function getDifficultyText() {
+    if (difficulty === "medium") return originalTexts.medium;
+    if (difficulty === "hard") return originalTexts.hard;
+    return originalTexts.easy;
+}
+
+function getQuestionTexts() {
+    const texts = [];
+
+    selectedQuestions.forEach(question => {
+        texts.push(question[0]);
+        texts.push(...question[1]);
+    });
+
+    return texts;
+}
+
+function getPageTexts() {
+    const count = selectedQuestions.length;
+
+    const heroTitle =
+        currentLang === "uk"
+            ? "Тест з " + subjectName
+            : subjectName + " test";
+
+    const testTitle =
+        subjectName + ": " + count + " " + originalTexts.questions;
+
+    const testInfo =
+        (mode === "plus" ? originalTexts.plus : originalTexts.free) +
+        (mode === "plus" ? " • " + getDifficultyText() : "");
+
+    return [
+        ...Object.values(originalTexts),
+        ...getQuestionTexts(),
+        heroTitle,
+        testTitle,
+        testInfo
+    ];
+}
+
+/* ОТОБРАЖЕНИЕ ВОПРОСОВ */
+
+function renderQuestions() {
+    questionsContainer.replaceChildren();
+
+    selectedQuestions.forEach((question,index) => {
         const box = document.createElement("div");
         box.className = "question";
 
         const heading = document.createElement("h3");
-        heading.textContent = `${index + 1}. ${question[0]}`;
+
+        heading.textContent =
+            (index + 1) + ". " +
+            (translatedTexts.get(question[0]) || question[0]);
+
         box.appendChild(heading);
 
-        question[1].forEach((option, optionIndex) => {
+        question[1].forEach((option,optionIndex) => {
             const label = document.createElement("label");
             label.className = "option";
 
             const input = document.createElement("input");
+
             input.type = "radio";
             input.name = "q" + index;
             input.value = optionIndex;
 
             label.appendChild(input);
-            label.appendChild(document.createTextNode(" " + option));
+
+            label.appendChild(
+                document.createTextNode(
+                    " " + (translatedTexts.get(option) || option)
+                )
+            );
+
             box.appendChild(label);
         });
 
@@ -495,25 +688,36 @@ function renderQuestions() {
     updateProgress();
 }
 
+/* ПРОГРЕСС */
+
 function updateProgress() {
     let completed = 0;
 
-    selectedQuestions.forEach((_, index) => {
+    selectedQuestions.forEach((_,index) => {
         if (form.querySelector(`input[name="q${index}"]:checked`)) {
             completed++;
         }
     });
 
     progressBar.style.width =
-        (selectedQuestions.length ? completed / selectedQuestions.length * 100 : 0) + "%";
+        (selectedQuestions.length
+            ? completed / selectedQuestions.length * 100
+            : 0) + "%";
+}
+
+/* РЕЗУЛЬТАТ */
+
+function getText(key) {
+    return translatedTexts.get(originalTexts[key]) || originalTexts[key];
 }
 
 function renderResult() {
-    const t = translations[currentLang];
-
     if (lastUnanswered !== null && lastUnanswered > 0) {
         result.style.display = "block";
-        result.textContent = t.incomplete + lastUnanswered;
+
+        result.textContent =
+            getText("incomplete") + lastUnanswered;
+
         return;
     }
 
@@ -522,186 +726,248 @@ function renderResult() {
         return;
     }
 
-    const percent = lastScore / selectedQuestions.length * 100;
-    let message;
+    const percent =
+        lastScore / selectedQuestions.length * 100;
 
-    if (percent >= 85) message = t.messages[0];
-    else if (percent >= 65) message = t.messages[1];
-    else if (percent >= 40) message = t.messages[2];
-    else message = t.messages[3];
+    let messageKey;
+
+    if (percent >= 85) messageKey = "message1";
+    else if (percent >= 65) messageKey = "message2";
+    else if (percent >= 40) messageKey = "message3";
+    else messageKey = "message4";
 
     result.replaceChildren();
     result.style.display = "block";
 
     const heading = document.createElement("h2");
-    heading.textContent = t.result;
+    heading.textContent = getText("result");
 
     const score = document.createElement("p");
-    score.textContent = t.score + " " + lastScore + " / " + selectedQuestions.length;
+    score.textContent =
+        getText("score") + " " +
+        lastScore + " / " + selectedQuestions.length;
 
     const percentage = document.createElement("p");
     percentage.textContent = Math.round(percent) + "%";
 
     const messageParagraph = document.createElement("p");
-    messageParagraph.textContent = message;
+    messageParagraph.textContent = getText(messageKey);
 
     const retry = document.createElement("button");
     retry.type = "button";
     retry.className = "submit-test";
-    retry.textContent = t.retry;
-    retry.addEventListener("click", () => location.reload());
+    retry.textContent = getText("retry");
 
-    result.append(heading, score, percentage, messageParagraph, retry);
-}
-
-function updatePageLanguage() {
-    const t = translations[currentLang];
-    const subjectName = subjects[subject] || subjects.python;
-    const name = subjectName[currentLang] || subjectName.uk;
-    const count = selectedQuestions.length;
-
-    document.documentElement.lang = currentLang;
-    document.title = `${t.heroTitle || "Тест"} ${name} — LessonsCode`;
-
-    document.querySelectorAll("[data-i18n]").forEach(element => {
-        const key = element.dataset.i18n;
-        if (t[key]) element.textContent = t[key];
+    retry.addEventListener("click",() => {
+        location.reload();
     });
 
-    document.getElementById("hero-title").textContent =
-        currentLang === "ru" ? "Тест по " + name :
-        currentLang === "en" ? name + " test" : "Тест з " + name;
+    result.append(
+        heading,
+        score,
+        percentage,
+        messageParagraph,
+        retry
+    );
+}
 
-    document.getElementById("hero-description").textContent = t.description;
-    document.getElementById("test-title").textContent =
-        name + ": " + count + " " + t.questions;
-    document.getElementById("test-description").textContent = t.choose;
-    document.getElementById("submit-button").textContent = t.submit;
-    document.getElementById("footer-slogan").textContent = t.slogan;
-    document.getElementById("footer-copyright").textContent = t.copyright;
+/* ОБНОВЛЕНИЕ ЯЗЫКА */
 
-    document.getElementById("test-info").textContent =
-        (mode === "plus" ? t.plus : t.free) +
+async function translatePage(language) {
+    currentLang = language;
+
+    const run = ++translationRun;
+
+    cancelPreviousTranslation();
+
+    currentLanguage.textContent =
+        languages.find(item => item[0] === language)?.[1] || language;
+
+    document.documentElement.lang = language;
+    document.documentElement.dir =
+        rtlLanguages.includes(language) ? "rtl" : "ltr";
+
+    languageSearch.placeholder = getMessages(language).search;
+
+    translationStatus.textContent =
+        language === "uk" ? "" : getMessages(language).loading;
+
+    const texts = getPageTexts();
+
+    const response = await translateBatch(texts,language,run);
+
+    if (run !== translationRun) return;
+
+    translatedTexts.clear();
+
+    response.map.forEach((value,key) => {
+        translatedTexts.set(key,value);
+    });
+
+    Object.entries(staticElements).forEach(([key,element]) => {
+        if (element) {
+            element.textContent =
+                translatedTexts.get(originalTexts[key]) ||
+                originalTexts[key];
+        }
+    });
+
+    const heroTitle =
+        language === "uk"
+            ? "Тест з " + subjectName
+            : subjectName + " test";
+
+    const testTitle =
+        subjectName + ": " +
+        selectedQuestions.length + " " +
+        originalTexts.questions;
+
+    const testInfo =
+        (mode === "plus" ? originalTexts.plus : originalTexts.free) +
         (mode === "plus" ? " • " + getDifficultyText() : "");
 
-    document.getElementById("current-language").textContent =
-        currentLang === "uk" ? "Українська" :
-        currentLang === "ru" ? "Русский" : "English";
+    document.getElementById("hero-title").textContent =
+        translatedTexts.get(heroTitle) || heroTitle;
 
-    document.getElementById("language-search").placeholder = t.search;
+    document.getElementById("hero-description").textContent =
+        getText("description");
 
+    document.getElementById("test-title").textContent =
+        translatedTexts.get(testTitle) || testTitle;
+
+    document.getElementById("test-description").textContent =
+        getText("choose");
+
+    document.getElementById("submit-button").textContent =
+        getText("submit");
+
+    document.getElementById("footer-slogan").textContent =
+        getText("slogan");
+
+    document.getElementById("footer-copyright").textContent =
+        getText("copyright");
+
+    document.getElementById("test-info").textContent =
+        translatedTexts.get(testInfo) || testInfo;
+
+    document.title =
+        (language === "uk" ? "Тест" : getText("heroTitle")) +
+        " " + subjectName + " — LessonsCode";
+
+    renderQuestions();
     renderResult();
+
+    translationStatus.textContent =
+        response.failedCount > 0
+            ? getMessages(language).failed
+            : "";
+
+    renderLanguages(languageSearch.value);
 }
 
-function setLanguage(lang) {
-    if (!translations[lang]) return;
+/* ВЫБОР ЯЗЫКА */
 
-    currentLang = lang;
-    localStorage.setItem("lessonsCodeLanguage", lang);
+function renderLanguages(query = "") {
+    languageList.replaceChildren();
 
-    updatePageLanguage();
-}
+    const normalized = query.trim().toLocaleLowerCase();
 
-const languages = [
-    ["Українська","uk"],["Русский","ru"],["English","en"],
-    ["العربية","ar"],["Azərbaycanca","az"],["Afrikaans","af"],
-    ["Беларуская","be"],["Български","bg"],["বাংলা","bn"],
-    ["Bosanski","bs"],["Català","ca"],["Čeština","cs"],
-    ["Dansk","da"],["Deutsch","de"],["Ελληνικά","el"],
-    ["Español","es"],["فارسی","fa"],["Suomi","fi"],
-    ["Français","fr"],["עברית","he"],["हिन्दी","hi"],
-    ["Hrvatski","hr"],["Magyar","hu"],["Bahasa Indonesia","id"],
-    ["Italiano","it"],["日本語","ja"],["ქართული","ka"],
-    ["Қазақша","kk"],["한국어","ko"],["Кыргызча","ky"],
-    ["Lietuvių","lt"],["Latviešu","lv"],["Македонски","mk"],
-    ["Nederlands","nl"],["Norsk","no"],["Polski","pl"],
-    ["Português","pt"],["Română","ro"],["Српски","sr"],
-    ["Slovenčina","sk"],["Slovenščina","sl"],["Svenska","sv"],
-    ["Türkçe","tr"],["Oʻzbekcha","uz"],["Tiếng Việt","vi"],
-    ["中文","zh"],["中文（繁體）","zh-TW"]
-];
-
-const languagePicker = document.getElementById("language-picker");
-const languageButton = document.getElementById("language-button");
-const languageSearch = document.getElementById("language-search");
-const languageList = document.getElementById("language-list");
-
-function renderLanguages(filter = "") {
-    languageList.innerHTML = "";
-
-    const filtered = languages.filter(([name]) =>
-        name.toLowerCase().includes(filter.toLowerCase())
+    const filtered = languages.filter(([code,name]) =>
+        name.toLocaleLowerCase().includes(normalized) ||
+        code.toLowerCase().includes(normalized)
     );
 
     if (!filtered.length) {
         const empty = document.createElement("div");
+
         empty.className = "language-empty";
-        empty.textContent = translations[currentLang].empty;
+        empty.textContent = getMessages(currentLang).notFound;
+
         languageList.appendChild(empty);
         return;
     }
 
-    filtered.forEach(([name, code]) => {
-        const button = document.createElement("button");
-        button.type = "button";
-        button.className = "language-option";
+    filtered.forEach(([code,name]) => {
+        const option = document.createElement("button");
 
-        const available = ["uk","ru","en"].includes(code);
-        if (code === currentLang) button.classList.add("selected");
-        button.disabled = !available;
+        option.type = "button";
+        option.className = "language-option";
+        option.textContent = name;
 
-        const nameSpan = document.createElement("span");
-        nameSpan.textContent = name;
-        button.appendChild(nameSpan);
-
-        if (!available) {
-            const status = document.createElement("span");
-            status.className = "language-status";
-            status.textContent = translations[currentLang].soon;
-            button.appendChild(status);
+        if (code === currentLang) {
+            option.classList.add("selected");
+            option.setAttribute("aria-current","true");
         }
 
-        if (available) {
-            button.addEventListener("click", () => {
-                setLanguage(code);
-                languagePicker.classList.remove("open");
-                languageButton.setAttribute("aria-expanded", "false");
-                languageSearch.value = "";
-                renderLanguages();
-            });
-        }
+        option.addEventListener("click",async () => {
+            saveLanguage(code);
 
-        languageList.appendChild(button);
+            languageDropdown.classList.remove("open");
+            languagePicker.classList.remove("open");
+
+            languageButton.setAttribute("aria-expanded","false");
+
+            languageSearch.value = "";
+
+            await translatePage(code);
+        });
+
+        languageList.appendChild(option);
     });
 }
 
-languageButton.addEventListener("click", () => {
-    const open = languagePicker.classList.toggle("open");
-    languageButton.setAttribute("aria-expanded", String(open));
-    if (open) languageSearch.focus();
-});
+languageButton.addEventListener("click",() => {
+    const isOpen = languageDropdown.classList.toggle("open");
 
-languageSearch.addEventListener("input", () => {
-    renderLanguages(languageSearch.value);
-});
+    languagePicker.classList.toggle("open",isOpen);
 
-document.addEventListener("click", event => {
-    if (!languagePicker.contains(event.target)) {
-        languagePicker.classList.remove("open");
-        languageButton.setAttribute("aria-expanded", "false");
+    languageButton.setAttribute(
+        "aria-expanded",
+        String(isOpen)
+    );
+
+    if (isOpen) {
+        renderLanguages(languageSearch.value);
+        languageSearch.focus();
     }
 });
 
-form.addEventListener("change", updateProgress);
+languageSearch.addEventListener("input",() => {
+    renderLanguages(languageSearch.value);
+});
 
-form.addEventListener("submit", event => {
+document.addEventListener("click",event => {
+    if (!languagePicker.contains(event.target)) {
+        languageDropdown.classList.remove("open");
+        languagePicker.classList.remove("open");
+
+        languageButton.setAttribute("aria-expanded","false");
+    }
+});
+
+document.addEventListener("keydown",event => {
+    if (event.key === "Escape") {
+        languageDropdown.classList.remove("open");
+        languagePicker.classList.remove("open");
+
+        languageButton.setAttribute("aria-expanded","false");
+    }
+});
+
+/* ПРОВЕРКА ОТВЕТОВ */
+
+form.addEventListener("change",updateProgress);
+
+form.addEventListener("submit",event => {
     event.preventDefault();
 
     let score = 0;
     let unanswered = 0;
 
-    selectedQuestions.forEach((question, index) => {
-        const selected = form.querySelector(`input[name="q${index}"]:checked`);
+    selectedQuestions.forEach((question,index) => {
+        const selected = form.querySelector(
+            `input[name="q${index}"]:checked`
+        );
 
         if (!selected) {
             unanswered++;
@@ -713,8 +979,11 @@ form.addEventListener("submit", event => {
     if (unanswered > 0) {
         lastScore = null;
         lastUnanswered = unanswered;
+
         renderResult();
-        result.scrollIntoView({ behavior: "smooth" });
+
+        result.scrollIntoView({behavior:"smooth"});
+
         return;
     }
 
@@ -723,13 +992,16 @@ form.addEventListener("submit", event => {
     submitted = true;
 
     renderResult();
-    result.scrollIntoView({ behavior: "smooth" });
+
+    result.scrollIntoView({behavior:"smooth"});
 });
 
+/* ЗАПУСК */
+
 prepareQuestions();
-renderQuestions();
 renderLanguages();
-updatePageLanguage();
+translatePage(currentLang);
+
 </script>
 
 </body>
